@@ -3,7 +3,7 @@ status: "implemented"
 executed: true
 evidence: ["https://github.com/JFusco/brain/issues/43; wiki/topics/link-warning-investigation.md; AGENTS.md; README.md"]
 source_tool: "repository"
-source: "/Users/joe.fusco/Projects/brain/.state/daily-link-investigation/.state/daily-link-investigation-plan.md"
+source: "Private executed plan; source retained locally"
 topics: ["link-warning-investigation"]
 digest: "cf4f891d83cf7df68750a90f8f3921d915d5433ed8e37a0f6f34d91d479c7679"
 ---

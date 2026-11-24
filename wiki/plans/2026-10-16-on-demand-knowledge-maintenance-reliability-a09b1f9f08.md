@@ -3,7 +3,7 @@ status: "implemented"
 executed: true
 evidence: ["JFusco/brain#5; scripts/lib/maintenance.mjs; scripts/lib/backup.mjs; runtime outcomes documented in STATUS.md"]
 source_tool: "repository"
-source: "/Users/joe.fusco/Projects/brain/.state/on-demand-reliability-plan.md"
+source: "Private executed plan; source retained locally"
 topics: ["automatic-knowledge-maintenance"]
 digest: "a09b1f9f08f7d89fe817b1a1f6b66c08fa84da78abbd71a0f354b5c720cf8713"
 ---

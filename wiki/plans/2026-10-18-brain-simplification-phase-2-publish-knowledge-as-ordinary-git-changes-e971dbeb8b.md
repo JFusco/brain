@@ -3,7 +3,7 @@ status: "implemented"
 executed: true
 evidence: ["https://github.com/JFusco/brain/issues/54", "Branch codex/54-simplify-phase-2 commits 8380c0c, d9353a8, 218e97b, ee42fc2, 2c8a687, b300719, a27dd3b, f7b0610", "skills/brain-capture/SKILL.md"]
 source_tool: "repository"
-source: "/root/.claude/plans/root-claude-uploads-381a6b16-7778-5c5b-joyful-peach.md"
+source: "Private executed plan; source retained locally"
 topics: ["automatic-knowledge-maintenance", "incremental-collection", "brain-skill"]
 digest: "e971dbeb8b3a705611800a4514bcb14c99acdcc8ff15eccbcf9961b64b0e9419"
 ---

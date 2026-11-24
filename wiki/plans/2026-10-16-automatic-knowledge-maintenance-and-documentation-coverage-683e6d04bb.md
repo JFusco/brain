@@ -3,7 +3,7 @@ status: "partial"
 executed: true
 evidence: ["JFusco/brain issue 1; scripts/lib/curation.mjs; scripts/lib/official.mjs; AGENTS.md; .github/workflows/wiki-check.yml"]
 source_tool: "repository"
-source: "/Users/joe.fusco/Projects/brain/.state/executed-plan.md"
+source: "Private executed plan; source retained locally"
 topics: ["automatic-knowledge-maintenance"]
 digest: "683e6d04bbbff5cf4d302461f21a7aee69d7bc6717981fa83e1dac9dd220b0ae"
 ---

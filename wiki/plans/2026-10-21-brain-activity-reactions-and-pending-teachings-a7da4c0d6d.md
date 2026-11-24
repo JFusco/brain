@@ -3,7 +3,7 @@ status: "implemented"
 executed: true
 evidence: ["scripts/lib/visual-brain/retrieval.mjs; web/brain/src.js; web/brain/markdown.js"]
 source_tool: "repository"
-source: "/Users/joe.fusco/Projects/brain/.state/brain-activity-reactions-plan.md"
+source: "Private executed plan; source retained locally"
 topics: ["visual-brain"]
 digest: "a7da4c0d6d168c18e22d00eedab316e6415ad8af175838a968855633f7cba13e"
 ---

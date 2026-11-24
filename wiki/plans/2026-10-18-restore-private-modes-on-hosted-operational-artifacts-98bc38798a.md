@@ -3,7 +3,7 @@ status: "implemented"
 executed: true
 evidence: ["https://github.com/JFusco/brain/issues/45; https://github.com/JFusco/brain/actions/runs/39136696915; scripts/hosted/setup.mjs"]
 source_tool: "repository"
-source: "/Users/joe.fusco/Projects/brain/.state/hosted-maintenance/.state/hosted-artifact-modes-plan.md"
+source: "Private executed plan; source retained locally"
 topics: ["hosted-maintenance"]
 digest: "98bc38798aa9bb77cac2cdec6ba634fb6c4920e71166d821f9e2c5025c726948"
 ---

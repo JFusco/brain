@@ -3,7 +3,7 @@ status: "implemented"
 executed: true
 evidence: ["web/brain/src.js; web/brain/index.html; web/brain/style.css"]
 source_tool: "repository"
-source: "/Users/joe.fusco/Projects/brain/.state/galaxy-visual-refresh-plan.md"
+source: "Private executed plan; source retained locally"
 topics: ["visual-brain"]
 digest: "2bf4f37b3f9b485a29e37a91b6ebabe76c48cb0b66eae9492ba39933e26f1f05"
 ---

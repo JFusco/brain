@@ -3,7 +3,7 @@ status: "implemented"
 executed: true
 evidence: ["JFusco/brain#10; exact curation export; pinned React evidence and bounded runtime/link outcomes"]
 source_tool: "repository"
-source: "/Users/joe.fusco/Projects/brain/.state/curation-2026-10-16/.state/daily-curation-plan.md"
+source: "Private executed plan; source retained locally"
 topics: ["automatic-knowledge-maintenance"]
 digest: "58742817c1bec16c9b444f107b417ac15332cdc7d6d5a00395aa96134f0b4126"
 ---
