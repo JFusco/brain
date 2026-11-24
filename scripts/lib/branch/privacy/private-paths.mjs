@@ -4,9 +4,12 @@
 // path itself.
 const START = String.raw`(?:(?<![\w.\-/\\~])|(?<=file:\/\/))`;
 const DRIVE = String.raw`(?<![\w])[A-Za-z]:[\\/]`;
-// One path segment; single inner spaces are allowed ("Jane Doe", "Brain Work").
+// One path segment; inner runs of horizontal whitespace are allowed ("Jane Doe", "Brain  Work").
 const CHAR = String.raw`[^\s/\\<>"'\`()|*?]`;
-const SEGMENT = String.raw`${CHAR}+(?: ${CHAR}+)*`;
+const GAP = String.raw`[^\S\r\n]+`;
+const SEGMENT = String.raw`${CHAR}+(?:${GAP}${CHAR}+)*`;
+// A segment bounded by quotes or a drive letter before `.state` may also start or end with spaces.
+const BOUNDED = String.raw`(?:${GAP})?${SEGMENT}(?:${GAP})?`;
 // Unquoted POSIX prose cannot reliably bound a spaced path, so those segments stay space-free.
 const TIGHT = String.raw`[^\s/\\<>"'\`()|*?]+`;
 const STATE = String.raw`\.state(?![\w.-])`;
@@ -19,8 +22,8 @@ const PATTERNS = [
   ],
   ['private-state', new RegExp(String.raw`${START}/(?:${TIGHT}/)*${STATE}`, 'g')],
   // A quoted POSIX path is bounded by its quotes, so it may contain spaces.
-  ['private-state', new RegExp(String.raw`(?<=["'\`](?:file://)?)/(?:${SEGMENT}/)*${STATE}`, 'g')],
-  ['private-state', new RegExp(String.raw`${DRIVE}(?:${SEGMENT}[\\/])*${STATE}`, 'gi')],
+  ['private-state', new RegExp(String.raw`(?<=["'\`](?:file://)?)/(?:${BOUNDED}/)*${STATE}`, 'g')],
+  ['private-state', new RegExp(String.raw`${DRIVE}(?:${BOUNDED}[\\/])*${STATE}`, 'gi')],
 ];
 const PUBLIC_PROSE = /^(?:(?:knowledge|wiki|skills|docs)\/.+|[^/]+)\.md$/;
 

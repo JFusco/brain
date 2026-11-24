@@ -42,6 +42,17 @@ test('detects spaced, quoted and Windows private paths', () => {
   assert.deepEqual(rules(join('/ho', 'me/José/', 'x')), ['home-directory']);
 });
 
+test('detects private paths with repeated, tab or edge whitespace', () => {
+  assert.deepEqual(rules(join('source: "/tmp/Brain  Work/', '.state/nightly/plan.md"')), [
+    'private-state',
+  ]);
+  assert.deepEqual(rules(join('source: "C:\\Us', 'ers\\Jane  Doe\\plan.md"')), ['home-directory']);
+  assert.deepEqual(rules(join('source: "/ho', 'me/Jane  Doe/plan.md"')), ['home-directory']);
+  assert.deepEqual(rules(join('`/tmp/a\tb/', '.state/x`')), ['private-state']);
+  assert.deepEqual(rules(join("'/tmp/ lead/trail /", ".state/x'")), ['private-state']);
+  assert.deepEqual(rules(join('C:\\ work \\', '.state\\x')), ['private-state']);
+});
+
 test('generic setup paths, relative state references and URLs pass', () => {
   const allowed = [
     'Keep Brain at `~/Projects/brain` and read `~/Projects/brain/.state/visual-brain/`.',
@@ -50,6 +61,7 @@ test('generic setup paths, relative state references and URLs pass', () => {
     'Placeholder paths such as /Users/<you>/ stay generic.',
     'Directories under /Users/ and /home/ hold accounts; /opt/.stateful/ is unrelated.',
     'Run it from /tmp or in repo/.state/nightly/ beside "$PWD/.state/x" and `~/brain/.state`.',
+    'Directories under /Users/  and  /home/ differ; run from /tmp  or  repo/.state/x.',
   ];
   for (const text of allowed) assert.deepEqual(privatePathHits(text), [], text);
 });
