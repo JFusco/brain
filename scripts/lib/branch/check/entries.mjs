@@ -18,6 +18,7 @@ const CONFIG_FILES = [
   '.gitignore',
 ];
 const CONTENT_ROOTS = [
+  'docs',
   'knowledge',
   'skills',
   'wiki',
@@ -66,10 +67,15 @@ export function stagedEntries(issues) {
   return entries;
 }
 
-// Public working-tree content.
+// Public working-tree content: named configuration, every root Markdown file and the content roots.
 export function treeEntries() {
   const entries = [];
-  for (const name of CONFIG_FILES)
+  const rootMarkdown = fs
+    .readdirSync(ROOT, { withFileTypes: true })
+    .filter(entry => entry.isFile() && entry.name.endsWith('.md'))
+    .map(entry => entry.name)
+    .sort();
+  for (const name of new Set([...CONFIG_FILES, ...rootMarkdown]))
     if (fs.existsSync(at(name))) entries.push({ id: name, bytes: fs.readFileSync(at(name)) });
   for (const name of CONTENT_ROOTS)
     for (const file of walk(at(name), {
