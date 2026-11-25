@@ -53,6 +53,80 @@ test('detects private paths with repeated, tab or edge whitespace', () => {
   assert.deepEqual(rules(join('C:\\ work \\', '.state\\x')), ['private-state']);
 });
 
+test('detects apostrophes and home names that end the path', () => {
+  assert.deepEqual(rules(join(`source: "/tmp/O'Brien/`, '.state/nightly/plan.md"')), [
+    'private-state',
+  ]);
+  assert.deepEqual(rules(join(`source: "C:\\Us`, `ers\\O'Brien\\plan.md"`)), ['home-directory']);
+  assert.deepEqual(rules(join('source: "/ho', 'me/alice"')), ['home-directory']);
+  assert.deepEqual(rules(join("'/tmp/O'Brien/", ".state/x'")), ['private-state']);
+  assert.deepEqual(rules(join('see /ho', "me/O'Brien/x")), ['home-directory']);
+  assert.deepEqual(rules(join('see /ho', 'me/alice.')), ['home-directory']);
+  assert.deepEqual(rules(join('[x](/Us', 'ers/alice)')), ['home-directory']);
+  assert.deepEqual(rules(join('`/ro', 'ot`')), ['home-directory']);
+});
+
+// Every root form combined with every enclosing delimiter and awkward segment, independently of
+// earlier repair examples. Unquoted POSIX prose cannot bound a spaced segment, so that pairing
+// is limited to space-free names (the first word of a spaced home name is still caught).
+test('detects private paths across roots, delimiters and segment shapes', () => {
+  const roots = [
+    { id: 'posix', home: join('/ho', 'me/'), state: '/tmp/', sep: '/' },
+    { id: 'mac', home: join('/Us', 'ers/'), state: '/srv/', sep: '/' },
+    { id: 'win', home: join('C:\\Us', 'ers\\'), state: 'C:\\work\\', sep: '\\' },
+    { id: 'win-fwd', home: join('d:/us', 'ers/'), state: 'D:/work/', sep: '/' },
+    { id: 'file', home: join('file:///Us', 'ers/'), state: 'file:///srv/', sep: '/' },
+    { id: 'file-drive', home: join('file:///C:/Us', 'ers/'), state: 'file:///C:/w/', sep: '/' },
+  ];
+  const delimiters = ['', '"', "'", '`'];
+  const names = ['alice', "O'Brien", 'José', 'Jane Doe', 'Jane  Doe', 'Jane\tDoe'];
+  const segments = [...names, ' lead', 'trail ', ' both '];
+  const spaced = text => /\s/.test(text);
+  const failures = [];
+  for (const root of roots)
+    for (const quote of delimiters) {
+      const posixProse = quote === '' && !/^[A-Za-z]:|^file:\/\/\/[A-Za-z]:/.test(root.state);
+      const wrap = body => `source: ${quote}${body}${quote} done`;
+      for (const name of names)
+        for (const tail of ['', root.sep, `${root.sep}plan.md`]) {
+          const text = wrap(`${root.home}${name}${tail}`);
+          if (!rules(text).includes('home-directory')) failures.push(text);
+        }
+      for (const segment of segments) {
+        if (posixProse && spaced(segment)) continue;
+        for (const tail of ['', `${root.sep}nightly${root.sep}plan.md`]) {
+          const text = wrap(`${root.state}${segment}${root.sep}.state${tail}`);
+          if (!rules(text).includes('private-state')) failures.push(text);
+        }
+      }
+    }
+  assert.deepEqual(failures, []);
+});
+
+test('ignores lookalikes, placeholders and unmatched delimiters', () => {
+  const allowed = [
+    join('See https://example.com/ho', 'me/alice and http://h.io/x/', '.state/y.'),
+    join('Use /ho', 'me/<user>/x, C:\\Us', 'ers\\<you>\\x or "/Us', 'ers/<you>".'),
+    join('Roots "/Us', 'ers/ and /ho', 'me/ hold accounts" and C:\\Us', 'ers\\ too.'),
+    join('A rootfs at /ro', 'otfs/x and /opt/', '.stateful or "repo/', '.state/x".'),
+    join("Don't quote /Us", "ers/ or 'it's /ho", "me/ ' here."),
+    'Unmatched " and \' and ` around ~/x/.state and $HOME/.state.',
+  ];
+  for (const text of allowed) assert.deepEqual(privatePathHits(text), [], text);
+});
+
+test('scans long candidates and unmatched delimiters in bounded time', () => {
+  const inputs = [
+    `"${'/seg'.repeat(20000)}`,
+    `${'" \' ` '.repeat(20000)}`,
+    `C:${'\\ a '.repeat(20000)}`,
+    `${'/ '.repeat(20000)}`,
+  ];
+  const started = performance.now();
+  for (const text of inputs) privatePathHits(text);
+  assert.ok(performance.now() - started < 2000);
+});
+
 test('generic setup paths, relative state references and URLs pass', () => {
   const allowed = [
     'Keep Brain at `~/Projects/brain` and read `~/Projects/brain/.state/visual-brain/`.',
@@ -71,6 +145,7 @@ test('reports public Markdown by line without the path and skips other files', (
   const issues = privatePathProblems([
     entry('wiki/plans/p.md', `---\ntitle: x\nsource: "${leak}"\n---\n`),
     entry('knowledge/react/n.md', `ok\n${leak} and ${leak}\n`),
+    entry('docs/q.md', join(`a\nb\nsource: "/tmp/O'Brien/`, '.state/x"\n')),
     entry('README.md', leak),
     entry('tests/fixture.test.mjs', leak),
     entry('official/sources.json', leak),
@@ -78,9 +153,10 @@ test('reports public Markdown by line without the path and skips other files', (
   assert.deepEqual(issues, [
     'wiki/plans/p.md:3: private absolute path (home-directory; value suppressed)',
     'knowledge/react/n.md:2: private absolute path (home-directory; value suppressed)',
+    'docs/q.md:3: private absolute path (private-state; value suppressed)',
     'README.md:1: private absolute path (home-directory; value suppressed)',
   ]);
-  assert.ok(issues.every(issue => !issue.includes('someone')));
+  assert.ok(issues.every(issue => !issue.includes('someone') && !issue.includes('Brien')));
 });
 
 // Non-staged check (and so nightly prepare) must collect every tracked file the rule applies to.
