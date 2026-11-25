@@ -66,6 +66,42 @@ test('detects apostrophes and home names that end the path', () => {
   assert.deepEqual(rules(join('`/ro', 'ot`')), ['home-directory']);
 });
 
+// POSIX names may hold characters Windows forbids, and a file URL may name an authority.
+test('detects POSIX filename characters and file URLs with an authority', () => {
+  const failures = [];
+  for (const quote of ['', '"', "'", '`'])
+    for (const char of ['*', '|', '?', '<', '>']) {
+      if (quote === '' && '<>'.includes(char)) continue;
+      const text = join(`source: ${quote}/tmp/a${char}b/`, `.state/run.json${quote} done`);
+      if (!rules(text).includes('private-state')) failures.push(text);
+    }
+  for (const quote of ['', '"', "'", '`'])
+    for (const authority of ['localhost', 'LOCALHOST', 'server'])
+      for (const path of [
+        join('/ho', 'me/alice'),
+        join('/C:/Us', 'ers/alice'),
+        '/srv/x/.state/y',
+      ]) {
+        const text = `see ${quote}file://${authority}${path}${quote} done`;
+        if (!rules(text).length) failures.push(text);
+      }
+  assert.deepEqual(failures, []);
+  assert.deepEqual(rules(join('(https://a.com/b) and /ho', 'me/alice')), ['home-directory']);
+  assert.deepEqual(rules(join('https://a.com/x /Us', 'ers/alice')), ['home-directory']);
+});
+
+test('skips paths and query values inside non-file URLs', () => {
+  const allowed = [
+    join('https://example.com/C:/Us', 'ers/alice/plan.md'),
+    join('https://example.com/?next=/ho', 'me/alice'),
+    join('"https://e.com/C:/Us', 'ers/a" and `http://e.com/#/ro', 'ot/x`'),
+    join('<https://e.com/ho', 'me/alice> or [x](https://e.com/?p=/tmp/', '.state/y)'),
+    join('https://en.wikipedia.org/wiki/A_(b)/ho', 'me/alice and HTTP://E.COM/?q=/tmp/', '.state'),
+    join('"C:\\docs https://e.com/', '.state/x"'),
+  ];
+  for (const text of allowed) assert.deepEqual(privatePathHits(text), [], text);
+});
+
 // Every root form combined with every enclosing delimiter and awkward segment, independently of
 // earlier repair examples. Unquoted POSIX prose cannot bound a spaced segment, so that pairing
 // is limited to space-free names (the first word of a spaced home name is still caught).
@@ -121,6 +157,8 @@ test('scans long candidates and unmatched delimiters in bounded time', () => {
     `${'" \' ` '.repeat(20000)}`,
     `C:${'\\ a '.repeat(20000)}`,
     `${'/ '.repeat(20000)}`,
+    `https://${'a('.repeat(20000)}`,
+    `${'ab://'.repeat(20000)}`,
   ];
   const started = performance.now();
   for (const text of inputs) privatePathHits(text);
