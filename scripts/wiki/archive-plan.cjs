@@ -16,15 +16,27 @@ const STATUSES = new Set(["implemented", "partial", "not-implemented", "supersed
 // location or a path the repository ignores as private storage (e.g. .state/).
 // A path may start after any prose delimiter (quotes, backticks, brackets,
 // tool prefixes such as "claude:"), but not inside a URL ("https://", "a/b").
-const FILESYSTEM_SOURCE = /(?:^|[^A-Za-z0-9._~%+\-/\\])(?:~[\w.-]*[\\/]|\.\.[\\/]|\/(?!\/)|[A-Za-z]:[\\/]|\\\\|\$\{?HOME\b|%(?:USERPROFILE|HOMEPATH|HOMEDRIVE)%)|(?:^|[\s"'`(\[{<|=,;])\/\/|(?:^|[^\w.-])\.\.(?:[\\/]|$)|\bfile:/i;
-function filesystemSource(value) { return FILESYSTEM_SOURCE.test(String(value)); }
+const FILESYSTEM_SOURCE = /(?:^|[^A-Za-z0-9._~%+\-/\\])(?:~[\w.-]*[\\/]|\.\.[\\/]|\/(?!\/)|[A-Za-z]:[\\/]|\\[\w.$%~\\-]|\$\{?HOME\b|%(?:USERPROFILE|HOMEPATH|HOMEDRIVE)%)|(?:^|[\s"'`(\[{<|=,;])\/\/|(?:^|[^\w.-])\.\.(?:[\\/]|$)|\bfile:/i;
+// Markdown strikethrough (~~) is a delimiter, not a home-directory prefix.
+function filesystemSource(value) {
+  const text = String(value);
+  return FILESYSTEM_SOURCE.test(text) || FILESYSTEM_SOURCE.test(text.replace(/~{2,}/g, " "));
+}
 
-// Path-like tokens in a source value, without tool prefixes or URLs.
+// Path-like tokens in a source value, without tool prefixes or URLs. Each
+// token is also checked with Markdown emphasis (*, _, ~) trimmed and with
+// Windows backslash separators, so "_inbox/a.md_" or ".state\\a.md" match.
 function sourcePaths(value) {
-  return String(value)
-    .split(/[\s,;()<>[\]{}"'`|=]+/)
-    .map((token) => token.replace(/^(?:[A-Za-z][\w+.-]*:)+(?!\/\/)/, "").replace(/[.:!?]+$/, ""))
-    .filter((token) => token && !token.startsWith("#") && !/^[A-Za-z][\w+.-]*:\/\//.test(token));
+  return [...new Set(String(value)
+    .split(/[\s,;()<>[\]{}"'`|=*]+/)
+    .map((token) => token.replace(/^(?:[A-Za-z][\w+.-]*:)+(?!\/\/)/, ""))
+    .filter((token) => token && !token.startsWith("#") && !/^[A-Za-z][\w+.-]*:\/\//.test(token))
+    .flatMap((token) => {
+      const slashed = token.replace(/\\/g, "/");
+      return [token, slashed, slashed.replace(/^[_~]+|[_~]+$/g, "")];
+    })
+    .map((token) => token.replace(/[.:!?]+$/, ""))
+    .filter(Boolean))];
 }
 
 // Repository-relative source paths that Git ignores (private storage).

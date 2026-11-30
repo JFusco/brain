@@ -18,7 +18,7 @@ function wikiRepo(t) {
   fs.mkdirSync(path.join(root, 'wiki/topics'), { recursive: true });
   fs.writeFileSync(path.join(root, 'wiki/plans/INDEX.md'), LEDGER);
   fs.writeFileSync(path.join(root, 'wiki/topics/demo.md'), '# Demo\n');
-  fs.writeFileSync(path.join(root, '.gitignore'), '.state/\n');
+  fs.writeFileSync(path.join(root, '.gitignore'), '.state/\ninbox/\n');
   // A private plan store outside the repository, like an agent's plan folder.
   const store = temporary(t);
   const plan = path.join(store, 'private-plan.md');
@@ -79,6 +79,10 @@ test('filesystem paths are rejected as an explicit source', t => {
     '//server/private/plan.md',
     '../private/plan.md',
     '$HOME/plans/a.md',
+    '\\Users\\example\\private\\plan.md',
+    `"\\Users\\example\\plan.md"`,
+    `~~${plan}~~`,
+    `**${plan}**`,
   ]) {
     const result = archive(root, plan, '--source', source);
     assert.equal(result.status, 2, source);
@@ -115,7 +119,16 @@ test('a plan in ignored private storage requires a public --source', t => {
   const omitted = archive(root, plan);
   assert.equal(omitted.status, 2);
   assert.match(omitted.stderr, /pass --source/);
-  for (const source of ['.state/nightly/plan.md', 'claude:.state/nightly/plan.md', '`.state`']) {
+  for (const source of [
+    '.state/nightly/plan.md',
+    'claude:.state/nightly/plan.md',
+    '`.state`',
+    '**.state/nightly/plan.md**',
+    '_inbox/private-plan.md_',
+    '~~.state/nightly/plan.md~~',
+    '.state\\nightly\\plan.md',
+    'claude:**.state/nightly/plan.md**',
+  ]) {
     const result = archive(root, plan, '--source', source);
     assert.equal(result.status, 2, source);
     assert.match(result.stderr, /not ignored private storage/);
@@ -167,7 +180,13 @@ test('plan audits reject private manifest paths unless the entry supplies a publ
   assert.match(rejected.stderr, /public reference, not a filesystem path/);
   unchanged(root, store);
 
-  for (const source of ['.state/nightly/plan.md', `\`${plan}\``]) {
+  for (const source of [
+    '.state/nightly/plan.md',
+    `\`${plan}\``,
+    '**.state/nightly/plan.md**',
+    '.state\\nightly\\plan.md',
+    '\\Users\\example\\private\\plan.md',
+  ]) {
     fs.writeFileSync(audit, JSON.stringify({ entries: [{ ...entry, source }] }));
     const result = apply();
     assert.equal(result.status, 2, source);
