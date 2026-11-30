@@ -48,9 +48,10 @@ function main() {
       if (seen.has(item.id) || seenDigests.has(item.digest)) throw new Error(`duplicate audit candidate: ${entry.id}`);
       seen.add(item.id); seenDigests.add(item.digest);
       if (!STATUSES.has(entry.status)) throw new Error(`invalid status for ${entry.id}: ${entry.status}`);
+      if (entry.source !== undefined && (typeof entry.source !== "string" || !entry.source.trim())) throw new Error(`invalid source for ${entry.id}`);
       const archiveItem = {
         body: item.body, title: item.title, digest: item.digest, sourceTool: item.source_tool,
-        source: Array.isArray(item.sources) && item.sources.every((source) => source && typeof source.source === "string" && source.source.trim() && (source.tool === undefined || typeof source.tool === "string")) ? item.sources.map((source) => `${source.tool || item.source_tool}:${source.source}`).join(", ") : "",
+        source: entry.source !== undefined ? entry.source : Array.isArray(item.sources) && item.sources.every((source) => source && typeof source.source === "string" && source.source.trim() && (source.tool === undefined || typeof source.tool === "string")) ? item.sources.map((source) => `${source.tool || item.source_tool}:${source.source}`).join(", ") : "",
       };
       const archiveAudit = {
         status: entry.status,

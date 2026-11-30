@@ -1,0 +1,152 @@
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import path from 'node:path';
+import test from 'node:test';
+import { spawnSync } from 'node:child_process';
+import { createHash } from 'node:crypto';
+import { ROOT, temporary } from './helpers.mjs';
+
+const ARCHIVE = path.join(ROOT, 'scripts/wiki/archive-plan.cjs');
+const APPLY = path.join(ROOT, 'scripts/wiki/apply-plan-audit.cjs');
+const ISSUE = 'https://github.com/example/repo/issues/1';
+const LEDGER = '# Plans\n\n<!-- wiki-plan-rows -->\n';
+
+function wikiRepo(t) {
+  const root = temporary(t);
+  spawnSync('git', ['init', '--quiet'], { cwd: root });
+  fs.mkdirSync(path.join(root, 'wiki/plans'), { recursive: true });
+  fs.mkdirSync(path.join(root, 'wiki/topics'), { recursive: true });
+  fs.writeFileSync(path.join(root, 'wiki/plans/INDEX.md'), LEDGER);
+  fs.writeFileSync(path.join(root, 'wiki/topics/demo.md'), '# Demo\n');
+  // A private plan store outside the repository, like an agent's plan folder.
+  const store = temporary(t);
+  const plan = path.join(store, 'private-plan.md');
+  fs.writeFileSync(plan, '# Private plan\n\nDo the thing.\n');
+  return { root, store, plan };
+}
+
+const archive = (root, ...args) =>
+  spawnSync(
+    process.execPath,
+    [
+      ARCHIVE,
+      ...args,
+      '--status',
+      'implemented',
+      '--evidence',
+      'commit abc',
+      '--topic',
+      'demo',
+      '--date',
+      '2026-11-30',
+      '--repo',
+      root,
+    ],
+    { cwd: root, encoding: 'utf8' },
+  );
+const archived = root =>
+  fs.readdirSync(path.join(root, 'wiki/plans')).filter(name => name !== 'INDEX.md');
+const unchanged = (root, store) => {
+  assert.deepEqual(archived(root), []);
+  assert.equal(fs.readFileSync(path.join(root, 'wiki/plans/INDEX.md'), 'utf8'), LEDGER);
+  assert.doesNotMatch(
+    fs.readFileSync(path.join(root, 'wiki/plans/INDEX.md'), 'utf8'),
+    new RegExp(store),
+  );
+};
+
+test('archiving a plan outside the repository requires a public --source', t => {
+  const { root, store, plan } = wikiRepo(t);
+  const result = archive(root, plan);
+  assert.equal(result.status, 2);
+  assert.match(result.stderr, /pass --source/);
+  unchanged(root, store);
+});
+
+test('filesystem paths are rejected as an explicit source', t => {
+  const { root, store, plan } = wikiRepo(t);
+  for (const source of [
+    plan,
+    `claude:${plan}`,
+    '~/plans/a.md',
+    'C:\\plans\\a.md',
+    `file://${plan}`,
+  ]) {
+    const result = archive(root, plan, '--source', source);
+    assert.equal(result.status, 2, source);
+    assert.match(result.stderr, /public reference, not a filesystem path/);
+  }
+  unchanged(root, store);
+});
+
+test('a public source is archived verbatim without the private path', t => {
+  const { root, store, plan } = wikiRepo(t);
+  const result = archive(root, plan, '--source', ISSUE);
+  assert.equal(result.status, 0, result.stderr);
+  const [file] = archived(root);
+  const body = fs.readFileSync(path.join(root, 'wiki/plans', file), 'utf8');
+  assert.match(body, new RegExp(`^source: "${ISSUE}"$`, 'm'));
+  assert.doesNotMatch(body, new RegExp(store));
+});
+
+test('a plan inside the repository defaults to its repository-relative path', t => {
+  const { root } = wikiRepo(t);
+  fs.mkdirSync(path.join(root, 'docs'));
+  fs.writeFileSync(path.join(root, 'docs/plan.md'), '# Local plan\n\nShip it.\n');
+  const result = archive(root, path.join(root, 'docs/plan.md'));
+  assert.equal(result.status, 0, result.stderr);
+  const body = fs.readFileSync(path.join(root, 'wiki/plans', archived(root)[0]), 'utf8');
+  assert.match(body, /^source: "docs\/plan\.md"$/m);
+});
+
+test('plan audits reject private manifest paths unless the entry supplies a public source', t => {
+  const { root, store, plan } = wikiRepo(t);
+  const digest = planDigest(plan);
+  const manifest = path.join(store, 'manifest.json');
+  const audit = path.join(store, 'audit.json');
+  fs.writeFileSync(
+    manifest,
+    JSON.stringify({
+      candidates: [
+        {
+          id: 'c1',
+          digest,
+          title: 'Private plan',
+          body: fs.readFileSync(plan, 'utf8'),
+          source_tool: 'claude',
+          sources: [{ tool: 'claude', source: plan }],
+        },
+      ],
+    }),
+  );
+  const entry = {
+    id: 'c1',
+    status: 'implemented',
+    evidence: ['commit abc'],
+    topics: ['demo'],
+    date: '2026-11-30',
+  };
+  const apply = () =>
+    spawnSync(process.execPath, [APPLY, '--manifest', manifest, '--audit', audit, '--repo', root], {
+      cwd: root,
+      encoding: 'utf8',
+    });
+
+  fs.writeFileSync(audit, JSON.stringify({ entries: [entry] }));
+  const rejected = apply();
+  assert.equal(rejected.status, 2);
+  assert.match(rejected.stderr, /public reference, not a filesystem path/);
+  unchanged(root, store);
+
+  fs.writeFileSync(audit, JSON.stringify({ entries: [{ ...entry, source: ISSUE }] }));
+  const accepted = apply();
+  assert.equal(accepted.status, 0, accepted.stderr);
+  const body = fs.readFileSync(path.join(root, 'wiki/plans', archived(root)[0]), 'utf8');
+  assert.match(body, new RegExp(`^source: "${ISSUE}"$`, 'm'));
+  assert.doesNotMatch(body, new RegExp(store));
+});
+
+function planDigest(file) {
+  const body = fs.readFileSync(file, 'utf8').trim() + '\n';
+  return createHash('sha256').update(body).digest('hex');
+}

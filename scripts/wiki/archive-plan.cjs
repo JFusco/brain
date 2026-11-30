@@ -10,6 +10,17 @@ const { cleanCursor } = require("./lib/plans.cjs");
 
 const STATUSES = new Set(["implemented", "partial", "not-implemented", "superseded", "out-of-scope"]);
 
+// Archived plans are public; their source must be a public reference (issue,
+// PR, URL or repository-relative path), never a local filesystem location.
+const FILESYSTEM_SOURCE = /(?:^|[\s,;:("'=])(?:~[\\/]|\/(?!\/)|[A-Za-z]:[\\/])|\bfile:/i;
+function filesystemSource(value) { return FILESYSTEM_SOURCE.test(String(value)); }
+
+function defaultSource(file, root) {
+  const relative = path.relative(root, file);
+  if (relative && relative !== ".." && !relative.startsWith(`..${path.sep}`) && !path.isAbsolute(relative)) return slash(relative);
+  throw new Error("plan file is outside the repository; pass --source with a public reference such as an issue URL");
+}
+
 function parse(argv) {
   const out = { file: "", manifest: "", candidate: "", status: "", evidence: [], topics: [], sourceTool: "", source: "", date: "" };
   for (let i = 0; i < argv.length; i++) {
@@ -30,7 +41,7 @@ function parse(argv) {
   return out;
 }
 
-function fromArgs(args) {
+function fromArgs(args, root = repoRoot(args.repo || process.cwd())) {
   if (args.manifest) {
     const manifest = JSON.parse(fs.readFileSync(path.resolve(args.manifest), "utf8"));
     if (!Array.isArray(manifest.candidates)) throw new Error("manifest.candidates must be an array");
@@ -43,7 +54,7 @@ function fromArgs(args) {
   const file = path.resolve(args.file);
   const text = fs.readFileSync(file, "utf8");
   const body = args.sourceTool === "cursor" ? cleanCursor(text) : text.trim() + "\n";
-  return { body, title: titleFromBody(body, path.basename(file, path.extname(file))), digest: digest(body), sourceTool: args.sourceTool || "repository", source: args.source || slash(file) };
+  return { body, title: titleFromBody(body, path.basename(file, path.extname(file))), digest: digest(body), sourceTool: args.sourceTool || "repository", source: args.source || defaultSource(file, root) };
 }
 
 function ensureIndex(root) {
@@ -86,6 +97,7 @@ function validateArchiveInput(root, item, audit) {
   if (typeof item.digest !== "string" || !/^[a-f0-9]{64}$/.test(item.digest) || item.digest !== computed) throw new Error("plan digest does not match its body");
   if (typeof item.sourceTool !== "string" || !item.sourceTool.trim()) throw new Error("source_tool is required");
   if (typeof item.source !== "string" || !item.source.trim()) throw new Error("source is required");
+  if (filesystemSource(item.source)) throw new Error("source must be a public reference, not a filesystem path; pass --source (or an audit entry source) such as an issue URL");
   const indexFile = ensureIndex(root);
   if (hasSymlinkComponent(root, indexFile)) throw new Error("wiki/plans/INDEX.md must not be a symbolic link");
   const index = fs.readFileSync(indexFile, "utf8");
@@ -133,14 +145,14 @@ function main() {
   let args;
   try { args = parse(process.argv.slice(2)); } catch (error) { console.error(`FAIL ${error.message}`); return 2; }
   if (args.help) {
-    console.log("Usage: archive-plan.cjs <plan.md> --status <status> [--evidence <text> ...] [--topic <slug> ...]\n       archive-plan.cjs --manifest <file> --candidate <id> --status <status> ...");
+    console.log("Usage: archive-plan.cjs <plan.md> --status <status> [--source <public reference>] [--evidence <text> ...] [--topic <slug> ...]\n       archive-plan.cjs --manifest <file> --candidate <id> --status <status> ...");
     return 0;
   }
   try {
-    const item = fromArgs(args);
+    const root = repoRoot(args.repo || process.cwd());
+    const item = fromArgs(args, root);
     if (args.sourceTool) item.sourceTool = args.sourceTool;
     if (args.source) item.source = args.source;
-    const root = repoRoot(args.repo || process.cwd());
     const candidate = {
       sources: [{ tool: item.sourceTool, source: args.file || item.source || "" }],
     };
@@ -157,4 +169,4 @@ function main() {
 }
 
 if (require.main === module) process.exit(main());
-module.exports = { parse, archive, fromArgs, validateArchiveInput, validDate, STATUSES };
+module.exports = { parse, archive, fromArgs, validateArchiveInput, validDate, filesystemSource, STATUSES };
