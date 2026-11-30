@@ -16,3 +16,4 @@ brain.config*.json
 # Shared verbatim with sibling repositories.
 commitlint.config.cjs
 scripts/validate_pr_body.cjs
+/graphify-out/
