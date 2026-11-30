@@ -202,6 +202,115 @@ test('plan audits reject private manifest paths unless the entry supplies a publ
   assert.doesNotMatch(body, new RegExp(store));
 });
 
+// Wrappers and tool prefixes combine in any order; every combination of a
+// private path must reject, while the same wrappers around public references
+// stay allowed.
+const WRAPPERS = [
+  ['_', '_'],
+  ['__', '__'],
+  ['~~', '~~'],
+  ['**', '**'],
+  ['`', '`'],
+  ['[', ']'],
+];
+const PRIVATE_PATHS = [
+  '.state/nightly/plan.md',
+  '.state\\nightly\\plan.md',
+  '~example/private/plan.md',
+  '\\Users\\example\\private\\plan.md',
+];
+const combinations = () =>
+  WRAPPERS.flatMap(([open, close]) =>
+    PRIVATE_PATHS.flatMap(item => [
+      `${open}claude:${item}${close}`,
+      `claude:${open}${item}${close}`,
+      `${open}claude:${open}${item}${close}${close}`,
+    ]),
+  );
+
+test('wrapped and tool-prefixed private sources reject in any combination', t => {
+  const { root, store, plan } = wikiRepo(t);
+  for (const source of [
+    '_claude:.state/nightly/plan.md_',
+    '~~claude:.state/nightly/plan.md~~',
+    '_~example/private/plan.md_',
+    '__~example/private/plan.md__',
+    'claude://server/private/plan.md',
+    ...combinations(),
+  ]) {
+    const result = archive(root, plan, '--source', source);
+    assert.equal(result.status, 2, source);
+    assert.match(result.stderr, /public reference, not/, source);
+  }
+  unchanged(root, store);
+});
+
+test('plan audits reject wrapped private sources before any write', t => {
+  const { root, store } = wikiRepo(t);
+  const plans = ['First plan', 'Second plan'].map(title => {
+    const body = `# ${title}\n\nDo the thing.\n`;
+    const digest = createHash('sha256').update(body).digest('hex');
+    return { id: title, digest, title, body, source_tool: 'claude', sources: [] };
+  });
+  const manifest = path.join(store, 'manifest.json');
+  const audit = path.join(store, 'audit.json');
+  fs.writeFileSync(manifest, JSON.stringify({ candidates: plans }));
+  const entry = (id, source) => ({
+    id,
+    source,
+    status: 'implemented',
+    evidence: ['commit abc'],
+    topics: ['demo'],
+    date: '2026-11-30',
+  });
+  const apply = () =>
+    spawnSync(process.execPath, [APPLY, '--manifest', manifest, '--audit', audit, '--repo', root], {
+      cwd: root,
+      encoding: 'utf8',
+    });
+  for (const source of [
+    '_claude:.state/nightly/plan.md_',
+    '~~claude:.state/nightly/plan.md~~',
+    '_~example/private/plan.md_',
+    '__~example/private/plan.md__',
+    ...combinations(),
+  ]) {
+    // A valid entry precedes the invalid one; neither may be written.
+    fs.writeFileSync(
+      audit,
+      JSON.stringify({ entries: [entry('First plan', ISSUE), entry('Second plan', source)] }),
+    );
+    const result = apply();
+    assert.equal(result.status, 2, source);
+    assert.match(result.stderr, /public reference, not/, source);
+    unchanged(root, store);
+  }
+});
+
+test('wrapped public references are archived verbatim', t => {
+  const { root } = wikiRepo(t);
+  fs.mkdirSync(path.join(root, 'docs'));
+  const sources = [
+    `_${ISSUE}_`,
+    '**docs/plan.md**',
+    '_docs/plan.md_',
+    '~~docs/plan.md~~',
+    'claude:docs/plan.md',
+    `see ${ISSUE} and docs/plan.md.`,
+  ];
+  sources.forEach((source, index) => {
+    const plan = path.join(root, `docs/plan-${index}.md`);
+    fs.writeFileSync(plan, `# Public plan ${index}\n\nShip it.\n`);
+    const result = archive(root, plan, '--source', source);
+    assert.equal(result.status, 0, `${source}: ${result.stderr}`);
+  });
+  const headers = archived(root).map(
+    file =>
+      fs.readFileSync(path.join(root, 'wiki/plans', file), 'utf8').match(/^source: "(.*)"$/m)[1],
+  );
+  assert.deepEqual(headers.sort(), sources.map(source => source.replaceAll('"', '\\"')).sort());
+});
+
 function planDigest(file) {
   const body = fs.readFileSync(file, 'utf8').trim() + '\n';
   return createHash('sha256').update(body).digest('hex');

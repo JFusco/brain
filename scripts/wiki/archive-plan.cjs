@@ -17,26 +17,53 @@ const STATUSES = new Set(["implemented", "partial", "not-implemented", "supersed
 // A path may start after any prose delimiter (quotes, backticks, brackets,
 // tool prefixes such as "claude:"), but not inside a URL ("https://", "a/b").
 const FILESYSTEM_SOURCE = /(?:^|[^A-Za-z0-9._~%+\-/\\])(?:~[\w.-]*[\\/]|\.\.[\\/]|\/(?!\/)|[A-Za-z]:[\\/]|\\[\w.$%~\\-]|\$\{?HOME\b|%(?:USERPROFILE|HOMEPATH|HOMEDRIVE)%)|(?:^|[\s"'`(\[{<|=,;])\/\/|(?:^|[^\w.-])\.\.(?:[\\/]|$)|\bfile:/i;
+// A normalized source candidate that starts with filesystem syntax.
+const FILESYSTEM_CANDIDATE = /^(?:~[\w.-]*(?:[\\/]|$)|\.\.(?:[\\/]|$)|\/|\\[\w.$%~\\-]|[A-Za-z]:[\\/]|\$\{?HOME\b|%(?:USERPROFILE|HOMEPATH|HOMEDRIVE)%|file:)/i;
+// Only web URLs are terminal public references; any other "scheme://" (a tool
+// prefix before a "//server" path, for example) is still split into paths.
+const URL_CANDIDATE = /^https?:\/\//i;
+const MAX_SOURCE_CANDIDATES = 4096;
+
+// Every reading of a source value as a path. The value is split on hard
+// delimiters, then each token is closed under the recognized prose
+// transformations: removing a leading tool prefix ("claude:"), a Markdown
+// emphasis marker (* or _) or strikethrough pair (~~) at either end, trailing
+// punctuation, plus a backslash-to-slash copy. Every intermediate form is kept,
+// so the transformations apply in any order and combination, and meaningful
+// syntax such as a "~user/" home marker is still classified before a later
+// step trims it. Each removal strictly shortens the candidate, so the closure
+// is finite; an unexpectedly large closure fails closed.
+function sourceCandidates(value) {
+  const seen = new Set();
+  const queue = String(value).split(/[\s,;()<>[\]{}"'`|=*]+/).filter(Boolean);
+  while (queue.length) {
+    const candidate = queue.pop();
+    if (!candidate || seen.has(candidate)) continue;
+    seen.add(candidate);
+    if (seen.size > MAX_SOURCE_CANDIDATES) throw new Error("source is too complex to verify; pass --source with a public reference such as an issue URL");
+    if (URL_CANDIDATE.test(candidate)) continue;
+    queue.push(
+      candidate.replace(/^[A-Za-z][\w+.-]*:/, ""),
+      candidate.replace(/^(?:[*_]|~~)/, ""),
+      candidate.replace(/(?:[*_]|~~)$/, ""),
+      candidate.replace(/[.:!?]$/, ""),
+      candidate.replace(/\\/g, "/"),
+    );
+  }
+  return [...seen];
+}
+
 // Markdown strikethrough (~~) is a delimiter, not a home-directory prefix.
 function filesystemSource(value) {
   const text = String(value);
-  return FILESYSTEM_SOURCE.test(text) || FILESYSTEM_SOURCE.test(text.replace(/~{2,}/g, " "));
+  if (FILESYSTEM_SOURCE.test(text) || FILESYSTEM_SOURCE.test(text.replace(/~{2,}/g, " "))) return true;
+  return sourceCandidates(text).some((candidate) => FILESYSTEM_CANDIDATE.test(candidate));
 }
 
-// Path-like tokens in a source value, without tool prefixes or URLs. Each
-// token is also checked with Markdown emphasis (*, _, ~) trimmed and with
-// Windows backslash separators, so "_inbox/a.md_" or ".state\\a.md" match.
+// Path-like candidates in a source value for the Git ignore check: every
+// normalized reading except URLs and fragment references.
 function sourcePaths(value) {
-  return [...new Set(String(value)
-    .split(/[\s,;()<>[\]{}"'`|=*]+/)
-    .map((token) => token.replace(/^(?:[A-Za-z][\w+.-]*:)+(?!\/\/)/, ""))
-    .filter((token) => token && !token.startsWith("#") && !/^[A-Za-z][\w+.-]*:\/\//.test(token))
-    .flatMap((token) => {
-      const slashed = token.replace(/\\/g, "/");
-      return [token, slashed, slashed.replace(/^[_~]+|[_~]+$/g, "")];
-    })
-    .map((token) => token.replace(/[.:!?]+$/, ""))
-    .filter(Boolean))];
+  return sourceCandidates(value).filter((token) => !token.startsWith("#") && !URL_CANDIDATE.test(token));
 }
 
 // Repository-relative source paths that Git ignores (private storage).
@@ -209,4 +236,4 @@ function main() {
 }
 
 if (require.main === module) process.exit(main());
-module.exports = { parse, archive, fromArgs, validateArchiveInput, validDate, filesystemSource, ignoredSourcePaths, STATUSES };
+module.exports = { parse, archive, fromArgs, validateArchiveInput, validDate, filesystemSource, ignoredSourcePaths, sourceCandidates, STATUSES };
