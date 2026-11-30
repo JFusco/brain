@@ -9,6 +9,7 @@ const CONFIG_FILES = [
   'STATUS.md',
   'AGENTS.md',
   'CLAUDE.md',
+  'graphify-out/GRAPH_REPORT.md',
   'brain.config.json',
   'package.json',
   'pnpm-lock.yaml',
@@ -18,6 +19,7 @@ const CONFIG_FILES = [
   '.gitignore',
 ];
 const CONTENT_ROOTS = [
+  'docs',
   'knowledge',
   'skills',
   'wiki',
@@ -66,7 +68,8 @@ export function stagedEntries(issues) {
   return entries;
 }
 
-// Public working-tree content.
+// Public working-tree content. Covers every tracked Markdown file; see
+// tests/tree-coverage.test.mjs before adding a public Markdown location.
 export function treeEntries() {
   const entries = [];
   for (const name of CONFIG_FILES)
