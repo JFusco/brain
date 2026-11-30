@@ -18,6 +18,7 @@ function wikiRepo(t) {
   fs.mkdirSync(path.join(root, 'wiki/topics'), { recursive: true });
   fs.writeFileSync(path.join(root, 'wiki/plans/INDEX.md'), LEDGER);
   fs.writeFileSync(path.join(root, 'wiki/topics/demo.md'), '# Demo\n');
+  fs.writeFileSync(path.join(root, '.gitignore'), '.state/\n');
   // A private plan store outside the repository, like an agent's plan folder.
   const store = temporary(t);
   const plan = path.join(store, 'private-plan.md');
@@ -71,6 +72,13 @@ test('filesystem paths are rejected as an explicit source', t => {
     '~/plans/a.md',
     'C:\\plans\\a.md',
     `file://${plan}`,
+    `\`${plan}\``,
+    `[${plan}]`,
+    `see (${plan})`,
+    '\\\\server\\private\\plan.md',
+    '//server/private/plan.md',
+    '../private/plan.md',
+    '$HOME/plans/a.md',
   ]) {
     const result = archive(root, plan, '--source', source);
     assert.equal(result.status, 2, source);
@@ -97,6 +105,27 @@ test('a plan inside the repository defaults to its repository-relative path', t 
   assert.equal(result.status, 0, result.stderr);
   const body = fs.readFileSync(path.join(root, 'wiki/plans', archived(root)[0]), 'utf8');
   assert.match(body, /^source: "docs\/plan\.md"$/m);
+});
+
+test('a plan in ignored private storage requires a public --source', t => {
+  const { root, store } = wikiRepo(t);
+  const plan = path.join(root, '.state/nightly/plan.md');
+  fs.mkdirSync(path.dirname(plan), { recursive: true });
+  fs.writeFileSync(plan, '# Nightly plan\n\nKeep it private.\n');
+  const omitted = archive(root, plan);
+  assert.equal(omitted.status, 2);
+  assert.match(omitted.stderr, /pass --source/);
+  for (const source of ['.state/nightly/plan.md', 'claude:.state/nightly/plan.md', '`.state`']) {
+    const result = archive(root, plan, '--source', source);
+    assert.equal(result.status, 2, source);
+    assert.match(result.stderr, /not ignored private storage/);
+  }
+  unchanged(root, store);
+  const accepted = archive(root, plan, '--source', ISSUE);
+  assert.equal(accepted.status, 0, accepted.stderr);
+  const body = fs.readFileSync(path.join(root, 'wiki/plans', archived(root)[0]), 'utf8');
+  assert.match(body, new RegExp(`^source: "${ISSUE}"$`, 'm'));
+  assert.doesNotMatch(body, /\.state/);
 });
 
 test('plan audits reject private manifest paths unless the entry supplies a public source', t => {
@@ -137,6 +166,14 @@ test('plan audits reject private manifest paths unless the entry supplies a publ
   assert.equal(rejected.status, 2);
   assert.match(rejected.stderr, /public reference, not a filesystem path/);
   unchanged(root, store);
+
+  for (const source of ['.state/nightly/plan.md', `\`${plan}\``]) {
+    fs.writeFileSync(audit, JSON.stringify({ entries: [{ ...entry, source }] }));
+    const result = apply();
+    assert.equal(result.status, 2, source);
+    assert.match(result.stderr, /public reference, not/);
+    unchanged(root, store);
+  }
 
   fs.writeFileSync(audit, JSON.stringify({ entries: [{ ...entry, source: ISSUE }] }));
   const accepted = apply();

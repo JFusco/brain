@@ -3,6 +3,7 @@
 
 const fs = require("node:fs");
 const path = require("node:path");
+const { spawnSync } = require("node:child_process");
 const { digest, repoRoot, slugify, slash, ensureInside, hasSymlinkComponent, atomicWrite, walk } = require("./lib/common.cjs");
 const { inferPlanDate } = require("./lib/dates.cjs");
 const { titleFromBody, render } = require("./lib/frontmatter.cjs");
@@ -11,13 +12,39 @@ const { cleanCursor } = require("./lib/plans.cjs");
 const STATUSES = new Set(["implemented", "partial", "not-implemented", "superseded", "out-of-scope"]);
 
 // Archived plans are public; their source must be a public reference (issue,
-// PR, URL or repository-relative path), never a local filesystem location.
-const FILESYSTEM_SOURCE = /(?:^|[\s,;:("'=])(?:~[\\/]|\/(?!\/)|[A-Za-z]:[\\/])|\bfile:/i;
+// PR, URL or non-ignored repository-relative path), never a local filesystem
+// location or a path the repository ignores as private storage (e.g. .state/).
+// A path may start after any prose delimiter (quotes, backticks, brackets,
+// tool prefixes such as "claude:"), but not inside a URL ("https://", "a/b").
+const FILESYSTEM_SOURCE = /(?:^|[^A-Za-z0-9._~%+\-/\\])(?:~[\w.-]*[\\/]|\.\.[\\/]|\/(?!\/)|[A-Za-z]:[\\/]|\\\\|\$\{?HOME\b|%(?:USERPROFILE|HOMEPATH|HOMEDRIVE)%)|(?:^|[\s"'`(\[{<|=,;])\/\/|(?:^|[^\w.-])\.\.(?:[\\/]|$)|\bfile:/i;
 function filesystemSource(value) { return FILESYSTEM_SOURCE.test(String(value)); }
+
+// Path-like tokens in a source value, without tool prefixes or URLs.
+function sourcePaths(value) {
+  return String(value)
+    .split(/[\s,;()<>[\]{}"'`|=]+/)
+    .map((token) => token.replace(/^(?:[A-Za-z][\w+.-]*:)+(?!\/\/)/, "").replace(/[.:!?]+$/, ""))
+    .filter((token) => token && !token.startsWith("#") && !/^[A-Za-z][\w+.-]*:\/\//.test(token));
+}
+
+// Repository-relative source paths that Git ignores (private storage).
+function ignoredSourcePaths(root, value) {
+  // Also test each token as a directory, so a bare ".state" matches ".state/".
+  const paths = sourcePaths(value).flatMap((token) => (/[\\/]$/.test(token) ? [token] : [token, `${token}/`]));
+  if (!paths.length) return [];
+  const result = spawnSync("git", ["check-ignore", "--no-index", "-z", "--stdin"], { cwd: root, input: paths.join("\0") + "\0", encoding: "utf8" });
+  if (result.status === 1) return [];
+  if (result.status !== 0) throw new Error("cannot verify that source is not ignored private storage; pass --source with a public reference such as an issue URL");
+  return [...new Set(result.stdout.split("\0").filter(Boolean).map((item) => item.replace(/\/$/, "")))];
+}
 
 function defaultSource(file, root) {
   const relative = path.relative(root, file);
-  if (relative && relative !== ".." && !relative.startsWith(`..${path.sep}`) && !path.isAbsolute(relative)) return slash(relative);
+  if (relative && relative !== ".." && !relative.startsWith(`..${path.sep}`) && !path.isAbsolute(relative)) {
+    const source = slash(relative);
+    if (ignoredSourcePaths(root, source).length) throw new Error("plan file is in ignored private storage; pass --source with a public reference such as an issue URL");
+    return source;
+  }
   throw new Error("plan file is outside the repository; pass --source with a public reference such as an issue URL");
 }
 
@@ -98,6 +125,7 @@ function validateArchiveInput(root, item, audit) {
   if (typeof item.sourceTool !== "string" || !item.sourceTool.trim()) throw new Error("source_tool is required");
   if (typeof item.source !== "string" || !item.source.trim()) throw new Error("source is required");
   if (filesystemSource(item.source)) throw new Error("source must be a public reference, not a filesystem path; pass --source (or an audit entry source) such as an issue URL");
+  if (ignoredSourcePaths(root, item.source).length) throw new Error("source must be a public reference, not ignored private storage; pass --source (or an audit entry source) such as an issue URL");
   const indexFile = ensureIndex(root);
   if (hasSymlinkComponent(root, indexFile)) throw new Error("wiki/plans/INDEX.md must not be a symbolic link");
   const index = fs.readFileSync(indexFile, "utf8");
@@ -169,4 +197,4 @@ function main() {
 }
 
 if (require.main === module) process.exit(main());
-module.exports = { parse, archive, fromArgs, validateArchiveInput, validDate, filesystemSource, STATUSES };
+module.exports = { parse, archive, fromArgs, validateArchiveInput, validDate, filesystemSource, ignoredSourcePaths, STATUSES };
