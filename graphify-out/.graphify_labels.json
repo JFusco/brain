@@ -12,6 +12,5 @@
   "13": "archive-plan.cjs",
   "15": "on-merge-sync.cjs",
   "19": "validate_pr_body.cjs",
-  "22": "json.mjs",
   "23": "ref_node_child_process"
 }
