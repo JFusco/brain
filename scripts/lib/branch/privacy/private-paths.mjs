@@ -119,7 +119,7 @@ function classify(path, kind, bounded) {
   )
     rules.push('home-directory');
   // An unquoted drive path can run into trailing prose after its final segment.
-  const trailingState = !bounded && /^\.state(?:[.,;!?:)]|\s|$)/.test(segments.at(-1) ?? '');
+  const trailingState = !bounded && /^\.state[.,;!?:)]*(?:\s.*)?$/.test(segments.at(-1) ?? '');
   if (segments.includes('.state') || trailingState) rules.push('private-state');
   return rules;
 }

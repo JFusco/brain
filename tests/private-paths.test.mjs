@@ -155,6 +155,7 @@ test('public Markdown reports local paths independently of neighboring web URLs'
       }
     }
   }
+  assert.deepEqual(rules('/tmp/.state?cache'), []);
   for (const dir of ['.state?cache', '.state backup', ' .state', '.state!']) {
     assert.deepEqual(rules(`source: "/tmp/${dir}/file"`), []);
   }
