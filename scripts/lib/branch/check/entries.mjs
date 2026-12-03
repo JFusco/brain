@@ -68,11 +68,15 @@ export function stagedEntries(issues) {
   return entries;
 }
 
-// Public working-tree content. Covers every tracked Markdown file; see
-// tests/tree-coverage.test.mjs before adding a public Markdown location.
+// Include newly added root Markdown as well as the tracked locations covered by the tree test.
 export function treeEntries() {
   const entries = [];
-  for (const name of CONFIG_FILES)
+  const rootMarkdown = fs
+    .readdirSync(ROOT, { withFileTypes: true })
+    .filter(entry => entry.isFile() && entry.name.endsWith('.md'))
+    .map(entry => entry.name)
+    .sort();
+  for (const name of new Set([...CONFIG_FILES, ...rootMarkdown]))
     if (fs.existsSync(at(name))) entries.push({ id: name, bytes: fs.readFileSync(at(name)) });
   for (const name of CONTENT_ROOTS)
     for (const file of walk(at(name), {

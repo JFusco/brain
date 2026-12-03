@@ -3,7 +3,7 @@ status: "implemented"
 executed: true
 evidence: ["https://github.com/JFusco/brain/issues/45; https://github.com/JFusco/brain/actions/runs/39136114299; scripts/hosted/maintenance.mjs"]
 source_tool: "repository"
-source: "/Users/joe.fusco/Projects/brain/.state/hosted-maintenance/.state/hosted-state-handoff-plan.md"
+source: "Private executed plan; source retained locally"
 topics: ["hosted-maintenance"]
 digest: "aeccc4bdcacd15e8ffd83e4199ae129136e066e7b7f02662dd499172ff06aa2a"
 ---

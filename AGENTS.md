@@ -10,6 +10,7 @@ Runtime code is gated by focused `node:test` tests (`tests/`), ESLint, Prettier 
 - Never read excluded auth files, transcripts, environment files, raw memory stores or quarantined bodies.
 - Client terms, aliases, source paths, proposals, the inbox and `brain.config.local.json` stay in ignored local storage. Never commit or upload them, or any sessions, raw memories or keys.
 - Scope wiki plan discovery with `WIKI_HOME="$PWD/.state/wiki-plan-scope"`; the native hook sets it.
+- Public Markdown never names a home directory or an absolute `.state/` path; `check` blocks them. Archive plans with a non-path `--source` such as `"Private executed plan; source retained locally"`.
 
 ## Curation and publication
 

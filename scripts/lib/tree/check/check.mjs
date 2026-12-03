@@ -5,6 +5,7 @@ import { localLinkProblems } from '../../branch/check/local-links.mjs';
 import { repositoryProblems } from '../../branch/check/repository-rules.mjs';
 import { stagedEntries, treeEntries } from '../../branch/check/entries.mjs';
 import { officialProblems } from '../../branch/official/validate.mjs';
+import { privatePathProblems } from '../../branch/privacy/private-paths.mjs';
 import { assertClean } from '../../branch/privacy/scanner.mjs';
 import { walk } from '../../leaf/fs-safe.mjs';
 import { at, ROOT } from '../../leaf/paths.mjs';
@@ -12,7 +13,7 @@ import { at, ROOT } from '../../leaf/paths.mjs';
 const require = createRequire(import.meta.url);
 const { collect } = require('../../../wiki/lib/wiki-graph.cjs');
 
-// The repository gate: privacy scans, official catalogs, knowledge rules and, outside staged mode,
+// The repository gate: privacy scans (secrets, client terms, private paths), official catalogs, knowledge rules and, outside staged mode,
 // the knowledge graph, local links and repository hygiene. Issue order is part of the report.
 export function check({ staged = false } = {}) {
   const issues = [],
@@ -31,6 +32,7 @@ export function check({ staged = false } = {}) {
   } catch (error) {
     issues.push(error.message);
   }
+  issues.push(...privatePathProblems(personal));
   const byId = new Map(entries.map(e => [e.id, e.bytes]));
   const names = staged
     ? entries.map(e => e.id).filter(id => id.startsWith('official/'))

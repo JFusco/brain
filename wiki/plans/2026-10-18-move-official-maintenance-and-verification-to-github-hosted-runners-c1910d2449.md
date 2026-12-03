@@ -3,7 +3,7 @@ status: "implemented"
 executed: true
 evidence: ["https://github.com/JFusco/brain/issues/45; .github/workflows/brain-maintenance.yml; scripts/hosted/maintenance.mjs"]
 source_tool: "repository"
-source: "/Users/joe.fusco/Projects/brain/.state/hosted-maintenance/.state/hosted-maintenance-plan.md"
+source: "Private executed plan; source retained locally"
 topics: ["hosted-maintenance"]
 digest: "c1910d2449d6a425142ed348336152641507fa00d212fab1977e53ace83e8618"
 ---

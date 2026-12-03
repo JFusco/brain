@@ -3,7 +3,7 @@ status: "implemented"
 executed: true
 evidence: ["https://github.com/JFusco/brain/pull/2; https://github.com/JFusco/brain/pull/3; runtime and wiki checks passed"]
 source_tool: "repository"
-source: "/Users/joe.fusco/Projects/brain/.state/completed-maintenance-plan.md"
+source: "Private executed plan; source retained locally"
 topics: ["automatic-knowledge-maintenance"]
 digest: "2dd5febefd3d9572009bd9ca267029e38352e77a3b013aaa5555f38e1ae56d04"
 ---

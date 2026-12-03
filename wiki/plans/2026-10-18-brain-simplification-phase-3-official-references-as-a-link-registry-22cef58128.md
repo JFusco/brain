@@ -3,7 +3,7 @@ status: "implemented"
 executed: true
 evidence: ["https://github.com/JFusco/brain/issues/56", "Branch claude/magical-einstein-kdv7nw commits 45b99d0, 0351c7d, f4f4b06, 83ee045, 650d36e, 3d00632, e8dbd00, 6bae913, dd61ae6", "official/catalogs/", ".github/workflows/brain-weekly.yml"]
 source_tool: "repository"
-source: "/root/.claude/plans/root-claude-uploads-b27753f8-a256-5edc-sorted-pumpkin.md"
+source: "Private executed plan; source retained locally"
 topics: ["automatic-knowledge-maintenance", "hosted-maintenance", "link-warning-investigation"]
 digest: "22cef581285a6db9e0ee8414b8216456fdb3743019e159247590d7c84d47626d"
 ---

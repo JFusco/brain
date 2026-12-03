@@ -3,7 +3,7 @@ status: "implemented"
 executed: true
 evidence: ["JFusco/brain#8; scripts/lib/maintenance.mjs; maintenance and dry-run both skipped backup work"]
 source_tool: "repository"
-source: "/Users/joe.fusco/Projects/brain/.state/disable-backups-plan.md"
+source: "Private executed plan; source retained locally"
 topics: ["automatic-knowledge-maintenance"]
 digest: "d62b39cfd03db0d8c9ef7b5f3945e26e4c050345bd951bf0d066353dab1c4e14"
 ---

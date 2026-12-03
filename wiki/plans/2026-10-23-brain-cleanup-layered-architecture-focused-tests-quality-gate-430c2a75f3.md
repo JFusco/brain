@@ -3,7 +3,7 @@ status: "implemented"
 executed: true
 evidence: ["https://github.com/JFusco/brain/pull/142; pull/144; pull/146; pull/148; pull/150; pull/152; pull/154; pull/156; pull/158; pull/160; pull/168; pull/170", "pnpm run verify:ci with a blocking architecture check"]
 source_tool: "repository"
-source: "/Users/joe.fusco/.claude/plans/can-you-please-help-precious-sparrow.md"
+source: "Private executed plan; source retained locally"
 topics: ["code-quality"]
 digest: "430c2a75f3dd8dae71842305b2d5933b025a998d411c185c60a8b3db5fd27130"
 ---

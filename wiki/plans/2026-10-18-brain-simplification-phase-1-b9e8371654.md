@@ -3,7 +3,7 @@ status: "implemented"
 executed: true
 evidence: ["https://github.com/JFusco/brain/issues/52", "Branch codex/52-simplify-phase-1 commits bba73b9, 494fb81, 9cae0f6, 0d45a19, 330d846", "skills/brain/SKILL.md"]
 source_tool: "repository"
-source: "/root/.claude/plans/encapsulated-sniffing-yao.md"
+source: "Private executed plan; source retained locally"
 topics: ["brain-skill", "automatic-knowledge-maintenance"]
 digest: "b9e83716549d40746356d27324f12c3f8fb86e2b640e1587347d51737e56a2e9"
 ---
