@@ -25,3 +25,5 @@ The architecture check enforces layer direction, no import cycles and at most 20
 Graphify 0.9.105 maps maintained code. GitHub checks for changed inputs after merges and publishes updated artifacts through a map-only pull request after Quality, Commit message lint and Wiki integrity pass on the generated head. Native hooks provide local previews. [Graphify delivery](../journal/2026-11-29-project-code-graph.md)
 
 The map refresh verifies the recorded source revision after rebuilding. [Freshness check](../journal/2026-11-29-verified-graphify-source.md)
+
+The full-tree privacy scan collects every tracked Markdown file, pinned by a coverage regression. [Markdown coverage](../journal/2026-11-30-full-tree-markdown-coverage.md)

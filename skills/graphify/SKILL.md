@@ -11,12 +11,14 @@ Open `graphify-out/graph.html` to browse the map or use `graphify query`,
 
 Install dependencies using the repository instructions, then run
 `graphify hook install` and check `graphify hook status` from the primary checkout.
-Native hooks refresh local previews and skip linked worktrees. Keep the existing
-repository hooks active. Keep query memories, caches and the manifest local.
+Run local Graphify previews in persistent development checkouts only. Native
+Graphify hooks skip linked worktrees automatically. For Git operations in a
+standalone disposable checkout, set `GRAPHIFY_SKIP_HOOK=1` and keep the ordinary
+repository validation hooks active. Keep query memories, caches and the manifest local.
 
 GitHub checks freshness after merges to main. The Graphify refresh workflow
 publishes only the six shared map artifacts through a checked pull request.
-For a local code-only rebuild, run:
+For a local code-only rebuild in a persistent checkout, run:
 
 ```sh
 PYTHONHASHSEED=0 GRAPHIFY_MAX_WORKERS=1 graphify extract . --code-only --force
