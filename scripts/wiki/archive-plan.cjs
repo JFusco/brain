@@ -3,12 +3,89 @@
 
 const fs = require("node:fs");
 const path = require("node:path");
+const { spawnSync } = require("node:child_process");
 const { digest, repoRoot, slugify, slash, ensureInside, hasSymlinkComponent, atomicWrite, walk } = require("./lib/common.cjs");
 const { inferPlanDate } = require("./lib/dates.cjs");
 const { titleFromBody, render } = require("./lib/frontmatter.cjs");
 const { cleanCursor } = require("./lib/plans.cjs");
 
 const STATUSES = new Set(["implemented", "partial", "not-implemented", "superseded", "out-of-scope"]);
+
+// Archived plans are public; their source must be a public reference (issue,
+// PR, URL or non-ignored repository-relative path), never a local filesystem
+// location or a path the repository ignores as private storage (e.g. .state/).
+// A path may start after any prose delimiter (quotes, backticks, brackets,
+// tool prefixes such as "claude:"), but not inside a URL ("https://", "a/b").
+const FILESYSTEM_SOURCE = /(?:^|[^A-Za-z0-9._~%+\-/\\])(?:~[\w.-]*[\\/]|\.\.[\\/]|\/(?!\/)|[A-Za-z]:[\\/]|\\[\w.$%~\\-]|\$\{?HOME\b|%(?:USERPROFILE|HOMEPATH|HOMEDRIVE)%)|(?:^|[\s"'`(\[{<|=,;])\/\/|(?:^|[^\w.-])\.\.(?:[\\/]|$)|\bfile:/i;
+// A normalized source candidate that starts with filesystem syntax.
+const FILESYSTEM_CANDIDATE = /^(?:~[\w.-]*(?:[\\/]|$)|\.\.(?:[\\/]|$)|\/|\\[\w.$%~\\-]|[A-Za-z]:[\\/]|\$\{?HOME\b|%(?:USERPROFILE|HOMEPATH|HOMEDRIVE)%|file:)/i;
+// Only web URLs are terminal public references; any other "scheme://" (a tool
+// prefix before a "//server" path, for example) is still split into paths.
+const URL_CANDIDATE = /^https?:\/\//i;
+const MAX_SOURCE_CANDIDATES = 4096;
+
+// Every reading of a source value as a path. The value is split on hard
+// delimiters, then each token is closed under the recognized prose
+// transformations: removing a leading tool prefix ("claude:"), a Markdown
+// emphasis marker (* or _) or strikethrough pair (~~) at either end, trailing
+// punctuation, plus a backslash-to-slash copy. Every intermediate form is kept,
+// so the transformations apply in any order and combination, and meaningful
+// syntax such as a "~user/" home marker is still classified before a later
+// step trims it. Each removal strictly shortens the candidate, so the closure
+// is finite; an unexpectedly large closure fails closed.
+function sourceCandidates(value) {
+  const seen = new Set();
+  const queue = String(value).split(/[\s,;()<>[\]{}"'`|=*]+/).filter(Boolean);
+  while (queue.length) {
+    const candidate = queue.pop();
+    if (!candidate || seen.has(candidate)) continue;
+    seen.add(candidate);
+    if (seen.size > MAX_SOURCE_CANDIDATES) throw new Error("source is too complex to verify; pass --source with a public reference such as an issue URL");
+    if (URL_CANDIDATE.test(candidate)) continue;
+    queue.push(
+      candidate.replace(/^[A-Za-z][\w+.-]*:/, ""),
+      candidate.replace(/^(?:[*_]|~~)/, ""),
+      candidate.replace(/(?:[*_]|~~)$/, ""),
+      candidate.replace(/[.:!?]$/, ""),
+      candidate.replace(/\\/g, "/"),
+    );
+  }
+  return [...seen];
+}
+
+// Markdown strikethrough (~~) is a delimiter, not a home-directory prefix.
+function filesystemSource(value) {
+  const text = String(value);
+  if (FILESYSTEM_SOURCE.test(text) || FILESYSTEM_SOURCE.test(text.replace(/~{2,}/g, " "))) return true;
+  return sourceCandidates(text).some((candidate) => FILESYSTEM_CANDIDATE.test(candidate));
+}
+
+// Path-like candidates in a source value for the Git ignore check: every
+// normalized reading except URLs and fragment references.
+function sourcePaths(value) {
+  return sourceCandidates(value).filter((token) => !token.startsWith("#") && !URL_CANDIDATE.test(token));
+}
+
+// Repository-relative source paths that Git ignores (private storage).
+function ignoredSourcePaths(root, value) {
+  // Also test each token as a directory, so a bare ".state" matches ".state/".
+  const paths = sourcePaths(value).flatMap((token) => (/[\\/]$/.test(token) ? [token] : [token, `${token}/`]));
+  if (!paths.length) return [];
+  const result = spawnSync("git", ["check-ignore", "--no-index", "-z", "--stdin"], { cwd: root, input: paths.join("\0") + "\0", encoding: "utf8" });
+  if (result.status === 1) return [];
+  if (result.status !== 0) throw new Error("cannot verify that source is not ignored private storage; pass --source with a public reference such as an issue URL");
+  return [...new Set(result.stdout.split("\0").filter(Boolean).map((item) => item.replace(/\/$/, "")))];
+}
+
+function defaultSource(file, root) {
+  const relative = path.relative(root, file);
+  if (relative && relative !== ".." && !relative.startsWith(`..${path.sep}`) && !path.isAbsolute(relative)) {
+    const source = slash(relative);
+    if (ignoredSourcePaths(root, source).length) throw new Error("plan file is in ignored private storage; pass --source with a public reference such as an issue URL");
+    return source;
+  }
+  throw new Error("plan file is outside the repository; pass --source with a public reference such as an issue URL");
+}
 
 function parse(argv) {
   const out = { file: "", manifest: "", candidate: "", status: "", evidence: [], topics: [], sourceTool: "", source: "", date: "" };
@@ -30,7 +107,7 @@ function parse(argv) {
   return out;
 }
 
-function fromArgs(args) {
+function fromArgs(args, root = repoRoot(args.repo || process.cwd())) {
   if (args.manifest) {
     const manifest = JSON.parse(fs.readFileSync(path.resolve(args.manifest), "utf8"));
     if (!Array.isArray(manifest.candidates)) throw new Error("manifest.candidates must be an array");
@@ -43,7 +120,7 @@ function fromArgs(args) {
   const file = path.resolve(args.file);
   const text = fs.readFileSync(file, "utf8");
   const body = args.sourceTool === "cursor" ? cleanCursor(text) : text.trim() + "\n";
-  return { body, title: titleFromBody(body, path.basename(file, path.extname(file))), digest: digest(body), sourceTool: args.sourceTool || "repository", source: args.source || slash(file) };
+  return { body, title: titleFromBody(body, path.basename(file, path.extname(file))), digest: digest(body), sourceTool: args.sourceTool || "repository", source: args.source || defaultSource(file, root) };
 }
 
 function ensureIndex(root) {
@@ -86,6 +163,8 @@ function validateArchiveInput(root, item, audit) {
   if (typeof item.digest !== "string" || !/^[a-f0-9]{64}$/.test(item.digest) || item.digest !== computed) throw new Error("plan digest does not match its body");
   if (typeof item.sourceTool !== "string" || !item.sourceTool.trim()) throw new Error("source_tool is required");
   if (typeof item.source !== "string" || !item.source.trim()) throw new Error("source is required");
+  if (filesystemSource(item.source)) throw new Error("source must be a public reference, not a filesystem path; pass --source (or an audit entry source) such as an issue URL");
+  if (ignoredSourcePaths(root, item.source).length) throw new Error("source must be a public reference, not ignored private storage; pass --source (or an audit entry source) such as an issue URL");
   const indexFile = ensureIndex(root);
   if (hasSymlinkComponent(root, indexFile)) throw new Error("wiki/plans/INDEX.md must not be a symbolic link");
   const index = fs.readFileSync(indexFile, "utf8");
@@ -133,14 +212,14 @@ function main() {
   let args;
   try { args = parse(process.argv.slice(2)); } catch (error) { console.error(`FAIL ${error.message}`); return 2; }
   if (args.help) {
-    console.log("Usage: archive-plan.cjs <plan.md> --status <status> [--evidence <text> ...] [--topic <slug> ...]\n       archive-plan.cjs --manifest <file> --candidate <id> --status <status> ...");
+    console.log("Usage: archive-plan.cjs <plan.md> --status <status> [--source <public reference>] [--evidence <text> ...] [--topic <slug> ...]\n       archive-plan.cjs --manifest <file> --candidate <id> --status <status> ...");
     return 0;
   }
   try {
-    const item = fromArgs(args);
+    const root = repoRoot(args.repo || process.cwd());
+    const item = fromArgs(args, root);
     if (args.sourceTool) item.sourceTool = args.sourceTool;
     if (args.source) item.source = args.source;
-    const root = repoRoot(args.repo || process.cwd());
     const candidate = {
       sources: [{ tool: item.sourceTool, source: args.file || item.source || "" }],
     };
@@ -157,4 +236,4 @@ function main() {
 }
 
 if (require.main === module) process.exit(main());
-module.exports = { parse, archive, fromArgs, validateArchiveInput, validDate, STATUSES };
+module.exports = { parse, archive, fromArgs, validateArchiveInput, validDate, filesystemSource, ignoredSourcePaths, sourceCandidates, STATUSES };

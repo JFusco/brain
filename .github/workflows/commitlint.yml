@@ -51,7 +51,7 @@ jobs:
         if: ${{ !startsWith(github.event.pull_request.head.ref, 'dependabot/') && steps.pin_courier.outputs.trusted != 'true' }}
         env:
           PR_BODY: ${{ github.event.pull_request.body }}
-        run: pnpm run --silent lint:pr
+        run: node scripts/lib/branch/graphify-refresh-pr.cjs || pnpm run --silent lint:pr
       - name: Lint PR commit range
         if: ${{ !startsWith(github.event.pull_request.head.ref, 'dependabot/') }}
         env:

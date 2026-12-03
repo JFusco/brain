@@ -139,6 +139,27 @@ test('detects private paths across roots, delimiters and segment shapes', () => 
   assert.deepEqual(failures, []);
 });
 
+test('public Markdown reports local paths independently of neighboring web URLs', () => {
+  const home = join('/ho', 'me//example/file');
+  const drive = join('C:/Us', 'ers///example/file');
+  const state = '/tmp/.state/run.json';
+  for (const uri of [`https://example.org/?q='${home}'`, `http://example.org/?q='${state}'`]) {
+    for (const text of [uri, `'${uri}'`, `[${uri}](${uri})`]) {
+      assert.deepEqual(privatePathProblems([entry('wiki/plans/check.md', text)]), []);
+      for (const path of [home, drive]) {
+        const message =
+          'wiki/plans/check.md:1: private absolute path (home-directory; value suppressed)';
+        assert.deepEqual(privatePathProblems([entry('wiki/plans/check.md', `${text} "${path}"`)]), [
+          message,
+        ]);
+      }
+    }
+  }
+  for (const dir of ['.state?cache', '.state backup', ' .state', '.state!']) {
+    assert.deepEqual(rules(`source: "/tmp/${dir}/file"`), []);
+  }
+});
+
 test('ignores lookalikes, placeholders and unmatched delimiters', () => {
   const allowed = [
     join('See https://example.com/ho', 'me/alice and http://h.io/x/', '.state/y.'),

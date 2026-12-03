@@ -21,3 +21,9 @@ Code follows a Leaf → Branch → Tree → Root layout. Leaf modules are pure o
 - `web/brain/lib` (leaf), `model` (branch), `scene`, `ui` and `live` (tree), and `main.js` (root). Scene and panel modules open nodes through the injected `model/navigation` rather than importing the details view.
 
 The architecture check enforces layer direction, no import cycles and at most 200 lines per file, and blocks `verify:ci` since [the viewer split](../journal/2026-10-24-split-viewer.md). The executed plan is archived as [Brain cleanup: layered architecture, focused tests, quality gate](../plans/2026-10-23-brain-cleanup-layered-architecture-focused-tests-quality-gate-430c2a75f3.md).
+
+Graphify 0.9.105 maps maintained code. GitHub checks for changed inputs after merges and publishes updated artifacts through a map-only pull request after Quality, Commit message lint and Wiki integrity pass on the generated head. Native hooks provide local previews. [Graphify delivery](../journal/2026-11-29-project-code-graph.md)
+
+The map refresh verifies the recorded source revision after rebuilding. [Freshness check](../journal/2026-11-29-verified-graphify-source.md)
+
+The full-tree privacy scan collects every tracked Markdown file, pinned by a coverage regression. [Markdown coverage](../journal/2026-11-30-full-tree-markdown-coverage.md)

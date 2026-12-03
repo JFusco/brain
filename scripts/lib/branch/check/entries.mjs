@@ -9,6 +9,7 @@ const CONFIG_FILES = [
   'STATUS.md',
   'AGENTS.md',
   'CLAUDE.md',
+  'graphify-out/GRAPH_REPORT.md',
   'brain.config.json',
   'package.json',
   'pnpm-lock.yaml',
@@ -67,7 +68,7 @@ export function stagedEntries(issues) {
   return entries;
 }
 
-// Public working-tree content: named configuration, every root Markdown file and the content roots.
+// Include newly added root Markdown as well as the tracked locations covered by the tree test.
 export function treeEntries() {
   const entries = [];
   const rootMarkdown = fs

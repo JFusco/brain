@@ -138,3 +138,7 @@ The preview gate, private progress and official-reference research belong to Bra
 The existing dispatcher supplies the worker. Count all captures toward the same
 nightly curation limit. Publish only decisions supported by current primary
 evidence with concrete applicability. Preserve source gaps and zero-result runs.
+
+## Graphify repository workflow
+
+Use the [Graphify skill](skills/graphify/SKILL.md) for maintained code in scripts/, web/brain/. GitHub refreshes the shared code map after mapped source reaches main. The canonical map-only PR merges after its current-head checks pass.

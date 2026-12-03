@@ -1,3 +1,5 @@
+import { proseDelimiters, schemeAt, urlEnd } from '../../leaf/prose-urls.mjs';
+
 // Private absolute paths in public Markdown: a named home directory, or any absolute path into
 // `.state/`, in POSIX, Windows or `file://` form. Generic `~/...` paths, `<placeholder>` names,
 // relative `.state/...` design references and non-file URLs (`https://...`) stay allowed. Hits
@@ -15,14 +17,9 @@ const WORD = /[\p{L}\p{N}_]/u;
 const NOT_ROOT_AFTER = /[\w.\-/\\~$:]/;
 const DRIVE = /^[A-Za-z]:[\\/]/;
 const SPACE = /[^\S\r\n]/;
-// A scheme of two or more characters followed by `//`; single letters are drive roots.
-const SCHEME = /[A-Za-z][A-Za-z0-9+.-]+:\/\//y;
-const SCHEME_CHAR = /[A-Za-z0-9+.-]/;
 // Characters Windows forbids in a path; a drive candidate ends at one. POSIX names allow them.
 const DRIVE_STOP = new Set(['<', '>', '|', '*', '?', '"', '\r', '\n']);
 const PROSE_STOP = new Set(['"', '`', '(', ')']);
-const URL_STOP = new Set(['<', '>', '"', '`']);
-const STATE = /^\.state(?![\w.-])/;
 const PLACEHOLDER = /^<[^<>]+>/;
 const PUBLIC_PROSE = /^(?:(?:knowledge|wiki|skills|docs)\/.+|[^/]+)\.md$/;
 
@@ -53,27 +50,6 @@ function spans(line) {
   }
   result.push([plain, line.length, false]);
   return result;
-}
-
-// The URL scheme starting at `at` as `{ scheme, after }`, or null. A scheme starts a word.
-function schemeAt(line, at) {
-  if (at > 0 && SCHEME_CHAR.test(line[at - 1])) return null;
-  SCHEME.lastIndex = at;
-  const match = SCHEME.exec(line);
-  if (!match) return null;
-  return { scheme: match[0].slice(0, -3).toLowerCase(), after: at + match[0].length };
-}
-
-// Where a non-file URL that starts at `at` ends: at whitespace, a delimiter or an unbalanced `)`.
-function urlEnd(line, at, end) {
-  let depth = 0;
-  for (; at < end; at += 1) {
-    const char = line[at];
-    if (SPACE.test(char) || URL_STOP.has(char)) return at;
-    if (char === '(') depth += 1;
-    else if (char === ')' && (depth -= 1) < 0) return at;
-  }
-  return end;
 }
 
 // The local root of a `file://` URL whose authority (empty, `localhost` or a host) ends at `at`.
@@ -129,8 +105,11 @@ const named = segment =>
   !PLACEHOLDER.test(segment) &&
   /[\p{L}\p{N}]/u.test(segment);
 
-function classify(path, kind) {
-  const segments = path.slice(kind === 'drive' ? 3 : 1).split(/[\\/]/);
+function classify(path, kind, bounded) {
+  const segments = path
+    .slice(kind === 'drive' ? 3 : 1)
+    .split(/[\\/]+/)
+    .filter(Boolean);
   const [first, second] = segments;
   const rules = [];
   if (
@@ -139,7 +118,9 @@ function classify(path, kind) {
       : /^(?:users|documents and settings)$/i.test(first) && named(second)
   )
     rules.push('home-directory');
-  if (segments.some(segment => STATE.test(segment.trimStart()))) rules.push('private-state');
+  // An unquoted drive path can run into trailing prose after its final segment.
+  const trailingState = !bounded && /^\.state(?:[.,;!?:)]|\s|$)/.test(segments.at(-1) ?? '');
+  if (segments.includes('.state') || trailingState) rules.push('private-state');
   return rules;
 }
 
@@ -150,7 +131,7 @@ export function privatePathHits(text) {
   const hits = [];
   let offset = 0;
   text.split('\n').forEach((line, index) => {
-    for (const [start, end, bounded] of spans(line))
+    for (const [start, end, bounded] of spans(proseDelimiters(line)))
       for (let at = start; at < end;) {
         const url = schemeAt(line, at);
         if (url && url.scheme !== 'file') {
@@ -163,7 +144,7 @@ export function privatePathHits(text) {
           continue;
         }
         const stop = candidateEnd(line, root.start, end, bounded, root.kind);
-        for (const rule of classify(line.slice(root.start, stop), root.kind))
+        for (const rule of classify(line.slice(root.start, stop), root.kind, bounded))
           hits.push({ rule, index: offset + root.start, line: index + 1 });
         at = Math.max(stop, at + 1);
       }
