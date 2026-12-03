@@ -6,7 +6,7 @@ The wiki records why the project changed. Source code remains authoritative for 
 
 When Claude, Codex, or Cursor executes a plan or makes a substantive change:
 
-1. Archive the executed plan with `node scripts/wiki/archive-plan.cjs <plan> --status implemented --evidence "<commit, PR, test, or exact path>" --topic "<slug>"`. Use `partial` when only part was delivered.
+1. Archive the executed plan with `node scripts/wiki/archive-plan.cjs <plan> --status implemented --source "<public issue or PR URL>" --evidence "<commit, PR, test, or exact path>" --topic "<slug>"`. Use `partial` when only part was delivered. Archives are public: the tool refuses a `source` that contains a filesystem path or a Git-ignored private path such as `.state/`, and a plan outside the repository or in ignored storage needs `--source` (plan audits supply a `source` on each audit entry). Inspect the archived `source` field before committing.
 2. Add a dated page under `wiki/journal/` describing the change, rationale, evidence, and affected topic pages.
 3. Update durable decisions under `wiki/topics/`.
 4. Run `node scripts/wiki/build-graph.cjs` and `node scripts/wiki/check.cjs`.
