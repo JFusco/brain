@@ -287,6 +287,64 @@ test('plan audits reject wrapped private sources before any write', t => {
   }
 });
 
+test('rejected plan audits preserve an existing archive and ledger byte for byte', t => {
+  const { root, store } = wikiRepo(t);
+  const plans = ['Existing plan', 'Valid plan', 'Invalid plan'].map(title => {
+    const body = `# ${title}\n\nDo the thing.\n`;
+    const digest = createHash('sha256').update(body).digest('hex');
+    return { id: title, digest, title, body, source_tool: 'claude', sources: [] };
+  });
+  const manifest = path.join(store, 'manifest.json');
+  const audit = path.join(store, 'audit.json');
+  fs.writeFileSync(manifest, JSON.stringify({ candidates: plans }));
+  const entry = (id, overrides = {}) => ({
+    id,
+    source: ISSUE,
+    status: 'implemented',
+    evidence: ['commit abc'],
+    topics: ['demo'],
+    date: '2026-11-30',
+    ...overrides,
+  });
+  const apply = entries => {
+    fs.writeFileSync(audit, JSON.stringify({ entries }));
+    return spawnSync(
+      process.execPath,
+      [APPLY, '--manifest', manifest, '--audit', audit, '--repo', root],
+      { cwd: root, encoding: 'utf8' },
+    );
+  };
+  const snapshot = () =>
+    Object.fromEntries(
+      fs
+        .readdirSync(path.join(root, 'wiki'), { recursive: true })
+        .map(name => path.join(root, 'wiki', name))
+        .filter(file => fs.statSync(file).isFile())
+        .map(file => [
+          path.relative(root, file),
+          createHash('sha256').update(fs.readFileSync(file)).digest('hex'),
+        ]),
+    );
+
+  const seeded = apply([entry('Existing plan')]);
+  assert.equal(seeded.status, 0, seeded.stderr);
+  assert.equal(archived(root).length, 1);
+  assert.match(fs.readFileSync(path.join(root, 'wiki/plans/INDEX.md'), 'utf8'), /Existing plan/);
+  const before = snapshot();
+
+  for (const [overrides, message] of [
+    [{ source: '_claude:.state/nightly/plan.md_' }, /public reference, not/],
+    [{ status: 'unknown' }, /invalid status/],
+    [{ topics: ['missing'] }, /topic does not exist/],
+  ]) {
+    // The valid entry is fully prepared before the invalid one rejects.
+    const result = apply([entry('Valid plan'), entry('Invalid plan', overrides)]);
+    assert.equal(result.status, 2, JSON.stringify(overrides));
+    assert.match(result.stderr, message);
+    assert.deepEqual(snapshot(), before);
+  }
+});
+
 test('wrapped public references are archived verbatim', t => {
   const { root } = wikiRepo(t);
   fs.mkdirSync(path.join(root, 'docs'));
