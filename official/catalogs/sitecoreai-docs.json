@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "source": "sitecoreai-docs",
-  "revision": "408329b85fa28d29fe0a9a775672e37d315b731ca5faea4d62599f04594f90ba",
+  "revision": "bb9cdff351bb6be5d201eadb1cd524f623a5e6074657450b2e90473e8d8f1280",
   "origin": "https://doc.sitecore.com/sai/en/developers/sitecoreai/sitemap.xml",
   "skills": [],
   "docs": [],
@@ -1042,6 +1042,11 @@
       "fetchUrl": "https://doc.sitecore.com/sai/en/developers/sitecoreai/deploying-sitecoreai/the-sitecoreai-build-configuration.html"
     },
     {
+      "title": "the sitecoreai build configuration / configure access to private npm and pnpm registries.html",
+      "url": "https://doc.sitecore.com/sai/en/developers/sitecoreai/deploying-sitecoreai/the-sitecoreai-build-configuration/configure-access-to-private-npm-and-pnpm-registries.html",
+      "fetchUrl": "https://doc.sitecore.com/sai/en/developers/sitecoreai/deploying-sitecoreai/the-sitecoreai-build-configuration/configure-access-to-private-npm-and-pnpm-registries.html"
+    },
+    {
       "title": "the sitecoreai build configuration / configure your environment.html",
       "url": "https://doc.sitecore.com/sai/en/developers/sitecoreai/deploying-sitecoreai/the-sitecoreai-build-configuration/configure-your-environment.html",
       "fetchUrl": "https://doc.sitecore.com/sai/en/developers/sitecoreai/deploying-sitecoreai/the-sitecoreai-build-configuration/configure-your-environment.html"
@@ -1062,14 +1067,14 @@
       "fetchUrl": "https://doc.sitecore.com/sai/en/developers/sitecoreai/development/configuring-item-locking.html"
     },
     {
+      "title": "development / customize page urls.html",
+      "url": "https://doc.sitecore.com/sai/en/developers/sitecoreai/development/customize-page-urls.html",
+      "fetchUrl": "https://doc.sitecore.com/sai/en/developers/sitecoreai/development/customize-page-urls.html"
+    },
+    {
       "title": "development / rebuild search indexes.html",
       "url": "https://doc.sitecore.com/sai/en/developers/sitecoreai/development/rebuild-search-indexes.html",
       "fetchUrl": "https://doc.sitecore.com/sai/en/developers/sitecoreai/development/rebuild-search-indexes.html"
-    },
-    {
-      "title": "development / scheduled tasks.html",
-      "url": "https://doc.sitecore.com/sai/en/developers/sitecoreai/development/scheduled-tasks.html",
-      "fetchUrl": "https://doc.sitecore.com/sai/en/developers/sitecoreai/development/scheduled-tasks.html"
     },
     {
       "title": "development / serialization in sitecore.html",

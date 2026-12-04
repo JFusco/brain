@@ -34,7 +34,7 @@ Vendor skills are reference material. Cataloging does not install them, enable a
 
 - **postgresql-18-docs** — link catalog of 117 pages; rolling-url; revision `47a8f7958b6b19e6607b2b546a5f043d0afc84dbf0d1e4ccbad18362331c957d`; fetched 2026-10-28.
   - [Catalog source](https://www.postgresql.org/docs/18/index.html); search it with `lookup --domain databases`.
-- **supabase-docs** — link catalog of 525 pages; rolling-url; revision `46d9eaca6dc59cb34ff536347ef0b5b0452917e9bb874b4fda91465eee606ab5`; fetched 2026-11-20.
+- **supabase-docs** — link catalog of 532 pages; rolling-url; revision `c89260e23e17725e0b6836d5976582f4e520b0582c64f9b5a089d756b83f906e`; fetched 2026-12-04.
   - [Catalog source](https://supabase.com/docs/sitemap.xml); search it with `lookup --domain databases`.
 - **supabase-agent-skills** — 2 skills and 39 docs at a pinned commit; default-branch; revision `c9be0e931b7930f7d02126d04774d904c381e7d7`; fetched 2026-10-28.
   - [supabase](https://github.com/supabase/agent-skills/blob/c9be0e931b7930f7d02126d04774d904c381e7d7/skills/supabase/SKILL.md) — reference only.
@@ -43,6 +43,6 @@ Vendor skills are reference material. Cataloging does not install them, enable a
   - [Catalog source](https://sqlite.org/doclist.html); search it with `lookup --domain databases`.
 - **azure-postgresql-docs** — link catalog of 63 pages; rolling-url; revision `a7e7da83abc7f95680183119b235063dff75a184778eda28e35d173d5471b279`; fetched 2026-10-28.
   - [Catalog source](https://learn.microsoft.com/en-us/azure/postgresql/); search it with `lookup --domain databases`.
-- **microsoft-postgres-skills** — 1 skills and 24 docs at a pinned commit; default-branch; revision `b7908c0b53b2a292fb8286d4d4bdba7ea4690291`; fetched 2026-11-14.
-  - [postgresql-best-practices](https://github.com/microsoft/postgres-skills/blob/b7908c0b53b2a292fb8286d4d4bdba7ea4690291/plugin/skills/postgresql-best-practices/SKILL.md) — reference only.
+- **microsoft-postgres-skills** — 1 skills and 24 docs at a pinned commit; default-branch; revision `eb191ef09bc0a71c64a3916e5ac9f094021e1c7e`; fetched 2026-12-04.
+  - [postgresql-best-practices](https://github.com/microsoft/postgres-skills/blob/eb191ef09bc0a71c64a3916e5ac9f094021e1c7e/plugin/skills/postgresql-best-practices/SKILL.md) — reference only.
 <!-- brain:official:end -->

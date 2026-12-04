@@ -53,46 +53,47 @@ Route build configuration, test runners, component workshops, linting, package m
   - [Catalog source](https://vitest.dev/llms.txt); search it with `lookup --domain tooling`.
 - **jest-docs** — link catalog of 37 pages; rolling-url; revision `f7e2a3b22bb68bbb916fb92536740cebe82d9f18759acbe9bfc7a36196ed76cc`; fetched 2026-11-04.
   - [Catalog source](https://jestjs.io/sitemap.xml); search it with `lookup --domain tooling`.
-- **storybook-docs** — link catalog of 161 pages; rolling-url; revision `c735625fe57a09cd61ddc13f2b80d4d8f548b9e8bacd52ca415aed3e1fd2ee42`; fetched 2026-10-30.
+- **storybook-docs** — link catalog of 165 pages; rolling-url; revision `eeda141cb06b27306db56bb3ec31d4f14b8c38314964d680c2da68287dffe5bd`; fetched 2026-12-04.
   - [Catalog source](https://storybook.js.org/docs/sitemap.xml); search it with `lookup --domain tooling`.
 - **testing-library-docs** — link catalog of 113 pages; rolling-url; revision `c447b8fd1df3b40e4eba2467acdea19beffb53e9a3f9d00a1345e327f21887f4`; fetched 2026-10-24.
   - [Catalog source](https://testing-library.com/sitemap.xml); search it with `lookup --domain tooling`.
 - **eslint-docs** — link catalog of 370 pages; rolling-url; revision `ed4ed0f3ae1741336db5ac60879be2a97407a7a907e2e2d14d4b2f7e2fffbcec`; fetched 2026-10-24.
   - [Catalog source](https://eslint.org/docs/latest/sitemap.xml); search it with `lookup --domain tooling`.
-- **pnpm-docs** — link catalog of 181 pages; rolling-url; revision `2946ebbc9d55af5b1e1ac68b806447d5611b648d4af0053a94c1a85f07743e3b`; fetched 2026-11-22.
+- **pnpm-docs** — link catalog of 183 pages; rolling-url; revision `061d48f90e9950e3ccaa694d144b89f0ffa42f5362ac49c17d907a0e0af4e4e0`; fetched 2026-12-04.
   - [Catalog source](https://pnpm.io/sitemap.xml); search it with `lookup --domain tooling`.
 - **turborepo-docs** — link catalog of 111 pages; rolling-url; revision `55a7c2078c10f17e10d2f8adedd776f11f2de07ed6068dfe6e2f0d197b8eb71f`; fetched 2026-11-17.
   - [Catalog source](https://turborepo.dev/llms.txt); search it with `lookup --domain tooling`.
-- **chrome-devtools-skills** — 8 skills and 8 docs at a pinned commit; default-branch; revision `7fcebb2b0392bb623ee50383a8e1ef680975b4aa`; fetched 2026-11-24.
-  - [a11y-debugging](https://github.com/ChromeDevTools/chrome-devtools-mcp/blob/7fcebb2b0392bb623ee50383a8e1ef680975b4aa/skills/a11y-debugging/SKILL.md) — reference only.
-  - [chrome-devtools](https://github.com/ChromeDevTools/chrome-devtools-mcp/blob/7fcebb2b0392bb623ee50383a8e1ef680975b4aa/skills/chrome-devtools/SKILL.md) — reference only.
-  - [chrome-devtools-cli](https://github.com/ChromeDevTools/chrome-devtools-mcp/blob/7fcebb2b0392bb623ee50383a8e1ef680975b4aa/skills/chrome-devtools-cli/SKILL.md) — reference only.
-  - [cookie-debugging](https://github.com/ChromeDevTools/chrome-devtools-mcp/blob/7fcebb2b0392bb623ee50383a8e1ef680975b4aa/skills/cookie-debugging/SKILL.md) — reference only.
-  - [debug-optimize-lcp](https://github.com/ChromeDevTools/chrome-devtools-mcp/blob/7fcebb2b0392bb623ee50383a8e1ef680975b4aa/skills/debug-optimize-lcp/SKILL.md) — reference only.
-  - [inspect-in-devtools](https://github.com/ChromeDevTools/chrome-devtools-mcp/blob/7fcebb2b0392bb623ee50383a8e1ef680975b4aa/skills/inspect-in-devtools/SKILL.md) — reference only.
-  - [memory-leak-debugging](https://github.com/ChromeDevTools/chrome-devtools-mcp/blob/7fcebb2b0392bb623ee50383a8e1ef680975b4aa/skills/memory-leak-debugging/SKILL.md) — reference only.
-  - [troubleshooting](https://github.com/ChromeDevTools/chrome-devtools-mcp/blob/7fcebb2b0392bb623ee50383a8e1ef680975b4aa/skills/troubleshooting/SKILL.md) — reference only.
-- **agent-browser-skills** — 11 skills and 15 docs at a pinned commit; default-branch; revision `da1268d6a259159fe0ae602e87a5fe6b8a4410bf`; fetched 2026-11-24.
-  - [agent-browser](https://github.com/vercel-labs/agent-browser/blob/da1268d6a259159fe0ae602e87a5fe6b8a4410bf/skills/agent-browser/SKILL.md) — reference only.
-  - [agentcore](https://github.com/vercel-labs/agent-browser/blob/da1268d6a259159fe0ae602e87a5fe6b8a4410bf/skill-data/agentcore/SKILL.md) — reference only.
-  - [core](https://github.com/vercel-labs/agent-browser/blob/da1268d6a259159fe0ae602e87a5fe6b8a4410bf/skill-data/core/SKILL.md) — reference only.
-  - [derive-client](https://github.com/vercel-labs/agent-browser/blob/da1268d6a259159fe0ae602e87a5fe6b8a4410bf/skill-data/derive-client/SKILL.md) — reference only.
-  - [dogfood](https://github.com/vercel-labs/agent-browser/blob/da1268d6a259159fe0ae602e87a5fe6b8a4410bf/skill-data/dogfood/SKILL.md) — reference only.
-  - [electron](https://github.com/vercel-labs/agent-browser/blob/da1268d6a259159fe0ae602e87a5fe6b8a4410bf/skill-data/electron/SKILL.md) — reference only.
-  - [modern-web-guidance](https://github.com/vercel-labs/agent-browser/blob/da1268d6a259159fe0ae602e87a5fe6b8a4410bf/skill-data/modern-web-guidance/SKILL.md) — reference only.
-  - [slack](https://github.com/vercel-labs/agent-browser/blob/da1268d6a259159fe0ae602e87a5fe6b8a4410bf/skill-data/slack/SKILL.md) — reference only.
-  - [vercel](https://github.com/vercel-labs/agent-browser/blob/da1268d6a259159fe0ae602e87a5fe6b8a4410bf/skill-data/vercel/SKILL.md) — reference only.
-  - [vercel-sandbox](https://github.com/vercel-labs/agent-browser/blob/da1268d6a259159fe0ae602e87a5fe6b8a4410bf/skill-data/vercel-sandbox/SKILL.md) — reference only.
-  - [webmcp-gen](https://github.com/vercel-labs/agent-browser/blob/da1268d6a259159fe0ae602e87a5fe6b8a4410bf/skill-data/webmcp-gen/SKILL.md) — reference only.
+- **chrome-devtools-skills** — 8 skills and 11 docs at a pinned commit; default-branch; revision `dff6128a7aca57ad2b8655285adeacd00a1b4d5f`; fetched 2026-12-04.
+  - [a11y-debugging](https://github.com/ChromeDevTools/chrome-devtools-mcp/blob/dff6128a7aca57ad2b8655285adeacd00a1b4d5f/skills/a11y-debugging/SKILL.md) — reference only.
+  - [chrome-devtools](https://github.com/ChromeDevTools/chrome-devtools-mcp/blob/dff6128a7aca57ad2b8655285adeacd00a1b4d5f/skills/chrome-devtools/SKILL.md) — reference only.
+  - [chrome-devtools-cli](https://github.com/ChromeDevTools/chrome-devtools-mcp/blob/dff6128a7aca57ad2b8655285adeacd00a1b4d5f/skills/chrome-devtools-cli/SKILL.md) — reference only.
+  - [cookie-debugging](https://github.com/ChromeDevTools/chrome-devtools-mcp/blob/dff6128a7aca57ad2b8655285adeacd00a1b4d5f/skills/cookie-debugging/SKILL.md) — reference only.
+  - [debug-optimize-lcp](https://github.com/ChromeDevTools/chrome-devtools-mcp/blob/dff6128a7aca57ad2b8655285adeacd00a1b4d5f/skills/debug-optimize-lcp/SKILL.md) — reference only.
+  - [inspect-in-devtools](https://github.com/ChromeDevTools/chrome-devtools-mcp/blob/dff6128a7aca57ad2b8655285adeacd00a1b4d5f/skills/inspect-in-devtools/SKILL.md) — reference only.
+  - [memory-leak-debugging](https://github.com/ChromeDevTools/chrome-devtools-mcp/blob/dff6128a7aca57ad2b8655285adeacd00a1b4d5f/skills/memory-leak-debugging/SKILL.md) — reference only.
+  - [troubleshooting](https://github.com/ChromeDevTools/chrome-devtools-mcp/blob/dff6128a7aca57ad2b8655285adeacd00a1b4d5f/skills/troubleshooting/SKILL.md) — reference only.
+- **agent-browser-skills** — 12 skills and 15 docs at a pinned commit; default-branch; revision `d4dff9dfdb2656785d3e3ede9ae89f28c06b8c7d`; fetched 2026-12-04.
+  - [agent-browser](https://github.com/vercel-labs/agent-browser/blob/d4dff9dfdb2656785d3e3ede9ae89f28c06b8c7d/skills/agent-browser/SKILL.md) — reference only.
+  - [agentcore](https://github.com/vercel-labs/agent-browser/blob/d4dff9dfdb2656785d3e3ede9ae89f28c06b8c7d/skill-data/agentcore/SKILL.md) — reference only.
+  - [core](https://github.com/vercel-labs/agent-browser/blob/d4dff9dfdb2656785d3e3ede9ae89f28c06b8c7d/skill-data/core/SKILL.md) — reference only.
+  - [derive-client](https://github.com/vercel-labs/agent-browser/blob/d4dff9dfdb2656785d3e3ede9ae89f28c06b8c7d/skill-data/derive-client/SKILL.md) — reference only.
+  - [dogfood](https://github.com/vercel-labs/agent-browser/blob/d4dff9dfdb2656785d3e3ede9ae89f28c06b8c7d/skill-data/dogfood/SKILL.md) — reference only.
+  - [electron](https://github.com/vercel-labs/agent-browser/blob/d4dff9dfdb2656785d3e3ede9ae89f28c06b8c7d/skill-data/electron/SKILL.md) — reference only.
+  - [modern-web-guidance](https://github.com/vercel-labs/agent-browser/blob/d4dff9dfdb2656785d3e3ede9ae89f28c06b8c7d/skill-data/modern-web-guidance/SKILL.md) — reference only.
+  - [poppy](https://github.com/vercel-labs/agent-browser/blob/d4dff9dfdb2656785d3e3ede9ae89f28c06b8c7d/skill-data/poppy/SKILL.md) — reference only.
+  - [slack](https://github.com/vercel-labs/agent-browser/blob/d4dff9dfdb2656785d3e3ede9ae89f28c06b8c7d/skill-data/slack/SKILL.md) — reference only.
+  - [vercel](https://github.com/vercel-labs/agent-browser/blob/d4dff9dfdb2656785d3e3ede9ae89f28c06b8c7d/skill-data/vercel/SKILL.md) — reference only.
+  - [vercel-sandbox](https://github.com/vercel-labs/agent-browser/blob/d4dff9dfdb2656785d3e3ede9ae89f28c06b8c7d/skill-data/vercel-sandbox/SKILL.md) — reference only.
+  - [webmcp-gen](https://github.com/vercel-labs/agent-browser/blob/d4dff9dfdb2656785d3e3ede9ae89f28c06b8c7d/skill-data/webmcp-gen/SKILL.md) — reference only.
 - **agent-skills-docs** — link catalog of 8 pages; rolling-url; revision `c559c83aa7aab907d45f60db66e0656c40ad908ea412d9bb9647b2bda197e798`; fetched 2026-10-25.
   - [Catalog source](https://agentskills.io/llms.txt); search it with `lookup --domain tooling`.
 - **mcp-docs** — link catalog of 58 pages; rolling-url; revision `e1d50996433b694beb8ce4294952e83c42a66953976c69f024e0e6b4816ac1f0`; fetched 2026-11-18.
   - [Catalog source](https://modelcontextprotocol.io/llms.txt); search it with `lookup --domain tooling`.
 - **nodejs-24-docs** — link catalog of 66 pages; rolling-url; revision `ff36dfdb2741f2c837d57f053c8439266912fb7e2bf91afc9b4a36d23352ec42`; fetched 2026-10-26.
   - [Catalog source](https://nodejs.org/docs/latest-v24.x/api/index.html); search it with `lookup --domain tooling`.
-- **anthropic-agent-docs** — link catalog of 140 pages; rolling-url; revision `978de9c3dfd88c5c07cc711c1e5fdd68287133c70e61fdc42c1be085e2158dee`; fetched 2026-11-12.
+- **anthropic-agent-docs** — link catalog of 139 pages; rolling-url; revision `ca4b796f7347641927bb83a5175d28cec9a8bfe1297e5715edddda4615f7f0ba`; fetched 2026-12-04.
   - [Catalog source](https://platform.claude.com/llms.txt); search it with `lookup --domain tooling`.
-- **openai-agent-docs** — link catalog of 243 pages; rolling-url; revision `cf214591e0a0dc9b6280f6817a239ee152137a4ea737deeda084e5e6dd7e2cba`; fetched 2026-11-21.
+- **openai-agent-docs** — link catalog of 243 pages; rolling-url; revision `4e7d024bed47ba139fad37c53044a2a97760923c33f54974776a36bacf3c0fef`; fetched 2026-12-04.
   - [Catalog source](https://developers.openai.com/api/docs/llms.txt); search it with `lookup --domain tooling`.
 - [Official website](https://resources.anthropic.com/hubfs/The-Complete-Guide-to-Building-Skill-for-Claude.pdf) — pointer only: Anthropic skill-building guide: planning, progressive disclosure, references, testing and troubleshooting. PDF is a reference pointer, not a text-fetch catalog entry; current product documentation governs loader and permission details. No PDF body is stored.
 <!-- brain:official:end -->

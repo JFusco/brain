@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "source": "mdn-web-docs",
-  "revision": "c31269996a5ae2344b9ddd781bb21fc1e43874fdf7003324b6d95c99b96cfa25",
+  "revision": "e4a654a793a2fc9003137ace9eb16d5d236a46e7410745c0060ae2788df88e26",
   "origin": "https://developer.mozilla.org/sitemaps/en-us/sitemap.xml.gz",
   "skills": [],
   "docs": [],
@@ -515,6 +515,11 @@
       "title": "Gaps / Overview",
       "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Gaps/Overview",
       "fetchUrl": "https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Gaps/Overview"
+    },
+    {
+      "title": "Gaps / Rule_insets",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Gaps/Rule_insets",
+      "fetchUrl": "https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Gaps/Rule_insets"
     },
     {
       "title": "Guides / Generated_content",
@@ -3250,6 +3255,16 @@
       "title": "Permissions Policy / ch ua high entropy values",
       "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Permissions-Policy/ch-ua-high-entropy-values",
       "fetchUrl": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Permissions-Policy/ch-ua-high-entropy-values"
+    },
+    {
+      "title": "Permissions Policy / clipboard read",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Permissions-Policy/clipboard-read",
+      "fetchUrl": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Permissions-Policy/clipboard-read"
+    },
+    {
+      "title": "Permissions Policy / clipboard write",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Permissions-Policy/clipboard-write",
+      "fetchUrl": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Permissions-Policy/clipboard-write"
     },
     {
       "title": "Permissions Policy / compute pressure",

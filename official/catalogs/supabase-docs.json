@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "source": "supabase-docs",
-  "revision": "46d9eaca6dc59cb34ff536347ef0b5b0452917e9bb874b4fda91465eee606ab5",
+  "revision": "c89260e23e17725e0b6836d5976582f4e520b0582c64f9b5a089d756b83f906e",
   "origin": "https://supabase.com/docs/sitemap.xml",
   "skills": [],
   "docs": [],
@@ -105,6 +105,16 @@
       "title": "auth / auth anonymous",
       "url": "https://supabase.com/docs/guides/auth/auth-anonymous",
       "fetchUrl": "https://supabase.com/docs/guides/auth/auth-anonymous.md"
+    },
+    {
+      "title": "auth anonymous / access control",
+      "url": "https://supabase.com/docs/guides/auth/auth-anonymous/access-control",
+      "fetchUrl": "https://supabase.com/docs/guides/auth/auth-anonymous/access-control.md"
+    },
+    {
+      "title": "auth anonymous / convert",
+      "url": "https://supabase.com/docs/guides/auth/auth-anonymous/convert",
+      "fetchUrl": "https://supabase.com/docs/guides/auth/auth-anonymous/convert.md"
     },
     {
       "title": "auth / auth captcha",
@@ -1542,6 +1552,11 @@
       "fetchUrl": "https://supabase.com/docs/guides/local-development/cli/testing-and-linting.md"
     },
     {
+      "title": "local development / config as code",
+      "url": "https://supabase.com/docs/guides/local-development/config-as-code",
+      "fetchUrl": "https://supabase.com/docs/guides/local-development/config-as-code.md"
+    },
+    {
       "title": "local development / customizing email templates",
       "url": "https://supabase.com/docs/guides/local-development/customizing-email-templates",
       "fetchUrl": "https://supabase.com/docs/guides/local-development/customizing-email-templates.md"
@@ -2107,9 +2122,9 @@
       "fetchUrl": "https://supabase.com/docs/guides/platform/team-database-access.md"
     },
     {
-      "title": "platform / temporary access",
-      "url": "https://supabase.com/docs/guides/platform/temporary-access",
-      "fetchUrl": "https://supabase.com/docs/guides/platform/temporary-access.md"
+      "title": "platform / token access",
+      "url": "https://supabase.com/docs/guides/platform/token-access",
+      "fetchUrl": "https://supabase.com/docs/guides/platform/token-access.md"
     },
     {
       "title": "platform / upgrading",
@@ -2180,6 +2195,11 @@
       "title": "realtime / postgres changes",
       "url": "https://supabase.com/docs/guides/realtime/postgres-changes",
       "fetchUrl": "https://supabase.com/docs/guides/realtime/postgres-changes.md"
+    },
+    {
+      "title": "realtime / postgres changes filters",
+      "url": "https://supabase.com/docs/guides/realtime/postgres-changes-filters",
+      "fetchUrl": "https://supabase.com/docs/guides/realtime/postgres-changes-filters.md"
     },
     {
       "title": "realtime / presence",
@@ -2462,6 +2482,16 @@
       "fetchUrl": "https://supabase.com/docs/guides/storage/buckets/fundamentals.md"
     },
     {
+      "title": "buckets / lifecycle policies",
+      "url": "https://supabase.com/docs/guides/storage/buckets/lifecycle-policies",
+      "fetchUrl": "https://supabase.com/docs/guides/storage/buckets/lifecycle-policies.md"
+    },
+    {
+      "title": "buckets / object versioning",
+      "url": "https://supabase.com/docs/guides/storage/buckets/object-versioning",
+      "fetchUrl": "https://supabase.com/docs/guides/storage/buckets/object-versioning.md"
+    },
+    {
       "title": "cdn / fundamentals",
       "url": "https://supabase.com/docs/guides/storage/cdn/fundamentals",
       "fetchUrl": "https://supabase.com/docs/guides/storage/cdn/fundamentals.md"
@@ -2575,6 +2605,11 @@
       "title": "serving / image transformations",
       "url": "https://supabase.com/docs/guides/storage/serving/image-transformations",
       "fetchUrl": "https://supabase.com/docs/guides/storage/serving/image-transformations.md"
+    },
+    {
+      "title": "uploads / faq",
+      "url": "https://supabase.com/docs/guides/storage/uploads/faq",
+      "fetchUrl": "https://supabase.com/docs/guides/storage/uploads/faq.md"
     },
     {
       "title": "uploads / file limits",

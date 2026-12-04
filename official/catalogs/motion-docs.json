@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "source": "motion-docs",
-  "revision": "17857116e9dfea8148668d71fe18a7ea36439336c046f04a64412130a24641e3",
+  "revision": "f16ec4294d9199750560469646b939cdb9a998bc877f2e8a7c6ecbff33b4b33a",
   "origin": "https://motion.dev/llms.txt",
   "skills": [],
   "docs": [],
@@ -135,6 +135,11 @@
       "title": "hover",
       "url": "https://motion.dev/docs/hover",
       "fetchUrl": "https://motion.dev/docs/hover.md"
+    },
+    {
+      "title": "HTML in canvas: How to animate",
+      "url": "https://motion.dev/docs/html-in-canvas",
+      "fetchUrl": "https://motion.dev/docs/html-in-canvas.md"
     },
     {
       "title": "Improvements to Web Animations API",
@@ -452,6 +457,11 @@
       "fetchUrl": "https://motion.dev/docs/react-use-scroll.md"
     },
     {
+      "title": "useSplitText",
+      "url": "https://motion.dev/docs/react-use-split-text",
+      "fetchUrl": "https://motion.dev/docs/react-use-split-text.md"
+    },
+    {
       "title": "useSpring",
       "url": "https://motion.dev/docs/react-use-spring",
       "fetchUrl": "https://motion.dev/docs/react-use-spring.md"
@@ -745,6 +755,11 @@
       "title": "useReducedMotion",
       "url": "https://motion.dev/docs/vue-use-reduced-motion",
       "fetchUrl": "https://motion.dev/docs/vue-use-reduced-motion.md"
+    },
+    {
+      "title": "useScopeMotion",
+      "url": "https://motion.dev/docs/vue-use-scope-motion",
+      "fetchUrl": "https://motion.dev/docs/vue-use-scope-motion.md"
     },
     {
       "title": "useScroll",

@@ -22,9 +22,9 @@ aliases: ["nextjs", "next.js", "app router", "app router caching"]
 <!-- brain:official:start -->
 ## Official sources
 
-- **vercel-plugin** — 40 skills and 245 docs at a pinned commit; default-branch; revision `5e43a50cf5d4d10a02f1c20aaf634a202d3d0753`; fetched 2026-11-24.
+- **vercel-plugin** — 41 skills and 247 docs at a pinned commit; default-branch; revision `6364ee41088f127fc88e96b130869d8e0247c659`; fetched 2026-12-04.
   - [Complete Vercel plugin catalog](../vercel/INDEX.md).
-- **nextjs-index** — link catalog of 306 pages; rolling-url; revision `ecfd83786b39687384ac2451ba5f992773301e07a0c9c4599af9d0273fe5aff6`; fetched 2026-11-18.
+- **nextjs-index** — link catalog of 313 pages; rolling-url; revision `6d0860a0097fe0759a27118d78ef5f81e8bce9d1cc8b19b91d065c90ff2b9c08`; fetched 2026-12-04.
   - [Catalog source](https://nextjs.org/docs/llms.txt); search it with `lookup --domain nextjs`.
 - [Official website](https://nextjs.org/docs) — pointer only: Version-matched local documentation takes precedence over rolling website docs.
 <!-- brain:official:end -->
