@@ -24,6 +24,14 @@ Use when a CMS image model provides localized alternatives and an explicit decor
 3. **Proposed:** omit optional media when it has no usable URL, subject to the component's content contract. Decide the production response to missing alternatives separately with the product's accessibility and availability requirements.
 4. **Proposed:** reuse the actual application image view in disconnected fixtures. Cover multiple locales, explicit decoration with existing text, absent optional media and an informative image missing text. Check image loading, accessible alternatives and omitted output at relevant viewport sizes. Constrain fixture networking explicitly if the test is meant to be disconnected; a successful build alone does not establish that boundary.
 
+## Author alternatives at the placement
+
+**Documented, checked December 4, 2026:** the [WAI decision tree](https://www.w3.org/WAI/tutorials/images/decision-tree/) chooses an alternative from the image's purpose and surrounding content. Its [decorative-image guidance](https://www.w3.org/WAI/tutorials/images/decorative/) distinguishes empty `alt` from an omitted attribute. SitecoreAI's [Page builder image instructions](https://doc.sitecore.com/sai/en/users/sitecoreai/build-pages/adding-content-to-a-page/add-an-image-to-a-page.html) expose an **Image alt text** field on the selected Image element. That procedure covers components built with Content Editor, not the separate Componentsbuilder app; it does not establish every custom renderer's fallback behavior.
+
+**Proposed CMS practice:** use asset-level text as an optional starting value. Let an editor choose meaningful placement text or explicit decoration where context changes the image's purpose. Do not force one asset description into every page, locale or image-only link. Keep editorial review of meaning and language separate from schema completeness.
+
+**Proposed verification:** extend the fixtures above with authored informative text, explicit empty decorative alt, and image-only link naming. Inspect rendered output after the real adapter's fallback and locale rules, then separately check published CMS output. A local fixture cannot prove that editor settings survive the connected delivery path.
+
 ## Evidence and limits
 
 W3C documents purpose-based alternatives, not this CMS flag or exception policy.

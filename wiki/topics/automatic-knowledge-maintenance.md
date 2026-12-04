@@ -390,3 +390,7 @@ The [CMP revalidation journal](../journal/2026-11-22-cmp-upload-revalidation.md)
 ## December 4 publication scope
 
 Capture and review keep the technical condition, action and evidence another team can use. Engagement decisions and outcomes stay private even when names have been removed. The [cleanup journal](../journal/2026-12-04-general-guidance.md) records the audit and the publication criteria.
+
+## December 4 map publication evidence
+
+The [map and model journal](../journal/2026-12-04-map-publication-evidence.md) separates executed publishing from skipped jobs and source stamps from semantic graph checks. Upstream test assertions support proposed qualification, not a reproduced publisher result. The current Claude selection references were compared with the existing note; other stale signals remain. Engagement outcomes stay private, and capture acceptance follows independent review and final native completion.

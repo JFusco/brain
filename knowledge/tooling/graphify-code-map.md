@@ -5,7 +5,7 @@ domain: "tooling"
 aliases: ["Graphify", "graphifyy", "code graph", "Graphify worktree churn", "Husky Graphify"]
 evidence_date: "2026-10-26"
 reviewed_at: "2026-10-26"
-applicability: "Source inspection of graphifyy 0.9.36; proposed code-only sharing in an explicitly authorized repository; verify other releases and hook managers separately"
+applicability: "Older source observations are limited to graphifyy 0.9.36; the separately dated upstream-test observation is commit-specific; proposed map-publication qualification is release-independent; inspect the selected release and hook manager separately"
 provenance: "Official PyPI graphifyy 0.9.36 wheel checksum verified and selected Python source read without execution; proposed practices; no installation or graph build reproduced"
 status: "current"
 versions: ["graphifyy@0.9.36"]
@@ -28,6 +28,22 @@ Use this when a repository has explicitly chosen Graphify for a shared map of ma
 7. **Proposed:** use query/explain/path/affected results to locate evidence, follow cited lines into source, and confirm inferred or ambiguous relationships. A missing directed path does not prove disconnection; inspect whether an undirected query answers the intended question. Graph edges establish neither runtime behavior nor business outcomes.
 
 **Hook setup clarification, November 6, 2026:** the official 0.9.36 wheel's `hooks.py` was checksum-verified and inspected again without execution. Its hook-path resolution, Husky parent mapping, merge-driver registration and interpreter probe support the [Husky activation procedure](husky-hook-setup.md). Git configuration is shared across worktrees by default: installing from a linked worktree can affect primary dispatch before the hook files reach main. **Proposed:** review and commit authorized user-hook files and `.gitattributes` with their manager setup, then activate the lifecycle in each affected checkout after integration. Keep private interpreter paths out of shared files and preserve quality hooks. A new clone still needs both the manager lifecycle and authorized Graphify registration; tracked files alone do not register local Git settings. No install/status success or background rebuild was reproduced here.
+
+## Qualify a published map
+
+**Documented:** Git's [post-commit hook](https://git-scm.com/docs/githooks#_post_commit) runs after the commit exists and cannot affect its outcome. A successful commit therefore does not establish that a detached rebuild finished or that shared output was published.
+
+**Source observation, December 4, 2026:** [pinned upstream tests](https://github.com/Graphify-Labs/graphify/blob/5eedffa87476a063a05bed96f17275ed63f05c1a/tests/test_hooks_rewrite.py#L173-L216) build disposable repositories, wait for background work to settle, and inspect function labels after cherry-picks and reverts. One case checks that landed functions appear while the skipped function stays absent. Reading these tests establishes their assertions, not that they passed here or that another release behaves identically. This later source is separate from the 0.9.36 observations above.
+
+**Proposed publication procedure:**
+
+1. Treat a local hook's output as a preview. Where a shared map is required, use one designated CI publisher after mapped source reaches the default branch, preserving normal commit and push checks.
+2. Qualify a run in which rebuild and publication both executed. Match the published graph to its recorded source revision and restrict the diff to approved generated files. A revision stamp identifies the claimed input; it does not establish correct graph contents.
+3. Check a known mapped fixture: expected nodes and at least one meaningful relationship, with excluded or removed source absent. The relationship check extends beyond the upstream label assertions and remains a proposal.
+4. Exercise the no-change path separately. A green job whose rebuild or publication was intentionally skipped proves that branch of the workflow, not successful publication.
+5. Require proof of a particular background process only when that process is part of the delivery contract. An independent rebuild supplies evidence for its own input, execution and output; it does not retroactively verify the original hook process.
+
+No publisher, hook rebuild or fixture experiment was executed for this addition. Repository-specific results and package versions are not generalized into guarantees.
 
 ## Evidence and limits
 
