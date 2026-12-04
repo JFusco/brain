@@ -25,17 +25,17 @@ aliases: ["frontend"]
 <!-- brain:official:start -->
 ## Official sources
 
-- **mdn-web-docs** — link catalog of 892 pages; rolling-url; revision `c31269996a5ae2344b9ddd781bb21fc1e43874fdf7003324b6d95c99b96cfa25`; fetched 2026-11-18.
+- **mdn-web-docs** — link catalog of 895 pages; rolling-url; revision `e4a654a793a2fc9003137ace9eb16d5d236a46e7410745c0060ae2788df88e26`; fetched 2026-12-04.
   - [Catalog source](https://developer.mozilla.org/sitemaps/en-us/sitemap.xml.gz); search it with `lookup --domain frontend`.
 - **w3c-internationalization** — link catalog of 71 pages; rolling-url; revision `425522bbf10fc262bbd5382aa0cad63f55c5ad56aecf2c92034bc618b5329f65`; fetched 2026-10-22.
   - [Catalog source](https://www.w3.org/International/techniques/authoring-html); search it with `lookup --domain frontend`.
 - **playwright-docs** — link catalog of 148 pages; rolling-url; revision `2b872424e6169ff0fd683c0180343963f96230188d530e2b5be4706daaa9829c`; fetched 2026-10-22.
   - [Catalog source](https://playwright.dev/sitemap.xml); search it with `lookup --domain frontend`.
-- **web-features-baseline** — 0 skills and 4 docs at a pinned commit; default-branch; revision `2ddefb114fbe9b09ee86c7baff6c0d7b334a3f4e`; fetched 2026-11-20.
-  - [docs/baseline.md](https://github.com/web-platform-dx/web-features/blob/2ddefb114fbe9b09ee86c7baff6c0d7b334a3f4e/docs/baseline.md).
-  - [packages/compute-baseline/README.md](https://github.com/web-platform-dx/web-features/blob/2ddefb114fbe9b09ee86c7baff6c0d7b334a3f4e/packages/compute-baseline/README.md).
-  - [packages/web-features/README.md](https://github.com/web-platform-dx/web-features/blob/2ddefb114fbe9b09ee86c7baff6c0d7b334a3f4e/packages/web-features/README.md).
-  - [README.md](https://github.com/web-platform-dx/web-features/blob/2ddefb114fbe9b09ee86c7baff6c0d7b334a3f4e/README.md).
-- **motion-docs** — link catalog of 156 pages; rolling-url; revision `17857116e9dfea8148668d71fe18a7ea36439336c046f04a64412130a24641e3`; fetched 2026-11-24.
+- **web-features-baseline** — 0 skills and 4 docs at a pinned commit; default-branch; revision `f1e8944a098dd8828c8f78f4fd65a6b44a794477`; fetched 2026-12-04.
+  - [docs/baseline.md](https://github.com/web-platform-dx/web-features/blob/f1e8944a098dd8828c8f78f4fd65a6b44a794477/docs/baseline.md).
+  - [packages/compute-baseline/README.md](https://github.com/web-platform-dx/web-features/blob/f1e8944a098dd8828c8f78f4fd65a6b44a794477/packages/compute-baseline/README.md).
+  - [packages/web-features/README.md](https://github.com/web-platform-dx/web-features/blob/f1e8944a098dd8828c8f78f4fd65a6b44a794477/packages/web-features/README.md).
+  - [README.md](https://github.com/web-platform-dx/web-features/blob/f1e8944a098dd8828c8f78f4fd65a6b44a794477/README.md).
+- **motion-docs** — link catalog of 159 pages; rolling-url; revision `f16ec4294d9199750560469646b939cdb9a998bc877f2e8a7c6ecbff33b4b33a`; fetched 2026-12-04.
   - [Catalog source](https://motion.dev/llms.txt); search it with `lookup --domain frontend`.
 <!-- brain:official:end -->

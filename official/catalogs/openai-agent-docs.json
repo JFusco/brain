@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "source": "openai-agent-docs",
-  "revision": "cf214591e0a0dc9b6280f6817a239ee152137a4ea737deeda084e5e6dd7e2cba",
+  "revision": "4e7d024bed47ba139fad37c53044a2a97760923c33f54974776a36bacf3c0fef",
   "origin": "https://developers.openai.com/api/docs/llms.txt",
   "skills": [],
   "docs": [],
@@ -27,12 +27,12 @@
       "fetchUrl": "https://developers.openai.com/api/docs/guides/advanced-usage.md"
     },
     {
-      "title": "Agent Builder",
+      "title": "Agent Builder retirement",
       "url": "https://developers.openai.com/api/docs/guides/agent-builder",
       "fetchUrl": "https://developers.openai.com/api/docs/guides/agent-builder.md"
     },
     {
-      "title": "Safety in building agents",
+      "title": "Safety for agent workflows",
       "url": "https://developers.openai.com/api/docs/guides/agent-builder-safety",
       "fetchUrl": "https://developers.openai.com/api/docs/guides/agent-builder-safety.md"
     },
@@ -397,7 +397,7 @@
       "fetchUrl": "https://developers.openai.com/api/docs/guides/csam-guidance.md"
     },
     {
-      "title": "Advanced integrations with ChatKit",
+      "title": "Run ChatKit on your own server",
       "url": "https://developers.openai.com/api/docs/guides/custom-chatkit",
       "fetchUrl": "https://developers.openai.com/api/docs/guides/custom-chatkit.md"
     },
@@ -437,11 +437,6 @@
       "fetchUrl": "https://developers.openai.com/api/docs/guides/deployment-checklist.md"
     },
     {
-      "title": "Direct preference optimization",
-      "url": "https://developers.openai.com/api/docs/guides/direct-preference-optimization",
-      "fetchUrl": "https://developers.openai.com/api/docs/guides/direct-preference-optimization.md"
-    },
-    {
       "title": "Vector embeddings",
       "url": "https://developers.openai.com/api/docs/guides/embeddings",
       "fetchUrl": "https://developers.openai.com/api/docs/guides/embeddings.md"
@@ -452,7 +447,7 @@
       "fetchUrl": "https://developers.openai.com/api/docs/guides/error-codes.md"
     },
     {
-      "title": "Working with evals",
+      "title": "Migrate from OpenAI Evals",
       "url": "https://developers.openai.com/api/docs/guides/evals",
       "fetchUrl": "https://developers.openai.com/api/docs/guides/evals.md"
     },
@@ -462,7 +457,7 @@
       "fetchUrl": "https://developers.openai.com/api/docs/guides/evaluation-best-practices.md"
     },
     {
-      "title": "Getting started with datasets",
+      "title": "Migrate from Datasets",
       "url": "https://developers.openai.com/api/docs/guides/evaluation-getting-started",
       "fetchUrl": "https://developers.openai.com/api/docs/guides/evaluation-getting-started.md"
     },
@@ -510,6 +505,11 @@
       "title": "Graders",
       "url": "https://developers.openai.com/api/docs/guides/graders",
       "fetchUrl": "https://developers.openai.com/api/docs/guides/graders.md"
+    },
+    {
+      "title": "Health alerts",
+      "url": "https://developers.openai.com/api/docs/guides/health-alerts",
+      "fetchUrl": "https://developers.openai.com/api/docs/guides/health-alerts.md"
     },
     {
       "title": "Image input token and cost calculator",
@@ -657,7 +657,7 @@
       "fetchUrl": "https://developers.openai.com/api/docs/guides/mutual-tls.md"
     },
     {
-      "title": "Node reference",
+      "title": "Agent Builder node reference",
       "url": "https://developers.openai.com/api/docs/guides/node-reference",
       "fetchUrl": "https://developers.openai.com/api/docs/guides/node-reference.md"
     },
@@ -717,7 +717,7 @@
       "fetchUrl": "https://developers.openai.com/api/docs/guides/prompt-guidance-gpt-5p6.md"
     },
     {
-      "title": "Prompt optimizer",
+      "title": "Improve prompts with evaluations",
       "url": "https://developers.openai.com/api/docs/guides/prompt-optimizer",
       "fetchUrl": "https://developers.openai.com/api/docs/guides/prompt-optimizer.md"
     },
@@ -1002,7 +1002,7 @@
       "fetchUrl": "https://developers.openai.com/api/docs/guides/tools-web-search.md"
     },
     {
-      "title": "Trace grading",
+      "title": "Evaluate agent traces",
       "url": "https://developers.openai.com/api/docs/guides/trace-grading",
       "fetchUrl": "https://developers.openai.com/api/docs/guides/trace-grading.md"
     },

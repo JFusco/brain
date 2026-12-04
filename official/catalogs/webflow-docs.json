@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "source": "webflow-docs",
-  "revision": "20554e7490aa5947e3a4c5296ab9354348826ee1f5654da531e7e5215573a714",
+  "revision": "070f3e116d5a2bb260fb297e8550cf913558314681254e4e2fb672cfa6a35bf5",
   "origin": "https://developers.webflow.com/sitemap.xml",
   "skills": [],
   "docs": [],
@@ -1205,6 +1205,106 @@
       "title": "forms / list",
       "url": "https://developers.webflow.com/data/reference/forms/forms/list",
       "fetchUrl": "https://developers.webflow.com/data/reference/forms/forms/list.md"
+    },
+    {
+      "title": "libraries / get import status",
+      "url": "https://developers.webflow.com/data/reference/libraries/get-import-status",
+      "fetchUrl": "https://developers.webflow.com/data/reference/libraries/get-import-status.md"
+    },
+    {
+      "title": "libraries / get install changelog status",
+      "url": "https://developers.webflow.com/data/reference/libraries/get-install-changelog-status",
+      "fetchUrl": "https://developers.webflow.com/data/reference/libraries/get-install-changelog-status.md"
+    },
+    {
+      "title": "libraries / get install status",
+      "url": "https://developers.webflow.com/data/reference/libraries/get-install-status",
+      "fetchUrl": "https://developers.webflow.com/data/reference/libraries/get-install-status.md"
+    },
+    {
+      "title": "libraries / get push status",
+      "url": "https://developers.webflow.com/data/reference/libraries/get-push-status",
+      "fetchUrl": "https://developers.webflow.com/data/reference/libraries/get-push-status.md"
+    },
+    {
+      "title": "libraries / get share changelog status",
+      "url": "https://developers.webflow.com/data/reference/libraries/get-share-changelog-status",
+      "fetchUrl": "https://developers.webflow.com/data/reference/libraries/get-share-changelog-status.md"
+    },
+    {
+      "title": "libraries / get share status",
+      "url": "https://developers.webflow.com/data/reference/libraries/get-share-status",
+      "fetchUrl": "https://developers.webflow.com/data/reference/libraries/get-share-status.md"
+    },
+    {
+      "title": "libraries / get site library",
+      "url": "https://developers.webflow.com/data/reference/libraries/get-site-library",
+      "fetchUrl": "https://developers.webflow.com/data/reference/libraries/get-site-library.md"
+    },
+    {
+      "title": "libraries / get uninstall status",
+      "url": "https://developers.webflow.com/data/reference/libraries/get-uninstall-status",
+      "fetchUrl": "https://developers.webflow.com/data/reference/libraries/get-uninstall-status.md"
+    },
+    {
+      "title": "libraries / import",
+      "url": "https://developers.webflow.com/data/reference/libraries/import",
+      "fetchUrl": "https://developers.webflow.com/data/reference/libraries/import.md"
+    },
+    {
+      "title": "libraries / install",
+      "url": "https://developers.webflow.com/data/reference/libraries/install",
+      "fetchUrl": "https://developers.webflow.com/data/reference/libraries/install.md"
+    },
+    {
+      "title": "libraries / list",
+      "url": "https://developers.webflow.com/data/reference/libraries/list",
+      "fetchUrl": "https://developers.webflow.com/data/reference/libraries/list.md"
+    },
+    {
+      "title": "libraries / list installations",
+      "url": "https://developers.webflow.com/data/reference/libraries/list-installations",
+      "fetchUrl": "https://developers.webflow.com/data/reference/libraries/list-installations.md"
+    },
+    {
+      "title": "libraries / list installed",
+      "url": "https://developers.webflow.com/data/reference/libraries/list-installed",
+      "fetchUrl": "https://developers.webflow.com/data/reference/libraries/list-installed.md"
+    },
+    {
+      "title": "libraries / overview",
+      "url": "https://developers.webflow.com/data/reference/libraries/overview",
+      "fetchUrl": "https://developers.webflow.com/data/reference/libraries/overview.md"
+    },
+    {
+      "title": "libraries / push",
+      "url": "https://developers.webflow.com/data/reference/libraries/push",
+      "fetchUrl": "https://developers.webflow.com/data/reference/libraries/push.md"
+    },
+    {
+      "title": "libraries / share",
+      "url": "https://developers.webflow.com/data/reference/libraries/share",
+      "fetchUrl": "https://developers.webflow.com/data/reference/libraries/share.md"
+    },
+    {
+      "title": "libraries / start install changelog",
+      "url": "https://developers.webflow.com/data/reference/libraries/start-install-changelog",
+      "fetchUrl": "https://developers.webflow.com/data/reference/libraries/start-install-changelog.md"
+    },
+    {
+      "title": "libraries / start share changelog",
+      "url": "https://developers.webflow.com/data/reference/libraries/start-share-changelog",
+      "fetchUrl": "https://developers.webflow.com/data/reference/libraries/start-share-changelog.md"
+    },
+    {
+      "title": "libraries / uninstall",
+      "url": "https://developers.webflow.com/data/reference/libraries/uninstall",
+      "fetchUrl": "https://developers.webflow.com/data/reference/libraries/uninstall.md"
+    },
+    {
+      "title": "libraries / update settings",
+      "url": "https://developers.webflow.com/data/reference/libraries/update-settings",
+      "fetchUrl": "https://developers.webflow.com/data/reference/libraries/update-settings.md"
     },
     {
       "title": "reference / oauth app",

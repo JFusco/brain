@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "source": "contentstack-docs",
-  "revision": "48c0691b708c6f774789d98cae134a11fad04b1ae5947b74bcf0de03714c58ea",
+  "revision": "ad46bda3d88d15ff574b81bbc60b41fa8b9e0e1851fdf767718ada07131a8484",
   "origin": "https://www.contentstack.com/sitemap.xml",
   "skills": [],
   "docs": [],
@@ -3387,6 +3387,11 @@
       "fetchUrl": "https://www.contentstack.com/docs/developers/apis/lytics-api/jobs/aws-sqs-triggers.md"
     },
     {
+      "title": "jobs / azure blob csv export",
+      "url": "https://www.contentstack.com/docs/developers/apis/lytics-api/jobs/azure-blob-csv-export",
+      "fetchUrl": "https://www.contentstack.com/docs/developers/apis/lytics-api/jobs/azure-blob-csv-export.md"
+    },
+    {
       "title": "jobs / azure csv export",
       "url": "https://www.contentstack.com/docs/developers/apis/lytics-api/jobs/azure-csv-export",
       "fetchUrl": "https://www.contentstack.com/docs/developers/apis/lytics-api/jobs/azure-csv-export.md"
@@ -4990,11 +4995,6 @@
       "title": "how to guides / contentstack shopify integration guide",
       "url": "https://www.contentstack.com/docs/developers/how-to-guides/contentstack-shopify-integration-guide",
       "fetchUrl": "https://www.contentstack.com/docs/developers/how-to-guides/contentstack-shopify-integration-guide.md"
-    },
-    {
-      "title": "how to guides / delivering content within china",
-      "url": "https://www.contentstack.com/docs/developers/how-to-guides/delivering-content-within-china",
-      "fetchUrl": "https://www.contentstack.com/docs/developers/how-to-guides/delivering-content-within-china.md"
     },
     {
       "title": "how to guides / pass contentstack webhooks through firewalls",
@@ -12592,11 +12592,6 @@
       "fetchUrl": "https://www.contentstack.com/docs/lytics/ai-sql-generation.md"
     },
     {
-      "title": "lytics / ai template generation",
-      "url": "https://www.contentstack.com/docs/lytics/ai-template-generation",
-      "fetchUrl": "https://www.contentstack.com/docs/lytics/ai-template-generation.md"
-    },
-    {
       "title": "lytics / airship",
       "url": "https://www.contentstack.com/docs/lytics/airship",
       "fetchUrl": "https://www.contentstack.com/docs/lytics/airship.md"
@@ -14167,6 +14162,11 @@
       "fetchUrl": "https://www.contentstack.com/docs/marketplace/sap-commerce-cloud.md"
     },
     {
+      "title": "marketplace / sap composable storefront demos setup",
+      "url": "https://www.contentstack.com/docs/marketplace/sap-composable-storefront-demos-setup",
+      "fetchUrl": "https://www.contentstack.com/docs/marketplace/sap-composable-storefront-demos-setup.md"
+    },
+    {
       "title": "marketplace / shopify",
       "url": "https://www.contentstack.com/docs/marketplace/shopify",
       "fetchUrl": "https://www.contentstack.com/docs/marketplace/shopify.md"
@@ -14535,6 +14535,21 @@
       "title": "personalize / user permissions",
       "url": "https://www.contentstack.com/docs/personalize/user-permissions",
       "fetchUrl": "https://www.contentstack.com/docs/personalize/user-permissions.md"
+    },
+    {
+      "title": "docs / solution center",
+      "url": "https://www.contentstack.com/docs/solution-center",
+      "fetchUrl": "https://www.contentstack.com/docs/solution-center.md"
+    },
+    {
+      "title": "solution center / deliver content in mainland china",
+      "url": "https://www.contentstack.com/docs/solution-center/deliver-content-in-mainland-china",
+      "fetchUrl": "https://www.contentstack.com/docs/solution-center/deliver-content-in-mainland-china.md"
+    },
+    {
+      "title": "solution center / multi site multi brand and multi region setups",
+      "url": "https://www.contentstack.com/docs/solution-center/multi-site-multi-brand-and-multi-region-setups",
+      "fetchUrl": "https://www.contentstack.com/docs/solution-center/multi-site-multi-brand-and-multi-region-setups.md"
     },
     {
       "title": "docs / studio",

@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "source": "optimizely-cms13-docs",
-  "revision": "e602fddb7c6472057326034a3175964750baab70dcc6d00745fd5364cd1f1ac1",
+  "revision": "b2acf46e538fd216c5ff4b89b24a626609f6d7729a5152459adf23e4e26393af",
   "origin": "https://docs.optimizely.com/llms.txt",
   "skills": [],
   "docs": [],
@@ -1137,6 +1137,11 @@
       "fetchUrl": "https://docs.optimizely.com/cms-13/docs/configure-visual-builder.md"
     },
     {
+      "title": "Connect CMS and Graph content sources",
+      "url": "https://docs.optimizely.com/cms-13/docs/connect-cms-and-graph-content-sources.md",
+      "fetchUrl": "https://docs.optimizely.com/cms-13/docs/connect-cms-and-graph-content-sources.md"
+    },
+    {
       "title": "Content approvals",
       "url": "https://docs.optimizely.com/cms-13/docs/content-approvals.md",
       "fetchUrl": "https://docs.optimizely.com/cms-13/docs/content-approvals.md"
@@ -2017,6 +2022,16 @@
       "fetchUrl": "https://docs.optimizely.com/cms-13/docs/optimizely-languages-gadget.md"
     },
     {
+      "title": "Optimizely PDF Preview",
+      "url": "https://docs.optimizely.com/cms-13/docs/optimizely-pdf-preview.md",
+      "fetchUrl": "https://docs.optimizely.com/cms-13/docs/optimizely-pdf-preview.md"
+    },
+    {
+      "title": "Optimizely Self-Optimizing Block",
+      "url": "https://docs.optimizely.com/cms-13/docs/optimizely-self-optimizing-block.md",
+      "fetchUrl": "https://docs.optimizely.com/cms-13/docs/optimizely-self-optimizing-block.md"
+    },
+    {
       "title": "TinyMCE spellchecker",
       "url": "https://docs.optimizely.com/cms-13/docs/optimizely-spellchecker-for-tinymce.md",
       "fetchUrl": "https://docs.optimizely.com/cms-13/docs/optimizely-spellchecker-for-tinymce.md"
@@ -2155,6 +2170,11 @@
       "title": "Publish content",
       "url": "https://docs.optimizely.com/cms-13/docs/publish-content.md",
       "fetchUrl": "https://docs.optimizely.com/cms-13/docs/publish-content.md"
+    },
+    {
+      "title": "Cache Optimizely Graph query results with the C# SDK",
+      "url": "https://docs.optimizely.com/cms-13/docs/query-caching.md",
+      "fetchUrl": "https://docs.optimizely.com/cms-13/docs/query-caching.md"
     },
     {
       "title": "Quick start with the Graph C# SDK",

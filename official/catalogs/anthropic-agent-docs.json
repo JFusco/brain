@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "source": "anthropic-agent-docs",
-  "revision": "978de9c3dfd88c5c07cc711c1e5fdd68287133c70e61fdc42c1be085e2158dee",
+  "revision": "ca4b796f7347641927bb83a5175d28cec9a8bfe1297e5715edddda4615f7f0ba",
   "origin": "https://platform.claude.com/llms.txt",
   "skills": [],
   "docs": [],
@@ -640,11 +640,6 @@
       "title": "Models overview",
       "url": "https://platform.claude.com/docs/en/models/overview",
       "fetchUrl": "https://platform.claude.com/docs/en/models/overview.md"
-    },
-    {
-      "title": "Claude Sonnet 4.5",
-      "url": "https://platform.claude.com/docs/en/models/sonnet-4-5/overview",
-      "fetchUrl": "https://platform.claude.com/docs/en/models/sonnet-4-5/overview.md"
     },
     {
       "title": "Claude Sonnet 4.6",

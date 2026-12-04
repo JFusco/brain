@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "source": "owasp-cheat-sheets",
-  "revision": "13e0d9c6040997772ed793a19f61e9c61facd8fc207e7fc331da098cd4d2d04d",
+  "revision": "a9300aab98e67a8857aa0a7c2252ff50ac2d59bf1d894f12911481474e26b3a1",
   "origin": "https://cheatsheetseries.owasp.org/sitemap.xml",
   "skills": [],
   "docs": [],
@@ -262,6 +262,11 @@
       "fetchUrl": "https://cheatsheetseries.owasp.org/cheatsheets/HTTP_Headers_Cheat_Sheet.html"
     },
     {
+      "title": "cheatsheets / HTTP_Request_Smuggling_Prevention_Cheat_Sheet.html",
+      "url": "https://cheatsheetseries.owasp.org/cheatsheets/HTTP_Request_Smuggling_Prevention_Cheat_Sheet.html",
+      "fetchUrl": "https://cheatsheetseries.owasp.org/cheatsheets/HTTP_Request_Smuggling_Prevention_Cheat_Sheet.html"
+    },
+    {
       "title": "cheatsheets / HTTP_Strict_Transport_Security_Cheat_Sheet.html",
       "url": "https://cheatsheetseries.owasp.org/cheatsheets/HTTP_Strict_Transport_Security_Cheat_Sheet.html",
       "fetchUrl": "https://cheatsheetseries.owasp.org/cheatsheets/HTTP_Strict_Transport_Security_Cheat_Sheet.html"
@@ -517,6 +522,11 @@
       "fetchUrl": "https://cheatsheetseries.owasp.org/cheatsheets/Secure_AI_Model_Ops_Cheat_Sheet.html"
     },
     {
+      "title": "cheatsheets / Secure_Application_Development_Cheat_Sheet.html",
+      "url": "https://cheatsheetseries.owasp.org/cheatsheets/Secure_Application_Development_Cheat_Sheet.html",
+      "fetchUrl": "https://cheatsheetseries.owasp.org/cheatsheets/Secure_Application_Development_Cheat_Sheet.html"
+    },
+    {
       "title": "cheatsheets / Secure_Cloud_Architecture_Cheat_Sheet.html",
       "url": "https://cheatsheetseries.owasp.org/cheatsheets/Secure_Cloud_Architecture_Cheat_Sheet.html",
       "fetchUrl": "https://cheatsheetseries.owasp.org/cheatsheets/Secure_Cloud_Architecture_Cheat_Sheet.html"
@@ -540,6 +550,11 @@
       "title": "cheatsheets / Security_Terminology_Cheat_Sheet.html",
       "url": "https://cheatsheetseries.owasp.org/cheatsheets/Security_Terminology_Cheat_Sheet.html",
       "fetchUrl": "https://cheatsheetseries.owasp.org/cheatsheets/Security_Terminology_Cheat_Sheet.html"
+    },
+    {
+      "title": "cheatsheets / Server_Side_Document_and_Media_Rendering_Cheat_Sheet.html",
+      "url": "https://cheatsheetseries.owasp.org/cheatsheets/Server_Side_Document_and_Media_Rendering_Cheat_Sheet.html",
+      "fetchUrl": "https://cheatsheetseries.owasp.org/cheatsheets/Server_Side_Document_and_Media_Rendering_Cheat_Sheet.html"
     },
     {
       "title": "cheatsheets / Server_Side_Request_Forgery_Prevention_Cheat_Sheet.html",

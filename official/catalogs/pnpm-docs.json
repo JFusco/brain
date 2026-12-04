@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "source": "pnpm-docs",
-  "revision": "2946ebbc9d55af5b1e1ac68b806447d5611b648d4af0053a94c1a85f07743e3b",
+  "revision": "061d48f90e9950e3ccaa694d144b89f0ffa42f5362ac49c17d907a0e0af4e4e0",
   "origin": "https://pnpm.io/sitemap.xml",
   "skills": [],
   "docs": [],
@@ -527,6 +527,11 @@
       "fetchUrl": "https://pnpm.io/docker"
     },
     {
+      "title": "electron",
+      "url": "https://pnpm.io/electron",
+      "fetchUrl": "https://pnpm.io/electron"
+    },
+    {
       "title": "errors",
       "url": "https://pnpm.io/errors",
       "fetchUrl": "https://pnpm.io/errors"
@@ -615,6 +620,11 @@
       "title": "motivation",
       "url": "https://pnpm.io/motivation",
       "fetchUrl": "https://pnpm.io/motivation"
+    },
+    {
+      "title": "nix",
+      "url": "https://pnpm.io/nix",
+      "fetchUrl": "https://pnpm.io/nix"
     },
     {
       "title": "npmrc",

@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "source": "content-hub-user-docs",
-  "revision": "ad303d557cd177a76cafa25da43474f147ffd50042d29745ecbcb57463d4a1c1",
+  "revision": "8270a19ce9782897150d18561c6dd51b355693e6d2007fb215223a18647cdf72",
   "origin": "https://doc.sitecore.com/ch/en/users/content-hub/sitemap.xml",
   "skills": [],
   "docs": [],
@@ -725,6 +725,11 @@
       "title": "content hub / configure a watermark.html",
       "url": "https://doc.sitecore.com/ch/en/users/content-hub/configure-a-watermark.html",
       "fetchUrl": "https://doc.sitecore.com/ch/en/users/content-hub/configure-a-watermark.html"
+    },
+    {
+      "title": "content hub / configure an ai usage image overlay.html",
+      "url": "https://doc.sitecore.com/ch/en/users/content-hub/configure-an-ai-usage-image-overlay.html",
+      "fetchUrl": "https://doc.sitecore.com/ch/en/users/content-hub/configure-an-ai-usage-image-overlay.html"
     },
     {
       "title": "content hub / configure c2pa support.html",

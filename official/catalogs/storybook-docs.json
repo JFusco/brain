@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "source": "storybook-docs",
-  "revision": "c735625fe57a09cd61ddc13f2b80d4d8f548b9e8bacd52ca415aed3e1fd2ee42",
+  "revision": "eeda141cb06b27306db56bb3ec31d4f14b8c38314964d680c2da68287dffe5bd",
   "origin": "https://storybook.js.org/docs/sitemap.xml",
   "skills": [],
   "docs": [],
@@ -67,9 +67,9 @@
       "fetchUrl": "https://storybook.js.org/docs/ai.md"
     },
     {
-      "title": "ai / agentic review",
-      "url": "https://storybook.js.org/docs/ai/agentic-review",
-      "fetchUrl": "https://storybook.js.org/docs/ai/agentic-review.md"
+      "title": "ai / agents md",
+      "url": "https://storybook.js.org/docs/ai/agents-md",
+      "fetchUrl": "https://storybook.js.org/docs/ai/agents-md.md"
     },
     {
       "title": "ai / best practices",
@@ -77,29 +77,49 @@
       "fetchUrl": "https://storybook.js.org/docs/ai/best-practices.md"
     },
     {
-      "title": "ai / manifests",
-      "url": "https://storybook.js.org/docs/ai/manifests",
-      "fetchUrl": "https://storybook.js.org/docs/ai/manifests.md"
+      "title": "ai / connect",
+      "url": "https://storybook.js.org/docs/ai/connect",
+      "fetchUrl": "https://storybook.js.org/docs/ai/connect.md"
     },
     {
-      "title": "mcp / api",
-      "url": "https://storybook.js.org/docs/ai/mcp/api",
-      "fetchUrl": "https://storybook.js.org/docs/ai/mcp/api.md"
+      "title": "ai / published storybook",
+      "url": "https://storybook.js.org/docs/ai/published-storybook",
+      "fetchUrl": "https://storybook.js.org/docs/ai/published-storybook.md"
     },
     {
-      "title": "mcp / overview",
-      "url": "https://storybook.js.org/docs/ai/mcp/overview",
-      "fetchUrl": "https://storybook.js.org/docs/ai/mcp/overview.md"
+      "title": "reference / manifests",
+      "url": "https://storybook.js.org/docs/ai/reference/manifests",
+      "fetchUrl": "https://storybook.js.org/docs/ai/reference/manifests.md"
     },
     {
-      "title": "mcp / sharing",
-      "url": "https://storybook.js.org/docs/ai/mcp/sharing",
-      "fetchUrl": "https://storybook.js.org/docs/ai/mcp/sharing.md"
+      "title": "reference / mcp server",
+      "url": "https://storybook.js.org/docs/ai/reference/mcp-server",
+      "fetchUrl": "https://storybook.js.org/docs/ai/reference/mcp-server.md"
     },
     {
-      "title": "ai / setup",
-      "url": "https://storybook.js.org/docs/ai/setup",
-      "fetchUrl": "https://storybook.js.org/docs/ai/setup.md"
+      "title": "skills / component docs",
+      "url": "https://storybook.js.org/docs/ai/skills/component-docs",
+      "fetchUrl": "https://storybook.js.org/docs/ai/skills/component-docs.md"
+    },
+    {
+      "title": "skills / setup",
+      "url": "https://storybook.js.org/docs/ai/skills/setup",
+      "fetchUrl": "https://storybook.js.org/docs/ai/skills/setup.md"
+    },
+    {
+      "title": "skills / test stories",
+      "url": "https://storybook.js.org/docs/ai/skills/test-stories",
+      "fetchUrl": "https://storybook.js.org/docs/ai/skills/test-stories.md"
+    },
+    {
+      "title": "skills / ui review",
+      "url": "https://storybook.js.org/docs/ai/skills/ui-review",
+      "fetchUrl": "https://storybook.js.org/docs/ai/skills/ui-review.md"
+    },
+    {
+      "title": "skills / write stories",
+      "url": "https://storybook.js.org/docs/ai/skills/write-stories",
+      "fetchUrl": "https://storybook.js.org/docs/ai/skills/write-stories.md"
     },
     {
       "title": "docs / api",
@@ -305,6 +325,11 @@
       "title": "main config / main config stories",
       "url": "https://storybook.js.org/docs/api/main-config/main-config-stories",
       "fetchUrl": "https://storybook.js.org/docs/api/main-config/main-config-stories.md"
+    },
+    {
+      "title": "main config / main config story sorts",
+      "url": "https://storybook.js.org/docs/api/main-config/main-config-story-sorts",
+      "fetchUrl": "https://storybook.js.org/docs/api/main-config/main-config-story-sorts.md"
     },
     {
       "title": "main config / main config swc",
@@ -780,11 +805,6 @@
       "title": "integrations / stories in unit tests",
       "url": "https://storybook.js.org/docs/writing-tests/integrations/stories-in-unit-tests",
       "fetchUrl": "https://storybook.js.org/docs/writing-tests/integrations/stories-in-unit-tests.md"
-    },
-    {
-      "title": "integrations / test runner",
-      "url": "https://storybook.js.org/docs/writing-tests/integrations/test-runner",
-      "fetchUrl": "https://storybook.js.org/docs/writing-tests/integrations/test-runner.md"
     },
     {
       "title": "integrations / vitest addon",

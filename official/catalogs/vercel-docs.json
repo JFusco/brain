@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "source": "vercel-docs",
-  "revision": "2aa8bc07d2fc367a957040a98aab4d2e6d4a46d957ebe8aaced5e5cab5b6ba2a",
+  "revision": "810dd08fcf0ebb6a9249af6461c0fef19147d95608176bac6a4346ebc28fa099",
   "origin": "https://vercel.com/docs/sitemap.md",
   "skills": [],
   "docs": [],
@@ -270,6 +270,31 @@
       "title": "list_agent_runs",
       "url": "https://vercel.com/docs/agent-resources/vercel-mcp/tools/agent-runs/list_agent_runs",
       "fetchUrl": "https://vercel.com/docs/agent-resources/vercel-mcp/tools/agent-runs/list_agent_runs.md"
+    },
+    {
+      "title": "AI Gateway",
+      "url": "https://vercel.com/docs/agent-resources/vercel-mcp/tools/ai-gateway",
+      "fetchUrl": "https://vercel.com/docs/agent-resources/vercel-mcp/tools/ai-gateway.md"
+    },
+    {
+      "title": "generate_ai_gateway_decision",
+      "url": "https://vercel.com/docs/agent-resources/vercel-mcp/tools/ai-gateway/generate_ai_gateway_decision",
+      "fetchUrl": "https://vercel.com/docs/agent-resources/vercel-mcp/tools/ai-gateway/generate_ai_gateway_decision.md"
+    },
+    {
+      "title": "generate_ai_gateway_extraction",
+      "url": "https://vercel.com/docs/agent-resources/vercel-mcp/tools/ai-gateway/generate_ai_gateway_extraction",
+      "fetchUrl": "https://vercel.com/docs/agent-resources/vercel-mcp/tools/ai-gateway/generate_ai_gateway_extraction.md"
+    },
+    {
+      "title": "generate_ai_gateway_image",
+      "url": "https://vercel.com/docs/agent-resources/vercel-mcp/tools/ai-gateway/generate_ai_gateway_image",
+      "fetchUrl": "https://vercel.com/docs/agent-resources/vercel-mcp/tools/ai-gateway/generate_ai_gateway_image.md"
+    },
+    {
+      "title": "generate_ai_gateway_text",
+      "url": "https://vercel.com/docs/agent-resources/vercel-mcp/tools/ai-gateway/generate_ai_gateway_text",
+      "fetchUrl": "https://vercel.com/docs/agent-resources/vercel-mcp/tools/ai-gateway/generate_ai_gateway_text.md"
     },
     {
       "title": "Billing and Purchases",
@@ -1727,9 +1752,14 @@
       "fetchUrl": "https://vercel.com/docs/ai-gateway/coding-agents/chatbox.md"
     },
     {
-      "title": "Claude Code and Claude Agent SDK with AI Gateway",
+      "title": "Claude Code with AI Gateway",
       "url": "https://vercel.com/docs/ai-gateway/coding-agents/claude-code",
       "fetchUrl": "https://vercel.com/docs/ai-gateway/coding-agents/claude-code.md"
+    },
+    {
+      "title": "Claude Desktop with AI Gateway",
+      "url": "https://vercel.com/docs/ai-gateway/coding-agents/claude-desktop",
+      "fetchUrl": "https://vercel.com/docs/ai-gateway/coding-agents/claude-desktop.md"
     },
     {
       "title": "Cline with AI Gateway",
@@ -2017,7 +2047,7 @@
       "fetchUrl": "https://vercel.com/docs/ai-gateway/getting-started/text.md"
     },
     {
-      "title": "Video Generation Quickstart",
+      "title": "AI Gateway Video Generation Quickstart",
       "url": "https://vercel.com/docs/ai-gateway/getting-started/video",
       "fetchUrl": "https://vercel.com/docs/ai-gateway/getting-started/video.md"
     },
@@ -2062,7 +2092,7 @@
       "fetchUrl": "https://vercel.com/docs/ai-gateway/modalities.md"
     },
     {
-      "title": "Decision",
+      "title": "AI Gateway Decision",
       "url": "https://vercel.com/docs/ai-gateway/modalities/decision",
       "fetchUrl": "https://vercel.com/docs/ai-gateway/modalities/decision.md"
     },
@@ -2072,7 +2102,7 @@
       "fetchUrl": "https://vercel.com/docs/ai-gateway/modalities/embeddings.md"
     },
     {
-      "title": "Extraction",
+      "title": "AI Gateway Extraction",
       "url": "https://vercel.com/docs/ai-gateway/modalities/extraction",
       "fetchUrl": "https://vercel.com/docs/ai-gateway/modalities/extraction.md"
     },
@@ -2097,7 +2127,7 @@
       "fetchUrl": "https://vercel.com/docs/ai-gateway/modalities/realtime.md"
     },
     {
-      "title": "GPT-Live",
+      "title": "GPT-Live Realtime with AI Gateway",
       "url": "https://vercel.com/docs/ai-gateway/modalities/realtime/gpt-live",
       "fetchUrl": "https://vercel.com/docs/ai-gateway/modalities/realtime/gpt-live.md"
     },
@@ -2167,7 +2197,12 @@
       "fetchUrl": "https://vercel.com/docs/ai-gateway/models-and-providers/automatic-caching.md"
     },
     {
-      "title": "Decision Fallbacks",
+      "title": "AI Gateway Batch Processing",
+      "url": "https://vercel.com/docs/ai-gateway/models-and-providers/batch-processing",
+      "fetchUrl": "https://vercel.com/docs/ai-gateway/models-and-providers/batch-processing.md"
+    },
+    {
+      "title": "AI Gateway Decision Fallbacks",
       "url": "https://vercel.com/docs/ai-gateway/models-and-providers/decision-fallbacks",
       "fetchUrl": "https://vercel.com/docs/ai-gateway/models-and-providers/decision-fallbacks.md"
     },
@@ -2250,6 +2285,11 @@
       "title": "AI Gateway Uptime and Provider Status",
       "url": "https://vercel.com/docs/ai-gateway/models-and-providers/uptime",
       "fetchUrl": "https://vercel.com/docs/ai-gateway/models-and-providers/uptime.md"
+    },
+    {
+      "title": "AI Gateway Virtual Models for Reusable Model Configurations",
+      "url": "https://vercel.com/docs/ai-gateway/models-and-providers/virtual-models",
+      "fetchUrl": "https://vercel.com/docs/ai-gateway/models-and-providers/virtual-models.md"
     },
     {
       "title": "AI Gateway Web Search",
@@ -3312,6 +3352,11 @@
       "fetchUrl": "https://vercel.com/docs/cli/redirects.md"
     },
     {
+      "title": "Vercel CLI Release Notes",
+      "url": "https://vercel.com/docs/cli/release-notes",
+      "fetchUrl": "https://vercel.com/docs/cli/release-notes.md"
+    },
+    {
       "title": "vercel remove",
       "url": "https://vercel.com/docs/cli/remove",
       "fetchUrl": "https://vercel.com/docs/cli/remove.md"
@@ -3462,9 +3507,19 @@
       "fetchUrl": "https://vercel.com/docs/connect.md"
     },
     {
+      "title": "Vercel Connect Branding",
+      "url": "https://vercel.com/docs/connect/branding",
+      "fetchUrl": "https://vercel.com/docs/connect/branding.md"
+    },
+    {
       "title": "Vercel Connect Concepts",
       "url": "https://vercel.com/docs/connect/concepts",
       "fetchUrl": "https://vercel.com/docs/connect/concepts.md"
+    },
+    {
+      "title": "API key connectors in Vercel Connect",
+      "url": "https://vercel.com/docs/connect/concepts/api-key",
+      "fetchUrl": "https://vercel.com/docs/connect/concepts/api-key.md"
     },
     {
       "title": "Authentication in Vercel Connect",
@@ -3570,6 +3625,16 @@
       "title": "Quickstart",
       "url": "https://vercel.com/docs/connect/quickstart",
       "fetchUrl": "https://vercel.com/docs/connect/quickstart.md"
+    },
+    {
+      "title": "Service Guides for Vercel Connect",
+      "url": "https://vercel.com/docs/connect/services",
+      "fetchUrl": "https://vercel.com/docs/connect/services.md"
+    },
+    {
+      "title": "Connecting to AWS with Vercel Connect",
+      "url": "https://vercel.com/docs/connect/services/aws",
+      "fetchUrl": "https://vercel.com/docs/connect/services/aws.md"
     },
     {
       "title": "TypeScript SDK Reference",
@@ -3957,11 +4022,6 @@
       "fetchUrl": "https://vercel.com/docs/drains/audit-logs-to-panther.md"
     },
     {
-      "title": "Drain Audit Logs to S3",
-      "url": "https://vercel.com/docs/drains/audit-logs-to-s3",
-      "fetchUrl": "https://vercel.com/docs/drains/audit-logs-to-s3.md"
-    },
-    {
       "title": "Drain Audit Logs to Splunk",
       "url": "https://vercel.com/docs/drains/audit-logs-to-splunk",
       "fetchUrl": "https://vercel.com/docs/drains/audit-logs-to-splunk.md"
@@ -3990,6 +4050,11 @@
       "title": "Trace Drains Reference",
       "url": "https://vercel.com/docs/drains/reference/traces",
       "fetchUrl": "https://vercel.com/docs/drains/reference/traces.md"
+    },
+    {
+      "title": "Drain Data to Amazon S3",
+      "url": "https://vercel.com/docs/drains/s3",
+      "fetchUrl": "https://vercel.com/docs/drains/s3.md"
     },
     {
       "title": "Drains Security",
@@ -4607,6 +4672,11 @@
       "fetchUrl": "https://vercel.com/docs/git/vercel-for-gitlab.md"
     },
     {
+      "title": "Deploying Origin Repositories with Vercel",
+      "url": "https://vercel.com/docs/git/vercel-for-origin",
+      "fetchUrl": "https://vercel.com/docs/git/vercel-for-origin.md"
+    },
+    {
       "title": "Vercel Global Config",
       "url": "https://vercel.com/docs/global-config",
       "fetchUrl": "https://vercel.com/docs/global-config.md"
@@ -5222,6 +5292,11 @@
       "fetchUrl": "https://vercel.com/docs/observability/insights.md"
     },
     {
+      "title": "MCP Observability",
+      "url": "https://vercel.com/docs/observability/mcp",
+      "fetchUrl": "https://vercel.com/docs/observability/mcp.md"
+    },
+    {
       "title": "Observability Plus",
       "url": "https://vercel.com/docs/observability/observability-plus",
       "fetchUrl": "https://vercel.com/docs/observability/observability-plus.md"
@@ -5287,6 +5362,11 @@
       "fetchUrl": "https://vercel.com/docs/organizations.md"
     },
     {
+      "title": "Identity and access for organizations",
+      "url": "https://vercel.com/docs/organizations/identity-and-access",
+      "fetchUrl": "https://vercel.com/docs/organizations/identity-and-access.md"
+    },
+    {
       "title": "Package Managers",
       "url": "https://vercel.com/docs/package-managers",
       "fetchUrl": "https://vercel.com/docs/package-managers.md"
@@ -5295,6 +5375,11 @@
       "title": "Partial Prerendering \\(PPR\\)",
       "url": "https://vercel.com/docs/partial-prerendering",
       "fetchUrl": "https://vercel.com/docs/partial-prerendering.md"
+    },
+    {
+      "title": "Partial Prerendering State",
+      "url": "https://vercel.com/docs/partial-prerendering/ppr-state",
+      "fetchUrl": "https://vercel.com/docs/partial-prerendering/ppr-state.md"
     },
     {
       "title": "Getting started with Partial Prerendering",
@@ -6577,9 +6662,19 @@
       "fetchUrl": "https://vercel.com/docs/rest-api/drains/validate-drain-delivery-configuration.md"
     },
     {
+      "title": "Create a drive snapshot",
+      "url": "https://vercel.com/docs/rest-api/drives/create-a-drive-snapshot",
+      "fetchUrl": "https://vercel.com/docs/rest-api/drives/create-a-drive-snapshot.md"
+    },
+    {
       "title": "Delete a drive",
       "url": "https://vercel.com/docs/rest-api/drives/delete-a-drive",
       "fetchUrl": "https://vercel.com/docs/rest-api/drives/delete-a-drive.md"
+    },
+    {
+      "title": "Delete a drive snapshot",
+      "url": "https://vercel.com/docs/rest-api/drives/delete-a-drive-snapshot",
+      "fetchUrl": "https://vercel.com/docs/rest-api/drives/delete-a-drive-snapshot.md"
     },
     {
       "title": "Fork a drive",
@@ -6587,14 +6682,29 @@
       "fetchUrl": "https://vercel.com/docs/rest-api/drives/fork-a-drive.md"
     },
     {
+      "title": "Fork a drive snapshot",
+      "url": "https://vercel.com/docs/rest-api/drives/fork-a-drive-snapshot",
+      "fetchUrl": "https://vercel.com/docs/rest-api/drives/fork-a-drive-snapshot.md"
+    },
+    {
       "title": "Get a drive",
       "url": "https://vercel.com/docs/rest-api/drives/get-a-drive",
       "fetchUrl": "https://vercel.com/docs/rest-api/drives/get-a-drive.md"
     },
     {
+      "title": "Get a drive snapshot",
+      "url": "https://vercel.com/docs/rest-api/drives/get-a-drive-snapshot",
+      "fetchUrl": "https://vercel.com/docs/rest-api/drives/get-a-drive-snapshot.md"
+    },
+    {
       "title": "Get or create a drive",
       "url": "https://vercel.com/docs/rest-api/drives/get-or-create-a-drive",
       "fetchUrl": "https://vercel.com/docs/rest-api/drives/get-or-create-a-drive.md"
+    },
+    {
+      "title": "List drive snapshots",
+      "url": "https://vercel.com/docs/rest-api/drives/list-drive-snapshots",
+      "fetchUrl": "https://vercel.com/docs/rest-api/drives/list-drive-snapshots.md"
     },
     {
       "title": "List drives",
@@ -6882,11 +6992,6 @@
       "fetchUrl": "https://vercel.com/docs/rest-api/global-config/get-global-config-schema.md"
     },
     {
-      "title": "Get Global Config token meta data",
-      "url": "https://vercel.com/docs/rest-api/global-config/get-global-config-token-meta-data",
-      "fetchUrl": "https://vercel.com/docs/rest-api/global-config/get-global-config-token-meta-data.md"
-    },
-    {
       "title": "Get Global Configs",
       "url": "https://vercel.com/docs/rest-api/global-config/get-global-configs",
       "fetchUrl": "https://vercel.com/docs/rest-api/global-config/get-global-configs.md"
@@ -6955,6 +7060,11 @@
       "title": "List products for integration configuration",
       "url": "https://vercel.com/docs/rest-api/integrations/list-products-for-integration-configuration",
       "fetchUrl": "https://vercel.com/docs/rest-api/integrations/list-products-for-integration-configuration.md"
+    },
+    {
+      "title": "Resolve the installation of an access token",
+      "url": "https://vercel.com/docs/rest-api/integrations/resolve-the-installation-of-an-access-token",
+      "fetchUrl": "https://vercel.com/docs/rest-api/integrations/resolve-the-installation-of-an-access-token.md"
     },
     {
       "title": "Retrieve an integration configuration",
@@ -7707,29 +7817,14 @@
       "fetchUrl": "https://vercel.com/docs/rest-api/sdk.md"
     },
     {
-      "title": "Create conditional firewall bypass",
-      "url": "https://vercel.com/docs/rest-api/security/create-conditional-firewall-bypass",
-      "fetchUrl": "https://vercel.com/docs/rest-api/security/create-conditional-firewall-bypass.md"
-    },
-    {
       "title": "Create System Bypass Rule",
       "url": "https://vercel.com/docs/rest-api/security/create-system-bypass-rule",
       "fetchUrl": "https://vercel.com/docs/rest-api/security/create-system-bypass-rule.md"
     },
     {
-      "title": "Delete conditional firewall bypass",
-      "url": "https://vercel.com/docs/rest-api/security/delete-conditional-firewall-bypass",
-      "fetchUrl": "https://vercel.com/docs/rest-api/security/delete-conditional-firewall-bypass.md"
-    },
-    {
       "title": "Generate a firewall rule from natural language",
       "url": "https://vercel.com/docs/rest-api/security/generate-a-firewall-rule-from-natural-language",
       "fetchUrl": "https://vercel.com/docs/rest-api/security/generate-a-firewall-rule-from-natural-language.md"
-    },
-    {
-      "title": "Get conditional firewall bypasses",
-      "url": "https://vercel.com/docs/rest-api/security/get-conditional-firewall-bypasses",
-      "fetchUrl": "https://vercel.com/docs/rest-api/security/get-conditional-firewall-bypasses.md"
     },
     {
       "title": "Put Firewall Configuration",
@@ -7785,11 +7880,6 @@
       "title": "Update Attack Challenge mode",
       "url": "https://vercel.com/docs/rest-api/security/update-attack-challenge-mode",
       "fetchUrl": "https://vercel.com/docs/rest-api/security/update-attack-challenge-mode.md"
-    },
-    {
-      "title": "Update conditional firewall bypass",
-      "url": "https://vercel.com/docs/rest-api/security/update-conditional-firewall-bypass",
-      "fetchUrl": "https://vercel.com/docs/rest-api/security/update-conditional-firewall-bypass.md"
     },
     {
       "title": "Update Firewall Configuration",
@@ -8397,7 +8487,7 @@
       "fetchUrl": "https://vercel.com/docs/sandbox/concepts/security.md"
     },
     {
-      "title": "Snapshots",
+      "title": "Sandbox Snapshots",
       "url": "https://vercel.com/docs/sandbox/concepts/snapshots",
       "fetchUrl": "https://vercel.com/docs/sandbox/concepts/snapshots.md"
     },
@@ -8587,6 +8677,11 @@
       "fetchUrl": "https://vercel.com/docs/sandbox/lifecycle-webhooks.md"
     },
     {
+      "title": "Migrate to Vercel Sandbox",
+      "url": "https://vercel.com/docs/sandbox/migrate",
+      "fetchUrl": "https://vercel.com/docs/sandbox/migrate.md"
+    },
+    {
       "title": "Vercel Sandbox pricing and quotas",
       "url": "https://vercel.com/docs/sandbox/pricing",
       "fetchUrl": "https://vercel.com/docs/sandbox/pricing.md"
@@ -8717,9 +8812,19 @@
       "fetchUrl": "https://vercel.com/docs/schedules/quickstart.md"
     },
     {
-      "title": "Vercel Schedules: JS SDK Reference",
+      "title": "Vercel Schedules SDK",
       "url": "https://vercel.com/docs/schedules/sdk",
       "fetchUrl": "https://vercel.com/docs/schedules/sdk.md"
+    },
+    {
+      "title": "Vercel Schedules: JS SDK Reference",
+      "url": "https://vercel.com/docs/schedules/sdk/javascript",
+      "fetchUrl": "https://vercel.com/docs/schedules/sdk/javascript.md"
+    },
+    {
+      "title": "Vercel Schedules: Python SDK Reference",
+      "url": "https://vercel.com/docs/schedules/sdk/python",
+      "fetchUrl": "https://vercel.com/docs/schedules/sdk/python.md"
     },
     {
       "title": "Starting Workflows from Schedules",
@@ -8972,6 +9077,11 @@
       "fetchUrl": "https://vercel.com/docs/vercel-blob/manage-blob-storage.md"
     },
     {
+      "title": "Migrate to Vercel Blob",
+      "url": "https://vercel.com/docs/vercel-blob/migrate",
+      "fetchUrl": "https://vercel.com/docs/vercel-blob/migrate.md"
+    },
+    {
       "title": "Private Storage",
       "url": "https://vercel.com/docs/vercel-blob/private-storage",
       "fetchUrl": "https://vercel.com/docs/vercel-blob/private-storage.md"
@@ -9095,6 +9205,11 @@
       "title": "WAF System Bypass Rules",
       "url": "https://vercel.com/docs/vercel-firewall/vercel-waf/system-bypass-rules",
       "fetchUrl": "https://vercel.com/docs/vercel-firewall/vercel-waf/system-bypass-rules.md"
+    },
+    {
+      "title": "Centralized Firewall Management",
+      "url": "https://vercel.com/docs/vercel-firewall/vercel-waf/team-configuration",
+      "fetchUrl": "https://vercel.com/docs/vercel-firewall/vercel-waf/team-configuration.md"
     },
     {
       "title": "Usage & Pricing for Vercel WAF",
