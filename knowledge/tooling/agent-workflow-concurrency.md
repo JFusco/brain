@@ -6,7 +6,7 @@ aliases: ["single writer agents", "durable agent handoff", "clean context review
 evidence_date: "2026-11-15"
 reviewed_at: "2026-11-15"
 applicability: "Proposed delivery-harness policy for shared repositories and integration checkouts; independent isolated writers require separate ownership and integration design"
-provenance: "Cognition multi-agent engineering, Anthropic workflow/research, A2A task lifecycle and AWS idempotent retry articles read 2026-11-15; direct references are not catalog registrations; scheduler, handoff, recovery and lesson-evaluation policies proposed, private implementation outcomes not reproduced"
+provenance: "Cognition multi-agent engineering, Anthropic workflow/research, A2A task lifecycle and AWS idempotent retry articles read 2026-11-15; direct references are not catalog registrations; scheduler, handoff, recovery and lesson-evaluation policies proposed"
 status: "current"
 versions: []
 ---
@@ -53,6 +53,6 @@ Return outcomes and conflicts through the existing asynchronous curation route; 
 
 ## Evidence and limits
 
-No scheduler implementation, cross-ticket concurrency trial or throughput benchmark was performed. A private report's claim that three code locations were sufficient for one harness is deliberately not generalized. Use the existing [invocation contract](agent-cli-invocation-contract.md) for model/output settings and [capacity recovery](review-capacity-recovery.md) for transport/context failures; neither substitutes for ownership or required review gates.
+No scheduler implementation, cross-ticket concurrency trial or throughput benchmark was performed. Use the existing [invocation contract](agent-cli-invocation-contract.md) for model/output settings and [capacity recovery](review-capacity-recovery.md) for transport/context failures; neither substitutes for ownership or required review gates.
 
-The handoff, recovery and learning additions are unexercised recommendations. Private source-inspection findings, staged corrections, exposure receipts and incidental package versions are deliberately excluded as implementation or compatibility proof. No live recovery, lesson application, measured improvement or approval for broader teaching is established. Official protocol/vendor examples support limited mechanisms, not a universal architecture or measured reliability gain.
+The handoff, recovery and learning additions are unexercised recommendations. No live recovery, lesson application, measured improvement or approval for broader teaching is established. Official protocol/vendor examples support limited mechanisms, not a universal architecture or measured reliability gain.

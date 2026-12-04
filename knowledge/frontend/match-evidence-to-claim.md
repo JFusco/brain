@@ -5,8 +5,8 @@ aliases: ["visual review evidence","migration acceptance","evidence limits"]
 evidence_date: "2026-10-21"
 reviewed_at: "2026-10-21"
 status: "current"
-applicability: "UI and migration reviews; observed review practices do not establish standards compliance"
-provenance: "Historical sanitized authored review procedures; official Figma responsibility page read 2026-10-21; new capture proposal compared with existing reporting guidance"
+applicability: "UI and migration reviews; visual fidelity, interaction and accessibility claims require different evidence"
+provenance: "Official Figma responsibility page read 2026-10-21. The review procedures are proposed practices."
 ---
 
 # Match UI evidence to the acceptance claim
@@ -31,10 +31,8 @@ The [official Figma responsibility page](https://developers.figma.com/docs/figma
 
 ## Evidence and limits
 
-These practices were extracted from two authored migration review procedures. Their project-specific commands and supporting contracts were not executed or independently validated in this curation batch. This page describes honest reporting boundaries; it supplies neither a visual acceptance checklist nor an accessibility compliance determination. Use the consuming project's actual review contract and applicable standards for those decisions.
+This page describes honest reporting boundaries; it supplies neither a visual acceptance checklist nor an accessibility compliance determination. Use the consuming project's actual review contract and applicable standards for those decisions.
 
-The Figma page is a rolling official URL read on October 21; no registered source revision or target application compatibility is claimed. The new source-contract procedure is proposed practice. Private construction/readback claims were not rerun and do not establish a complete Figma-to-code workflow.
+The Figma page is a rolling official URL read on October 21; no registered source revision or target application compatibility is claimed. The new source-contract procedure is proposed practice.
 
 **Proposed source checks:** for supplied-design work, use the approved selection; do not add an old-site comparison or external URL requirement unless the brief calls for it. For code-to-design work, compare against the identified completed implementation. Preserve this direction in the acceptance record so evidence from code-to-design is not presented as proof of the reverse workflow.
-
-**Historical evidence boundary:** reports of successful construction or readback remain unverified reports from their original task. They are not generalized completion claims here. Package versions from a tooling workspace do not establish the runtime of an earlier prototype; unknown editor, MCP and Code Connect versions remain unknown. Follow the current project’s acceptance requirements instead of promoting those incidental versions into applicability constraints.

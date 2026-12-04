@@ -28,4 +28,4 @@ Use when prefix-heavy flat directories or large mixed-concept modules make a cha
 
 ## Evidence and limits
 
-No refactor, mapper trial or agent-speed evaluation ran during curation. Incidental Node, TypeScript, Next.js and Graphify versions from the capture do not define this generic policy's compatibility. Monorepo boundaries, path aliases, native type stripping and build/test resolution need separate decisions. For moves, use the [rename review procedure](../tooling/rename-preserving-file-moves.md); do not change resolution and organization invisibly in one step.
+No refactor, mapper trial or agent-speed evaluation ran during curation. Monorepo boundaries, path aliases, native type stripping and build/test resolution need separate decisions. For moves, use the [rename review procedure](../tooling/rename-preserving-file-moves.md); do not change resolution and organization invisibly in one step.

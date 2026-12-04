@@ -5,6 +5,8 @@ aliases: ["brain", "knowledge", "frontend and CMS"]
 
 # Personal knowledge
 
+This collection covers technical guidance and references that apply across projects. Each note should explain when a practice applies and what evidence supports it.
+
 Open the relevant domain, then only the pages it routes to. Official sections are generated; a curated note is published when its knowledge PR merges.
 
 - [Frontend](frontend/INDEX.md)

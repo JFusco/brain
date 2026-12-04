@@ -25,4 +25,4 @@ Use when a button reveals navigation, an accordion panel, a popover or a dialog.
 
 ## Evidence and limits
 
-The official pages were read on the evidence date. APG is illustrative guidance and calls for assistive technology testing before production use. No target browser, screen reader or capture workflow was exercised here. Native support must be checked for the actual browser set. This note does not turn a private report of missing attributes into an accessibility audit or assert that every toggle widget needs this same pattern.
+The official pages were read on the evidence date. APG is illustrative guidance and calls for assistive technology testing before production use. No target browser, screen reader or capture workflow was exercised here. Native support must be checked for the actual browser set.

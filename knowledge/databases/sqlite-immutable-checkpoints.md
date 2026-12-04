@@ -6,7 +6,7 @@ aliases: ["SQLite JSON checkpoint", "immutable ledger history", "canonical finge
 evidence_date: "2026-11-02"
 reviewed_at: "2026-11-02"
 applicability: "Proposed design for application JSON checkpoints in SQLite; confirm true immutability, transaction boundaries, JSON support and reader compatibility"
-provenance: "sqlite-docs@5e088b54752be53171f0b74a47b65d630245b14643436b96b97a1d7f840703cb; official SQLite JSON/UPDATE and better-sqlite3 API pages read 2026-11-02; SQLite forum explanation distinguished from engine contract; private performance reports not reproduced"
+provenance: "sqlite-docs@5e088b54752be53171f0b74a47b65d630245b14643436b96b97a1d7f840703cb; official SQLite JSON/UPDATE and better-sqlite3 API pages read 2026-11-02; SQLite forum explanation distinguished from engine contract"
 status: "current"
 versions: []
 ---
@@ -30,4 +30,4 @@ Use when a tool repeatedly serializes one large JSON state row, including histor
 
 A [SQLite forum explanation](https://sqlite.org/forum/forumpost/8019aa22f6?t=h) describes overflow-page rewrites when record length changes, and the optimization for unchanged page content. It is a dated explanation, not a promise that every update rewrites every page. SQLite's [internal/external BLOB study](https://sqlite.org/intern-v-extern-blob.html) measures historical read workloads; its size crossover is not a modern JSON checkpoint threshold or a reason to move this history outside the database.
 
-Private reports describe an initial proposal and a later implementation, canonical comparisons and rollback timings. Those historical success and timing claims were not reproduced and are deliberately omitted here; they are not relabeled as proposed results. Validate disk/WAL behavior, failure recovery, storage growth and old-reader refusal in the adopting project. Keep the separate [backup/replay procedure](sqlite-backup-for-replay.md) when creating an experimental copy.
+Validate disk/WAL behavior, failure recovery, storage growth and old-reader refusal in the adopting project. Keep the separate [backup/replay procedure](sqlite-backup-for-replay.md) when creating an experimental copy.

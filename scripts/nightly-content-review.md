@@ -27,6 +27,10 @@ The reviewer reads the committed diff and relevant knowledge hubs/notes. It chec
 - Practical decisions, reasons and limits, using the existing page template.
 - Privacy, provenance and vendor-content boundaries. Public additions must not
   include client terms, private source paths, raw captures or operational state.
+  Check titles, aliases, provenance, examples and link destinations as well as prose.
+  Request changes for an engagement requirement, decision, inventory or outcome
+  even when names have been removed. A reusable lesson must stand on its technical
+  conditions and evidence. A redaction or an “unverified” label is insufficient.
   Search archived plans (`wiki/plans/`, including `source` frontmatter) as well
   as knowledge prose: no home-directory or absolute `.state/` path may appear in
   the diff. `check` rejects these in public Markdown.

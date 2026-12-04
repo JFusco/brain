@@ -6,7 +6,7 @@ aliases: ["publishing webhook filters", "search heartbeat", "index freshness"]
 evidence_date: "2026-11-09"
 reviewed_at: "2026-11-09"
 applicability: "SitecoreAI webhook integrations and separately deployed Sitecore Search operations; target releases and configuration must be identified"
-provenance: "sitecoreai-docs@9fd006f795cca43a5e859d3a227d03693b965bc1df04046bf18d0654e36695d4; official webhook overview read 2026-11-09; sanitized private operational recommendations; search procedure is proposed, not vendor-verified behavior"
+provenance: "sitecoreai-docs@9fd006f795cca43a5e859d3a227d03693b965bc1df04046bf18d0654e36695d4; official webhook overview read 2026-11-09; operational checks are proposed practices"
 status: "current"
 versions: []
 ---
@@ -31,4 +31,4 @@ Use when downstream work depends on a publishing rule, or when a search job erro
 
 ## Evidence and limits
 
-Neither workflow was exercised in a connected environment. No heartbeat root cause, same-day freshness guarantee, webhook defect or support resolution is established. Historical incident details are intentionally omitted; only the bounded evidence-gathering procedures are proposed. Search-specific vendor configuration and release behavior still require their own official documentation before changes.
+Neither workflow was exercised in a connected environment. No heartbeat root cause, same-day freshness guarantee, webhook defect or support resolution is established. Search-specific vendor configuration and release behavior still require their own official documentation before changes.

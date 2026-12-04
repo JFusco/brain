@@ -6,7 +6,7 @@ aliases: ["Launch quotas", "multisite hosting capacity", "Launch entitlement"]
 evidence_date: "2026-11-09"
 reviewed_at: "2026-11-09"
 applicability: "Contentstack Launch capacity planning; the organization's current agreement, plan and project configuration determine applicable allowances"
-provenance: "contentstack-docs@1bbcba6a610fa0f5d9e5da1016725d7462d0a92c09ef754a2747f506db6abcb9; official Launch definitions page read 2026-11-09; sanitized private planning recommendation, no contract or tenant validation"
+provenance: "contentstack-docs@1bbcba6a610fa0f5d9e5da1016725d7462d0a92c09ef754a2747f506db6abcb9; official Launch definitions page read 2026-11-09; proposed planning recommendation, no contract or tenant validation"
 status: "current"
 versions: []
 ---
@@ -31,4 +31,4 @@ Use before placing multiple sites in a shared Launch project/repository or estim
 
 ## Evidence and limits
 
-No license, tenant, invoice or deployment was inspected. Private quoted allowances, promises about overage invoices and discretionary increases are deliberately omitted. This is a planning proposal, not a current quota table or legal interpretation. Conflicting documentation and agreement wording needs confirmation from the responsible commercial/support owner before reliance. No universal multisite compatibility or performance claim follows.
+No license, tenant, invoice or deployment was inspected. This is a planning proposal, not a current quota table or legal interpretation. Conflicting documentation and agreement wording needs confirmation from the responsible commercial/support owner before reliance. No universal multisite compatibility or performance claim follows.

@@ -6,7 +6,7 @@ aliases: ["connector migration", "missing app feature", "MCP support routing"]
 evidence_date: "2026-11-09"
 reviewed_at: "2026-11-09"
 applicability: "Proposed troubleshooting for managed app connectors and feature discovery; confirm the actual app, platform, build and service owner"
-provenance: "Official Atlassian support ownership page read 2026-11-09 at a rolling URL outside the registered catalogs; sanitized private troubleshooting recommendations, no verified connector migration or current Claude UI path"
+provenance: "Official Atlassian support ownership page read 2026-11-09 at a rolling URL outside the registered catalogs; proposed troubleshooting recommendations, no verified connector migration or current Claude UI path"
 status: "current"
 versions: []
 ---
@@ -26,4 +26,4 @@ Use when a connector stops working during a migration or an app feature appears 
 
 ## Evidence and limits
 
-No connector was installed, removed or tested, and no current app navigation was inspected. Historical connector labels, rename reports and a reported feature-discovery success are omitted as current instructions. The linked support page is outside Brain's registered sources, so catalog revision changes will not automatically track it; reopen it before routing a case. For CLI-call settings rather than connector identity, use the [invocation contract](agent-cli-invocation-contract.md).
+No connector was installed, removed or tested, and no current app navigation was inspected. The linked support page is outside Brain's registered sources, so catalog revision changes will not automatically track it; reopen it before routing a case. For CLI-call settings rather than connector identity, use the [invocation contract](agent-cli-invocation-contract.md).

@@ -37,4 +37,4 @@ Count only the current effective layout and its actual datasource dependencies. 
 
 ## Evidence and limits
 
-The vendor page establishes variant configuration, not a destination's complete slot contract or authoring quality. All mapping and measurement procedures are proposed and unexercised in this curation. Historical reports of rejected placements, missing rendered actions, cardinality-sensitive behavior, native remapping and successful readback are deliberately omitted as incident outcomes; their reusable checks are represented above. No whole-site percentage, automatic classifier, cache-invalidation implementation or migration-speed benchmark is established. Incidental execution-runtime versions do not establish frontend compatibility.
+The vendor page establishes variant configuration, not a destination's complete slot contract or authoring quality. All mapping and measurement procedures are proposed and unexercised in this curation. No whole-site percentage, automatic classifier, cache-invalidation implementation or migration-speed benchmark is established. Incidental execution-runtime versions do not establish frontend compatibility.

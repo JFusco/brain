@@ -6,7 +6,7 @@ aliases: ["null layout", "Preview versus Delivery", "workflow publish effects", 
 evidence_date: "2026-11-15"
 reviewed_at: "2026-11-15"
 applicability: "SitecoreAI Preview and Experience Edge Delivery GraphQL plus configured workflow actions; verify tenant schema and settings; frontend SDK version unknown"
-provenance: "sitecoreai-docs@a8f7324324b6fe528dba425e735432f2b5b5d1de1c620b7ef48c752441d9d375; official Preview, Delivery, query/schema, publishing restriction and workflow-action pages read 2026-11-15; sanitized unexercised capture proposals"
+provenance: "sitecoreai-docs@a8f7324324b6fe528dba425e735432f2b5b5d1de1c620b7ef48c752441d9d375; official Preview, Delivery, query/schema, publishing restriction and workflow-action pages read 2026-11-15; proposed procedures"
 status: "current"
 versions: []
 ---
@@ -49,4 +49,4 @@ Preserve the original execution lineage and drift refusal. If a planner derives 
 
 ## Evidence and limits
 
-The official pages establish API and action contracts, not a connected tenant's behavior. All diagnostic and release procedures above are proposed practices; no CMS read/write, workflow transition, notification, publication or frontend test was performed during curation. Historical capture reports about specific draft items, controls, workflow configuration and withheld publication are deliberately omitted as incident-only outcomes. Their reusable decision rules are retained without claiming those outcomes were reproduced. Incidental CLI runtime versions do not establish frontend SDK compatibility, which remains unknown.
+The official pages establish API and action contracts, not a connected tenant's behavior. All diagnostic and release procedures above are proposed practices; no CMS read/write, workflow transition, notification, publication or frontend test was performed during curation. Incidental CLI runtime versions do not establish frontend SDK compatibility, which remains unknown.

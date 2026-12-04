@@ -34,7 +34,7 @@ Use this when translating an application's security questions into a bounded rev
 
 **Proposed:** agree on allowed-source and bypass acceptance criteria, enforcement mode and violation collection as separate checks. Record the deployed header, tested URL, tool/version, browser and date. Reconcile scanner disagreements against those criteria and browser evidence. Investigate a reported JSONP or other bypass independently from a missing-reporting warning; neither the report nor a scanner score proves exploitability or overall security.
 
-Confirm reporting requirements, endpoint ownership and actual receipt directly. Uncertainty about a paid reporting service does not decide whether reporting is required. Historical tool comparisons are not an approved scanner standard, a reproduced vulnerability or compliance certification. The November 18 review checked the whole note against its four cited references; it did not execute the proposed assessment workflow.
+Confirm reporting requirements, endpoint ownership and actual receipt directly. Uncertainty about a paid reporting service does not decide whether reporting is required. The November 18 review checked the whole note against its four cited references; it did not execute the proposed assessment workflow.
 
 ## Where guidance differs
 

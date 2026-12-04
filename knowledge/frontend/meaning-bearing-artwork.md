@@ -27,4 +27,4 @@ Use for heroes, cards and galleries with lettering, labels, diagrams or importan
 
 ## Evidence and limits
 
-The documentation establishes sizing behavior; no CMS or browser pilot was rerun. The historical capture's carousel trial and restoration are not published as reproduced outcomes or a universal carousel defect. No missing-media conclusion or successful alternative is inferred. The proposed checks retain the useful distinction between delivery, fit and readable meaning without asserting a specific remedy. Destination SDK/framework compatibility remains unknown; an incidental CLI runtime is not a frontend version.
+The documentation establishes sizing behavior; no CMS or browser pilot was rerun. The proposed checks retain the useful distinction between delivery, fit and readable meaning without asserting a specific remedy. Destination SDK/framework compatibility remains unknown; an incidental CLI runtime is not a frontend version.

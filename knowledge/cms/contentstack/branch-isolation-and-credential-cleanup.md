@@ -7,7 +7,7 @@ reviewed_at: "2026-11-21"
 status: "current"
 versions: []
 applicability: "Contentstack CMA v3 branch planning and cleanup; entry-migration guidance for CLI 2.0.0 and above; account scope and installed versions unverified"
-provenance: "contentstack-docs@04d99e648a9c0c9cb6b94146945a2a6743a551a41d2a617bc8a758eb9e3d6291; official branch, merge, entry-migration, token and asset pages re-read 2026-11-21; sanitized unverified report and proposed acceptance procedure"
+provenance: "contentstack-docs@04d99e648a9c0c9cb6b94146945a2a6743a551a41d2a617bc8a758eb9e3d6291; official branch, merge, entry-migration, token and asset pages re-read 2026-11-21; proposed acceptance procedure"
 ---
 
 # Verify branch isolation and credential cleanup separately
@@ -41,10 +41,10 @@ No merge, entry migration, alias switch or rollback was exercised. This guidance
 
 ## Evidence and limits
 
-A private capture reports a small unpublished branch pilot, before/after metadata checks, authorized branch deletion and a separately reloaded token-settings UI. It also reports a past-expiry selection refusal requiring a human decision. These are explicitly unverified historical reports; no CMS write, deletion, token edit or rollback was executed here. The UI refusal is not generalized as a vendor guarantee. Branch isolation does not establish isolation for every account-wide resource, entitlement or user role. This is a proposed verification procedure, not authorization to mutate credentials or delete any branch. For upload uncertainty, see [import state](asset-import-state.md).
+Branch isolation does not establish isolation for every account-wide resource, entitlement or user role. This is a proposed verification procedure, not authorization to mutate credentials or delete any branch. For upload uncertainty, see [import state](asset-import-state.md).
 
-**Revalidated October 26, 2026:** Branch inheritance/parent isolation, CMA branch scope and management-token branch/alias permissions plus midnight-UTC expiry were re-read. Branch removal still does not establish credential revocation; the reported UI refusal and historical pilot remain unverified observations. No token, branch or native content was mutated.
+**Revalidated October 26, 2026:** Branch inheritance/parent isolation, CMA branch scope and management-token branch/alias permissions plus midnight-UTC expiry were re-read. Branch removal still does not establish credential revocation. No token, branch or native content was mutated.
 
-**Revalidated November 8, 2026:** The three linked official pages still support branch inheritance, parent isolation, branch-scoped asset requests and midnight-UTC token expiry. Branch creation can select which environments to clone, so record that choice separately from inherited content. Token rate limits, when available on the plan, remain bounded by organization limits; they are not another isolation boundary. The proposed cleanup checks and historical UI report remain unexercised. No credentials or CMS state were changed.
+**Revalidated November 8, 2026:** The three linked official pages still support branch inheritance, parent isolation, branch-scoped asset requests and midnight-UTC token expiry. Branch creation can select which environments to clone, so record that choice separately from inherited content. Token rate limits, when available on the plan, remain bounded by organization limits; they are not another isolation boundary. No credentials or CMS state were changed.
 
-**Revalidated November 21, 2026:** Current official pages confirm branch inheritance and environment selection, branch-scoped asset requests, token branch/alias permissions and midnight-UTC expiry. Schema merge, separate entry migration and backup recovery now have explicit boundaries. Existing cleanup proposals and historical pilot reports remain unverified in a live CMS.
+**Revalidated November 21, 2026:** Current official pages confirm branch inheritance and environment selection, branch-scoped asset requests, token branch/alias permissions and midnight-UTC expiry. Schema merge, separate entry migration and backup recovery now have explicit boundaries. The cleanup procedure still requires verification in the target environment.

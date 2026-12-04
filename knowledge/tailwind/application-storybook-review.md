@@ -7,7 +7,7 @@ reviewed_at: "2026-10-16"
 status: "current"
 versions: ["tailwindcss@4"]
 applicability: "Tailwind CSS 4 applications with separate application and Storybook builds; confirm the selected application's installed version and review contract"
-provenance: "Candidate 44c4983903bd3a647fe835e5, fully reviewed; tailwind-docs@7f92c2213315c195dae583d68752da4042da3ade; five official pages retrieved with Git blob verification on 2026-10-16; live official documentation also checked"
+provenance: "tailwind-docs@7f92c2213315c195dae583d68752da4042da3ade; five official pages retrieved with Git blob verification on 2026-10-16; live official documentation also checked"
 ---
 
 # Review Tailwind 4 application and Storybook parity
@@ -30,6 +30,6 @@ Record the build, component or page, state, viewport, source revision and actual
 
 ## Evidence and limits
 
-All five candidate recommendations were reviewed. Source detection, theme references, upgrade changes, responsive queries and state variants were verified against the linked official pages. The pinned catalog source was retrieved with Git blob checks; focused excerpt/hash receipts are retained privately without full page bodies. Live documentation identified itself as v4.3 at review time; check version-specific details against the installed package before adopting them.
+Source detection, theme references, upgrade changes, responsive queries and state variants were verified against the linked official pages. The pinned catalog source was retrieved with Git blob checks; focused excerpt/hash receipts are retained privately without full page bodies. Live documentation identified itself as v4.3 at review time; check version-specific details against the installed package before adopting them.
 
 No application, production build, Storybook, browser interaction or design file was inspected. These checks establish neither a defect nor successful project acceptance. This note complements token organization and evidence reporting; it does not replace either or authorize changes in another project.

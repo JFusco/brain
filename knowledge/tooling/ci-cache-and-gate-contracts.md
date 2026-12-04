@@ -27,4 +27,4 @@ Use when a pull-request quality gate repeatedly misses caches or spends time on 
 
 ## Evidence and limits
 
-No workflow, cache, browser install or runner setting changed. Historical run counts, mirror delays, cache wins and estimated build savings are deliberately omitted as general results. This procedure does not authorize disabling Brain's protections or dispatching retired maintenance Actions.
+No workflow, cache, browser install or runner setting changed. This procedure does not authorize disabling Brain's protections or dispatching retired maintenance Actions.

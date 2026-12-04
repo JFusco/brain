@@ -6,7 +6,7 @@ aliases: ["SQLite synchronous FULL", "node sqlite defaults", "BEGIN IMMEDIATE", 
 evidence_date: "2026-11-06"
 reviewed_at: "2026-11-06"
 applicability: "SQLite WAL services and binding changes; Node API details checked against 24.14.0, not every Node build"
-provenance: "sqlite-docs@5e088b54752be53171f0b74a47b65d630245b14643436b96b97a1d7f840703cb; nodejs-24-docs@ff36dfdb2741f2c837d57f053c8439266912fb7e2bf91afc9b4a36d23352ec42; SQLite official pages, Node 24.14.0 API source and better-sqlite3 performance guide read 2026-11-06; practices proposed, private runtime reports not reproduced"
+provenance: "sqlite-docs@5e088b54752be53171f0b74a47b65d630245b14643436b96b97a1d7f840703cb; nodejs-24-docs@ff36dfdb2741f2c837d57f053c8439266912fb7e2bf91afc9b4a36d23352ec42; SQLite official pages, Node 24.14.0 API source and better-sqlite3 performance guide read 2026-11-06; practices proposed"
 status: "current"
 versions: []
 ---
@@ -27,4 +27,4 @@ Use when a local service records intent before a remote mutation, keeps connecti
 
 ## Evidence and limits
 
-No power-loss, cross-process contention, binding comparison or planner benchmark was performed. Private reports of build-specific pragma values, successful integrity checks and workload sizes are deliberately omitted as general guarantees. Query the actual build rather than copying those values. Keep the [consistent backup/replay procedure](sqlite-backup-for-replay.md) separate from connection tuning.
+No power-loss, cross-process contention, binding comparison or planner benchmark was performed. Query the effective settings on the deployed SQLite build. Keep the [consistent backup/replay procedure](sqlite-backup-for-replay.md) separate from connection tuning.

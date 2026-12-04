@@ -31,7 +31,7 @@ workflow as proposed practice, separately from its documented supporting facts.
 
 ## Evidence and limits
 
-Distinguish observed outcomes, verified documentation, and suggestions. State what has not been checked and when the advice does not apply. Keep client identifiers, private source paths, raw transcripts, and secrets out of the page. Cite official sources as `source-id@revision` in `provenance` so a source change flags the note for review.
+Distinguish observed outcomes, verified documentation, and suggestions. State what has not been checked and when the advice does not apply. Choose evidence another team can evaluate without knowing the engagement. Omit client decisions, local requirements, incidents, outcomes and identifiers, including anonymized accounts. Keep private source paths, capture IDs, transcripts and secrets out of the page. Cite official sources as `source-id@revision` in `provenance` so a source change flags the note for review.
 
 When advice becomes obsolete, retain its exact history with `status: "superseded"` and `superseded_by: "knowledge/domain/replacement.md"`, or `status: "retired"` when there is no replacement. Publish the status change through an ordinary knowledge PR. Changing a source hash alone never revalidates a claim.
 

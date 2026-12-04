@@ -7,7 +7,7 @@ reviewed_at: "2026-10-29"
 status: "current"
 versions: ["react@19.3"]
 applicability: "React 19.3 client Effects that manually fetch data; verify the target application's installed release"
-provenance: "react-docs@0821e7d9428a6c58c922765b891bbffba9ed6249; official useEffect cleanup/dependency/Strict Mode guidance rechecked 2026-10-29; sanitized authored lifecycle observation, not rerun"
+provenance: "react-docs@0821e7d9428a6c58c922765b891bbffba9ed6249; official useEffect cleanup/dependency/Strict Mode guidance rechecked 2026-10-29"
 ---
 
 # Discard obsolete responses from React effects
@@ -33,6 +33,6 @@ An illustrative failure is selecting a second item while the first item's slower
 
 **Proposed application of that rule:** guard error-state updates as well as success-state updates, because an obsolete setup should own neither. Awaiting a promise alone does not invalidate its completion.
 
-**Historical observation:** sanitized authored evidence described a lifecycle issue; it was not rerun as a benchmark or application walkthrough here. The result guard protects UI state, not network cancellation, caching or server authorization. No compatibility guarantee for other installed releases is established.
+The result guard protects UI state, not network cancellation, caching or server authorization. No compatibility guarantee for other installed releases is established.
 
-**Revalidated October 29, 2026:** The current useEffect reference and refreshed pinned source still invalidate obsolete request results in cleanup, require reactive dependencies, and cover dependency changes, unmounting and the development Strict Mode cycle. Framework loading or a client cache remains the documented alternative. The [version page](https://react.dev/versions) identifies the rolling documentation as React 19.3. Guarding error updates remains a proposed extension; the historical application observation was not rerun.
+**Revalidated October 29, 2026:** The current useEffect reference and refreshed pinned source still invalidate obsolete request results in cleanup, require reactive dependencies, and cover dependency changes, unmounting and the development Strict Mode cycle. Framework loading or a client cache remains the documented alternative. The [version page](https://react.dev/versions) identifies the rolling documentation as React 19.3. Guarding error updates remains a proposed extension.

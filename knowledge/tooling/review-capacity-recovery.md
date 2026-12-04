@@ -5,8 +5,8 @@ domain: "tooling"
 aliases: ["input_too_large", "prompt_too_long", "file-reference transport", "resumed review context"]
 evidence_date: "2026-10-30"
 reviewed_at: "2026-10-30"
-applicability: "Proposed recovery for CLI review harnesses; Claude Opus 5.5 API context facts are separate from invocation-specific Codex transport reports"
-provenance: "anthropic-agent-docs@6b03d984c6d9b39eea32a4854af96b6d26babd30d8940af6fd16901d2b8eafa1; official context-window page read 2026-10-30; sanitized historical capture reports not independently reproduced"
+applicability: "Proposed recovery for CLI review harnesses; check model context and transport limits on their respective surfaces"
+provenance: "anthropic-agent-docs@6b03d984c6d9b39eea32a4854af96b6d26babd30d8940af6fd16901d2b8eafa1; official context-window page read 2026-10-30"
 status: "current"
 versions: []
 ---
@@ -27,6 +27,4 @@ Use when a review harness rejects a large packet or a resumed reviewer reports t
 
 ## Evidence and limits
 
-**Unverified historical reports:** one capture describes a native `input_too_large` rejection of 2,429,003 characters against 1,048,576, while the packet occupied 2,429,764 UTF-8 bytes. Another describes a resumed Opus recheck ending with `prompt_too_long`, HTTP 400 and an empty permission-denial list. Exact CLI versions at those failures were not recorded. These reports illustrate distinct units and failure classes; they do not establish universal CLI limits, a measured context composition or a successful recovery.
-
-The captures also describe a temporary file adapter and recorded reviewer fallback. Their implementation, evidence completeness and review acceptance were not independently verified here. No provider trial, adapter change, loader test or review recovery was run. Transport size, model context, output ceiling, rate limits and account quotas remain separate diagnoses. Model selection belongs in the existing [OpenAI](openai-model-selection.md) and [Claude](claude-model-selection.md) notes.
+No provider trial, adapter change, loader test or review recovery was run. Transport size, model context, output ceiling, rate limits and account quotas remain separate diagnoses. Model selection belongs in the existing [OpenAI](openai-model-selection.md) and [Claude](claude-model-selection.md) notes.

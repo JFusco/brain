@@ -6,7 +6,7 @@ aliases: ["Claude headless cache", "prompt cache lineage", "cache token telemetr
 evidence_date: "2026-11-06"
 reviewed_at: "2026-11-06"
 applicability: "Claude Code headless stages and Claude API caching; rolling CLI/billing/TTL controls must be checked for the deployed version and provider"
-provenance: "anthropic-agent-docs@d5a6f4f8ba427b778bfb000c15d3f2fc17c46c2aef3ec33f455c36cffac532cd; official Claude Code and Claude API prompt-caching pages read 2026-11-06; telemetry/reordering practice proposed, private cache rates unknown"
+provenance: "anthropic-agent-docs@d5a6f4f8ba427b778bfb000c15d3f2fc17c46c2aef3ec33f455c36cffac532cd; official Claude Code and Claude API prompt-caching pages read 2026-11-06; telemetry/reordering practice proposed"
 status: "current"
 versions: []
 ---
@@ -31,4 +31,4 @@ Use when a harness starts a new headless process for each stage and expects prom
 
 ## Evidence and limits
 
-No CLI process, cache experiment or billing comparison was run. A private harness report recorded no cache-token counters, so its hit rate and proposed benefit remain unknown. This note does not establish cache behavior for Codex or other providers, nor enlarge the model context window.
+No CLI process, cache experiment or billing comparison was run. This note does not establish cache behavior for Codex or other providers, nor enlarge the model context window.

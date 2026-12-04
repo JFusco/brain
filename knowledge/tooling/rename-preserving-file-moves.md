@@ -6,7 +6,7 @@ aliases: ["Git rename detection", "merge-tree rehearsal", "file move path traps"
 evidence_date: "2026-11-02"
 reviewed_at: "2026-11-02"
 applicability: "Git with modern merge-tree --write-tree support; inspect installed version, merge strategy and rename configuration"
-provenance: "Official git-diff, git-merge-tree and git-merge documentation read 2026-11-02; path audit and graph comparison proposed; private refactor success not reproduced"
+provenance: "Official git-diff, git-merge-tree and git-merge documentation read 2026-11-02; path audit and graph comparison proposed"
 status: "current"
 versions: []
 ---
@@ -27,4 +27,4 @@ Use when reorganizing many files while other branches are in flight. A move plus
 
 ## Evidence and limits
 
-No merge rehearsal, file move or history/blame trial ran during curation. A captured refactor reports rename recognition and one manual repair, but those completion claims and incidental runtime versions are omitted rather than generalized. Git's single-path history tools do not supply a full symbol map across a split; preserve the map instead of promising effortless history traversal.
+No merge rehearsal, file move or history/blame trial ran during curation. Git's single-path history tools do not supply a full symbol map across a split; preserve the map instead of promising effortless history traversal.
