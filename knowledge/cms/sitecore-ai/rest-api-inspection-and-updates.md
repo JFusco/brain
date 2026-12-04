@@ -8,7 +8,7 @@ reviewed_at: "2026-10-24"
 status: "current"
 versions: []
 applicability: "SitecoreAI v1 Components, Content Types and Content Items REST APIs as published on 2026-10-24, plus the Authoring and Management GraphQL API; confirm the current OpenAPI contract and target environment before connected use"
-provenance: "sitecoreai-docs@70bb71bac4acc8a15e85e2f8ec2e11ed186d309fd527df48fdf956c43ce473f6; official SitecoreAI v1 OpenAPI bundles read 2026-10-24 (components-api sha256 a825622c5c18, content-types-api sha256 8a6826de7bcf, content-items-api sha256 5f23e27e54a1), not a registered source; sanitized private capture recommendations, no connected CMS check"
+provenance: "sitecoreai-docs@70bb71bac4acc8a15e85e2f8ec2e11ed186d309fd527df48fdf956c43ce473f6; official SitecoreAI v1 OpenAPI bundles read 2026-10-24 (components-api sha256 a825622c5c18, content-types-api sha256 8a6826de7bcf, content-items-api sha256 5f23e27e54a1), not a registered source; proposed checks, no connected CMS check"
 ---
 
 # Inspect SitecoreAI content models before REST updates
@@ -55,6 +55,6 @@ Content type and component `PATCH` operations are described only as updates, wit
 
 ## Evidence and limits
 
-The OpenAPI bundles and API reference pages were retrieved on the evidence date; `api-docs.sitecore.com` is not a registered Brain source, so a change there will not flag this note automatically. Recheck the current contracts before acting. The workflow was not exercised against a connected SitecoreAI environment. Private tool outcomes, test counts and pull request states are deliberately not adopted as public results. No `PATCH` merge semantics beyond content items and the component-draft variants collection, path-based lookup support or ordering requirement beyond the cited examples is asserted.
+The OpenAPI bundles and API reference pages were retrieved on the evidence date; `api-docs.sitecore.com` is not a registered Brain source, so a change there will not flag this note automatically. Recheck the current contracts before acting. The workflow was not exercised against a connected SitecoreAI environment. No `PATCH` merge semantics beyond content items and the component-draft variants collection, path-based lookup support or ordering requirement beyond the cited examples is asserted.
 
 The [migration evidence playbook](migration-evidence-and-dependencies.md) covers serialization versus Authoring API transport, deferred media and acceptance reporting. This note covers REST update semantics and read-only inspection only.

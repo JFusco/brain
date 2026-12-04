@@ -6,7 +6,7 @@ aliases: ["HTTP versus local time", "Node CPU profile", "history identity map", 
 evidence_date: "2026-11-02"
 reviewed_at: "2026-11-02"
 applicability: "Proposed diagnostics for Node.js batch tools; Node 24 CPU profiler documentation, serial and overlapping requests require different accounting"
-provenance: "nodejs-24-docs@ff36dfdb2741f2c837d57f053c8439266912fb7e2bf91afc9b4a36d23352ec42; official Node 24 CLI CPU-profiler section read 2026-11-02; sanitized private profiling recommendations, no reproduced benchmark"
+provenance: "nodejs-24-docs@ff36dfdb2741f2c837d57f053c8439266912fb7e2bf91afc9b4a36d23352ec42; official Node 24 CLI CPU-profiler section read 2026-11-02; proposed profiling recommendations, no reproduced benchmark"
 status: "current"
 versions: []
 ---
@@ -30,7 +30,7 @@ Use when an import or validation pass looks slow and an adapter timer is labeled
 
 ## Evidence and limits
 
-The profiler flag is documented; the attribution, caching and index procedures are proposed practices. Captures report wrapper-time misattribution and later successful optimizations, but their operation counts, speedups and replay results were not reproduced and are deliberately not published as measured outcomes. No universal API-concurrency recommendation or latency gain follows from them.
+The profiler flag is documented; the attribution, caching and index procedures are proposed practices. Measure concurrency and latency separately in the target workload.
 
 ## Define completed units before reporting efficiency
 
@@ -43,4 +43,4 @@ The profiler flag is documented; the attribution, caching and index procedures a
 - Keep phase (mapping, upload, verification) separate from purpose (initial work, setup, review, remediation). Show the chosen productive cohort alongside all recorded expenditure, and retain normal retry costs even when an attempt fails.
 - Count a shared asset once in the total. If assigning its cost to pages, record the allocation policy, conserve the total and leave unattributed work visible. An allocation is not a direct per-page measurement.
 
-Pair this with [accounting evidence](../tooling/workflow-accounting-evidence.md) and [observation granularity](../tooling/vendor-operation-observability.md). No timing model, allocation implementation or throughput improvement was exercised. Historical source-review observations and incidental package versions are not benchmark or compatibility evidence.
+Pair this with [accounting evidence](../tooling/workflow-accounting-evidence.md) and [observation granularity](../tooling/vendor-operation-observability.md). No timing model, allocation implementation or throughput improvement was exercised.

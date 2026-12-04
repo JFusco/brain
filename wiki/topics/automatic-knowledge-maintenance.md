@@ -386,3 +386,7 @@ The [CMS branch and publishing journal](../journal/2026-11-21-cms-branch-and-pub
 ## November 22 CMP upload revalidation
 
 The [CMP revalidation journal](../journal/2026-11-22-cmp-upload-revalidation.md) records current multipart transport/completion requirements and role-specific access boundaries. Full official HTML can contain a parameter table omitted by condensed excerpts; absence from an excerpt does not establish removal. Existing proposals and historical reports retain their limits, and direct CMP references remain outside catalog tracking. No technical contradiction or withdrawal was established by this bounded review.
+
+## December 4 publication scope
+
+Capture and review keep the technical condition, action and evidence another team can use. Engagement decisions and outcomes stay private even when names have been removed. The [cleanup journal](../journal/2026-12-04-general-guidance.md) records the audit and the publication criteria.

@@ -6,7 +6,7 @@ aliases: ["Graph client upgrade", "shared Graph interface", "CMS Contracts"]
 evidence_date: "2026-11-09"
 reviewed_at: "2026-11-09"
 applicability: "Optimizely CMS SaaS and Graph; client packages and releases must be identified separately, including projects using @remkoj/optimizely-graph-client"
-provenance: "optimizely-cms-saas-docs@ae548b9dfcc952b0ce044cc0331517c2155d9a8da61cacb1b11285231415ac9e; official Create contracts page read 2026-11-09; sanitized private compatibility and schema-experiment recommendations"
+provenance: "optimizely-cms-saas-docs@ae548b9dfcc952b0ce044cc0331517c2155d9a8da61cacb1b11285231415ac9e; official Create contracts page read 2026-11-09; proposed compatibility and schema-experiment recommendations"
 status: "current"
 versions: []
 ---
@@ -25,4 +25,4 @@ Use when a SaaS change may affect a Graph client, or several content types need 
 
 ## Evidence and limits
 
-No package upgrade, Graph query or schema experiment was performed. A historical participant warning named an older minimum client version and linked a release-candidate README; neither establishes today's compatible version or a requirement to install that candidate. Those numbers and reported success are deliberately not adopted as guidance. Select a current target from the applicable package/vendor evidence. A version-like documentation URL is not evidence of the tested runtime release. The documented Contract mechanism supports the proposed pilot, not a guarantee that arbitrary existing types can adopt it unchanged.
+No package upgrade, Graph query or schema experiment was performed. Select a current target from the applicable package/vendor evidence. A version-like documentation URL is not evidence of the tested runtime release. The documented Contract mechanism supports the proposed pilot, not a guarantee that arbitrary existing types can adopt it unchanged.

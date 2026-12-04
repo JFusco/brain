@@ -31,4 +31,4 @@ Use when a Tailwind 4 theme adds named spacing tokens and components also use na
 
 ## Evidence and limits
 
-Official documentation and versioned source were inspected; no compiler, application, browser or accessibility suite was run for this lesson. A private report described collapsed text columns despite passing other checks; its incident counts and successful repair claims are not reproduced evidence. Recheck lookup behavior for the installed release, project overrides and theme imports before applying the proposed procedure.
+Official documentation and versioned source were inspected; no compiler, application, browser or accessibility suite was run for this lesson. Recheck lookup behavior for the installed release, project overrides and theme imports before applying the proposed procedure.

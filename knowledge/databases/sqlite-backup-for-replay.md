@@ -30,4 +30,4 @@ Use when profiling or replaying a local SQLite workload while its original datab
 
 ## Evidence and limits
 
-No backup or replay was performed during curation. Historical database sizes, elapsed times and successful replay claims remain private, unverified incident reports. Backup consistency does not by itself identify the historical application state desired for a replay; moved references and external files require their own evidence. Use [immutable checkpoint guidance](sqlite-immutable-checkpoints.md) separately when changing what is stored.
+No backup or replay was performed during curation. Backup consistency does not by itself identify the historical application state desired for a replay; moved references and external files require their own evidence. Use [immutable checkpoint guidance](sqlite-immutable-checkpoints.md) separately when changing what is stored.

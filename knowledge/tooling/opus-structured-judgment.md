@@ -31,11 +31,10 @@ The [model page](https://platform.claude.com/docs/en/models/opus-5-5/overview) l
 
 No SDK was installed and no API request, vision judgment, refusal or fallback was exercised. CLI settings and alternate providers are separate contracts. Current live pages replace reliance on an older bundled reference; they do not validate an application's implementation.
 
-
 ## Reuse large enums without promising unlimited schemas
 
 **Documented, November 1, 2026:** the [structured-output reference](https://platform.claude.com/docs/en/build-with-claude/structured-outputs) supports local `$ref` and `definitions`; it rejects external references, recursion and complex enum values. It lists `$def`, but this note does not infer equivalent behavior for `$defs`. The documented limits are 20 strict tools, 24 optional parameters across strict tool and output schemas, and 16 union-type parameters. Internal grammar complexity can still produce a 400 compilation error within those counts. The page also warns that enum/const string capitalization may vary.
 
 **Proposed:** define a repeated ID enum once in `definitions` and reference it from each field. This avoids duplicating serialized values, but does not establish reduced compiler complexity or a guaranteed enum length. Validate exact application IDs locally; where case matters, reject a mismatch rather than silently adopting the documentation's case-insensitive suggestion. Budget schema bytes separately when a CLI transports JSON in one argument; operating-system and invocation limits vary and are not the API grammar limit.
 
-No Ajv or live CLI experiment was repeated. Reported enum counts, byte reductions, package versions and accepted calls remain private historical outcomes, not general supported bounds. This extends the output contract; the [CLI invocation note](agent-cli-invocation-contract.md) still governs flags and response handling.
+No Ajv or live CLI experiment was repeated. This extends the output contract; the [CLI invocation note](agent-cli-invocation-contract.md) still governs flags and response handling.

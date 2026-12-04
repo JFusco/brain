@@ -30,4 +30,4 @@ Use when a workflow must explain cost per completed unit while also diagnosing l
 
 ## Evidence and limits
 
-Exact accounting independence is a design inference from the documented sampling and cost-basis limits, not an OpenTelemetry accounting standard or a claim of FOCUS compliance. No accounting implementation, crash-completeness test or bill reconciliation was performed. Historical static-review details and incidental runtime versions are not adopted as compatibility or successful-delivery claims. Keep collection detail and privacy boundaries in [vendor-operation observability](vendor-operation-observability.md); provider billing rules remain provider-specific.
+Exact accounting independence is a design inference from the documented sampling and cost-basis limits, not an OpenTelemetry accounting standard or a claim of FOCUS compliance. No accounting implementation, crash-completeness test or bill reconciliation was performed. Keep collection detail and privacy boundaries in [vendor-operation observability](vendor-operation-observability.md); provider billing rules remain provider-specific.

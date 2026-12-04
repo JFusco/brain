@@ -7,7 +7,7 @@ reviewed_at: "2026-11-21"
 status: "current"
 versions: []
 applicability: "Optimizely CMS SaaS block reuse and migration planning; hosted version unknown; no SDK compatibility range established"
-provenance: "optimizely-cms-saas-docs@6a05595c6fc6ffb7d0543ca469f350ba3435ad6a19fab194a5b2584c40cd20e3; official blocks page re-read 2026-11-21; sanitized authored migration observation"
+provenance: "optimizely-cms-saas-docs@6a05595c6fc6ffb7d0543ca469f350ba3435ad6a19fab194a5b2584c40cd20e3; official blocks page re-read 2026-11-21"
 ---
 
 # Share repeated CMS content by editorial ownership
@@ -27,8 +27,6 @@ Use this when repeated content in an Optimizely CMS SaaS migration could either 
 ## Evidence and limits
 
 **Documented:** the official blocks page was read on October 19, 2026. It establishes shared/inline publishing behavior, effects of shared edits and folder availability. The rolling index revision above identifies the catalog observation, not an immutable revision of that page. It does not prescribe automatic deduplication or migration algorithms.
-
-**Reported observation:** a sanitized authored capture from a private migration frontend described repeated complete newsletter, contact-section and disclaimer blocks, with contact information already referenced separately. The capture reported `@optimizely/cms-sdk@3.0.0` in that one frontend; the curator did not inspect its workspace or rerun that observation. Hosted CMS version is unknown. This is not evidence of compatibility with other versions.
 
 **Proposed practices:** complete-value grouping, incremental matching and stable destination mapping require implementation and project-specific validation. No inline-to-shared conversion, connected CMS write or rendering acceptance is established here. Preserve independent ownership even where values match. For product/source selection, see [Choose CMS guidance by product and integration](../../_unsorted/cms-guidance.md); that note addresses source choice rather than this reuse decision.
 

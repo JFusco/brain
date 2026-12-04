@@ -7,7 +7,7 @@ reviewed_at: "2026-10-26"
 status: "current"
 versions: []
 applicability: "Editorial asset-library planning; distinguish stack assets from the separately enabled Assets service"
-provenance: "contentstack-docs@4d7e54b65fe30d5c61704a2a22f9b19b91d49c345276593c93c1866ac9d12eb0; relevant rolling official pages read 2026-10-21; sanitized capture proposals, no bulk runtime validation"
+provenance: "contentstack-docs@4d7e54b65fe30d5c61704a2a22f9b19b91d49c345276593c93c1866ac9d12eb0; relevant rolling official pages read 2026-10-21; proposed practices, no bulk runtime validation"
 ---
 
 # Organize Contentstack assets by ownership and reuse
@@ -29,10 +29,9 @@ Use this before a large import or when editors cannot reliably find, maintain or
 
 [Getting Started with Assets](https://www.contentstack.com/docs/assets/getting-started-with-assets) describes spaces, metadata and links to multiple CMS stacks for the newer Assets service. Do not infer those entitlements or cross-stack behaviors from ordinary stack assets; verify availability and field support. Its illustrative taxonomy is not a universal requirement.
 
-Official pages were read on October 21. No account entitlement, production taxonomy, editor acceptance or asset delivery was exercised. Private pilot observations were not independently rerun. The proposed folder depth, vocabulary and placement/master strategy extend documented mechanisms; they are not vendor requirements. For transfer state and UID mapping, see [native import guidance](asset-import-state.md).
+Official pages were read on October 21. No account entitlement, production taxonomy, editor acceptance or asset delivery was exercised. The proposed folder depth, vocabulary and placement/master strategy extend documented mechanisms; they are not vendor requirements. For transfer state and UID mapping, see [native import guidance](asset-import-state.md).
 
-
-**Proposal boundary:** the vocabulary is a set of candidates for editor review, not a required schema or a claim that every field type is available. The master-file/crop and placement-text decisions are proposed modeling choices. Historical pilot details and unrelated frontend package versions supply no entitlement, taxonomy or delivery proof and are not adopted as reusable requirements.
+**Proposal boundary:** the vocabulary is a set of candidates for editor review, not a required schema or a claim that every field type is available. The master-file/crop and placement-text decisions are proposed modeling choices.
 
 ## Plan capacity before expansion
 
@@ -41,8 +40,6 @@ Official pages were read on October 21. No account entitlement, production taxon
 ## Verify native placement separately from labels
 
 **Documented:** the [CMA asset reference](https://www.contentstack.com/docs/developers/apis/content-management-api/assets) supports nested folder `parent_uid`, multipart `asset[parent_uid]`, returned asset identity/filename/size/parent fields and folder retrieval with an optional UID/name path. **Proposed:** retain the intended parent UIDs, then independently retrieve each resulting parent-child relationship and asset metadata in the intended branch. Compare filename and size with the input record; size alone does not prove byte equality. A familiar folder label or screenshot cannot prove native parentage. Use editor inspection as complementary visibility evidence for the specific signed-in role.
-
-**Unverified historical report:** a private small-image pilot reported matching native folder/asset readback and editor placement. It was not reproduced here and does not establish production scale, throughput or all roles. The reusable procedure above is proposed practice. Incidental tooling versions and image counts are not compatibility evidence.
 
 **Revalidated October 26, 2026:** Stack asset reuse, JSON RTE library behavior, the separate Assets service, stack/service capacity limits and CMA parent/branch metadata were checked against the current official pages. The documented limits remain defaults rather than account entitlement proof; ownership, placement text and native-readback procedures remain proposed. No native write, pilot reproduction or editor acceptance ran.
 

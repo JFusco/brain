@@ -6,7 +6,7 @@ aliases: ["Husky 9", "shared hooksPath", "GUI Git hooks"]
 evidence_date: "2026-11-06"
 reviewed_at: "2026-11-06"
 applicability: "Husky 9 setup, with installer source checked at 9.1.7; project package-manager and required-hook policies take precedence"
-provenance: "Official Husky setup/how-to pages, Husky v9.1.7 index.js and Git worktree configuration documentation read 2026-11-06; setup and composition procedure proposed, historical installation not reproduced"
+provenance: "Official Husky setup/how-to pages, Husky v9.1.7 index.js and Git worktree configuration documentation read 2026-11-06; setup and composition procedure proposed"
 status: "current"
 versions: ["husky@9"]
 ---
@@ -32,4 +32,4 @@ Use when an authorized repository adopts Husky or adds a tool's native hooks to 
 
 ## Evidence and limits
 
-No hook install, GUI invocation, CI omission or Windows/Yarn setup was exercised. A private setup report is not new runtime proof. Review machine-specific paths before sharing hook files; installing hooks does not establish that a later background job succeeded.
+No hook install, GUI invocation, CI omission or Windows/Yarn setup was exercised. Review machine-specific paths before sharing hook files; installing hooks does not establish that a later background job succeeded.

@@ -32,7 +32,7 @@ The official pages establish the recommendation and native presentation mechanis
 
 **Proposed:** keep functional specifications for behavior, dependencies, accessibility, acceptance criteria, migration decisions and rationale; put concise field-authoring guidance at the point of use. Generating shared text from one reviewed definition aims to reduce duplication, not replace every external document.
 
-A private capture reports a targeted interface inspection, not a complete generator audit. That historical report and its incidental application version do not establish a missing feature in every output. No generator extension, CMS-neutral adapter, drift reconciliation, metadata write, editor visibility, accessibility result or support reduction was implemented or verified here. Confirm the target product/version and installed SDK independently before applying this proposal.
+No generator extension, CMS-neutral adapter, drift reconciliation, metadata write, editor visibility, accessibility result or support reduction was implemented or verified here. Confirm the target product/version and installed SDK independently before applying this proposal.
 
 **Revalidated October 26, 2026:** The Academy collaboration lesson, Instruction Value, Help Text and Single Line Textbox pages were re-read. Visible instructions remain distinct from tooltip help and from validation/default/placeholder properties. The generator, adapter and reconciliation workflow remain proposed, with no CMS write or editor-accessibility result.
 

@@ -7,7 +7,7 @@ reviewed_at: "2026-10-26"
 status: "current"
 versions: []
 applicability: "Planning Contentstack CLI asset imports and dependent module imports; exact installed CLI release must be checked"
-provenance: "contentstack-docs@4d7e54b65fe30d5c61704a2a22f9b19b91d49c345276593c93c1866ac9d12eb0; relevant rolling official pages read 2026-10-21; sanitized capture proposals, no bulk runtime validation"
+provenance: "contentstack-docs@4d7e54b65fe30d5c61704a2a22f9b19b91d49c345276593c93c1866ac9d12eb0; relevant rolling official pages read 2026-10-21; proposed practices, no bulk runtime validation"
 ---
 
 # Keep Contentstack import state with native concurrency
@@ -36,8 +36,7 @@ Use this when choosing a one-time CLI import or an incremental asset writer, par
 
 These three official pages were read on the evidence date. The configuration and troubleshooting guidance support native concurrency and state retention; they do not prove idempotence, duplicate avoidance, complete mappings or recovery on a particular CLI release. Check dependent references with a bounded sample before scaling.
 
-Private captures describe a small uploader pilot and propose cloud execution; that application and its receipts were not inspected here. No bulk import, cloud job, throughput benchmark, organization-specific limit or unpublished rendering was validated. Frontend package versions are not CLI compatibility evidence. The browser and multipart references above were checked during the follow-up review. They do not establish a server-to-server URL-only importer. Preserve existing destination assets and ledgers while establishing how the selected tool recognizes previous work. Do not mix options from different CLI documentation tracks without checking the installed release. For editorial organization, use [asset ownership and reuse](asset-ownership-and-reuse.md).
-
+No bulk import, cloud job, throughput benchmark, organization-specific limit or unpublished rendering was validated. Frontend package versions are not CLI compatibility evidence. The browser and multipart references above were checked during the follow-up review. They do not establish a server-to-server URL-only importer. Preserve existing destination assets and ledgers while establishing how the selected tool recognizes previous work. Do not mix options from different CLI documentation tracks without checking the installed release. For editorial organization, use [asset ownership and reuse](asset-ownership-and-reuse.md).
 
 ## Check classic asset-import reruns separately
 
@@ -47,7 +46,7 @@ The [pinned import-setup command](https://github.com/contentstack/cli-plugins/bl
 
 **Proposed:** reserve that classic CLI path for a controlled one-time import with a reviewed recovery plan. For incremental or interruptible migration, evaluate a CMA adapter that records pending attempts before upload, reconciles uncertain results against stable unique identities, explicitly creates/maps folders, sends the intended parent/tags and verifies required readback bytes. Existing assets must be preserved; deletion-and-reimport is not an automatic recovery action. Pin destination stack/branch and CLI release, serialize conflicting imports, use the intended token alias and skip publishing until review. Unique descriptive titles and filenames reduce ambiguity but do not prove identity.
 
-A [vendor migration adapter](https://github.com/contentstack/migration-v2/blob/3557746/api/src/services/runCli.service.ts) converts input then invokes the CLI; that architecture does not prove that every source format or pilot/expansion sequence is supported. The [Sitecore migration guide](https://www.contentstack.com/docs/headless-cms/sitecore-to-contentstack) concerns that framework and must not be generalized into a claim that all Contentstack integrations prohibit incremental work. Do not replace a proven adapter solely to imitate that tool. The captured one-versus-four-request throughput estimate was unmeasured and is not adopted; measure actual successful transfer and verification costs.
+A [vendor migration adapter](https://github.com/contentstack/migration-v2/blob/3557746/api/src/services/runCli.service.ts) converts input then invokes the CLI; that architecture does not prove that every source format or pilot/expansion sequence is supported. The [Sitecore migration guide](https://www.contentstack.com/docs/headless-cms/sitecore-to-contentstack) concerns that framework and must not be generalized into a claim that all Contentstack integrations prohibit incremental work. Do not replace a proven adapter solely to imitate that tool.
 
 **Revalidated October 22:** configuration, troubleshooting, asset limits and the pinned source were read. No stack write, CLI installation, interrupted import, matching algorithm or throughput benchmark ran. The earlier native-state advice remains useful for cross-module mappings; it is narrowed here for asset recovery.
 
@@ -57,6 +56,6 @@ A [vendor migration adapter](https://github.com/contentstack/migration-v2/blob/3
 
 Keep the original uncertain request unchanged. Add a verified outcome that identifies which operation and native record settled it; require that evidence before treating the operation as complete. Do not clear every unsettled request, adopt an unrelated record or repeat a create solely because its acknowledgement is missing. A completed-plan resume should be evaluated for unnecessary writes separately from its required observation requests.
 
-**Unverified historical report:** a private small-image writer capture described interruption recovery, native identity reconciliation, a no-write resume and a repaired review decision that preserved original audit history. The curator did not inspect its implementation or reproduce the experiment. Those are reported application behaviors, not vendor requirements or a universal recovery guarantee. Exact request totals, incidental Node/TypeScript versions and incident completion claims are not adopted as general rules. See [branch and credential cleanup](branch-isolation-and-credential-cleanup.md).
+See [branch and credential cleanup](branch-isolation-and-credential-cleanup.md).
 
 **Revalidated October 26, 2026:** The current versioned import, configuration, troubleshooting, duplication-limit, Bulk Operations and CMA asset references were checked. Native asset concurrency defaults, full working-directory/mapping retention, multipart parent targeting and unresolved duplicate/retry limits still support the bounded advice. This refresh does not turn backup retention into exactly-once uploads or reproduce the separately pinned classic-flow source observation. No import, interrupted retry or throughput benchmark ran.

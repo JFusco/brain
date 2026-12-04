@@ -6,7 +6,7 @@ aliases: ["Sitecore page props", "SSG coverage", "ISR build cost", "personalizat
 evidence_date: "2026-11-09"
 reviewed_at: "2026-11-09"
 applicability: "Proposed measurement workflow for Sitecore and Next.js sites; documented examples use current Next.js App Router 16 guidance, not unspecified legacy JSS configurations"
-provenance: "nextjs-index@6e7e5716b1934edeea31315970a35c88860f39523906f480eecc0ec4f0709976; official static-parameter, ISR and component documentation read 2026-11-09; sanitized private recommendations, no benchmark"
+provenance: "nextjs-index@6e7e5716b1934edeea31315970a35c88860f39523906f480eecc0ec4f0709976; official static-parameter, ISR and component documentation read 2026-11-09; proposed measurement procedure, no benchmark"
 status: "current"
 versions: []
 ---
@@ -27,4 +27,4 @@ Use when reference-heavy pages produce large responses, builds cover many routes
 
 ## Evidence and limits
 
-No projection, middleware change, build or hosting comparison was executed. Private suggestions about inspection tools, reference expansion and remapping are investigation leads, not proof of a product defect or a safe transformation. Reported page-count recommendations, hours-long indexing and support-backed configuration changes are deliberately excluded because their applicable vendor evidence was not supplied. Retain those originals privately; obtain the actual support guidance before a rendering-definition change. This page adds application-delivery measurements rather than duplicating [batch timing](batch-time-and-history-indexes.md).
+No projection, middleware change, build or hosting comparison was executed. This page adds application-delivery measurements rather than duplicating [batch timing](batch-time-and-history-indexes.md).

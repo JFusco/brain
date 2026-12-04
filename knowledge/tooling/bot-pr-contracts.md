@@ -35,4 +35,4 @@ Use before enabling a dependency updater in a repository with title, commit-rang
 
 ## Evidence and limits
 
-The procedure is proposed; no bot-specific exemption, workflow edit or validator change was made. Historical title-length failures are private, unverified reports; no exact length or package-version compatibility is asserted here. The commitlint distinction and documented customization surfaces support a preflight, not a universal claim that Dependabot always fails or Renovate always passes. Repository policy and authorization determine which adaptation is allowed.
+The procedure is proposed; no bot-specific exemption, workflow edit or validator change was made. The commitlint distinction and documented customization surfaces support a preflight, not a universal claim that Dependabot always fails or Renovate always passes. Repository policy and authorization determine which adaptation is allowed.

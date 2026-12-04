@@ -12,7 +12,7 @@ Save what this task taught, so a later Brain session can turn it into a publishe
 
 1. Pick at most three distinct lessons that this task actually established and that would help on another project. Skip status updates, one-off checklists, project-specific instructions with no transferable lesson, and anything already obvious from official docs without a decision attached.
 2. Write each lesson in the shape of `~/Projects/brain/knowledge/_templates/page.md`: a title, **When to use this**, **What to do** (with the reason), and **Evidence and limits**. Keep each lesson under 16 KB.
-3. Name the application (workspace) the lesson came from and its installed package versions, for example `next@16.2.1`. Write `unknown` for anything you didn't confirm, and never combine versions from sibling workspaces.
+3. Describe the relevant application by technical role (for example, an App Router frontend) and include the applicable package versions from that workspace, such as `next@16.2.1`. Write `unknown` for anything you didn't confirm, and never combine versions from sibling workspaces.
 4. Label every claim as one of:
    - **Documented**: an official page says so; cite its URL.
    - **Observed**: you ran or saw it in this task; say what was run and the result.
@@ -20,7 +20,7 @@ Save what this task taught, so a later Brain session can turn it into a publishe
    For a correction, include the public Brain-relative note path and section,
    the commit if known, the disputed claim, and the sanitized evidence that
    challenges it. Keep it in the same lesson and within the existing size limit.
-5. Remove client and product names, project names, private paths, URLs of private systems, credentials and tokens, personal data, proprietary code and transcript excerpts. Describe the situation in general terms instead of pasting it.
+5. Remove client and product names, project names, private paths, URLs of private systems, credentials and tokens, personal data, proprietary code and transcript excerpts. Describe the technical condition, action and evidence in terms another team can use. Omit engagement requirements, choices and incident narratives even when names have been removed. If only a project decision remains, skip the capture.
 6. Choose the domain from `domains` in `~/Projects/brain/brain.config.json` (for example `react`, `nextjs`, `tailwind`, `cms/contentful`), or `_unsorted` if none fits.
 7. Submit each lesson on stdin with a quoted heredoc, so its text never becomes shell syntax or a process argument:
 

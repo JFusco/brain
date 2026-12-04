@@ -35,4 +35,4 @@ Where the API and interaction allow it, debounce predictive search or batch comp
 
 ## Evidence and limits
 
-This procedure combines documented mechanisms with unexercised architecture recommendations. No CMS preview, cache invalidation, generated application or Storybook build was exercised. Historical application patch versions and differing template choices are not compatibility guarantees. Server Actions are outside this note. Pair component stories with the separate [Storybook browser gates](../tooling/storybook-browser-gates.md).
+This procedure combines documented mechanisms with unexercised architecture recommendations. No CMS preview, cache invalidation, generated application or Storybook build was exercised. Server Actions are outside this note. Pair component stories with the separate [Storybook browser gates](../tooling/storybook-browser-gates.md).

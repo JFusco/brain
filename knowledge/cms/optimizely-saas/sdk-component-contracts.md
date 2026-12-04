@@ -29,7 +29,7 @@ Use for React components backed by `contentType(...)` definitions, including fix
 
 The `/react/server` entry is server-only. For Storybook, follow [module-boundary guidance](../../nextjs/cms-preview-and-storybook-boundaries.md): import presentation and explicitly mock required exports, potentially `getPreviewUtils`, `withAppContext` or registry initialization, with behavior appropriate to the story. This is a proposed browser integration, not a vendor-provided universal stub.
 
-The captured generated-app typecheck and detailed metadata checklist were not reproduced. Use the selected release's complete declaration instead of freezing that historical member list here. No SDK installation, connected preview, rendering or fixture acceptance was performed.
+Check the complete type declaration in the installed SDK release. No SDK installation, connected preview, rendering or fixture acceptance was performed.
 
 ## Expand constrained images only when custom properties are needed
 
@@ -41,4 +41,4 @@ The captured generated-app typecheck and detailed metadata checklist were not re
 
 **Proposed checks:** inspect the generated query for the constrained Image fragment and required custom fields before dispatch. Exercise the actual view with localized, decorative, absent-media and missing-alt cases; follow [image-purpose guidance](../../accessibility/image-purpose-and-missing-alt.md). Query generation and disconnected fixtures establish neither deployed schema nor published content, live delivery or editorial preview. Validate each connected stage separately.
 
-**Evidence and limits:** the current property and React references were read at `optimizely-sdk@4f006d52ef4c3ec89ad07654fc42eed84736e786`. A private SDK 3 report described local query and rendering checks; the curator did not reproduce them. Its incidental frontend/tool versions and success counts are not compatibility ranges or production proof. Existing sections retain their earlier pinned documentation evidence.
+**Evidence and limits:** the current property and React references were read at `optimizely-sdk@4f006d52ef4c3ec89ad07654fc42eed84736e786`. Existing sections retain their earlier pinned documentation evidence.

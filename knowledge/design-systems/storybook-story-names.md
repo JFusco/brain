@@ -31,4 +31,4 @@ Use when a library has many variants, interaction states or viewport-specific st
 
 ## Evidence and limits
 
-This naming workflow is proposed practice supported by the linked mechanisms and design guidance. No generator, design file, story inventory or browser state was exercised. The private report's mass rename and package-specific success claims are deliberately omitted as proof. Naming consistency does not establish rendered state coverage or visual/accessibility acceptance.
+This naming workflow is proposed practice supported by the linked mechanisms and design guidance. No generator, design file, story inventory or browser state was exercised. Naming consistency does not establish rendered state coverage or visual/accessibility acceptance.

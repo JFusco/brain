@@ -103,8 +103,8 @@ For each candidate, open the current primary documentation, check its supported
 product/version and conditions, and identify an actionable decision. Check for
 deprecations, changed defaults and conflicting current guidance. A dated
 announcement, product name match, link returning HTTP 200, personal preference
-or historical success is insufficient. Skip obsolete advice and project-only
-status. A current documented replacement may itself qualify. If an existing
+or historical success is insufficient. Skip obsolete advice, client decisions and project-only
+status. For a reusable lesson, keep the engagement details in private intake evidence. A current documented replacement may itself qualify. If an existing
 note already covers the decision, omit the duplicate. Record zero lessons on
 quiet days. If primary-source access temporarily fails, record a coverage gap.
 Pursue genuinely new official sources through Brain's registration process.

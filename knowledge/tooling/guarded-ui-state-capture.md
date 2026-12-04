@@ -41,4 +41,4 @@ Record a panel only when it changes from hidden to visible after the selected co
 
 ## Evidence and limits
 
-The official pages were checked; no fixture, real-site recapture or cross-browser screenshot was run here. Private reports of improved reveal counts, covered buttons, staggered fades and fixed-overlay crops are not independently verified results. No universal fixed-element stitching behavior is asserted. The procedure reduces accidental interactions and ambiguous screenshots but cannot guarantee reversible clicks, exhaustive discovery or accessibility acceptance. Use [evidence matched to the claim](../frontend/match-evidence-to-claim.md).
+The official pages were checked; no fixture, real-site recapture or cross-browser screenshot was run here. No universal fixed-element stitching behavior is asserted. The procedure reduces accidental interactions and ambiguous screenshots but cannot guarantee reversible clicks, exhaustive discovery or accessibility acceptance. Use [evidence matched to the claim](../frontend/match-evidence-to-claim.md).

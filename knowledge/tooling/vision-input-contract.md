@@ -29,8 +29,7 @@ Use before sending tall full-page screenshots for text, layout or component-boun
 
 These are dated API documentation facts supporting an unexercised preparation workflow. The current Astra `high` dimension rule differs from older blanket 2,048-pixel advice. Claude's published downscaling/rejection distinction replaces uncertainty about ordinary image processing, but does not establish a CLI's behavior.
 
-No screenshots, model calls, tiling benchmark or accuracy comparison ran here. Historical private capture dimensions and illustrative scaling calculations are not application acceptance. Check current limits, formats, byte budgets and the selected provider before use.
-
+No screenshots, model calls, tiling benchmark or accuracy comparison ran here. Check current limits, formats, byte budgets and the selected provider before use.
 
 ## Budget image requests separately from resolution
 
@@ -38,4 +37,4 @@ No screenshots, model calls, tiling benchmark or accuracy comparison ran here. H
 
 **Proposed:** measure serialized request bytes including base64, prompt, schema and history. Reserve explicit overhead below the verified endpoint cap; an image allowance such as 118 MB with a 120 MB local refusal is a caller policy, not a vendor guarantee. Avoid both obsolete blanket caps and inferred CLI/provider limits. Keep token/context budgeting separate; cumulative multi-turn usage is not one request's occupancy. See [capacity diagnosis](review-capacity-recovery.md).
 
-No near-limit CLI request, partner-platform limit or image-heavy pilot was reproduced. Historical reports of an accepted larger batch and cumulative usage totals are deliberately not generalized as measured capacity or compatibility.
+No near-limit CLI request, partner-platform limit or image-heavy pilot was reproduced.

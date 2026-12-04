@@ -7,7 +7,7 @@ reviewed_at: "2026-10-16"
 status: "current"
 versions: ["tailwindcss@4"]
 applicability: "Tailwind 4 projects whose agreed design-system structure uses separate token files; preserve repository conventions"
-provenance: "Partial candidate 1d018fa38e4a2bf7ba57dee9; tailwind-docs@7f92c2213315c195dae583d68752da4042da3ade; theme response SHA256 edc34de2d8ea26c093fc280f337ee40c2cc46921d10e1ce61e58735b5f7322ef, fetched 2026-10-16T10:04:23.707Z"
+provenance: "tailwind-docs@7f92c2213315c195dae583d68752da4042da3ade; theme response SHA256 edc34de2d8ea26c093fc280f337ee40c2cc46921d10e1ce61e58735b5f7322ef, fetched 2026-10-16T10:04:23.707Z"
 ---
 
 # Organize Tailwind 4 tokens by responsibility
@@ -23,8 +23,8 @@ Use this when a growing theme needs clear ownership or the repository already re
 3. Define utility-generating variables in top-level `@theme` blocks. Keep ordinary CSS variables in `:root` when they should not create utilities. Import the token modules from the entry stylesheet.
 4. Reuse the agreed tokens and utilities in authored presentation. Keep any permitted runtime colors or measured values narrowly scoped and documented in the consuming project.
 
-This keeps token ownership discoverable without making every component invent its own design values.
+Organizing files by responsibility is an optional convention for teams that maintain tokens separately.
 
 ## Evidence and limits
 
-The [official theme reference](https://tailwindcss.com/docs/theme) supports utility-generating theme variables and imported CSS theme files. Responsibility-based folders are an observed project convention, not a Tailwind requirement. The private candidate reports a completed refactor; its application checks were not rerun here. The pinned reference response was verified against its Git blob. Confirm the consuming project's installed version and contract before applying this note; it does not authorize changes there.
+The [official theme reference](https://tailwindcss.com/docs/theme) supports utility-generating theme variables and imported CSS theme files. The pinned reference response was verified against its Git blob. Confirm the consuming project's installed version and contract before applying this note; it does not authorize changes there.
