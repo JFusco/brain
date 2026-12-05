@@ -26,10 +26,10 @@
       "catalogSha256": "339ac30b7f7666660f919b045a4a02fa4d0dbb2aeffd890a74c2ef102b983fd0"
     },
     "contentful-skills": {
-      "revision": "d4dafab4ea3d7acf8379b2b2d10710be60ce361a",
-      "fetchedAt": "2026-12-04T22:20:09.079Z",
+      "revision": "5bb7b8f450745378960a6ecf375fb8de468d548a",
+      "fetchedAt": "2026-12-05T22:03:22.863Z",
       "track": "default-branch",
-      "catalogSha256": "6c1c20c4f3bd091169379f9c1c4d0b0a0ef448927ea5656d47e4aa43afe4a27c"
+      "catalogSha256": "7ecd0cd3e83ec63530ac07bac8653b0366c9d7d11741288123230928c3319755"
     },
     "optimizely-sdk": {
       "revision": "915f818fc48d980b35db4d3e94cec3cd642af82f",
@@ -50,10 +50,10 @@
       "catalogSha256": "a03215f816e8ed573114594350555ac0c8c41d8e8aabe4282e355d5cf44a7c74"
     },
     "vercel-docs": {
-      "revision": "810dd08fcf0ebb6a9249af6461c0fef19147d95608176bac6a4346ebc28fa099",
-      "fetchedAt": "2026-12-04T22:20:14.832Z",
+      "revision": "c3daa1d7d8eaab63707a7b7207ed7e1bda231d5de819e1b75818352a01b8c444",
+      "fetchedAt": "2026-12-05T22:03:28.380Z",
       "track": "rolling-url",
-      "catalogSha256": "97d9064e27d1f4b25e09b6dd869458a735f84b96c869e1d7de40de16ccce69dc"
+      "catalogSha256": "f015e555233e6e6e41c66ccb602a6c7bef7c7b498fc6c40dd477f20b5fcd9757"
     },
     "contentstack-docs": {
       "revision": "ad46bda3d88d15ff574b81bbc60b41fa8b9e0e1851fdf767718ada07131a8484",
@@ -302,10 +302,10 @@
       "catalogSha256": "1d706b2bae087f09fc72ad3e966eefdf78091db0c05b1d59d52b79ab1d078db2"
     },
     "agent-browser-skills": {
-      "revision": "d4dff9dfdb2656785d3e3ede9ae89f28c06b8c7d",
-      "fetchedAt": "2026-12-04T22:21:12.024Z",
+      "revision": "0d418bb0eb2a9b581670bd6ac69f1d0d5e237554",
+      "fetchedAt": "2026-12-05T22:04:28.042Z",
       "track": "default-branch",
-      "catalogSha256": "e652e2721e161bbad84765122eb5407ba3e3d8820c18a697bec105da27cbf0f1"
+      "catalogSha256": "1919009f1f7eabbe3e4f38ab5b39a538a0ca757d4b7934aedc4b23ee2aa3070e"
     },
     "agent-skills-docs": {
       "revision": "c559c83aa7aab907d45f60db66e0656c40ad908ea412d9bb9647b2bda197e798",
@@ -332,10 +332,10 @@
       "catalogSha256": "28aa1a0b5f60c6ea69aaabc4b16b26c023d44a655f720e6b635db413ebcc3312"
     },
     "openai-agent-docs": {
-      "revision": "4e7d024bed47ba139fad37c53044a2a97760923c33f54974776a36bacf3c0fef",
-      "fetchedAt": "2026-12-04T22:21:17.084Z",
+      "revision": "cc2f651204b1e7464e6f75f13c8239db0b30ea1a986244f04d7caa15f3e0a14a",
+      "fetchedAt": "2026-12-05T22:04:31.493Z",
       "track": "rolling-url",
-      "catalogSha256": "f0e653813c766bbd2f6f7c22f11954fc6f22e90f6edab9008a47773d57b5929f"
+      "catalogSha256": "973a3bd7e22d66921bb39e01000e857bdc71e0689800060071a69b708e083e29"
     },
     "postgresql-18-docs": {
       "revision": "47a8f7958b6b19e6607b2b546a5f043d0afc84dbf0d1e4ccbad18362331c957d",
@@ -344,10 +344,10 @@
       "catalogSha256": "a0408617bbe6bead6b8f9943f135c92980b118842db7db25d03358521ced3c70"
     },
     "supabase-docs": {
-      "revision": "c89260e23e17725e0b6836d5976582f4e520b0582c64f9b5a089d756b83f906e",
-      "fetchedAt": "2026-12-04T22:21:19.827Z",
+      "revision": "5ca71c38caaa402a5354a1a3d766b54850a593fab605909e325c342ed05e9be3",
+      "fetchedAt": "2026-12-05T22:04:33.078Z",
       "track": "rolling-url",
-      "catalogSha256": "4140a3515ea0b1603be9cf87fd102a97530d3efb91e016031d319aacb35d504f"
+      "catalogSha256": "40accba9b1960ee565567a9446eca069c045e67a63d49a8a80c49d4a092814c0"
     },
     "supabase-agent-skills": {
       "revision": "c9be0e931b7930f7d02126d04774d904c381e7d7",

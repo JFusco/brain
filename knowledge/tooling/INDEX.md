@@ -72,19 +72,19 @@ Route build configuration, test runners, component workshops, linting, package m
   - [inspect-in-devtools](https://github.com/ChromeDevTools/chrome-devtools-mcp/blob/dff6128a7aca57ad2b8655285adeacd00a1b4d5f/skills/inspect-in-devtools/SKILL.md) — reference only.
   - [memory-leak-debugging](https://github.com/ChromeDevTools/chrome-devtools-mcp/blob/dff6128a7aca57ad2b8655285adeacd00a1b4d5f/skills/memory-leak-debugging/SKILL.md) — reference only.
   - [troubleshooting](https://github.com/ChromeDevTools/chrome-devtools-mcp/blob/dff6128a7aca57ad2b8655285adeacd00a1b4d5f/skills/troubleshooting/SKILL.md) — reference only.
-- **agent-browser-skills** — 12 skills and 15 docs at a pinned commit; default-branch; revision `d4dff9dfdb2656785d3e3ede9ae89f28c06b8c7d`; fetched 2026-12-04.
-  - [agent-browser](https://github.com/vercel-labs/agent-browser/blob/d4dff9dfdb2656785d3e3ede9ae89f28c06b8c7d/skills/agent-browser/SKILL.md) — reference only.
-  - [agentcore](https://github.com/vercel-labs/agent-browser/blob/d4dff9dfdb2656785d3e3ede9ae89f28c06b8c7d/skill-data/agentcore/SKILL.md) — reference only.
-  - [core](https://github.com/vercel-labs/agent-browser/blob/d4dff9dfdb2656785d3e3ede9ae89f28c06b8c7d/skill-data/core/SKILL.md) — reference only.
-  - [derive-client](https://github.com/vercel-labs/agent-browser/blob/d4dff9dfdb2656785d3e3ede9ae89f28c06b8c7d/skill-data/derive-client/SKILL.md) — reference only.
-  - [dogfood](https://github.com/vercel-labs/agent-browser/blob/d4dff9dfdb2656785d3e3ede9ae89f28c06b8c7d/skill-data/dogfood/SKILL.md) — reference only.
-  - [electron](https://github.com/vercel-labs/agent-browser/blob/d4dff9dfdb2656785d3e3ede9ae89f28c06b8c7d/skill-data/electron/SKILL.md) — reference only.
-  - [modern-web-guidance](https://github.com/vercel-labs/agent-browser/blob/d4dff9dfdb2656785d3e3ede9ae89f28c06b8c7d/skill-data/modern-web-guidance/SKILL.md) — reference only.
-  - [poppy](https://github.com/vercel-labs/agent-browser/blob/d4dff9dfdb2656785d3e3ede9ae89f28c06b8c7d/skill-data/poppy/SKILL.md) — reference only.
-  - [slack](https://github.com/vercel-labs/agent-browser/blob/d4dff9dfdb2656785d3e3ede9ae89f28c06b8c7d/skill-data/slack/SKILL.md) — reference only.
-  - [vercel](https://github.com/vercel-labs/agent-browser/blob/d4dff9dfdb2656785d3e3ede9ae89f28c06b8c7d/skill-data/vercel/SKILL.md) — reference only.
-  - [vercel-sandbox](https://github.com/vercel-labs/agent-browser/blob/d4dff9dfdb2656785d3e3ede9ae89f28c06b8c7d/skill-data/vercel-sandbox/SKILL.md) — reference only.
-  - [webmcp-gen](https://github.com/vercel-labs/agent-browser/blob/d4dff9dfdb2656785d3e3ede9ae89f28c06b8c7d/skill-data/webmcp-gen/SKILL.md) — reference only.
+- **agent-browser-skills** — 12 skills and 15 docs at a pinned commit; default-branch; revision `0d418bb0eb2a9b581670bd6ac69f1d0d5e237554`; fetched 2026-12-05.
+  - [agent-browser](https://github.com/vercel-labs/agent-browser/blob/0d418bb0eb2a9b581670bd6ac69f1d0d5e237554/skills/agent-browser/SKILL.md) — reference only.
+  - [agentcore](https://github.com/vercel-labs/agent-browser/blob/0d418bb0eb2a9b581670bd6ac69f1d0d5e237554/skill-data/agentcore/SKILL.md) — reference only.
+  - [core](https://github.com/vercel-labs/agent-browser/blob/0d418bb0eb2a9b581670bd6ac69f1d0d5e237554/skill-data/core/SKILL.md) — reference only.
+  - [derive-client](https://github.com/vercel-labs/agent-browser/blob/0d418bb0eb2a9b581670bd6ac69f1d0d5e237554/skill-data/derive-client/SKILL.md) — reference only.
+  - [dogfood](https://github.com/vercel-labs/agent-browser/blob/0d418bb0eb2a9b581670bd6ac69f1d0d5e237554/skill-data/dogfood/SKILL.md) — reference only.
+  - [electron](https://github.com/vercel-labs/agent-browser/blob/0d418bb0eb2a9b581670bd6ac69f1d0d5e237554/skill-data/electron/SKILL.md) — reference only.
+  - [modern-web-guidance](https://github.com/vercel-labs/agent-browser/blob/0d418bb0eb2a9b581670bd6ac69f1d0d5e237554/skill-data/modern-web-guidance/SKILL.md) — reference only.
+  - [poppy](https://github.com/vercel-labs/agent-browser/blob/0d418bb0eb2a9b581670bd6ac69f1d0d5e237554/skill-data/poppy/SKILL.md) — reference only.
+  - [slack](https://github.com/vercel-labs/agent-browser/blob/0d418bb0eb2a9b581670bd6ac69f1d0d5e237554/skill-data/slack/SKILL.md) — reference only.
+  - [vercel](https://github.com/vercel-labs/agent-browser/blob/0d418bb0eb2a9b581670bd6ac69f1d0d5e237554/skill-data/vercel/SKILL.md) — reference only.
+  - [vercel-sandbox](https://github.com/vercel-labs/agent-browser/blob/0d418bb0eb2a9b581670bd6ac69f1d0d5e237554/skill-data/vercel-sandbox/SKILL.md) — reference only.
+  - [webmcp-gen](https://github.com/vercel-labs/agent-browser/blob/0d418bb0eb2a9b581670bd6ac69f1d0d5e237554/skill-data/webmcp-gen/SKILL.md) — reference only.
 - **agent-skills-docs** — link catalog of 8 pages; rolling-url; revision `c559c83aa7aab907d45f60db66e0656c40ad908ea412d9bb9647b2bda197e798`; fetched 2026-10-25.
   - [Catalog source](https://agentskills.io/llms.txt); search it with `lookup --domain tooling`.
 - **mcp-docs** — link catalog of 58 pages; rolling-url; revision `e1d50996433b694beb8ce4294952e83c42a66953976c69f024e0e6b4816ac1f0`; fetched 2026-11-18.
@@ -93,7 +93,7 @@ Route build configuration, test runners, component workshops, linting, package m
   - [Catalog source](https://nodejs.org/docs/latest-v24.x/api/index.html); search it with `lookup --domain tooling`.
 - **anthropic-agent-docs** — link catalog of 139 pages; rolling-url; revision `ca4b796f7347641927bb83a5175d28cec9a8bfe1297e5715edddda4615f7f0ba`; fetched 2026-12-04.
   - [Catalog source](https://platform.claude.com/llms.txt); search it with `lookup --domain tooling`.
-- **openai-agent-docs** — link catalog of 243 pages; rolling-url; revision `4e7d024bed47ba139fad37c53044a2a97760923c33f54974776a36bacf3c0fef`; fetched 2026-12-04.
+- **openai-agent-docs** — link catalog of 244 pages; rolling-url; revision `cc2f651204b1e7464e6f75f13c8239db0b30ea1a986244f04d7caa15f3e0a14a`; fetched 2026-12-05.
   - [Catalog source](https://developers.openai.com/api/docs/llms.txt); search it with `lookup --domain tooling`.
 - [Official website](https://resources.anthropic.com/hubfs/The-Complete-Guide-to-Building-Skill-for-Claude.pdf) — pointer only: Anthropic skill-building guide: planning, progressive disclosure, references, testing and troubleshooting. PDF is a reference pointer, not a text-fetch catalog entry; current product documentation governs loader and permission details. No PDF body is stored.
 <!-- brain:official:end -->
