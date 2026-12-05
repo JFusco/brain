@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "source": "supabase-docs",
-  "revision": "c89260e23e17725e0b6836d5976582f4e520b0582c64f9b5a089d756b83f906e",
+  "revision": "5ca71c38caaa402a5354a1a3d766b54850a593fab605909e325c342ed05e9be3",
   "origin": "https://supabase.com/docs/sitemap.xml",
   "skills": [],
   "docs": [],
@@ -320,6 +320,16 @@
       "title": "auth / rate limits",
       "url": "https://supabase.com/docs/guides/auth/rate-limits",
       "fetchUrl": "https://supabase.com/docs/guides/auth/rate-limits.md"
+    },
+    {
+      "title": "rate limits / change",
+      "url": "https://supabase.com/docs/guides/auth/rate-limits/change",
+      "fetchUrl": "https://supabase.com/docs/guides/auth/rate-limits/change.md"
+    },
+    {
+      "title": "rate limits / ip forwarding",
+      "url": "https://supabase.com/docs/guides/auth/rate-limits/ip-forwarding",
+      "fetchUrl": "https://supabase.com/docs/guides/auth/rate-limits/ip-forwarding.md"
     },
     {
       "title": "auth / redirect urls",
@@ -1817,6 +1827,16 @@
       "fetchUrl": "https://supabase.com/docs/guides/platform/database-size.md"
     },
     {
+      "title": "platform / database token access",
+      "url": "https://supabase.com/docs/guides/platform/database-token-access",
+      "fetchUrl": "https://supabase.com/docs/guides/platform/database-token-access.md"
+    },
+    {
+      "title": "database token access / member access rules",
+      "url": "https://supabase.com/docs/guides/platform/database-token-access/member-access-rules",
+      "fetchUrl": "https://supabase.com/docs/guides/platform/database-token-access/member-access-rules.md"
+    },
+    {
       "title": "platform / delete project",
       "url": "https://supabase.com/docs/guides/platform/delete-project",
       "fetchUrl": "https://supabase.com/docs/guides/platform/delete-project.md"
@@ -2115,16 +2135,6 @@
       "title": "sso / testing best practices",
       "url": "https://supabase.com/docs/guides/platform/sso/testing-best-practices",
       "fetchUrl": "https://supabase.com/docs/guides/platform/sso/testing-best-practices.md"
-    },
-    {
-      "title": "platform / team database access",
-      "url": "https://supabase.com/docs/guides/platform/team-database-access",
-      "fetchUrl": "https://supabase.com/docs/guides/platform/team-database-access.md"
-    },
-    {
-      "title": "platform / token access",
-      "url": "https://supabase.com/docs/guides/platform/token-access",
-      "fetchUrl": "https://supabase.com/docs/guides/platform/token-access.md"
     },
     {
       "title": "platform / upgrading",

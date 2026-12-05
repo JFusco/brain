@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "source": "vercel-docs",
-  "revision": "810dd08fcf0ebb6a9249af6461c0fef19147d95608176bac6a4346ebc28fa099",
+  "revision": "c3daa1d7d8eaab63707a7b7207ed7e1bda231d5de819e1b75818352a01b8c444",
   "origin": "https://vercel.com/docs/sitemap.md",
   "skills": [],
   "docs": [],
@@ -3697,6 +3697,11 @@
       "fetchUrl": "https://vercel.com/docs/daemons/managing-daemons.md"
     },
     {
+      "title": "Migrate to Vercel Daemons",
+      "url": "https://vercel.com/docs/daemons/migrate",
+      "fetchUrl": "https://vercel.com/docs/daemons/migrate.md"
+    },
+    {
       "title": "Tracing in Daemons",
       "url": "https://vercel.com/docs/daemons/tracing",
       "fetchUrl": "https://vercel.com/docs/daemons/tracing.md"
@@ -4540,6 +4545,11 @@
       "title": "Container Runtime",
       "url": "https://vercel.com/docs/functions/runtimes/container",
       "fetchUrl": "https://vercel.com/docs/functions/runtimes/container.md"
+    },
+    {
+      "title": "Migrate Your Docker App to Vercel",
+      "url": "https://vercel.com/docs/functions/runtimes/container/migrate",
+      "fetchUrl": "https://vercel.com/docs/functions/runtimes/container/migrate.md"
     },
     {
       "title": "Using the Go Runtime with Vercel Functions",

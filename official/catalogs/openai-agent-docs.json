@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "source": "openai-agent-docs",
-  "revision": "4e7d024bed47ba139fad37c53044a2a97760923c33f54974776a36bacf3c0fef",
+  "revision": "cc2f651204b1e7464e6f75f13c8239db0b30ea1a986244f04d7caa15f3e0a14a",
   "origin": "https://developers.openai.com/api/docs/llms.txt",
   "skills": [],
   "docs": [],
@@ -195,6 +195,11 @@
       "title": "Manage sessions",
       "url": "https://developers.openai.com/api/docs/guides/agents-api/sessions/manage",
       "fetchUrl": "https://developers.openai.com/api/docs/guides/agents-api/sessions/manage.md"
+    },
+    {
+      "title": "Reuse memory and history across sessions",
+      "url": "https://developers.openai.com/api/docs/guides/agents-api/sessions/memory-and-history",
+      "fetchUrl": "https://developers.openai.com/api/docs/guides/agents-api/sessions/memory-and-history.md"
     },
     {
       "title": "Session webhooks",
