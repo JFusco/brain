@@ -394,3 +394,7 @@ Capture and review keep the technical condition, action and evidence another tea
 ## December 4 map publication evidence
 
 The [map and model journal](../journal/2026-12-04-map-publication-evidence.md) separates executed publishing from skipped jobs and source stamps from semantic graph checks. Upstream test assertions support proposed qualification, not a reproduced publisher result. The current Claude selection references were compared with the existing note; other stale signals remain. Engagement outcomes stay private, and capture acceptance follows independent review and final native completion.
+
+## December 5 design handoff and model guidance
+
+The [handoff and model journal](../journal/2026-12-05-design-handoff-and-model-guidance.md) separates native design bindings, selection context and nested sizing from generated application acceptance. Current OpenAI sources support dated model choices and instruction placement; no execution or cache result is implied. Existing notes are extended, and independent review plus successful final completion continue to gate capture acceptance.

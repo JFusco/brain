@@ -2,12 +2,12 @@
 title: "Preserve component meaning when preparing design context"
 domain: "frontend"
 aliases: ["Code Connect", "component identity", "Figma reuse"]
-evidence_date: "2026-10-21"
-reviewed_at: "2026-10-21"
+evidence_date: "2026-12-05"
+reviewed_at: "2026-12-05"
 status: "current"
 versions: []
 applicability: "Planning Figma and implementation reuse; actual framework, available Code Connect connection and component API must be checked"
-provenance: "Rolling official Figma Code Connect and MCP best-practice pages read 2026-10-21; sanitized proposed practices; no registered revision or native reconstruction proof"
+provenance: "figma-developer-docs@2d5605cca69aee5fdb695e090f7b47c18efc4d9c8100044dd38f9cb7d75751f8; current Figma MCP, Code Connect, Plugin API and linked Help pages checked 2026-12-05; proposed verification procedures, no native editing proof"
 ---
 
 # Preserve component meaning when preparing design context
@@ -34,8 +34,25 @@ Use this when mapping Figma instances to existing application components or adap
 
 **Documented prerequisite for text edits:** the [Plugin API text guide](https://developers.figma.com/docs/plugins/working-with-text/) requires loading the relevant fonts before changes that alter text rendering, with mixed-font handling and missing-font checks. Apply that prerequisite when an organization script also edits text; it is not evidence that every reparenting operation requires a font load. No native rearrangement or identity-preservation experiment was performed for this addition.
 
+## Verify variable and resizing contracts before handoff
+
+**Documented:** Figma's [skill guidance](https://developers.figma.com/docs/figma-mcp-server/create-skills/) recommends trying its provided skills before adding custom workflows. Choose instructions for the actual canvas, design-system or code-generation operation; installation and permissions remain a separate project decision.
+
+**Documented:** [variable settings](https://help.figma.com/hc/en-us/articles/15145852043927-Create-and-manage-variables-and-collections) support property scopes, including font size and line height, and platform-specific code syntax. Web syntax appears in Dev Mode snippets; a syntax name is not evidence that an application defines that CSS variable. The [MCP variable tool](https://developers.figma.com/docs/figma-mcp-server/tools-and-prompts/#get_variable_defs) returns variables and styles used in the selection.
+
+**Proposed verification:**
+
+1. Compare variable names, modes, values, property scopes and Web syntax with the intended implementation. Mark new identifiers as a proposed contract until their implementation is verified; retain project-specific mappings in the project's handoff.
+2. Check text styles and actual bound properties separately from their visual appearance. Compare the resulting font size and line-height mode/value with the source. Preserve automatic line height when that is the intended source behavior; do not invent an explicit number merely to add a binding. Check metrics after any binding change.
+3. Request variables for the exact section or frame being handed off, then compare that response with the relevant native styles and bindings. Do not treat a selection response as an inventory of every collection or infer complete typography coverage from a returned color token. This is a proposed completeness check, not a documented tool omission.
+4. Resize a disposable instance at the intended narrow and wide widths. Inspect nested captions and links as well as the outer component, including wrapping and text bounds. Compare the default frame before and after a sizing change to catch unintended shifts. Diagnose inner settings before changing a shared master.
+
+**Documented sizing boundary:** [Auto Layout sizing](https://help.figma.com/hc/en-us/articles/360040451373-Guide-to-auto-layout-in-Figma) gives parent frames and child objects their own resizing behavior. Fill container applies to children of Auto Layout frames, while fixed sizing preserves a dimension. **Proposed:** verify each relevant nesting level; a wrapper's Fill setting alone is not a responsive acceptance test.
+
+Only add Code Connect mappings after checking the actual component implementation and API. These are source-supported preparation checks, not a report that bindings were preserved, overflow was repaired, or generated application responsiveness was tested.
+
 ## Evidence and limits
 
-Official pages were read on October 21. These are preparation practices, without a native editing session, installed integration check or Code Connect accuracy benchmark. Geometry equality alone is not a proof of semantic identity. For coordination, see [bounded design preparation](bounded-design-preparation.md).
+Official pages were re-read on December 5, 2026. These are preparation practices, without a native editing session, installed integration check or Code Connect accuracy benchmark. Geometry equality alone is not a proof of semantic identity. For coordination, see [bounded design preparation](bounded-design-preparation.md).
 
 **Proposed comparison procedure:** when identity is uncertain, compare component/instance relationships, supported properties, assets, layout, ownership and lineage alongside geometry. Define the required equality checks before choosing reconstruction or reuse. Preserve stable identities where supported, and record a failed persistence/readback check rather than calling a non-throwing mutation successful.
