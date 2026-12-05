@@ -3,11 +3,11 @@ title: "Choose OpenAI models and reasoning by task"
 format: "playbook"
 domain: "tooling"
 aliases: ["OpenAI model strengths and weaknesses", "GPT-6 Astra Sol Terra Luna", "reasoning effort", "OpenAI model best practices"]
-evidence_date: "2026-11-20"
-reviewed_at: "2026-11-20"
-review_after: "2026-11-27"
+evidence_date: "2026-12-05"
+reviewed_at: "2026-12-05"
+review_after: "2026-12-12"
 applicability: "OpenAI GPT-6.2 Astra/Sol, GPT-6.1 Terra and GPT-6 Luna API models documented on the evidence date; ChatGPT and Codex availability and settings can differ"
-provenance: "openai-agent-docs@cafbbada27015a8802a48cdb0b46b807a44b6646029f9e43d1c5237ad95b15ad; official model catalog, selection, GPT-6.2 compatibility and prompt-engineering pages re-read 2026-11-20"
+provenance: "openai-agent-docs@cc2f651204b1e7464e6f75f13c8239db0b30ea1a986244f04d7caa15f3e0a14a; official model catalog, selection, GPT-6.2 compatibility and prompt-engineering pages re-read 2026-12-05"
 status: "current"
 versions: []
 ---
@@ -35,6 +35,8 @@ The [model catalog](https://developers.openai.com/api/docs/models) and [selectio
 
 4. **Documented:** the GPT-6.2 guide warns that editing earlier conversation input can discard prior reasoning. Keep the prefix stable when changing settings; some model changes and identity changes can also break reasoning continuity. **Proposed:** distinguish a deliberate fresh comparison from a continuation test, and record which conversation context was retained. Do not assume a successful request proves reasoning reuse.
 
+5. **Documented:** for GPT-6.2 Responses requests, the compatibility guide places top-level `instructions` after `input`. Put reusable instructions in an initial developer message when they should be eligible for prompt caching; use top-level `instructions` for request-specific guidance. Keep this placement decision separate from the reasoning-continuity check above. Eligibility is not a measured cache hit.
+
 ## Evidence and limits
 
 No model executions, performance benchmarks or cross-provider tests were run. Prices, availability and defaults can change; reopen the exact model page before adopting this dated table. Specialized audio, image, embedding, open-weight and legacy models are separate choices through the [complete catalog](https://developers.openai.com/api/docs/models/all). See [OpenAI skills and rules](openai-skills-and-rules.md) and [Claude model selection](claude-model-selection.md) for the corresponding workflow and provider boundaries.
@@ -46,3 +48,5 @@ No model executions, performance benchmarks or cross-provider tests were run. Pr
 **Revalidated November 17, 2026:** The current official catalog and selection page now identify GPT-6.2 Astra and Sol. The table and endpoint/effort guidance above use those exact versions; earlier revalidation paragraphs describe their own historical scope, not current defaults. Source text was checked, not just the catalog revision. No model execution or benchmark was performed.
 
 **Revalidated November 20, 2026:** The current selection guide supports consistent-input comparisons and accounting for checking/editing time. The fuller acceptance checklist and retry-cost accounting above are proposed evaluation practices, not a quotation of that guide. The prompt-engineering source still recommends snapshots and evaluation suites. GPT-6.2 continuity advice adds a separate request-history constraint; no execution, cache-hit measurement or continuity test was performed.
+
+**Revalidated December 5, 2026:** Current model catalog, selection, GPT-6.2 compatibility and prompt-engineering pages support the listed model roles, effort/endpoint constraints, consistent-input comparisons and snapshot/evaluation advice. Reusable versus request-specific instruction placement is now explicit. The seven-day review date reflects rolling model/API guidance; no model execution, benchmark or cache/continuity measurement was performed.
