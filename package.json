@@ -1,6 +1,6 @@
 {
   "name": "personal-brain",
-  "packageManager": "pnpm@10.34.9",
+  "packageManager": "pnpm@12.26.0",
   "private": true,
   "type": "module",
   "engines": {
@@ -35,10 +35,5 @@
     "eslint": "10.15.0",
     "globals": "17.14.0",
     "prettier": "3.10.1"
-  },
-  "pnpm": {
-    "overrides": {
-      "minimatch": ">=11.0.1"
-    }
   }
 }

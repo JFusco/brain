@@ -29,11 +29,11 @@ Lessons arrive through `/brain-capture` (`capture --stdin`) into the private inb
 
 ## Package installation
 
-Use pnpm only (`packageManager: pnpm@10.33.0`) at the repository root and in
+Use pnpm only (`packageManager: pnpm@12.26.0`) at the repository root and in
 `web/brain`; retain the tracked `pnpm-lock.yaml` files. Use
 `pnpm install --frozen-lockfile` for root dependencies and
 `pnpm --dir web/brain install --frozen-lockfile` for the viewer. The root
-`.npmrc` sets `node-linker=hoisted` so pinned packages are real directories that
+`pnpm-workspace.yaml` sets `nodeLinker: hoisted` so pinned packages are real directories that
 the `noSymlinks` guards accept; keep it. Do not run npm/Yarn installs or override
 package-manager checks. Preserve and investigate unexpected lockfiles rather than
 ignoring or deleting them automatically. Keep nightly clean-checkout and managed-path guards enabled.

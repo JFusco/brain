@@ -27,3 +27,5 @@ Graphify 0.9.105 maps maintained code. GitHub checks for changed inputs after me
 The map refresh verifies the recorded source revision after rebuilding. [Freshness check](../journal/2026-11-29-verified-graphify-source.md)
 
 The full-tree privacy scan collects every tracked Markdown file, pinned by a coverage regression. [Markdown coverage](../journal/2026-11-30-full-tree-markdown-coverage.md)
+
+Development and CI use the Corepack pin in package.json for pnpm 12.26.0. [Toolchain upgrade](../journal/2026-12-03-pnpm-12.md)
