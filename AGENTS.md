@@ -129,16 +129,6 @@ pickup path. Pin Courier retains its existing automatic-adoption policy. Use
 Office holds for recovery; never restore Renovate automerge or a competing merge
 path. Branch protection remains deferred.
 
-## Brain-owned Slack intake
-
-When the scheduled nightly claim returns `slackIntake`, follow
-[the Slack intake procedure](docs/slack-intake.md) in the primary checkout
-before reviewing inbox captures. Use the actual worker's read-only Slack access.
-The preview gate, private progress and official-reference research belong to Brain.
-The existing dispatcher supplies the worker. Count all captures toward the same
-nightly curation limit. Publish only decisions supported by current primary
-evidence with concrete applicability. Preserve source gaps and zero-result runs.
-
 ## Graphify repository workflow
 
 Use the [Graphify skill](skills/graphify/SKILL.md) for maintained code in scripts/, web/brain/. GitHub refreshes the shared code map after mapped source reaches main. The canonical map-only PR merges after its current-head checks pass.
