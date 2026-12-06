@@ -398,3 +398,7 @@ The [map and model journal](../journal/2026-12-04-map-publication-evidence.md) s
 ## December 5 design handoff and model guidance
 
 The [handoff and model journal](../journal/2026-12-05-design-handoff-and-model-guidance.md) separates native design bindings, selection context and nested sizing from generated application acceptance. Current OpenAI sources support dated model choices and instruction placement; no execution or cache result is implied. Existing notes are extended, and independent review plus successful final completion continue to gate capture acceptance.
+
+## December 6 SitecoreAI contract revalidation
+
+The [SitecoreAI contract journal](../journal/2026-12-06-sitecore-contract-revalidation.md) records terminal transfer acceptance, explicit REST target selection and archive-extraction limits. Official mechanisms support proposed checks; no connected CMS behavior is claimed. Existing playbooks are extended and unrelated stale signals remain visible.
