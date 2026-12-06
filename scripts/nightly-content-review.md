@@ -85,6 +85,6 @@ baseline require fresh review and `prepare`; approval lasts at most one hour.
 For researched platform guidance, open the current primary reference and check
 the recommended action against its present supported versions and deprecations.
 An old discussion can identify the question. Require a direct public citation
-and a practical answer with limits. Keep internal Slack links and identifiers
-in private intake evidence. If current documentation withdraws the advice,
-review its retirement or documented replacement.
+and a practical answer with limits. Keep internal links and identifiers in
+private evidence. If current documentation withdraws the advice, review its
+retirement or documented replacement.

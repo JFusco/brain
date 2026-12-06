@@ -21,7 +21,7 @@ export function knowledgeProblems(entries) {
         entry.bytes.toString(),
       )
     )
-      issues.push(entry.id + ': private Slack provenance belongs in local intake state');
+      issues.push(entry.id + ': Slack workspace links are private provenance');
   const notes = entries
     .filter(e => isNote(e.id))
     .map(e => ({

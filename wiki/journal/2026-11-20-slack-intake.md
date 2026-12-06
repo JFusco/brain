@@ -16,4 +16,4 @@ The local roster is configured. Scheduled-worker preview, production capture,
 publication and the two-week pilot review still require operational evidence.
 Focused fixture scenarios cover old-thread proof, adaptive seeding, missed
 dates, incomplete inventory, interruption, duplicate replay and zero lessons.
-See the [worker procedure](../../docs/slack-intake.md).
+See the [retirement record](./2026-12-06-retire-slack-intake.md) for the pilot outcome.

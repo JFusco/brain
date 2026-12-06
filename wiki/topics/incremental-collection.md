@@ -35,17 +35,11 @@ See [automatic knowledge maintenance](./automatic-knowledge-maintenance.md) for 
 
 The saved daily curator prompt explicitly loads this merged procedure from fetched main and runs `inbox compare` for useful candidates and proposed replacement texts before publication. It requires concrete catalog-bound decisions within the existing twelve-candidate total, preserves uncertainty and candidate history, and stops with an actionable dependency if the merged CLI is unavailable. The active schedule and target chat are preserved. Exact prompt readback establishes configuration, not future unattended execution. Local body-read efficiency was demonstrated separately from semantic detection quality.
 
-## Scheduled technical research
+## Slack intake pilot
 
-Brain's scheduled worker can use opt-in Slack channels to identify research
-questions. It must first verify its own message and thread access. Historical
-seed and daily coverage advance independently. An inbox capture requires a
-current primary-source retrieval from the same run, a scoped decision and
-limits; independent review rechecks the claim before publication. Private
-source links stay outside knowledge pages. See the
-[implementation record](../journal/2026-11-20-slack-intake.md).
-
-The historical rotation bounds each nightly pass to four channels and up to 28
-days per stream window. Resume pending pages at their original bounds and
-preserve incomplete intervals for retry. See the
-[rotation change](../journal/2026-11-22-accelerate-slack-seed.md).
+Brain retired the nightly Slack scan after a short pilot yielded three accepted
+lessons and recent scans yielded none. The historical scan was incomplete at
+retirement. The published lessons and private provenance remain available.
+See the [retirement record](../journal/2026-12-06-retire-slack-intake.md) for the
+decision and the [implementation record](../journal/2026-11-20-slack-intake.md)
+for the original design.

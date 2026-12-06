@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import test from 'node:test';
 import { curatedBlock, validateKnowledge } from '../scripts/lib/branch/guidance/knowledge.mjs';
 import { guidanceState } from '../scripts/lib/branch/guidance/freshness.mjs';
+import { knowledgeProblems } from '../scripts/lib/branch/check/knowledge-rules.mjs';
 
 const note = fields =>
   `---\n${Object.entries(fields)
@@ -19,6 +20,16 @@ const problems = (fields, id = 'knowledge/nextjs/cache-tags.md') =>
 
 test('a complete note passes', () => {
   assert.deepEqual(problems(valid), []);
+});
+
+test('private workspace links cannot enter published knowledge', () => {
+  const id = 'knowledge/nextjs/cache-tags.md';
+  const bytes = Buffer.from(
+    note(valid) + 'https://example.slack.com/archives/C12345678/p123456789',
+  );
+  assert.deepEqual(knowledgeProblems([{ id, bytes }]), [
+    id + ': Slack workspace links are private provenance',
+  ]);
 });
 
 test('notes require domain, evidence, applicability and provenance', () => {
