@@ -36,16 +36,18 @@ jobs:
           node-version: "24.14.0"
       - name: Enable declared pnpm via Corepack
         run: corepack enable && corepack install
-      - name: Get pnpm store path
+      - name: Get pnpm version and store path
         id: pnpm-cache
-        run: echo "STORE_PATH=$(pnpm store path --silent)" >> "$GITHUB_OUTPUT"
+        run: |
+          echo "STORE_PATH=$(pnpm store path --silent)" >> "$GITHUB_OUTPUT"
+          echo "VERSION=$(pnpm --version)" >> "$GITHUB_OUTPUT"
       - name: Cache pnpm store
         uses: actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830 # v4
         with:
           path: ${{ steps.pnpm-cache.outputs.STORE_PATH }}
-          key: ${{ runner.os }}-pnpm-10-${{ hashFiles('pnpm-lock.yaml', 'web/brain/pnpm-lock.yaml') }}
+          key: ${{ runner.os }}-pnpm-${{ steps.pnpm-cache.outputs.VERSION }}-${{ hashFiles('pnpm-lock.yaml', 'web/brain/pnpm-lock.yaml') }}
           restore-keys: |
-            ${{ runner.os }}-pnpm-10-
+            ${{ runner.os }}-pnpm-${{ steps.pnpm-cache.outputs.VERSION }}-
       - name: Install dependencies
         run: |
           pnpm install --frozen-lockfile

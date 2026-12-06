@@ -1,6 +1,6 @@
 {
   "name": "local-visual-brain",
-  "packageManager": "pnpm@10.34.9",
+  "packageManager": "pnpm@12.26.0",
   "private": true,
   "type": "module",
   "scripts": {

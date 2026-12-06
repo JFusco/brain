@@ -13,6 +13,7 @@ const CONFIG_FILES = [
   'brain.config.json',
   'package.json',
   'pnpm-lock.yaml',
+  'pnpm-workspace.yaml',
   '.npmrc',
   'official/sources.json',
   'official/sources.lock.json',

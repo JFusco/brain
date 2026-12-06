@@ -654,8 +654,8 @@ The merge command records passing Wiki integrity for the exact PR head, uses Git
 ## Setup details
 
 Use **pnpm only** in both the repository root and `web/brain`. Both package
-manifests declare `pnpm@10.33.0`; keep their tracked `pnpm-lock.yaml` files as
-the installation record. The root `.npmrc` uses the hoisted linker so pinned
+manifests declare `pnpm@12.26.0`; keep their tracked `pnpm-lock.yaml` files as
+the installation record. The root `pnpm-workspace.yaml` uses the hoisted linker so pinned
 packages are real directories. Do not run npm or Yarn installs or generate
 competing lockfiles. Do not ignore or automatically delete unexpected lockfiles:
 preserve and investigate them before maintenance resumes.
