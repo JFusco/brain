@@ -1,7 +1,7 @@
-# Graph Report - brain  (2026-12-03)
+# Graph Report - brain  (2026-12-06)
 
 ## Corpus Check
-- 217 files · ~61,607 words
+- 217 files · ~61,608 words
 - Verdict: corpus is large enough that graph structure adds value.
 
 ## Summary
@@ -10,7 +10,7 @@
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `edad75c1`
+- Built from commit: `5998ff1e`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -162,7 +162,7 @@ _Questions this graph is uniquely positioned to answer:_
 - **Should `$` be split into smaller, more focused modules?**
   _Cohesion score 0.051729559748427675 - nodes in this community are weakly interconnected._
 - **Why does `config()` connect `hosted/setup.mjs` to `sha`, `snapshot`, `ref_node_path`, `blobs.mjs`, `fs-safe.mjs`?**
-  _High betweenness centrality (0.023) - this node is a cross-community bridge._
+  _High betweenness centrality (0.027) - this node is a cross-community bridge._
 - **Should `snapshot` be split into smaller, more focused modules?**
   _Cohesion score 0.07525083612040134 - nodes in this community are weakly interconnected._
 - **Should `hosted/setup.mjs` be split into smaller, more focused modules?**
