@@ -3,12 +3,12 @@ title: "Inspect SitecoreAI content models before REST updates"
 format: "playbook"
 domain: "cms/sitecore-ai"
 aliases: ["Content Types API", "Components API", "Content Items API", "REST PUT removes fields", "automation client"]
-evidence_date: "2026-10-24"
-reviewed_at: "2026-10-24"
+evidence_date: "2026-12-06"
+reviewed_at: "2026-12-06"
 status: "current"
 versions: []
-applicability: "SitecoreAI v1 Components, Content Types and Content Items REST APIs as published on 2026-10-24, plus the Authoring and Management GraphQL API; confirm the current OpenAPI contract and target environment before connected use"
-provenance: "sitecoreai-docs@70bb71bac4acc8a15e85e2f8ec2e11ed186d309fd527df48fdf956c43ce473f6; official SitecoreAI v1 OpenAPI bundles read 2026-10-24 (components-api sha256 a825622c5c18, content-types-api sha256 8a6826de7bcf, content-items-api sha256 5f23e27e54a1), not a registered source; proposed checks, no connected CMS check"
+applicability: "SitecoreAI v1 Components, Content Types and Content Items REST APIs as published on 2026-12-06, plus the Authoring and Management GraphQL API; confirm the current OpenAPI contract and target environment before connected use"
+provenance: "sitecoreai-docs@bb9cdff351bb6be5d201eadb1cd524f623a5e6074657450b2e90473e8d8f1280; official v1 OpenAPI bundles and linked authoring/credential pages rechecked 2026-12-06 (components-api sha256 2866d125fbd4, content-types-api sha256 faf2793dd8f7, content-items-api sha256 0e42ebe6e4ad); OpenAPI host is not registered; proposed checks, no connected CMS check"
 ---
 
 # Inspect SitecoreAI content models before REST updates
@@ -39,11 +39,17 @@ Content type and component `PATCH` operations are described only as updates, wit
 
 **Documented:** the Content Types list operation accepts one or more `id` query parameters; `search` and `id` are mutually exclusive, and when `id` is supplied only the first 50 IDs are processed and pagination is disabled. Most content type operations, including retrieve, `PUT` and `PATCH`, describe `environmentId` as defaulting to `main`, with only `main` currently supported; the list operation states no default. The Components API exposes component details, metadata, drafts, activation and the sites where a component is allowed (`GET /api/v1/components/{componentId}/sites`). The Content Items API includes hierarchy, validation and translation operations.
 
-**Proposed:** inspect the specific IDs a reviewed plan names rather than searching by name. Compare each response's identity with the requested ID. Report expected-versus-actual differences in fields, field sources, datasource bindings or allowed sites as findings for review. Treat request failures, identity mismatches, malformed responses and a 404 for an item expected to exist as failed checks. Report new targets that the plan creates later as not inspected; they are not passes.
+**Proposed:** inspect the specific IDs a reviewed plan names rather than searching by name. Split an ID-filtered content-type lookup into requests of at most 50 IDs and account for every requested ID; pagination cannot recover IDs ignored beyond that limit. Compare each response's identity with the requested ID. Report expected-versus-actual differences in fields, field sources, datasource bindings or allowed sites as findings for review. Treat request failures, identity mismatches, malformed responses and a 404 for an item expected to exist as failed checks. Report new targets that the plan creates later as not inspected; they are not passes.
+
+### Select the content item's language and version explicitly
+
+**Documented:** the [Content Items v1 OpenAPI contract](https://api-docs.sitecore.com/_bundle/sai/content-items-api/index.json?download=) defines `language` and `version` query parameters for `PUT` and `PATCH`. Omitted language selects `en`; omitted version updates the latest version in the selected language. The `PUT` description says a `language` property in the body is accepted but ignored.
+
+**Proposed:** bind each update and its readback to the intended item, environment, language and version. Put selectors in the query parameters, not a legacy body field. Resolve an omitted-version choice deliberately before dispatch; do not treat success against the default language or latest version as proof that the intended variant changed.
 
 ### Confirm credentials and environment first
 
-**Documented:** the Content Types API reference authorizes requests with environment automation client credentials, created in the Cloud Portal Deploy app under **Credentials > Environment**, exchanged for a JSON Web Token. Creating client credentials requires an Organization Admin or Owner. Sitecore's [JWT procedure](https://doc.sitecore.com/sai/en/developers/sitecoreai/deploying-sitecoreai/deploy-app/managing-sitecoreai-client-credentials/create-a-json-web-token-for-the-authoring-and-management-api-or-the-deploy-api.html) covers the Authoring and Management and Deploy APIs.
+**Documented:** the Content Types API reference authorizes requests with environment automation client credentials, created in the Cloud Portal Deploy app under **Credentials > Environment**, exchanged for a JSON Web Token. Creating client credentials requires an Organization Admin or Owner. Sitecore's [JWT procedure](https://doc.sitecore.com/sai/en/developers/sitecoreai/deploying-sitecoreai/deploy-app/managing-sitecoreai-client-credentials/create-a-json-web-token-for-the-authoring-and-management-api-or-the-deploy-api.html) covers the Authoring and Management and Deploy APIs and recommends an environment automation client for work confined to one environment. An organization client permits broader environment or organization operations; choose the least privilege needed.
 
 **Proposed:** before any connected check, confirm the automation client belongs to the intended non-production environment and that the Authoring GraphQL endpoint targets the same environment. In a migration, confirm whether granted access covers the legacy source or the SitecoreAI destination. Fixture tests, mocked responses and hosted CI results do not establish live API compatibility.
 
