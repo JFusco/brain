@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "source": "vercel-docs",
-  "revision": "c3daa1d7d8eaab63707a7b7207ed7e1bda231d5de819e1b75818352a01b8c444",
+  "revision": "57130326824748959502ea40ef1beeb757f10ac474aef897a9a77c81a1869dda",
   "origin": "https://vercel.com/docs/sitemap.md",
   "skills": [],
   "docs": [],
@@ -5185,6 +5185,11 @@
       "title": "Testing & troubleshooting microfrontends",
       "url": "https://vercel.com/docs/microfrontends/troubleshooting",
       "fetchUrl": "https://vercel.com/docs/microfrontends/troubleshooting.md"
+    },
+    {
+      "title": "Migrate to Vercel",
+      "url": "https://vercel.com/docs/migrate",
+      "fetchUrl": "https://vercel.com/docs/migrate.md"
     },
     {
       "title": "Using Monorepos",

@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
   "source": "agent-browser-skills",
-  "revision": "0d418bb0eb2a9b581670bd6ac69f1d0d5e237554",
-  "origin": "https://github.com/vercel-labs/agent-browser/tree/0d418bb0eb2a9b581670bd6ac69f1d0d5e237554/",
+  "revision": "f5457eab66a1f086deb6a0052bad0df7003a9b96",
+  "origin": "https://github.com/vercel-labs/agent-browser/tree/f5457eab66a1f086deb6a0052bad0df7003a9b96/",
   "skills": [
     {
       "id": "agent-browser-skills/agent-browser",
@@ -13,8 +13,8 @@
       "installable": false,
       "policy": "reference-only",
       "preferred": false,
-      "url": "https://github.com/vercel-labs/agent-browser/blob/0d418bb0eb2a9b581670bd6ac69f1d0d5e237554/skills/agent-browser/SKILL.md",
-      "fetchUrl": "https://raw.githubusercontent.com/vercel-labs/agent-browser/0d418bb0eb2a9b581670bd6ac69f1d0d5e237554/skills/agent-browser/SKILL.md",
+      "url": "https://github.com/vercel-labs/agent-browser/blob/f5457eab66a1f086deb6a0052bad0df7003a9b96/skills/agent-browser/SKILL.md",
+      "fetchUrl": "https://raw.githubusercontent.com/vercel-labs/agent-browser/f5457eab66a1f086deb6a0052bad0df7003a9b96/skills/agent-browser/SKILL.md",
       "gitBlobSha": "f2e2ce9eba0ffb82b201fc76689ec8740f17eba4"
     },
     {
@@ -26,8 +26,8 @@
       "installable": false,
       "policy": "reference-only",
       "preferred": false,
-      "url": "https://github.com/vercel-labs/agent-browser/blob/0d418bb0eb2a9b581670bd6ac69f1d0d5e237554/skill-data/agentcore/SKILL.md",
-      "fetchUrl": "https://raw.githubusercontent.com/vercel-labs/agent-browser/0d418bb0eb2a9b581670bd6ac69f1d0d5e237554/skill-data/agentcore/SKILL.md",
+      "url": "https://github.com/vercel-labs/agent-browser/blob/f5457eab66a1f086deb6a0052bad0df7003a9b96/skill-data/agentcore/SKILL.md",
+      "fetchUrl": "https://raw.githubusercontent.com/vercel-labs/agent-browser/f5457eab66a1f086deb6a0052bad0df7003a9b96/skill-data/agentcore/SKILL.md",
       "gitBlobSha": "421f695257f9a4084ec801ad6384250b80638e59"
     },
     {
@@ -39,8 +39,8 @@
       "installable": false,
       "policy": "reference-only",
       "preferred": false,
-      "url": "https://github.com/vercel-labs/agent-browser/blob/0d418bb0eb2a9b581670bd6ac69f1d0d5e237554/skill-data/core/SKILL.md",
-      "fetchUrl": "https://raw.githubusercontent.com/vercel-labs/agent-browser/0d418bb0eb2a9b581670bd6ac69f1d0d5e237554/skill-data/core/SKILL.md",
+      "url": "https://github.com/vercel-labs/agent-browser/blob/f5457eab66a1f086deb6a0052bad0df7003a9b96/skill-data/core/SKILL.md",
+      "fetchUrl": "https://raw.githubusercontent.com/vercel-labs/agent-browser/f5457eab66a1f086deb6a0052bad0df7003a9b96/skill-data/core/SKILL.md",
       "gitBlobSha": "0d0cc54dd44016a2b358173b372102fb5cb0f3bc"
     },
     {
@@ -52,8 +52,8 @@
       "installable": false,
       "policy": "reference-only",
       "preferred": false,
-      "url": "https://github.com/vercel-labs/agent-browser/blob/0d418bb0eb2a9b581670bd6ac69f1d0d5e237554/skill-data/derive-client/SKILL.md",
-      "fetchUrl": "https://raw.githubusercontent.com/vercel-labs/agent-browser/0d418bb0eb2a9b581670bd6ac69f1d0d5e237554/skill-data/derive-client/SKILL.md",
+      "url": "https://github.com/vercel-labs/agent-browser/blob/f5457eab66a1f086deb6a0052bad0df7003a9b96/skill-data/derive-client/SKILL.md",
+      "fetchUrl": "https://raw.githubusercontent.com/vercel-labs/agent-browser/f5457eab66a1f086deb6a0052bad0df7003a9b96/skill-data/derive-client/SKILL.md",
       "gitBlobSha": "b0def2403d231986484b0a0b4bab8d1790f27b1a"
     },
     {
@@ -66,8 +66,8 @@
       "policy": "reference-only",
       "preferred": false,
       "referenceWarnings": 4,
-      "url": "https://github.com/vercel-labs/agent-browser/blob/0d418bb0eb2a9b581670bd6ac69f1d0d5e237554/skill-data/dogfood/SKILL.md",
-      "fetchUrl": "https://raw.githubusercontent.com/vercel-labs/agent-browser/0d418bb0eb2a9b581670bd6ac69f1d0d5e237554/skill-data/dogfood/SKILL.md",
+      "url": "https://github.com/vercel-labs/agent-browser/blob/f5457eab66a1f086deb6a0052bad0df7003a9b96/skill-data/dogfood/SKILL.md",
+      "fetchUrl": "https://raw.githubusercontent.com/vercel-labs/agent-browser/f5457eab66a1f086deb6a0052bad0df7003a9b96/skill-data/dogfood/SKILL.md",
       "gitBlobSha": "ac81a14017d8cd387cbdfacbd569b99ae25c2fff"
     },
     {
@@ -79,8 +79,8 @@
       "installable": false,
       "policy": "reference-only",
       "preferred": false,
-      "url": "https://github.com/vercel-labs/agent-browser/blob/0d418bb0eb2a9b581670bd6ac69f1d0d5e237554/skill-data/electron/SKILL.md",
-      "fetchUrl": "https://raw.githubusercontent.com/vercel-labs/agent-browser/0d418bb0eb2a9b581670bd6ac69f1d0d5e237554/skill-data/electron/SKILL.md",
+      "url": "https://github.com/vercel-labs/agent-browser/blob/f5457eab66a1f086deb6a0052bad0df7003a9b96/skill-data/electron/SKILL.md",
+      "fetchUrl": "https://raw.githubusercontent.com/vercel-labs/agent-browser/f5457eab66a1f086deb6a0052bad0df7003a9b96/skill-data/electron/SKILL.md",
       "gitBlobSha": "e4bf00e8e669e43d717e00050df320455352fa86"
     },
     {
@@ -92,8 +92,8 @@
       "installable": false,
       "policy": "reference-only",
       "preferred": false,
-      "url": "https://github.com/vercel-labs/agent-browser/blob/0d418bb0eb2a9b581670bd6ac69f1d0d5e237554/skill-data/modern-web-guidance/SKILL.md",
-      "fetchUrl": "https://raw.githubusercontent.com/vercel-labs/agent-browser/0d418bb0eb2a9b581670bd6ac69f1d0d5e237554/skill-data/modern-web-guidance/SKILL.md",
+      "url": "https://github.com/vercel-labs/agent-browser/blob/f5457eab66a1f086deb6a0052bad0df7003a9b96/skill-data/modern-web-guidance/SKILL.md",
+      "fetchUrl": "https://raw.githubusercontent.com/vercel-labs/agent-browser/f5457eab66a1f086deb6a0052bad0df7003a9b96/skill-data/modern-web-guidance/SKILL.md",
       "gitBlobSha": "16b442f74d25292066edf116caa4e4664dd9b9dd"
     },
     {
@@ -105,8 +105,8 @@
       "installable": false,
       "policy": "reference-only",
       "preferred": false,
-      "url": "https://github.com/vercel-labs/agent-browser/blob/0d418bb0eb2a9b581670bd6ac69f1d0d5e237554/skill-data/poppy/SKILL.md",
-      "fetchUrl": "https://raw.githubusercontent.com/vercel-labs/agent-browser/0d418bb0eb2a9b581670bd6ac69f1d0d5e237554/skill-data/poppy/SKILL.md",
+      "url": "https://github.com/vercel-labs/agent-browser/blob/f5457eab66a1f086deb6a0052bad0df7003a9b96/skill-data/poppy/SKILL.md",
+      "fetchUrl": "https://raw.githubusercontent.com/vercel-labs/agent-browser/f5457eab66a1f086deb6a0052bad0df7003a9b96/skill-data/poppy/SKILL.md",
       "gitBlobSha": "b97b5508aa1c7935773d63269a5cf17a76041e93"
     },
     {
@@ -118,8 +118,8 @@
       "installable": false,
       "policy": "reference-only",
       "preferred": false,
-      "url": "https://github.com/vercel-labs/agent-browser/blob/0d418bb0eb2a9b581670bd6ac69f1d0d5e237554/skill-data/slack/SKILL.md",
-      "fetchUrl": "https://raw.githubusercontent.com/vercel-labs/agent-browser/0d418bb0eb2a9b581670bd6ac69f1d0d5e237554/skill-data/slack/SKILL.md",
+      "url": "https://github.com/vercel-labs/agent-browser/blob/f5457eab66a1f086deb6a0052bad0df7003a9b96/skill-data/slack/SKILL.md",
+      "fetchUrl": "https://raw.githubusercontent.com/vercel-labs/agent-browser/f5457eab66a1f086deb6a0052bad0df7003a9b96/skill-data/slack/SKILL.md",
       "gitBlobSha": "91e2bca8d0b184200846d6d8b2a6555a714dd715"
     },
     {
@@ -131,8 +131,8 @@
       "installable": false,
       "policy": "reference-only",
       "preferred": false,
-      "url": "https://github.com/vercel-labs/agent-browser/blob/0d418bb0eb2a9b581670bd6ac69f1d0d5e237554/skill-data/vercel/SKILL.md",
-      "fetchUrl": "https://raw.githubusercontent.com/vercel-labs/agent-browser/0d418bb0eb2a9b581670bd6ac69f1d0d5e237554/skill-data/vercel/SKILL.md",
+      "url": "https://github.com/vercel-labs/agent-browser/blob/f5457eab66a1f086deb6a0052bad0df7003a9b96/skill-data/vercel/SKILL.md",
+      "fetchUrl": "https://raw.githubusercontent.com/vercel-labs/agent-browser/f5457eab66a1f086deb6a0052bad0df7003a9b96/skill-data/vercel/SKILL.md",
       "gitBlobSha": "dee2e6f17c24a89b3e5d7ebf89739395812cee7f"
     },
     {
@@ -144,8 +144,8 @@
       "installable": false,
       "policy": "reference-only",
       "preferred": false,
-      "url": "https://github.com/vercel-labs/agent-browser/blob/0d418bb0eb2a9b581670bd6ac69f1d0d5e237554/skill-data/vercel-sandbox/SKILL.md",
-      "fetchUrl": "https://raw.githubusercontent.com/vercel-labs/agent-browser/0d418bb0eb2a9b581670bd6ac69f1d0d5e237554/skill-data/vercel-sandbox/SKILL.md",
+      "url": "https://github.com/vercel-labs/agent-browser/blob/f5457eab66a1f086deb6a0052bad0df7003a9b96/skill-data/vercel-sandbox/SKILL.md",
+      "fetchUrl": "https://raw.githubusercontent.com/vercel-labs/agent-browser/f5457eab66a1f086deb6a0052bad0df7003a9b96/skill-data/vercel-sandbox/SKILL.md",
       "gitBlobSha": "2befb29403376d119aa74224592f8ca90534b511"
     },
     {
@@ -157,8 +157,8 @@
       "installable": false,
       "policy": "reference-only",
       "preferred": false,
-      "url": "https://github.com/vercel-labs/agent-browser/blob/0d418bb0eb2a9b581670bd6ac69f1d0d5e237554/skill-data/webmcp-gen/SKILL.md",
-      "fetchUrl": "https://raw.githubusercontent.com/vercel-labs/agent-browser/0d418bb0eb2a9b581670bd6ac69f1d0d5e237554/skill-data/webmcp-gen/SKILL.md",
+      "url": "https://github.com/vercel-labs/agent-browser/blob/f5457eab66a1f086deb6a0052bad0df7003a9b96/skill-data/webmcp-gen/SKILL.md",
+      "fetchUrl": "https://raw.githubusercontent.com/vercel-labs/agent-browser/f5457eab66a1f086deb6a0052bad0df7003a9b96/skill-data/webmcp-gen/SKILL.md",
       "gitBlobSha": "463559e4da5b576e475dcd6b927a63b798a9c83a"
     }
   ],
@@ -166,106 +166,106 @@
     {
       "path": "README.md",
       "title": "agent-browser",
-      "url": "https://github.com/vercel-labs/agent-browser/blob/0d418bb0eb2a9b581670bd6ac69f1d0d5e237554/README.md",
-      "fetchUrl": "https://raw.githubusercontent.com/vercel-labs/agent-browser/0d418bb0eb2a9b581670bd6ac69f1d0d5e237554/README.md",
+      "url": "https://github.com/vercel-labs/agent-browser/blob/f5457eab66a1f086deb6a0052bad0df7003a9b96/README.md",
+      "fetchUrl": "https://raw.githubusercontent.com/vercel-labs/agent-browser/f5457eab66a1f086deb6a0052bad0df7003a9b96/README.md",
       "gitBlobSha": "a9274711b317ebcc3067f55582787680532f49dd"
     },
     {
       "path": "skill-data/core/references/authentication.md",
       "title": "Authentication Patterns",
-      "url": "https://github.com/vercel-labs/agent-browser/blob/0d418bb0eb2a9b581670bd6ac69f1d0d5e237554/skill-data/core/references/authentication.md",
-      "fetchUrl": "https://raw.githubusercontent.com/vercel-labs/agent-browser/0d418bb0eb2a9b581670bd6ac69f1d0d5e237554/skill-data/core/references/authentication.md",
+      "url": "https://github.com/vercel-labs/agent-browser/blob/f5457eab66a1f086deb6a0052bad0df7003a9b96/skill-data/core/references/authentication.md",
+      "fetchUrl": "https://raw.githubusercontent.com/vercel-labs/agent-browser/f5457eab66a1f086deb6a0052bad0df7003a9b96/skill-data/core/references/authentication.md",
       "gitBlobSha": "6ee24ad25cfc3a32ee37e2e593f096e3d685557f"
     },
     {
       "path": "skill-data/core/references/commands.md",
       "title": "Command Reference",
-      "url": "https://github.com/vercel-labs/agent-browser/blob/0d418bb0eb2a9b581670bd6ac69f1d0d5e237554/skill-data/core/references/commands.md",
-      "fetchUrl": "https://raw.githubusercontent.com/vercel-labs/agent-browser/0d418bb0eb2a9b581670bd6ac69f1d0d5e237554/skill-data/core/references/commands.md",
-      "gitBlobSha": "2309b0fe0c8425a09e21ceadbe613ee1c1ce6c80"
+      "url": "https://github.com/vercel-labs/agent-browser/blob/f5457eab66a1f086deb6a0052bad0df7003a9b96/skill-data/core/references/commands.md",
+      "fetchUrl": "https://raw.githubusercontent.com/vercel-labs/agent-browser/f5457eab66a1f086deb6a0052bad0df7003a9b96/skill-data/core/references/commands.md",
+      "gitBlobSha": "e8e2e2cb3957c086b4742b0e264bf9b6a0b2750a"
     },
     {
       "path": "skill-data/core/references/profiling.md",
       "title": "Profiling",
-      "url": "https://github.com/vercel-labs/agent-browser/blob/0d418bb0eb2a9b581670bd6ac69f1d0d5e237554/skill-data/core/references/profiling.md",
-      "fetchUrl": "https://raw.githubusercontent.com/vercel-labs/agent-browser/0d418bb0eb2a9b581670bd6ac69f1d0d5e237554/skill-data/core/references/profiling.md",
+      "url": "https://github.com/vercel-labs/agent-browser/blob/f5457eab66a1f086deb6a0052bad0df7003a9b96/skill-data/core/references/profiling.md",
+      "fetchUrl": "https://raw.githubusercontent.com/vercel-labs/agent-browser/f5457eab66a1f086deb6a0052bad0df7003a9b96/skill-data/core/references/profiling.md",
       "gitBlobSha": "e0c3a4ee582b9aed717a852d933bc9e855a52ed2"
     },
     {
       "path": "skill-data/core/references/proxy-support.md",
       "title": "Proxy Support",
-      "url": "https://github.com/vercel-labs/agent-browser/blob/0d418bb0eb2a9b581670bd6ac69f1d0d5e237554/skill-data/core/references/proxy-support.md",
-      "fetchUrl": "https://raw.githubusercontent.com/vercel-labs/agent-browser/0d418bb0eb2a9b581670bd6ac69f1d0d5e237554/skill-data/core/references/proxy-support.md",
+      "url": "https://github.com/vercel-labs/agent-browser/blob/f5457eab66a1f086deb6a0052bad0df7003a9b96/skill-data/core/references/proxy-support.md",
+      "fetchUrl": "https://raw.githubusercontent.com/vercel-labs/agent-browser/f5457eab66a1f086deb6a0052bad0df7003a9b96/skill-data/core/references/proxy-support.md",
       "gitBlobSha": "6d61fa58b43867f62aa0222cfca1aa77323c9087"
     },
     {
       "path": "skill-data/core/references/session-management.md",
       "title": "Session Management",
-      "url": "https://github.com/vercel-labs/agent-browser/blob/0d418bb0eb2a9b581670bd6ac69f1d0d5e237554/skill-data/core/references/session-management.md",
-      "fetchUrl": "https://raw.githubusercontent.com/vercel-labs/agent-browser/0d418bb0eb2a9b581670bd6ac69f1d0d5e237554/skill-data/core/references/session-management.md",
+      "url": "https://github.com/vercel-labs/agent-browser/blob/f5457eab66a1f086deb6a0052bad0df7003a9b96/skill-data/core/references/session-management.md",
+      "fetchUrl": "https://raw.githubusercontent.com/vercel-labs/agent-browser/f5457eab66a1f086deb6a0052bad0df7003a9b96/skill-data/core/references/session-management.md",
       "gitBlobSha": "e80b07546161f21e69540eabf3f01379cec2864c"
     },
     {
       "path": "skill-data/core/references/snapshot-refs.md",
       "title": "Snapshot and Refs",
-      "url": "https://github.com/vercel-labs/agent-browser/blob/0d418bb0eb2a9b581670bd6ac69f1d0d5e237554/skill-data/core/references/snapshot-refs.md",
-      "fetchUrl": "https://raw.githubusercontent.com/vercel-labs/agent-browser/0d418bb0eb2a9b581670bd6ac69f1d0d5e237554/skill-data/core/references/snapshot-refs.md",
+      "url": "https://github.com/vercel-labs/agent-browser/blob/f5457eab66a1f086deb6a0052bad0df7003a9b96/skill-data/core/references/snapshot-refs.md",
+      "fetchUrl": "https://raw.githubusercontent.com/vercel-labs/agent-browser/f5457eab66a1f086deb6a0052bad0df7003a9b96/skill-data/core/references/snapshot-refs.md",
       "gitBlobSha": "3f274b7ae85b0193672dab23a38d17a48d38658c"
     },
     {
       "path": "skill-data/core/references/streaming.md",
       "title": "Live Streaming",
-      "url": "https://github.com/vercel-labs/agent-browser/blob/0d418bb0eb2a9b581670bd6ac69f1d0d5e237554/skill-data/core/references/streaming.md",
-      "fetchUrl": "https://raw.githubusercontent.com/vercel-labs/agent-browser/0d418bb0eb2a9b581670bd6ac69f1d0d5e237554/skill-data/core/references/streaming.md",
+      "url": "https://github.com/vercel-labs/agent-browser/blob/f5457eab66a1f086deb6a0052bad0df7003a9b96/skill-data/core/references/streaming.md",
+      "fetchUrl": "https://raw.githubusercontent.com/vercel-labs/agent-browser/f5457eab66a1f086deb6a0052bad0df7003a9b96/skill-data/core/references/streaming.md",
       "gitBlobSha": "bae7e0d615ccb0ed6f7d80b39393d13ed8cb79f2"
     },
     {
       "path": "skill-data/core/references/trust-boundaries.md",
       "title": "Trust boundaries",
-      "url": "https://github.com/vercel-labs/agent-browser/blob/0d418bb0eb2a9b581670bd6ac69f1d0d5e237554/skill-data/core/references/trust-boundaries.md",
-      "fetchUrl": "https://raw.githubusercontent.com/vercel-labs/agent-browser/0d418bb0eb2a9b581670bd6ac69f1d0d5e237554/skill-data/core/references/trust-boundaries.md",
+      "url": "https://github.com/vercel-labs/agent-browser/blob/f5457eab66a1f086deb6a0052bad0df7003a9b96/skill-data/core/references/trust-boundaries.md",
+      "fetchUrl": "https://raw.githubusercontent.com/vercel-labs/agent-browser/f5457eab66a1f086deb6a0052bad0df7003a9b96/skill-data/core/references/trust-boundaries.md",
       "gitBlobSha": "972cec2299d6d69c7031895cdb7501be7594d641"
     },
     {
       "path": "skill-data/core/references/video-recording.md",
       "title": "Video Recording",
-      "url": "https://github.com/vercel-labs/agent-browser/blob/0d418bb0eb2a9b581670bd6ac69f1d0d5e237554/skill-data/core/references/video-recording.md",
-      "fetchUrl": "https://raw.githubusercontent.com/vercel-labs/agent-browser/0d418bb0eb2a9b581670bd6ac69f1d0d5e237554/skill-data/core/references/video-recording.md",
+      "url": "https://github.com/vercel-labs/agent-browser/blob/f5457eab66a1f086deb6a0052bad0df7003a9b96/skill-data/core/references/video-recording.md",
+      "fetchUrl": "https://raw.githubusercontent.com/vercel-labs/agent-browser/f5457eab66a1f086deb6a0052bad0df7003a9b96/skill-data/core/references/video-recording.md",
       "gitBlobSha": "fbb8813ef1aacfcffb968f6769a445874833725c"
     },
     {
       "path": "skill-data/core/references/webgpu.md",
       "title": "WebGPU",
-      "url": "https://github.com/vercel-labs/agent-browser/blob/0d418bb0eb2a9b581670bd6ac69f1d0d5e237554/skill-data/core/references/webgpu.md",
-      "fetchUrl": "https://raw.githubusercontent.com/vercel-labs/agent-browser/0d418bb0eb2a9b581670bd6ac69f1d0d5e237554/skill-data/core/references/webgpu.md",
+      "url": "https://github.com/vercel-labs/agent-browser/blob/f5457eab66a1f086deb6a0052bad0df7003a9b96/skill-data/core/references/webgpu.md",
+      "fetchUrl": "https://raw.githubusercontent.com/vercel-labs/agent-browser/f5457eab66a1f086deb6a0052bad0df7003a9b96/skill-data/core/references/webgpu.md",
       "gitBlobSha": "c99cf6a68095b6d5eb6be877a1b06153df792af8"
     },
     {
       "path": "skill-data/dogfood/references/issue-taxonomy.md",
       "title": "Issue Taxonomy",
-      "url": "https://github.com/vercel-labs/agent-browser/blob/0d418bb0eb2a9b581670bd6ac69f1d0d5e237554/skill-data/dogfood/references/issue-taxonomy.md",
-      "fetchUrl": "https://raw.githubusercontent.com/vercel-labs/agent-browser/0d418bb0eb2a9b581670bd6ac69f1d0d5e237554/skill-data/dogfood/references/issue-taxonomy.md",
+      "url": "https://github.com/vercel-labs/agent-browser/blob/f5457eab66a1f086deb6a0052bad0df7003a9b96/skill-data/dogfood/references/issue-taxonomy.md",
+      "fetchUrl": "https://raw.githubusercontent.com/vercel-labs/agent-browser/f5457eab66a1f086deb6a0052bad0df7003a9b96/skill-data/dogfood/references/issue-taxonomy.md",
       "gitBlobSha": "c3edbe5733bf6d530e545dd5f597f84c72855f2b"
     },
     {
       "path": "skill-data/dogfood/templates/dogfood-report-template.md",
       "title": "Dogfood Report: {APP_NAME}",
-      "url": "https://github.com/vercel-labs/agent-browser/blob/0d418bb0eb2a9b581670bd6ac69f1d0d5e237554/skill-data/dogfood/templates/dogfood-report-template.md",
-      "fetchUrl": "https://raw.githubusercontent.com/vercel-labs/agent-browser/0d418bb0eb2a9b581670bd6ac69f1d0d5e237554/skill-data/dogfood/templates/dogfood-report-template.md",
+      "url": "https://github.com/vercel-labs/agent-browser/blob/f5457eab66a1f086deb6a0052bad0df7003a9b96/skill-data/dogfood/templates/dogfood-report-template.md",
+      "fetchUrl": "https://raw.githubusercontent.com/vercel-labs/agent-browser/f5457eab66a1f086deb6a0052bad0df7003a9b96/skill-data/dogfood/templates/dogfood-report-template.md",
       "gitBlobSha": "a7732a409f13d3cc27d6abbf9d280793d1b88b35"
     },
     {
       "path": "skill-data/slack/references/slack-tasks.md",
       "title": "Common Slack Tasks & Patterns",
-      "url": "https://github.com/vercel-labs/agent-browser/blob/0d418bb0eb2a9b581670bd6ac69f1d0d5e237554/skill-data/slack/references/slack-tasks.md",
-      "fetchUrl": "https://raw.githubusercontent.com/vercel-labs/agent-browser/0d418bb0eb2a9b581670bd6ac69f1d0d5e237554/skill-data/slack/references/slack-tasks.md",
+      "url": "https://github.com/vercel-labs/agent-browser/blob/f5457eab66a1f086deb6a0052bad0df7003a9b96/skill-data/slack/references/slack-tasks.md",
+      "fetchUrl": "https://raw.githubusercontent.com/vercel-labs/agent-browser/f5457eab66a1f086deb6a0052bad0df7003a9b96/skill-data/slack/references/slack-tasks.md",
       "gitBlobSha": "a520aff730bf6b713762514bc49a9a0cccc85b22"
     },
     {
       "path": "skill-data/slack/templates/slack-report-template.md",
       "title": "Slack Analysis Report",
-      "url": "https://github.com/vercel-labs/agent-browser/blob/0d418bb0eb2a9b581670bd6ac69f1d0d5e237554/skill-data/slack/templates/slack-report-template.md",
-      "fetchUrl": "https://raw.githubusercontent.com/vercel-labs/agent-browser/0d418bb0eb2a9b581670bd6ac69f1d0d5e237554/skill-data/slack/templates/slack-report-template.md",
+      "url": "https://github.com/vercel-labs/agent-browser/blob/f5457eab66a1f086deb6a0052bad0df7003a9b96/skill-data/slack/templates/slack-report-template.md",
+      "fetchUrl": "https://raw.githubusercontent.com/vercel-labs/agent-browser/f5457eab66a1f086deb6a0052bad0df7003a9b96/skill-data/slack/templates/slack-report-template.md",
       "gitBlobSha": "221ae0b8ddf642912a6ff63a9f712b1c5d931521"
     }
   ],
