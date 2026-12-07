@@ -32,8 +32,8 @@ aliases: ["react", "hooks"]
   - [react-best-practices](https://github.com/vercel/vercel-plugin/blob/6364ee41088f127fc88e96b130869d8e0247c659/skills/react-best-practices/SKILL.md).
 - **react-index** — link catalog of 181 pages; rolling-url; revision `f11f98b97a8058eb49961acbe5ea184220de3e923819806e755d37f87d922175`; fetched 2026-11-12.
   - [Catalog source](https://react.dev/llms.txt); search it with `lookup --domain react`.
-- **react-docs** — link catalog of 227 pages; default-branch; revision `db4c455c987537e4f28a0ac10aa79f81e7756f05`; fetched 2026-12-04.
-  - [Catalog source](https://github.com/reactjs/react.dev/tree/db4c455c987537e4f28a0ac10aa79f81e7756f05/src/content/); search it with `lookup --domain react`.
+- **react-docs** — link catalog of 227 pages; default-branch; revision `3d9862bce9612a3aefb110d6e1f623e907e8bce2`; fetched 2026-12-07.
+  - [Catalog source](https://github.com/reactjs/react.dev/tree/3d9862bce9612a3aefb110d6e1f623e907e8bce2/src/content/); search it with `lookup --domain react`.
 - **motion-docs** — link catalog of 159 pages; rolling-url; revision `f16ec4294d9199750560469646b939cdb9a998bc877f2e8a7c6ecbff33b4b33a`; fetched 2026-12-04.
   - [Catalog source](https://motion.dev/llms.txt); search it with `lookup --domain react`.
 - [Official website](https://react.dev/learn) — pointer only: Official React documentation (CC-BY-4.0); react-index and react-docs catalog its links.

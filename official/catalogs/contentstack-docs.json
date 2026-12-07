@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "source": "contentstack-docs",
-  "revision": "ad46bda3d88d15ff574b81bbc60b41fa8b9e0e1851fdf767718ada07131a8484",
+  "revision": "a05c46e692c7c7c2364a1b3eab111e11af3adcda574aee797a41fcde28817111",
   "origin": "https://www.contentstack.com/sitemap.xml",
   "skills": [],
   "docs": [],
@@ -2572,6 +2572,11 @@
       "fetchUrl": "https://www.contentstack.com/docs/developers/apis/lytics-api/auths.md"
     },
     {
+      "title": "auths / acoustic connect api key",
+      "url": "https://www.contentstack.com/docs/developers/apis/lytics-api/auths/acoustic-connect-api-key",
+      "fetchUrl": "https://www.contentstack.com/docs/developers/apis/lytics-api/auths/acoustic-connect-api-key.md"
+    },
+    {
       "title": "auths / airship connect",
       "url": "https://www.contentstack.com/docs/developers/apis/lytics-api/auths/airship-connect",
       "fetchUrl": "https://www.contentstack.com/docs/developers/apis/lytics-api/auths/airship-connect.md"
@@ -3240,6 +3245,16 @@
       "title": "lytics api / jobs",
       "url": "https://www.contentstack.com/docs/developers/apis/lytics-api/jobs",
       "fetchUrl": "https://www.contentstack.com/docs/developers/apis/lytics-api/jobs.md"
+    },
+    {
+      "title": "jobs / acoustic connect export",
+      "url": "https://www.contentstack.com/docs/developers/apis/lytics-api/jobs/acoustic-connect-export",
+      "fetchUrl": "https://www.contentstack.com/docs/developers/apis/lytics-api/jobs/acoustic-connect-export.md"
+    },
+    {
+      "title": "jobs / acoustic connect import",
+      "url": "https://www.contentstack.com/docs/developers/apis/lytics-api/jobs/acoustic-connect-import",
+      "fetchUrl": "https://www.contentstack.com/docs/developers/apis/lytics-api/jobs/acoustic-connect-import.md"
     },
     {
       "title": "jobs / adroll sync",
@@ -3975,6 +3990,11 @@
       "title": "jobs / lytics content enrich",
       "url": "https://www.contentstack.com/docs/developers/apis/lytics-api/jobs/lytics-content-enrich",
       "fetchUrl": "https://www.contentstack.com/docs/developers/apis/lytics-api/jobs/lytics-content-enrich.md"
+    },
+    {
+      "title": "jobs / lytics email json export",
+      "url": "https://www.contentstack.com/docs/developers/apis/lytics-api/jobs/lytics-email-json-export",
+      "fetchUrl": "https://www.contentstack.com/docs/developers/apis/lytics-api/jobs/lytics-email-json-export.md"
     },
     {
       "title": "jobs / lytics field model",

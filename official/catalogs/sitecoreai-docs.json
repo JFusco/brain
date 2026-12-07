@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "source": "sitecoreai-docs",
-  "revision": "bb9cdff351bb6be5d201eadb1cd524f623a5e6074657450b2e90473e8d8f1280",
+  "revision": "fcbf11c1fd1c7921f5f885d5e7290ab2080e52c01dc42975bf639cf4e2b3629f",
   "origin": "https://doc.sitecore.com/sai/en/developers/sitecoreai/sitemap.xml",
   "skills": [],
   "docs": [],
@@ -540,6 +540,11 @@
       "title": "layout / set placeholder restrictions.html",
       "url": "https://doc.sitecore.com/sai/en/developers/sitecoreai/content-modeling-and-presentation/sitecoreai-for-developers/content-editor-items/layout/set-placeholder-restrictions.html",
       "fetchUrl": "https://doc.sitecore.com/sai/en/developers/sitecoreai/content-modeling-and-presentation/sitecoreai-for-developers/content-editor-items/layout/set-placeholder-restrictions.html"
+    },
+    {
+      "title": "layout / understand the xml structure of layout fields.html",
+      "url": "https://doc.sitecore.com/sai/en/developers/sitecoreai/content-modeling-and-presentation/sitecoreai-for-developers/content-editor-items/layout/understand-the-xml-structure-of-layout-fields.html",
+      "fetchUrl": "https://doc.sitecore.com/sai/en/developers/sitecoreai/content-modeling-and-presentation/sitecoreai-for-developers/content-editor-items/layout/understand-the-xml-structure-of-layout-fields.html"
     },
     {
       "title": "content editor items / security.html",
