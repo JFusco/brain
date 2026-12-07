@@ -402,3 +402,8 @@ The [handoff and model journal](../journal/2026-12-05-design-handoff-and-model-g
 ## December 6 SitecoreAI contract revalidation
 
 The [SitecoreAI contract journal](../journal/2026-12-06-sitecore-contract-revalidation.md) records terminal transfer acceptance, explicit REST target selection and archive-extraction limits. Official mechanisms support proposed checks; no connected CMS behavior is claimed. Existing playbooks are extended and unrelated stale signals remain visible.
+
+
+## December 7 Motion container revalidation
+
+The [Motion container journal](../journal/2026-12-07-motion-container-guidance.md) records the distinction between layout measurement in scrollable/fixed containers and viewport-trigger selection. Current official references support the API contracts; proposed application checks do not imply runtime or performance acceptance. The existing playbook is extended, while unrelated stale signals remain visible.
