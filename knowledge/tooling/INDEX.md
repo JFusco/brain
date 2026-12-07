@@ -63,28 +63,28 @@ Route build configuration, test runners, component workshops, linting, package m
   - [Catalog source](https://pnpm.io/sitemap.xml); search it with `lookup --domain tooling`.
 - **turborepo-docs** — link catalog of 111 pages; rolling-url; revision `55a7c2078c10f17e10d2f8adedd776f11f2de07ed6068dfe6e2f0d197b8eb71f`; fetched 2026-11-17.
   - [Catalog source](https://turborepo.dev/llms.txt); search it with `lookup --domain tooling`.
-- **chrome-devtools-skills** — 8 skills and 11 docs at a pinned commit; default-branch; revision `dff6128a7aca57ad2b8655285adeacd00a1b4d5f`; fetched 2026-12-04.
-  - [a11y-debugging](https://github.com/ChromeDevTools/chrome-devtools-mcp/blob/dff6128a7aca57ad2b8655285adeacd00a1b4d5f/skills/a11y-debugging/SKILL.md) — reference only.
-  - [chrome-devtools](https://github.com/ChromeDevTools/chrome-devtools-mcp/blob/dff6128a7aca57ad2b8655285adeacd00a1b4d5f/skills/chrome-devtools/SKILL.md) — reference only.
-  - [chrome-devtools-cli](https://github.com/ChromeDevTools/chrome-devtools-mcp/blob/dff6128a7aca57ad2b8655285adeacd00a1b4d5f/skills/chrome-devtools-cli/SKILL.md) — reference only.
-  - [cookie-debugging](https://github.com/ChromeDevTools/chrome-devtools-mcp/blob/dff6128a7aca57ad2b8655285adeacd00a1b4d5f/skills/cookie-debugging/SKILL.md) — reference only.
-  - [debug-optimize-lcp](https://github.com/ChromeDevTools/chrome-devtools-mcp/blob/dff6128a7aca57ad2b8655285adeacd00a1b4d5f/skills/debug-optimize-lcp/SKILL.md) — reference only.
-  - [inspect-in-devtools](https://github.com/ChromeDevTools/chrome-devtools-mcp/blob/dff6128a7aca57ad2b8655285adeacd00a1b4d5f/skills/inspect-in-devtools/SKILL.md) — reference only.
-  - [memory-leak-debugging](https://github.com/ChromeDevTools/chrome-devtools-mcp/blob/dff6128a7aca57ad2b8655285adeacd00a1b4d5f/skills/memory-leak-debugging/SKILL.md) — reference only.
-  - [troubleshooting](https://github.com/ChromeDevTools/chrome-devtools-mcp/blob/dff6128a7aca57ad2b8655285adeacd00a1b4d5f/skills/troubleshooting/SKILL.md) — reference only.
-- **agent-browser-skills** — 12 skills and 15 docs at a pinned commit; default-branch; revision `f5457eab66a1f086deb6a0052bad0df7003a9b96`; fetched 2026-12-06.
-  - [agent-browser](https://github.com/vercel-labs/agent-browser/blob/f5457eab66a1f086deb6a0052bad0df7003a9b96/skills/agent-browser/SKILL.md) — reference only.
-  - [agentcore](https://github.com/vercel-labs/agent-browser/blob/f5457eab66a1f086deb6a0052bad0df7003a9b96/skill-data/agentcore/SKILL.md) — reference only.
-  - [core](https://github.com/vercel-labs/agent-browser/blob/f5457eab66a1f086deb6a0052bad0df7003a9b96/skill-data/core/SKILL.md) — reference only.
-  - [derive-client](https://github.com/vercel-labs/agent-browser/blob/f5457eab66a1f086deb6a0052bad0df7003a9b96/skill-data/derive-client/SKILL.md) — reference only.
-  - [dogfood](https://github.com/vercel-labs/agent-browser/blob/f5457eab66a1f086deb6a0052bad0df7003a9b96/skill-data/dogfood/SKILL.md) — reference only.
-  - [electron](https://github.com/vercel-labs/agent-browser/blob/f5457eab66a1f086deb6a0052bad0df7003a9b96/skill-data/electron/SKILL.md) — reference only.
-  - [modern-web-guidance](https://github.com/vercel-labs/agent-browser/blob/f5457eab66a1f086deb6a0052bad0df7003a9b96/skill-data/modern-web-guidance/SKILL.md) — reference only.
-  - [poppy](https://github.com/vercel-labs/agent-browser/blob/f5457eab66a1f086deb6a0052bad0df7003a9b96/skill-data/poppy/SKILL.md) — reference only.
-  - [slack](https://github.com/vercel-labs/agent-browser/blob/f5457eab66a1f086deb6a0052bad0df7003a9b96/skill-data/slack/SKILL.md) — reference only.
-  - [vercel](https://github.com/vercel-labs/agent-browser/blob/f5457eab66a1f086deb6a0052bad0df7003a9b96/skill-data/vercel/SKILL.md) — reference only.
-  - [vercel-sandbox](https://github.com/vercel-labs/agent-browser/blob/f5457eab66a1f086deb6a0052bad0df7003a9b96/skill-data/vercel-sandbox/SKILL.md) — reference only.
-  - [webmcp-gen](https://github.com/vercel-labs/agent-browser/blob/f5457eab66a1f086deb6a0052bad0df7003a9b96/skill-data/webmcp-gen/SKILL.md) — reference only.
+- **chrome-devtools-skills** — 8 skills and 11 docs at a pinned commit; default-branch; revision `f5ca95af0bbf0a909f0d5a142c591f598399d58a`; fetched 2026-12-07.
+  - [a11y-debugging](https://github.com/ChromeDevTools/chrome-devtools-mcp/blob/f5ca95af0bbf0a909f0d5a142c591f598399d58a/skills/a11y-debugging/SKILL.md) — reference only.
+  - [chrome-devtools](https://github.com/ChromeDevTools/chrome-devtools-mcp/blob/f5ca95af0bbf0a909f0d5a142c591f598399d58a/skills/chrome-devtools/SKILL.md) — reference only.
+  - [chrome-devtools-cli](https://github.com/ChromeDevTools/chrome-devtools-mcp/blob/f5ca95af0bbf0a909f0d5a142c591f598399d58a/skills/chrome-devtools-cli/SKILL.md) — reference only.
+  - [cookie-debugging](https://github.com/ChromeDevTools/chrome-devtools-mcp/blob/f5ca95af0bbf0a909f0d5a142c591f598399d58a/skills/cookie-debugging/SKILL.md) — reference only.
+  - [debug-optimize-lcp](https://github.com/ChromeDevTools/chrome-devtools-mcp/blob/f5ca95af0bbf0a909f0d5a142c591f598399d58a/skills/debug-optimize-lcp/SKILL.md) — reference only.
+  - [inspect-in-devtools](https://github.com/ChromeDevTools/chrome-devtools-mcp/blob/f5ca95af0bbf0a909f0d5a142c591f598399d58a/skills/inspect-in-devtools/SKILL.md) — reference only.
+  - [memory-leak-debugging](https://github.com/ChromeDevTools/chrome-devtools-mcp/blob/f5ca95af0bbf0a909f0d5a142c591f598399d58a/skills/memory-leak-debugging/SKILL.md) — reference only.
+  - [troubleshooting](https://github.com/ChromeDevTools/chrome-devtools-mcp/blob/f5ca95af0bbf0a909f0d5a142c591f598399d58a/skills/troubleshooting/SKILL.md) — reference only.
+- **agent-browser-skills** — 12 skills and 15 docs at a pinned commit; default-branch; revision `72471a630e5bf22cdadcd496ec1869119e81e030`; fetched 2026-12-07.
+  - [agent-browser](https://github.com/vercel-labs/agent-browser/blob/72471a630e5bf22cdadcd496ec1869119e81e030/skills/agent-browser/SKILL.md) — reference only.
+  - [agentcore](https://github.com/vercel-labs/agent-browser/blob/72471a630e5bf22cdadcd496ec1869119e81e030/skill-data/agentcore/SKILL.md) — reference only.
+  - [core](https://github.com/vercel-labs/agent-browser/blob/72471a630e5bf22cdadcd496ec1869119e81e030/skill-data/core/SKILL.md) — reference only.
+  - [derive-client](https://github.com/vercel-labs/agent-browser/blob/72471a630e5bf22cdadcd496ec1869119e81e030/skill-data/derive-client/SKILL.md) — reference only.
+  - [dogfood](https://github.com/vercel-labs/agent-browser/blob/72471a630e5bf22cdadcd496ec1869119e81e030/skill-data/dogfood/SKILL.md) — reference only.
+  - [electron](https://github.com/vercel-labs/agent-browser/blob/72471a630e5bf22cdadcd496ec1869119e81e030/skill-data/electron/SKILL.md) — reference only.
+  - [modern-web-guidance](https://github.com/vercel-labs/agent-browser/blob/72471a630e5bf22cdadcd496ec1869119e81e030/skill-data/modern-web-guidance/SKILL.md) — reference only.
+  - [poppy](https://github.com/vercel-labs/agent-browser/blob/72471a630e5bf22cdadcd496ec1869119e81e030/skill-data/poppy/SKILL.md) — reference only.
+  - [slack](https://github.com/vercel-labs/agent-browser/blob/72471a630e5bf22cdadcd496ec1869119e81e030/skill-data/slack/SKILL.md) — reference only.
+  - [vercel](https://github.com/vercel-labs/agent-browser/blob/72471a630e5bf22cdadcd496ec1869119e81e030/skill-data/vercel/SKILL.md) — reference only.
+  - [vercel-sandbox](https://github.com/vercel-labs/agent-browser/blob/72471a630e5bf22cdadcd496ec1869119e81e030/skill-data/vercel-sandbox/SKILL.md) — reference only.
+  - [webmcp-gen](https://github.com/vercel-labs/agent-browser/blob/72471a630e5bf22cdadcd496ec1869119e81e030/skill-data/webmcp-gen/SKILL.md) — reference only.
 - **agent-skills-docs** — link catalog of 8 pages; rolling-url; revision `c559c83aa7aab907d45f60db66e0656c40ad908ea412d9bb9647b2bda197e798`; fetched 2026-10-25.
   - [Catalog source](https://agentskills.io/llms.txt); search it with `lookup --domain tooling`.
 - **mcp-docs** — link catalog of 58 pages; rolling-url; revision `e1d50996433b694beb8ce4294952e83c42a66953976c69f024e0e6b4816ac1f0`; fetched 2026-11-18.

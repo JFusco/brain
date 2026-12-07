@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "source": "vercel-docs",
-  "revision": "57130326824748959502ea40ef1beeb757f10ac474aef897a9a77c81a1869dda",
+  "revision": "8da5e7fec120cf54f38ec0b08ebf2c5a69d5db30f16c4054620ca4ebbc6edf02",
   "origin": "https://vercel.com/docs/sitemap.md",
   "skills": [],
   "docs": [],
@@ -2027,11 +2027,6 @@
       "fetchUrl": "https://vercel.com/docs/ai-gateway/getting-started/image.md"
     },
     {
-      "title": "Migrate to AI Gateway Using Your Coding Agent",
-      "url": "https://vercel.com/docs/ai-gateway/getting-started/migrate-to-ai-gateway",
-      "fetchUrl": "https://vercel.com/docs/ai-gateway/getting-started/migrate-to-ai-gateway.md"
-    },
-    {
       "title": "AI Gateway Realtime Quickstart",
       "url": "https://vercel.com/docs/ai-gateway/getting-started/realtime",
       "fetchUrl": "https://vercel.com/docs/ai-gateway/getting-started/realtime.md"
@@ -2085,6 +2080,11 @@
       "title": "AI Gateway Leaderboards",
       "url": "https://vercel.com/docs/ai-gateway/leaderboards",
       "fetchUrl": "https://vercel.com/docs/ai-gateway/leaderboards.md"
+    },
+    {
+      "title": "Migrate to Vercel AI Gateway",
+      "url": "https://vercel.com/docs/ai-gateway/migrate",
+      "fetchUrl": "https://vercel.com/docs/ai-gateway/migrate.md"
     },
     {
       "title": "AI Gateway Model Modalities",
@@ -3625,6 +3625,11 @@
       "title": "Quickstart",
       "url": "https://vercel.com/docs/connect/quickstart",
       "fetchUrl": "https://vercel.com/docs/connect/quickstart.md"
+    },
+    {
+      "title": "Security and Data Storage",
+      "url": "https://vercel.com/docs/connect/security",
+      "fetchUrl": "https://vercel.com/docs/connect/security.md"
     },
     {
       "title": "Service Guides for Vercel Connect",
@@ -5520,6 +5525,11 @@
       "title": "Multi-Project Platforms Reference",
       "url": "https://vercel.com/docs/platforms/multi-project-platforms/reference",
       "fetchUrl": "https://vercel.com/docs/platforms/multi-project-platforms/reference.md"
+    },
+    {
+      "title": "Create a Team for Each Tenant",
+      "url": "https://vercel.com/docs/platforms/multi-project-platforms/team-per-tenant",
+      "fetchUrl": "https://vercel.com/docs/platforms/multi-project-platforms/team-per-tenant.md"
     },
     {
       "title": "Multi-Tenant Platforms",

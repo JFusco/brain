@@ -2,10 +2,10 @@
   "schemaVersion": 2,
   "sources": {
     "sitecore-content-sdk": {
-      "revision": "708f8643a98dd9498b8064eaa11f5d2b6242cd48",
-      "fetchedAt": "2026-12-04T22:20:01.436Z",
+      "revision": "76d100d22fcb31a10e4d8ad6313c8f5e72414bae",
+      "fetchedAt": "2026-12-07T22:04:34.197Z",
       "track": "default-branch",
-      "catalogSha256": "5e506a3fa3b760def35f2fb905a042ba60ef27292504cc9c59d604366fd0ae8a"
+      "catalogSha256": "b6f57c490f27022eb9ae43bf8f1e4f6ce4643710ee6ef041170ce9d2a2a4b10c"
     },
     "contentstack-kickstart": {
       "revision": "76d860a33edc9921ac16071fd7fc0d43ca3da317",
@@ -38,10 +38,10 @@
       "catalogSha256": "10d98d4bdce6f685e6fe1de1c2f1ea9ce29aa82849c95225f5a98cf494bbd6b0"
     },
     "nextjs-index": {
-      "revision": "6d0860a0097fe0759a27118d78ef5f81e8bce9d1cc8b19b91d065c90ff2b9c08",
-      "fetchedAt": "2026-12-04T22:20:12.779Z",
+      "revision": "df093f2670ca4c09f33e387cccad655fbc1fc8b2e72815c2e9ca1d64815bd07a",
+      "fetchedAt": "2026-12-07T22:04:52.099Z",
       "track": "rolling-url",
-      "catalogSha256": "fa6b0f7e6e39712e864f17cab1516bda4ab2461c8eb3dcd6e4ff7794f3d1933d"
+      "catalogSha256": "e77fd359b07f205a997297e0744610fa3dac43337720b93b1c9f6b711e854231"
     },
     "react-index": {
       "revision": "f11f98b97a8058eb49961acbe5ea184220de3e923819806e755d37f87d922175",
@@ -50,22 +50,22 @@
       "catalogSha256": "a03215f816e8ed573114594350555ac0c8c41d8e8aabe4282e355d5cf44a7c74"
     },
     "vercel-docs": {
-      "revision": "57130326824748959502ea40ef1beeb757f10ac474aef897a9a77c81a1869dda",
-      "fetchedAt": "2026-12-06T22:03:36.049Z",
+      "revision": "8da5e7fec120cf54f38ec0b08ebf2c5a69d5db30f16c4054620ca4ebbc6edf02",
+      "fetchedAt": "2026-12-07T22:04:56.059Z",
       "track": "rolling-url",
-      "catalogSha256": "7d702fbafc5f4886f0d196f7aa2473f439d4b727c9d2af32e11bef079c2d2156"
+      "catalogSha256": "7f0479811af66ce9e252cf6e97aa4e0412df9a0dab6a9ce8ae13b71c9128ec76"
     },
     "contentstack-docs": {
-      "revision": "ad46bda3d88d15ff574b81bbc60b41fa8b9e0e1851fdf767718ada07131a8484",
-      "fetchedAt": "2026-12-04T22:20:22.926Z",
+      "revision": "a05c46e692c7c7c2364a1b3eab111e11af3adcda574aee797a41fcde28817111",
+      "fetchedAt": "2026-12-07T22:05:04.240Z",
       "track": "rolling-url",
-      "catalogSha256": "258f9728d88891f85d6763c306891924d409c3326372c4ee6abc8759b7a524b9"
+      "catalogSha256": "4f83cfaa59817fb2707250c3e640f90b3921eb0419eaabe35763143525c5adc1"
     },
     "react-docs": {
-      "revision": "db4c455c987537e4f28a0ac10aa79f81e7756f05",
-      "fetchedAt": "2026-12-04T22:20:24.980Z",
+      "revision": "3d9862bce9612a3aefb110d6e1f623e907e8bce2",
+      "fetchedAt": "2026-12-07T22:05:08.510Z",
       "track": "default-branch",
-      "catalogSha256": "c4a3025fddd8050135b987945201441b83de5e5cd41cd7628d701167b656a73b"
+      "catalogSha256": "8be884a4d4f6e4fbb00850fa8fbcca89261744cd493fc55e75c2fba36a5943df"
     },
     "tailwind-docs": {
       "revision": "7f92c2213315c195dae583d68752da4042da3ade",
@@ -104,10 +104,10 @@
       "catalogSha256": "f39ebafd4766d80dbb0940a67a5494afbce98ecab56b4b629ecc2f14fd0304b2"
     },
     "sitecoreai-docs": {
-      "revision": "bb9cdff351bb6be5d201eadb1cd524f623a5e6074657450b2e90473e8d8f1280",
-      "fetchedAt": "2026-12-04T22:20:33.144Z",
+      "revision": "fcbf11c1fd1c7921f5f885d5e7290ab2080e52c01dc42975bf639cf4e2b3629f",
+      "fetchedAt": "2026-12-07T22:05:24.727Z",
       "track": "rolling-url",
-      "catalogSha256": "469df09367c9b2939cab070dcff5ed2c35b690476e1183602700179db083d3f8"
+      "catalogSha256": "7d56d9f72a47ecc7348c1c8f545834343e12ff03b1e39e1b805ab53e92c37c9e"
     },
     "content-hub-docs": {
       "revision": "28867461c096a8e17ccaf244fce983ce0722db6be5f67fea9a7b3f4189168d8d",
@@ -122,10 +122,10 @@
       "catalogSha256": "8ed1ae449f54f5e636bf317012346ea14be921157fef265d16674b4930a48e23"
     },
     "sitecore-xp-docs": {
-      "revision": "71fcf13f3e8fab82a54f56078ad88da7bdfe4e8d192d6dcd07306efb9df92753",
-      "fetchedAt": "2026-10-28T17:49:54.560Z",
+      "revision": "0932006aa361ecee51c6a188ff52abcd6201c6e44a58e6f0322df914e15c939e",
+      "fetchedAt": "2026-12-07T22:05:33.167Z",
       "track": "rolling-url",
-      "catalogSha256": "25bf7a95d200c6a4e39d4166eb6a902a39bf6595bfc022dd9b41c1a9be30c0d9"
+      "catalogSha256": "586caf041080da9b201ed3764ea1280b38365fd501b61281c3ebc485aa974004"
     },
     "wordpress-docs": {
       "revision": "d06cd1974763cdc0844b53e912913c7ece95087aad16e263e26f2211a3424524",
@@ -200,10 +200,10 @@
       "catalogSha256": "454897787813334dee8773f0620386bbfa1f13ba1a698f2b2301af8697d81a32"
     },
     "web-features-baseline": {
-      "revision": "f1e8944a098dd8828c8f78f4fd65a6b44a794477",
-      "fetchedAt": "2026-12-04T22:20:52.088Z",
+      "revision": "11491b5b5d1fb57e0cbc24f85c06ba012a9f8641",
+      "fetchedAt": "2026-12-07T22:06:03.502Z",
       "track": "default-branch",
-      "catalogSha256": "2c2675fedf95106dc572052558f007209f1455f5121ae7f2eb9ceae35cdca240"
+      "catalogSha256": "a2dc07b08cc8100e2a7fd71a66f34b898e1e7c45e31778a8546dab4acae26e2e"
     },
     "vite-docs": {
       "revision": "3775d0f7cb461ad88a27fa13ae51dbc82d130d09febbe7e9796894b5ce1152ef",
@@ -296,16 +296,16 @@
       "catalogSha256": "335aa5dedc1c553d3b68bcead3f1f71964959334a8b6a2b0ab58b0a8db0bad1e"
     },
     "chrome-devtools-skills": {
-      "revision": "dff6128a7aca57ad2b8655285adeacd00a1b4d5f",
-      "fetchedAt": "2026-12-04T22:21:09.790Z",
+      "revision": "f5ca95af0bbf0a909f0d5a142c591f598399d58a",
+      "fetchedAt": "2026-12-07T22:06:36.950Z",
       "track": "default-branch",
-      "catalogSha256": "1d706b2bae087f09fc72ad3e966eefdf78091db0c05b1d59d52b79ab1d078db2"
+      "catalogSha256": "e83a46066179c84eaaeb57ee9993dc3f0f1e90fe4d297742c9dc188f5f9bc8dd"
     },
     "agent-browser-skills": {
-      "revision": "f5457eab66a1f086deb6a0052bad0df7003a9b96",
-      "fetchedAt": "2026-12-06T22:04:46.789Z",
+      "revision": "72471a630e5bf22cdadcd496ec1869119e81e030",
+      "fetchedAt": "2026-12-07T22:06:40.897Z",
       "track": "default-branch",
-      "catalogSha256": "c5c44a3760c51c5c2f8f47cd34167ed8c56bdd193832e6dff73eb0d6711a65c1"
+      "catalogSha256": "5a0ab13de6cacf9594b3c3292c5b877de48ab9077b0383c8427ddeb2c15fdf6d"
     },
     "agent-skills-docs": {
       "revision": "c559c83aa7aab907d45f60db66e0656c40ad908ea412d9bb9647b2bda197e798",
