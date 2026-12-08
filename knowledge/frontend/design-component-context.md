@@ -7,7 +7,7 @@ reviewed_at: "2026-12-05"
 status: "current"
 versions: []
 applicability: "Planning Figma and implementation reuse; actual framework, available Code Connect connection and component API must be checked"
-provenance: "figma-developer-docs@2d5605cca69aee5fdb695e090f7b47c18efc4d9c8100044dd38f9cb7d75751f8; current Figma MCP, Code Connect, Plugin API and linked Help pages checked 2026-12-05; proposed verification procedures, no native editing proof"
+provenance: "figma-developer-docs@2d5605cca69aee5fdb695e090f7b47c18efc4d9c8100044dd38f9cb7d75751f8; current Figma MCP, Code Connect, Plugin API and linked Help pages checked 2026-12-05; December 8 additions checked against official asset documentation and semantic-variable guidance; proposed verification procedures, no native editing proof"
 ---
 
 # Preserve component meaning when preparing design context
@@ -50,6 +50,20 @@ Use this when mapping Figma instances to existing application components or adap
 **Documented sizing boundary:** [Auto Layout sizing](https://help.figma.com/hc/en-us/articles/360040451373-Guide-to-auto-layout-in-Figma) gives parent frames and child objects their own resizing behavior. Fill container applies to children of Auto Layout frames, while fixed sizing preserves a dimension. **Proposed:** verify each relevant nesting level; a wrapper's Fill setting alone is not a responsive acceptance test.
 
 Only add Code Connect mappings after checking the actual component implementation and API. These are source-supported preparation checks, not a report that bindings were preserved, overflow was repaired, or generated application responsiveness was tested.
+
+## Supply a canonical placement and its intent
+
+**Documented, checked December 8, 2026:** Figma distinguishes [canvas documentation from asset descriptions](https://help.figma.com/hc/en-us/articles/43927294474263-AI-workflows-collection-Use-the-Figma-agent-to-create-design-systems-documentation): examples help people explore a library, while descriptions help agents choose assets. Its [file-structure guidance](https://developers.figma.com/docs/figma-mcp-server/structure-figma-file/) recommends component reuse, annotations and Dev Mode resources. For large designs, [request focused selections](https://developers.figma.com/docs/figma-mcp-server/avoid-large-frames/) instead of one heavy frame.
+
+**Proposed handoff:** link both the canonical master and a real instance in a composed screen. State when to use the asset, which properties callers should edit and behavior its appearance cannot explain. Keep cross-component implementation rules with the destination codebase; attach the relevant design decision to the node. Request one complete module and its image at the same state. A local instance relationship establishes design reuse; claim code reuse only after checking the destination component and public API through the Code Connect verification above.
+
+## Separate semantic tokens from measured geometry
+
+**Documented:** Figma's [component and variable guidance](https://help.figma.com/hc/en-us/articles/38978644498199-AI-workflows-collection-Refine-your-components-and-variables-for-the-Figma-agent) recommends reusable blocks, semantic names and organized variable collections, including colors, spacing, typography and corner radii.
+
+**Proposed decision:** inspect the placed component at its reviewed width. Use a semantic alias for a recurring design decision. Identify one-off intrinsic measurements, optical corrections and calculated offsets as geometry. If fidelity needs variables for those measurements, keep a separate measured-value group with provenance instead of presenting them as shared semantic tokens. Establish intent from repeated usage and code conventions; a high binding percentage measures linkage, not token suitability. Review typography and radii alongside colors and gaps. Verify CSS names in the destination before treating variable code syntax as implemented; the earlier variable-contract checks still apply.
+
+These are proposed preparation practices, not evidence of a native editing experiment or a measured improvement in generated code.
 
 ## Evidence and limits
 
