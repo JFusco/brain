@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "source": "vercel-docs",
-  "revision": "8da5e7fec120cf54f38ec0b08ebf2c5a69d5db30f16c4054620ca4ebbc6edf02",
+  "revision": "5c8ab36c0c4a32f187587cf1767b1fa9d6cc8ee52e241946275d449988ea3518",
   "origin": "https://vercel.com/docs/sitemap.md",
   "skills": [],
   "docs": [],
@@ -1672,6 +1672,31 @@
       "fetchUrl": "https://vercel.com/docs/agent-runs.md"
     },
     {
+      "title": "Chat",
+      "url": "https://vercel.com/docs/agent/chat",
+      "fetchUrl": "https://vercel.com/docs/agent/chat.md"
+    },
+    {
+      "title": "Dashboard",
+      "url": "https://vercel.com/docs/agent/chat/dashboard",
+      "fetchUrl": "https://vercel.com/docs/agent/chat/dashboard.md"
+    },
+    {
+      "title": "GitHub Operations",
+      "url": "https://vercel.com/docs/agent/chat/github",
+      "fetchUrl": "https://vercel.com/docs/agent/chat/github.md"
+    },
+    {
+      "title": "Vercel Agent Permissions",
+      "url": "https://vercel.com/docs/agent/chat/permissions",
+      "fetchUrl": "https://vercel.com/docs/agent/chat/permissions.md"
+    },
+    {
+      "title": "Slack",
+      "url": "https://vercel.com/docs/agent/chat/slack",
+      "fetchUrl": "https://vercel.com/docs/agent/chat/slack.md"
+    },
+    {
       "title": "Installation",
       "url": "https://vercel.com/docs/agent/installation",
       "fetchUrl": "https://vercel.com/docs/agent/installation.md"
@@ -1700,6 +1725,21 @@
       "title": "Private Dependencies",
       "url": "https://vercel.com/docs/agent/private-dependencies",
       "fetchUrl": "https://vercel.com/docs/agent/private-dependencies.md"
+    },
+    {
+      "title": "Security Review",
+      "url": "https://vercel.com/docs/agent/security-review",
+      "fetchUrl": "https://vercel.com/docs/agent/security-review.md"
+    },
+    {
+      "title": "Security Review Deep Scans",
+      "url": "https://vercel.com/docs/agent/security-review/deep-scans",
+      "fetchUrl": "https://vercel.com/docs/agent/security-review/deep-scans.md"
+    },
+    {
+      "title": "Managing Security Reviews",
+      "url": "https://vercel.com/docs/agent/security-review/usage",
+      "fetchUrl": "https://vercel.com/docs/agent/security-review/usage.md"
     },
     {
       "title": "Vercel AI Gateway: Models, Routing, and Observability",
@@ -2587,6 +2627,11 @@
       "fetchUrl": "https://vercel.com/docs/ai-gateway/security-and-compliance/model-allowlist.md"
     },
     {
+      "title": "AI Gateway Private Inference",
+      "url": "https://vercel.com/docs/ai-gateway/security-and-compliance/private-inference",
+      "fetchUrl": "https://vercel.com/docs/ai-gateway/security-and-compliance/private-inference.md"
+    },
+    {
       "title": "AI Gateway Provider Allowlist",
       "url": "https://vercel.com/docs/ai-gateway/security-and-compliance/provider-allowlist",
       "fetchUrl": "https://vercel.com/docs/ai-gateway/security-and-compliance/provider-allowlist.md"
@@ -2615,6 +2660,31 @@
       "title": "AI Gateway Zero Data Retention \\(ZDR\\)",
       "url": "https://vercel.com/docs/ai-gateway/security-and-compliance/zdr",
       "fetchUrl": "https://vercel.com/docs/ai-gateway/security-and-compliance/zdr.md"
+    },
+    {
+      "title": "Token Pass",
+      "url": "https://vercel.com/docs/ai-gateway/token-pass",
+      "fetchUrl": "https://vercel.com/docs/ai-gateway/token-pass.md"
+    },
+    {
+      "title": "Token Pass Credits and Billing",
+      "url": "https://vercel.com/docs/ai-gateway/token-pass/billing",
+      "fetchUrl": "https://vercel.com/docs/ai-gateway/token-pass/billing.md"
+    },
+    {
+      "title": "Using Token Pass with Coding and Personal Agents",
+      "url": "https://vercel.com/docs/ai-gateway/token-pass/coding-agents",
+      "fetchUrl": "https://vercel.com/docs/ai-gateway/token-pass/coding-agents.md"
+    },
+    {
+      "title": "Getting Started with Token Pass",
+      "url": "https://vercel.com/docs/ai-gateway/token-pass/getting-started",
+      "fetchUrl": "https://vercel.com/docs/ai-gateway/token-pass/getting-started.md"
+    },
+    {
+      "title": "Token Pass Models and Routing",
+      "url": "https://vercel.com/docs/ai-gateway/token-pass/models-and-routing",
+      "fetchUrl": "https://vercel.com/docs/ai-gateway/token-pass/models-and-routing.md"
     },
     {
       "title": "AI SDK",
@@ -3300,6 +3370,11 @@
       "title": "vercel monitors",
       "url": "https://vercel.com/docs/cli/monitors",
       "fetchUrl": "https://vercel.com/docs/cli/monitors.md"
+    },
+    {
+      "title": "vercel networking",
+      "url": "https://vercel.com/docs/cli/networking",
+      "fetchUrl": "https://vercel.com/docs/cli/networking.md"
     },
     {
       "title": "vercel open",
@@ -4950,6 +5025,11 @@
       "title": "Implementing secrets rotation",
       "url": "https://vercel.com/docs/integrations/create-integration/secrets-rotation",
       "fetchUrl": "https://vercel.com/docs/integrations/create-integration/secrets-rotation.md"
+    },
+    {
+      "title": "Migrating to Short-Lived Access Tokens",
+      "url": "https://vercel.com/docs/integrations/create-integration/short-lived-access-tokens",
+      "fetchUrl": "https://vercel.com/docs/integrations/create-integration/short-lived-access-tokens.md"
     },
     {
       "title": "Requirements for listing an Integration",
@@ -7437,6 +7517,51 @@
       "fetchUrl": "https://vercel.com/docs/rest-api/organizations/update-organization-team-directory-sync-mode.md"
     },
     {
+      "title": "Create a perimeter",
+      "url": "https://vercel.com/docs/rest-api/perimeters/create-a-perimeter",
+      "fetchUrl": "https://vercel.com/docs/rest-api/perimeters/create-a-perimeter.md"
+    },
+    {
+      "title": "Delete a perimeter",
+      "url": "https://vercel.com/docs/rest-api/perimeters/delete-a-perimeter",
+      "fetchUrl": "https://vercel.com/docs/rest-api/perimeters/delete-a-perimeter.md"
+    },
+    {
+      "title": "Get a perimeter",
+      "url": "https://vercel.com/docs/rest-api/perimeters/get-a-perimeter",
+      "fetchUrl": "https://vercel.com/docs/rest-api/perimeters/get-a-perimeter.md"
+    },
+    {
+      "title": "Get a perimeter version",
+      "url": "https://vercel.com/docs/rest-api/perimeters/get-a-perimeter-version",
+      "fetchUrl": "https://vercel.com/docs/rest-api/perimeters/get-a-perimeter-version.md"
+    },
+    {
+      "title": "List perimeter versions",
+      "url": "https://vercel.com/docs/rest-api/perimeters/list-perimeter-versions",
+      "fetchUrl": "https://vercel.com/docs/rest-api/perimeters/list-perimeter-versions.md"
+    },
+    {
+      "title": "List perimeters",
+      "url": "https://vercel.com/docs/rest-api/perimeters/list-perimeters",
+      "fetchUrl": "https://vercel.com/docs/rest-api/perimeters/list-perimeters.md"
+    },
+    {
+      "title": "Rename a perimeter",
+      "url": "https://vercel.com/docs/rest-api/perimeters/rename-a-perimeter",
+      "fetchUrl": "https://vercel.com/docs/rest-api/perimeters/rename-a-perimeter.md"
+    },
+    {
+      "title": "Replace a perimeter",
+      "url": "https://vercel.com/docs/rest-api/perimeters/replace-a-perimeter",
+      "fetchUrl": "https://vercel.com/docs/rest-api/perimeters/replace-a-perimeter.md"
+    },
+    {
+      "title": "Roll back a perimeter",
+      "url": "https://vercel.com/docs/rest-api/perimeters/roll-back-a-perimeter",
+      "fetchUrl": "https://vercel.com/docs/rest-api/perimeters/roll-back-a-perimeter.md"
+    },
+    {
       "title": "Add a routing rule",
       "url": "https://vercel.com/docs/rest-api/project-routes/add-a-routing-rule",
       "fetchUrl": "https://vercel.com/docs/rest-api/project-routes/add-a-routing-rule.md"
@@ -9162,6 +9287,11 @@
       "fetchUrl": "https://vercel.com/docs/vercel-firewall/ddos-mitigation.md"
     },
     {
+      "title": "Egress Firewall",
+      "url": "https://vercel.com/docs/vercel-firewall/egress-firewall",
+      "fetchUrl": "https://vercel.com/docs/vercel-firewall/egress-firewall.md"
+    },
+    {
       "title": "Using the REST API with the Firewall",
       "url": "https://vercel.com/docs/vercel-firewall/firewall-api",
       "fetchUrl": "https://vercel.com/docs/vercel-firewall/firewall-api.md"
@@ -9237,6 +9367,11 @@
       "fetchUrl": "https://vercel.com/docs/vercel-firewall/vercel-waf/team-configuration.md"
     },
     {
+      "title": "Restrict access to trusted IP addresses",
+      "url": "https://vercel.com/docs/vercel-firewall/vercel-waf/trusted-ip-access",
+      "fetchUrl": "https://vercel.com/docs/vercel-firewall/vercel-waf/trusted-ip-access.md"
+    },
+    {
       "title": "Usage & Pricing for Vercel WAF",
       "url": "https://vercel.com/docs/vercel-firewall/vercel-waf/usage-and-pricing",
       "fetchUrl": "https://vercel.com/docs/vercel-firewall/vercel-waf/usage-and-pricing.md"
@@ -9255,6 +9390,11 @@
       "title": "Toolbar Browser Extensions",
       "url": "https://vercel.com/docs/vercel-toolbar/browser-extension",
       "fetchUrl": "https://vercel.com/docs/vercel-toolbar/browser-extension.md"
+    },
+    {
+      "title": "Adding custom commands to the Vercel Toolbar",
+      "url": "https://vercel.com/docs/vercel-toolbar/custom-commands",
+      "fetchUrl": "https://vercel.com/docs/vercel-toolbar/custom-commands.md"
     },
     {
       "title": "Add the Vercel Toolbar to local and production environments",

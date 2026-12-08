@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "source": "contentstack-docs",
-  "revision": "a05c46e692c7c7c2364a1b3eab111e11af3adcda574aee797a41fcde28817111",
+  "revision": "d43dc3138c25b1c02da3825125126f46c212ff2355b4e5dd45d20174d8f76aac",
   "origin": "https://www.contentstack.com/sitemap.xml",
   "skills": [],
   "docs": [],
@@ -2577,6 +2577,11 @@
       "fetchUrl": "https://www.contentstack.com/docs/developers/apis/lytics-api/auths/acoustic-connect-api-key.md"
     },
     {
+      "title": "auths / acoustic connect api key sftp",
+      "url": "https://www.contentstack.com/docs/developers/apis/lytics-api/auths/acoustic-connect-api-key-sftp",
+      "fetchUrl": "https://www.contentstack.com/docs/developers/apis/lytics-api/auths/acoustic-connect-api-key-sftp.md"
+    },
+    {
       "title": "auths / airship connect",
       "url": "https://www.contentstack.com/docs/developers/apis/lytics-api/auths/airship-connect",
       "fetchUrl": "https://www.contentstack.com/docs/developers/apis/lytics-api/auths/airship-connect.md"
@@ -3255,6 +3260,11 @@
       "title": "jobs / acoustic connect import",
       "url": "https://www.contentstack.com/docs/developers/apis/lytics-api/jobs/acoustic-connect-import",
       "fetchUrl": "https://www.contentstack.com/docs/developers/apis/lytics-api/jobs/acoustic-connect-import.md"
+    },
+    {
+      "title": "jobs / acoustic connect signals import",
+      "url": "https://www.contentstack.com/docs/developers/apis/lytics-api/jobs/acoustic-connect-signals-import",
+      "fetchUrl": "https://www.contentstack.com/docs/developers/apis/lytics-api/jobs/acoustic-connect-signals-import.md"
     },
     {
       "title": "jobs / adroll sync",
@@ -13982,6 +13992,11 @@
       "fetchUrl": "https://www.contentstack.com/docs/marketplace/brightcove.md"
     },
     {
+      "title": "marketplace / browse data integrations in marketplace",
+      "url": "https://www.contentstack.com/docs/marketplace/browse-data-integrations-in-marketplace",
+      "fetchUrl": "https://www.contentstack.com/docs/marketplace/browse-data-integrations-in-marketplace.md"
+    },
+    {
       "title": "marketplace / bulk operations",
       "url": "https://www.contentstack.com/docs/marketplace/bulk-operations",
       "fetchUrl": "https://www.contentstack.com/docs/marketplace/bulk-operations.md"
@@ -14565,6 +14580,11 @@
       "title": "solution center / deliver content in mainland china",
       "url": "https://www.contentstack.com/docs/solution-center/deliver-content-in-mainland-china",
       "fetchUrl": "https://www.contentstack.com/docs/solution-center/deliver-content-in-mainland-china.md"
+    },
+    {
+      "title": "solution center / development test and production setups",
+      "url": "https://www.contentstack.com/docs/solution-center/development-test-and-production-setups",
+      "fetchUrl": "https://www.contentstack.com/docs/solution-center/development-test-and-production-setups.md"
     },
     {
       "title": "solution center / multi site multi brand and multi region setups",

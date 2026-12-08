@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "source": "nextjs-index",
-  "revision": "df093f2670ca4c09f33e387cccad655fbc1fc8b2e72815c2e9ca1d64815bd07a",
+  "revision": "da25cfdcba7378414dedb3bfd258d0208ae7489ef1c9bdc9f75678a358bb32c3",
   "origin": "https://nextjs.org/docs/llms.txt",
   "skills": [],
   "docs": [],
@@ -1380,6 +1380,11 @@
       "title": "turbopackRustReactCompiler",
       "url": "https://nextjs.org/docs/app/api-reference/config/next-config-js/turbopackRustReactCompiler",
       "fetchUrl": "https://nextjs.org/docs/app/api-reference/config/next-config-js/turbopackRustReactCompiler"
+    },
+    {
+      "title": "turbopackSeedCacheFromWorktree",
+      "url": "https://nextjs.org/docs/app/api-reference/config/next-config-js/turbopackSeedCacheFromWorktree",
+      "fetchUrl": "https://nextjs.org/docs/app/api-reference/config/next-config-js/turbopackSeedCacheFromWorktree"
     },
     {
       "title": "typedRoutes",
