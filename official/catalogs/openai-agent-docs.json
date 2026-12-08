@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "source": "openai-agent-docs",
-  "revision": "cc2f651204b1e7464e6f75f13c8239db0b30ea1a986244f04d7caa15f3e0a14a",
+  "revision": "9488c3571c93d7223c0483b8ddddc71cf3f05bd96211d5921d078824c969ad6e",
   "origin": "https://developers.openai.com/api/docs/llms.txt",
   "skills": [],
   "docs": [],
@@ -545,6 +545,11 @@
       "title": "IP allowlist",
       "url": "https://developers.openai.com/api/docs/guides/ip-allowlist",
       "fetchUrl": "https://developers.openai.com/api/docs/guides/ip-allowlist.md"
+    },
+    {
+      "title": "Migrate to OpenAI SDK v5 for Java",
+      "url": "https://developers.openai.com/api/docs/guides/java-sdk-migration",
+      "fetchUrl": "https://developers.openai.com/api/docs/guides/java-sdk-migration.md"
     },
     {
       "title": "Keep the prefix unchanged",
