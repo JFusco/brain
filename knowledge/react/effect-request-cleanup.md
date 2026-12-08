@@ -2,12 +2,12 @@
 title: "Discard obsolete responses from React effects"
 domain: "react"
 aliases: ["effect cleanup", "stale responses", "request races"]
-evidence_date: "2026-10-20"
-reviewed_at: "2026-10-29"
+evidence_date: "2026-12-08"
+reviewed_at: "2026-12-08"
 status: "current"
 versions: ["react@19.3"]
 applicability: "React 19.3 client Effects that manually fetch data; verify the target application's installed release"
-provenance: "react-docs@0821e7d9428a6c58c922765b891bbffba9ed6249; official useEffect cleanup/dependency/Strict Mode guidance rechecked 2026-10-29"
+provenance: "react-docs@3d9862bce9612a3aefb110d6e1f623e907e8bce2; live useEffect reference, versions page and pinned source checked 2026-12-08"
 ---
 
 # Discard obsolete responses from React effects
@@ -29,10 +29,10 @@ An illustrative failure is selecting a second item while the first item's slower
 
 ## Evidence and limits
 
-**Documented and revalidated October 20, 2026:** the [React useEffect reference](https://react.dev/reference/react/useEffect#fetching-data-with-effects) still invalidates an earlier request's result during cleanup, requires reactive dependencies and recommends framework loading or a client cache. The dependency-change, unmount and development Strict Mode cleanup rules were checked as well. The live reference identifies React 19.3; the refreshed pinned [useEffect source](https://github.com/reactjs/react.dev/blob/0821e7d9428a6c58c922765b891bbffba9ed6249/src/content/reference/react/useEffect.md) supports these same conclusions. A new repository revision did not change this advice.
+**Documented, revalidated December 8, 2026:** the [useEffect reference](https://react.dev/reference/react/useEffect#fetching-data-with-effects) and [registered source revision](https://github.com/reactjs/react.dev/blob/3d9862bce9612a3aefb110d6e1f623e907e8bce2/src/content/reference/react/useEffect.md) use a setup-local ignore flag and invalidate it in cleanup to prevent out-of-order results from updating state. The async/await example still includes cleanup. Reactive dependencies, cleanup before changed-dependency setup, unmount cleanup and the extra development Strict Mode cycle were checked. Framework loading or a client cache remains the documented alternative.
 
-**Proposed application of that rule:** guard error-state updates as well as success-state updates, because an obsolete setup should own neither. Awaiting a promise alone does not invalidate its completion.
+The [version page](https://react.dev/versions) identifies the current documentation as React 19.3 and explains that minor/patch releases do not each receive separate documentation. Check the application's installed release before applying the guidance.
 
-The result guard protects UI state, not network cancellation, caching or server authorization. No compatibility guarantee for other installed releases is established.
+**Proposed extension:** guard error-state updates as well as success updates, because an obsolete setup should own neither. The official example demonstrates success handling, not that extension.
 
-**Revalidated October 29, 2026:** The current useEffect reference and refreshed pinned source still invalidate obsolete request results in cleanup, require reactive dependencies, and cover dependency changes, unmounting and the development Strict Mode cycle. Framework loading or a client cache remains the documented alternative. The [version page](https://react.dev/versions) identifies the rolling documentation as React 19.3. Guarding error updates remains a proposed extension.
+The guard protects UI state; it does not provide network cancellation, caching or server authorization. This was documentation revalidation, not an application execution test or a compatibility guarantee for another release.

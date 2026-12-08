@@ -407,3 +407,8 @@ The [SitecoreAI contract journal](../journal/2026-12-06-sitecore-contract-revali
 ## December 7 Motion container revalidation
 
 The [Motion container journal](../journal/2026-12-07-motion-container-guidance.md) records the distinction between layout measurement in scrollable/fixed containers and viewport-trigger selection. Current official references support the API contracts; proposed application checks do not imply runtime or performance acceptance. The existing playbook is extended, while unrelated stale signals remain visible.
+
+
+## December 8 design evidence and React cleanup
+
+The [design evidence journal](../journal/2026-12-08-design-evidence-and-react-cleanup.md) separates design reuse from code reuse, semantic tokens from capture geometry, and export bounds from rendered-content verification. Existing notes are extended with labeled proposals; engagement outcomes stay private. React cleanup guidance was revalidated without claiming application execution. Exact-head independent review and successful native completion continue to gate acceptance.
