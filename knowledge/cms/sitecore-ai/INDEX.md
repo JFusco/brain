@@ -41,7 +41,7 @@ aliases: ["sitecore-ai"]
   - [docs/AGENTS-router-specifics.md](https://github.com/Sitecore/content-sdk/blob/9b106d9fb81ae0e5c588fb4448612ada3322032f/packages/create-content-sdk-app/src/templates/nextjs-app-router-cache-components/.agents/docs/AGENTS-router-specifics.md).
   - [docs/AGENTS-workflows-and-boundaries.md](https://github.com/Sitecore/content-sdk/blob/9b106d9fb81ae0e5c588fb4448612ada3322032f/packages/create-content-sdk-app/src/templates/nextjs-app-router-cache-components/.agents/docs/AGENTS-workflows-and-boundaries.md).
   - [docs/README.md](https://github.com/Sitecore/content-sdk/blob/9b106d9fb81ae0e5c588fb4448612ada3322032f/packages/create-content-sdk-app/src/templates/nextjs-app-router-cache-components/.agents/docs/README.md).
-- **sitecoreai-docs** — link catalog of 427 pages; rolling-url; revision `fcbf11c1fd1c7921f5f885d5e7290ab2080e52c01dc42975bf639cf4e2b3629f`; fetched 2026-12-07.
+- **sitecoreai-docs** — link catalog of 428 pages; rolling-url; revision `ae176a187de103bb91679f22742327a98ba6d744ec237a3545c02d0808e57158`; fetched 2026-12-09.
   - [Catalog source](https://doc.sitecore.com/sai/en/developers/sitecoreai/sitemap.xml); search it with `lookup --domain cms/sitecore-ai`.
 - **content-hub-docs** — link catalog of 388 pages; rolling-url; revision `28867461c096a8e17ccaf244fce983ce0722db6be5f67fea9a7b3f4189168d8d`; fetched 2026-11-17.
   - [Catalog source](https://doc.sitecore.com/ch/en/developers/cloud-dev/sitemap.xml); search it with `lookup --domain cms/sitecore-ai`.

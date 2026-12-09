@@ -34,7 +34,7 @@ Vendor skills are reference material. Cataloging does not install them, enable a
 
 - **postgresql-18-docs** — link catalog of 117 pages; rolling-url; revision `47a8f7958b6b19e6607b2b546a5f043d0afc84dbf0d1e4ccbad18362331c957d`; fetched 2026-10-28.
   - [Catalog source](https://www.postgresql.org/docs/18/index.html); search it with `lookup --domain databases`.
-- **supabase-docs** — link catalog of 534 pages; rolling-url; revision `5ca71c38caaa402a5354a1a3d766b54850a593fab605909e325c342ed05e9be3`; fetched 2026-12-05.
+- **supabase-docs** — link catalog of 534 pages; rolling-url; revision `91e87bd125241553ba91d948e61759d6a137f06169029e08b64d682a933454a0`; fetched 2026-12-09.
   - [Catalog source](https://supabase.com/docs/sitemap.xml); search it with `lookup --domain databases`.
 - **supabase-agent-skills** — 2 skills and 39 docs at a pinned commit; default-branch; revision `c9be0e931b7930f7d02126d04774d904c381e7d7`; fetched 2026-10-28.
   - [supabase](https://github.com/supabase/agent-skills/blob/c9be0e931b7930f7d02126d04774d904c381e7d7/skills/supabase/SKILL.md) — reference only.

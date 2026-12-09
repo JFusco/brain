@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "source": "sitecoreai-docs",
-  "revision": "fcbf11c1fd1c7921f5f885d5e7290ab2080e52c01dc42975bf639cf4e2b3629f",
+  "revision": "ae176a187de103bb91679f22742327a98ba6d744ec237a3545c02d0808e57158",
   "origin": "https://doc.sitecore.com/sai/en/developers/sitecoreai/sitemap.xml",
   "skills": [],
   "docs": [],
@@ -1980,6 +1980,11 @@
       "title": "sitecoreai / sitecore developer mcp server.html",
       "url": "https://doc.sitecore.com/sai/en/developers/sitecoreai/sitecore-developer-mcp-server.html",
       "fetchUrl": "https://doc.sitecore.com/sai/en/developers/sitecoreai/sitecore-developer-mcp-server.html"
+    },
+    {
+      "title": "sitecore developer mcp server / developer mcp tools reference.html",
+      "url": "https://doc.sitecore.com/sai/en/developers/sitecoreai/sitecore-developer-mcp-server/developer-mcp-tools-reference.html",
+      "fetchUrl": "https://doc.sitecore.com/sai/en/developers/sitecoreai/sitecore-developer-mcp-server/developer-mcp-tools-reference.html"
     },
     {
       "title": "sitecoreai / sitecoreai glossary.html",

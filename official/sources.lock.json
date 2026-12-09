@@ -8,10 +8,10 @@
       "catalogSha256": "e2fadb382c99519151f6eb64d0c3298abb62ca555564a76dc52556d3db18c131"
     },
     "contentstack-kickstart": {
-      "revision": "76d860a33edc9921ac16071fd7fc0d43ca3da317",
-      "fetchedAt": "2026-11-16T22:20:18.478Z",
+      "revision": "805542b9726640e38d4fe5f9dc787ad46309662e",
+      "fetchedAt": "2026-12-09T22:03:40.734Z",
       "track": "default-branch",
-      "catalogSha256": "0c528be6b8c4f57190f52e3935984902866d8ad5667301b7a338957b9d118ba5"
+      "catalogSha256": "5afb0c8de9274ce180a422f7a164b97f49de25e3ec0712e800f534f34efa7cad"
     },
     "vercel-agent-skills": {
       "revision": "5a37a6329fbad3666c3207392a6a7c0110e92efb",
@@ -20,16 +20,16 @@
       "catalogSha256": "033f8e362c8b0a8058f69a3a7f2f3533a9adc502a8c39dba0608f05f7630fe26"
     },
     "vercel-plugin": {
-      "revision": "bc469e6cd513254e8358a414dfae747d5a65c9e9",
-      "fetchedAt": "2026-12-08T22:07:03.076Z",
+      "revision": "da184e1938fcaa2c2740f09d43e0f8b09f89cfb5",
+      "fetchedAt": "2026-12-09T22:03:44.750Z",
       "track": "default-branch",
-      "catalogSha256": "56ca96de6792c374a2fd621ea7e94498587f61bde0f63371f90e163b6dcef549"
+      "catalogSha256": "b7c7c9e721451eafbb31783c213335adbb42b993aafc6f33aadb5969f202689c"
     },
     "contentful-skills": {
-      "revision": "5bb7b8f450745378960a6ecf375fb8de468d548a",
-      "fetchedAt": "2026-12-05T22:03:22.863Z",
+      "revision": "d3d4416aad5a2256e62ae3c16bfd21cad2fefffb",
+      "fetchedAt": "2026-12-09T22:03:46.897Z",
       "track": "default-branch",
-      "catalogSha256": "7ecd0cd3e83ec63530ac07bac8653b0366c9d7d11741288123230928c3319755"
+      "catalogSha256": "72798dc7e52602f2ed076bc9ee2225a73cfde8381e5608b33aa28375537261ba"
     },
     "optimizely-sdk": {
       "revision": "53dee51f66dad9958f94ab55f02bc1cb9ee6ef45",
@@ -50,16 +50,16 @@
       "catalogSha256": "a03215f816e8ed573114594350555ac0c8c41d8e8aabe4282e355d5cf44a7c74"
     },
     "vercel-docs": {
-      "revision": "5c8ab36c0c4a32f187587cf1767b1fa9d6cc8ee52e241946275d449988ea3518",
-      "fetchedAt": "2026-12-08T22:07:18.147Z",
+      "revision": "debb0b540e9e0b52db5672a552b530781f09ff55cf460d497503ff6a0f3cd953",
+      "fetchedAt": "2026-12-09T22:03:53.400Z",
       "track": "rolling-url",
-      "catalogSha256": "66d71683dec2bc35b745729e8f446e99f30f7e254fa3202e22e636f4b05e435c"
+      "catalogSha256": "320ba9d5891930cd6c4fd10d830585d8b32f40202fa8d65575ced68f5a49edb6"
     },
     "contentstack-docs": {
-      "revision": "d43dc3138c25b1c02da3825125126f46c212ff2355b4e5dd45d20174d8f76aac",
-      "fetchedAt": "2026-12-08T22:07:21.813Z",
+      "revision": "d339a24ee317e60cbb2f8b4734644ad4dcabceb55cc4900755e9eee60c821ea8",
+      "fetchedAt": "2026-12-09T22:03:57.162Z",
       "track": "rolling-url",
-      "catalogSha256": "e777f86035cf7c39dd1552d70041771a89ac819a7f4080901bcc5538c1b9ff46"
+      "catalogSha256": "48dd3e1a5cfdfaf569858753f9c6970e267e16ec09c1871a560c3ad2d82d146e"
     },
     "react-docs": {
       "revision": "3d9862bce9612a3aefb110d6e1f623e907e8bce2",
@@ -104,10 +104,10 @@
       "catalogSha256": "f39ebafd4766d80dbb0940a67a5494afbce98ecab56b4b629ecc2f14fd0304b2"
     },
     "sitecoreai-docs": {
-      "revision": "fcbf11c1fd1c7921f5f885d5e7290ab2080e52c01dc42975bf639cf4e2b3629f",
-      "fetchedAt": "2026-12-07T22:05:24.727Z",
+      "revision": "ae176a187de103bb91679f22742327a98ba6d744ec237a3545c02d0808e57158",
+      "fetchedAt": "2026-12-09T22:04:10.212Z",
       "track": "rolling-url",
-      "catalogSha256": "7d56d9f72a47ecc7348c1c8f545834343e12ff03b1e39e1b805ab53e92c37c9e"
+      "catalogSha256": "bb9a77445c16a8908662574b5acb724d36f733cae2061ddcf6c4e9de271b4e60"
     },
     "content-hub-docs": {
       "revision": "28867461c096a8e17ccaf244fce983ce0722db6be5f67fea9a7b3f4189168d8d",
@@ -128,10 +128,10 @@
       "catalogSha256": "586caf041080da9b201ed3764ea1280b38365fd501b61281c3ebc485aa974004"
     },
     "wordpress-docs": {
-      "revision": "d06cd1974763cdc0844b53e912913c7ece95087aad16e263e26f2211a3424524",
-      "fetchedAt": "2026-11-05T22:03:30.949Z",
+      "revision": "9db455a48247a59e6cfdcd089d634307402c4e8d430c74756957717ebb06e875",
+      "fetchedAt": "2026-12-09T22:04:19.483Z",
       "track": "rolling-url",
-      "catalogSha256": "d99ca777d2c8de8e3bad693138b9d50c4c72f6ab6afa2219f0ffc3e324bbbcc8"
+      "catalogSha256": "48b6b46aea8046fe05f9979f22123facba987426f9864c74e200df06b4c457b1"
     },
     "wordpress-agent-skills": {
       "revision": "2410a9f553542c213f1605db8e02e70acae8e43a",
@@ -158,10 +158,10 @@
       "catalogSha256": "db7b2f08ebe8e5ad01d6c81c782f4ccf7a69ccbd6349510f363c181c49a394ca"
     },
     "owasp-cheat-sheets": {
-      "revision": "a9300aab98e67a8857aa0a7c2252ff50ac2d59bf1d894f12911481474e26b3a1",
-      "fetchedAt": "2026-12-04T22:20:45.069Z",
+      "revision": "2acd6fdd32dd5a1fc784837e17ef48626af8eafcf93a719fcea2d93876b44b82",
+      "fetchedAt": "2026-12-09T22:04:27.228Z",
       "track": "rolling-url",
-      "catalogSha256": "c95ee920cb73f988c6d8094305bd343a146a826c35c751753fd33fda6fa95bda"
+      "catalogSha256": "57b2d49785ac353654f27f90f46165719585f06cf1d44feaaeebd81c430ed45a"
     },
     "schemaorg-docs": {
       "revision": "fd5f6e3f496d0f569a651cc9f87b867dc9659da7d6ad010607c5bf1501822dee",
@@ -296,16 +296,16 @@
       "catalogSha256": "335aa5dedc1c553d3b68bcead3f1f71964959334a8b6a2b0ab58b0a8db0bad1e"
     },
     "chrome-devtools-skills": {
-      "revision": "df9c2410fd016eb67514afb07f5b2d8c548b6cc7",
-      "fetchedAt": "2026-12-08T22:09:02.643Z",
+      "revision": "eed66ae3859a5f93dfa2d150001358482dbd7c62",
+      "fetchedAt": "2026-12-09T22:04:53.251Z",
       "track": "default-branch",
-      "catalogSha256": "31311c0a41532d9632144f319744ab3a2535c20f04433c1baee0a266c36fa692"
+      "catalogSha256": "a1420d9a2aca32c695c4b0cae9fe140acfdec3f2e40fd5030991076e80c22360"
     },
     "agent-browser-skills": {
-      "revision": "a542c248bd03f90d1b40062ebd93b022c5eb896b",
-      "fetchedAt": "2026-12-08T22:09:06.017Z",
+      "revision": "95bad4a1944efb5f38824f9a81ab0b4c27825be6",
+      "fetchedAt": "2026-12-09T22:04:55.489Z",
       "track": "default-branch",
-      "catalogSha256": "295aa48d8aaf4c43b949805d19bbd747af924febafa65e813794a31869d9ca86"
+      "catalogSha256": "8e72de055ef4acd2d88620e341b86bf5724cb23bbb5795150e7a9a9d0685f73a"
     },
     "agent-skills-docs": {
       "revision": "c559c83aa7aab907d45f60db66e0656c40ad908ea412d9bb9647b2bda197e798",
@@ -326,10 +326,10 @@
       "catalogSha256": "246e0ad3e9ca0889f7d0ea12f11957277ce0bbf570c83eeb84f1e5f1f9769c38"
     },
     "anthropic-agent-docs": {
-      "revision": "ca4b796f7347641927bb83a5175d28cec9a8bfe1297e5715edddda4615f7f0ba",
-      "fetchedAt": "2026-12-04T22:21:16.289Z",
+      "revision": "b52356bd9980b54b13b051938a151c08c5d647738c86af5509dc6bfa9453edab",
+      "fetchedAt": "2026-12-09T22:05:00.175Z",
       "track": "rolling-url",
-      "catalogSha256": "28aa1a0b5f60c6ea69aaabc4b16b26c023d44a655f720e6b635db413ebcc3312"
+      "catalogSha256": "9314c68178793ff2e4429fe7d591dc0bd9e867031c8f092e5ea39fe42ed2f0d9"
     },
     "openai-agent-docs": {
       "revision": "9488c3571c93d7223c0483b8ddddc71cf3f05bd96211d5921d078824c969ad6e",
@@ -344,10 +344,10 @@
       "catalogSha256": "a0408617bbe6bead6b8f9943f135c92980b118842db7db25d03358521ced3c70"
     },
     "supabase-docs": {
-      "revision": "5ca71c38caaa402a5354a1a3d766b54850a593fab605909e325c342ed05e9be3",
-      "fetchedAt": "2026-12-05T22:04:33.078Z",
+      "revision": "91e87bd125241553ba91d948e61759d6a137f06169029e08b64d682a933454a0",
+      "fetchedAt": "2026-12-09T22:05:03.727Z",
       "track": "rolling-url",
-      "catalogSha256": "40accba9b1960ee565567a9446eca069c045e67a63d49a8a80c49d4a092814c0"
+      "catalogSha256": "6bf00ed0273f1dacd83b48295ddcf44ba7e931504d583fca4a6d5a826f30d8b6"
     },
     "supabase-agent-skills": {
       "revision": "c9be0e931b7930f7d02126d04774d904c381e7d7",

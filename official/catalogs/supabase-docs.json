@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "source": "supabase-docs",
-  "revision": "5ca71c38caaa402a5354a1a3d766b54850a593fab605909e325c342ed05e9be3",
+  "revision": "91e87bd125241553ba91d948e61759d6a137f06169029e08b64d682a933454a0",
   "origin": "https://supabase.com/docs/sitemap.xml",
   "skills": [],
   "docs": [],
@@ -1047,6 +1047,11 @@
       "fetchUrl": "https://supabase.com/docs/guides/database/prisma.md"
     },
     {
+      "title": "prisma / prisma migration errors",
+      "url": "https://supabase.com/docs/guides/database/prisma/prisma-migration-errors",
+      "fetchUrl": "https://supabase.com/docs/guides/database/prisma/prisma-migration-errors.md"
+    },
+    {
       "title": "prisma / prisma troubleshooting",
       "url": "https://supabase.com/docs/guides/database/prisma/prisma-troubleshooting",
       "fetchUrl": "https://supabase.com/docs/guides/database/prisma/prisma-troubleshooting.md"
@@ -1230,21 +1235,6 @@
       "title": "deployment / shared responsibility model",
       "url": "https://supabase.com/docs/guides/deployment/shared-responsibility-model",
       "fetchUrl": "https://supabase.com/docs/guides/deployment/shared-responsibility-model.md"
-    },
-    {
-      "title": "deployment / terraform",
-      "url": "https://supabase.com/docs/guides/deployment/terraform",
-      "fetchUrl": "https://supabase.com/docs/guides/deployment/terraform.md"
-    },
-    {
-      "title": "terraform / reference",
-      "url": "https://supabase.com/docs/guides/deployment/terraform/reference",
-      "fetchUrl": "https://supabase.com/docs/guides/deployment/terraform/reference.md"
-    },
-    {
-      "title": "terraform / tutorial",
-      "url": "https://supabase.com/docs/guides/deployment/terraform/tutorial",
-      "fetchUrl": "https://supabase.com/docs/guides/deployment/terraform/tutorial.md"
     },
     {
       "title": "guides / functions",
@@ -1830,6 +1820,11 @@
       "title": "platform / database token access",
       "url": "https://supabase.com/docs/guides/platform/database-token-access",
       "fetchUrl": "https://supabase.com/docs/guides/platform/database-token-access.md"
+    },
+    {
+      "title": "database token access / connection errors",
+      "url": "https://supabase.com/docs/guides/platform/database-token-access/connection-errors",
+      "fetchUrl": "https://supabase.com/docs/guides/platform/database-token-access/connection-errors.md"
     },
     {
       "title": "database token access / member access rules",
@@ -2595,6 +2590,11 @@
       "title": "security / ownership",
       "url": "https://supabase.com/docs/guides/storage/security/ownership",
       "fetchUrl": "https://supabase.com/docs/guides/storage/security/ownership.md"
+    },
+    {
+      "title": "security / permissions",
+      "url": "https://supabase.com/docs/guides/storage/security/permissions",
+      "fetchUrl": "https://supabase.com/docs/guides/storage/security/permissions.md"
     },
     {
       "title": "security / signing keys",

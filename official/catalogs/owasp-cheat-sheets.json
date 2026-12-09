@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "source": "owasp-cheat-sheets",
-  "revision": "a9300aab98e67a8857aa0a7c2252ff50ac2d59bf1d894f12911481474e26b3a1",
+  "revision": "2acd6fdd32dd5a1fc784837e17ef48626af8eafcf93a719fcea2d93876b44b82",
   "origin": "https://cheatsheetseries.owasp.org/sitemap.xml",
   "skills": [],
   "docs": [],
@@ -120,6 +120,11 @@
       "title": "cheatsheets / Clickjacking_Defense_Cheat_Sheet.html",
       "url": "https://cheatsheetseries.owasp.org/cheatsheets/Clickjacking_Defense_Cheat_Sheet.html",
       "fetchUrl": "https://cheatsheetseries.owasp.org/cheatsheets/Clickjacking_Defense_Cheat_Sheet.html"
+    },
+    {
+      "title": "cheatsheets / Cloud_Secrets_Management_Cheat_Sheet.html",
+      "url": "https://cheatsheetseries.owasp.org/cheatsheets/Cloud_Secrets_Management_Cheat_Sheet.html",
+      "fetchUrl": "https://cheatsheetseries.owasp.org/cheatsheets/Cloud_Secrets_Management_Cheat_Sheet.html"
     },
     {
       "title": "cheatsheets / Content_Security_Policy_Cheat_Sheet.html",
