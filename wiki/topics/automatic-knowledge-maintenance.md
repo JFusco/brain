@@ -412,3 +412,8 @@ The [Motion container journal](../journal/2026-12-07-motion-container-guidance.m
 ## December 8 design evidence and React cleanup
 
 The [design evidence journal](../journal/2026-12-08-design-evidence-and-react-cleanup.md) separates design reuse from code reuse, semantic tokens from capture geometry, and export bounds from rendered-content verification. Existing notes are extended with labeled proposals; engagement outcomes stay private. React cleanup guidance was revalidated without claiming application execution. Exact-head independent review and successful native completion continue to gate acceptance.
+
+
+## December 9 Claude skill retention
+
+The [skill retention journal](../journal/2026-12-09-claude-skill-retention.md) records full source revalidation of the existing Claude authoring playbook. Compaction retention and tool-grant duration are separate documented contracts. Proposed checks remain unexercised, version limits stay explicit, and unrelated stale signals remain visible. Independent review and native merged-byte verification continue to gate publication acceptance.

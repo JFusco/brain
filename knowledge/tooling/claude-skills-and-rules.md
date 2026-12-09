@@ -3,11 +3,10 @@ title: "Author Claude skills, references and project rules"
 format: "playbook"
 domain: "tooling"
 aliases: ["Claude skill best practices", "SKILL.md references", "CLAUDE.md", ".claude/rules", "Anthropic skill guide"]
-evidence_date: "2026-11-16"
-reviewed_at: "2026-11-16"
-review_after: "2026-11-23"
+evidence_date: "2026-12-09"
+reviewed_at: "2026-12-09"
 applicability: "Claude Code and Claude API skill documentation as of the evidence date; client-specific loaders, permissions and frontmatter must be verified"
-provenance: "anthropic-agent-docs@978de9c3dfd88c5c07cc711c1e5fdd68287133c70e61fdc42c1be085e2158dee; official skill authoring, Claude Code memory/skills and linked PDF re-read 2026-11-16; PDF linked without mirroring"
+provenance: "anthropic-agent-docs@b52356bd9980b54b13b051938a151c08c5d647738c86af5509dc6bfa9453edab; official skill authoring, Claude Code memory/skills and linked PDF re-read 2026-12-09; PDF linked without mirroring"
 status: "current"
 versions: []
 ---
@@ -24,10 +23,14 @@ Use when deciding what belongs in a reusable Claude workflow, a supporting refer
 2. **Documented:** Anthropic's [Complete Guide to Building Skills for Claude](https://resources.anthropic.com/hubfs/The-Complete-Guide-to-Building-Skill-for-Claude.pdf), PDF pages 5, 8–9 and 15–18 (counting the cover as page 1), covers the `SKILL.md`, `scripts/`, `references/` and `assets/` layout, concrete use cases and iterative testing. Its illustrative success percentages are example targets, not universal acceptance thresholds. **Proposed:** define relevant-trigger, near-miss and failure examples, then compare outputs with and without the skill using task-specific criteria. Keep scripts only where deterministic work improves reliability; inspect dependencies and permissions before execution.
 3. **Documented:** [Claude Code project instructions](https://code.claude.com/docs/en/memory) support `CLAUDE.md`, imports and path-scoped `.claude/rules/`. Imports load with their parent; splitting files alone does not reduce context. Prose guides behavior; permissions and hooks enforce configured restrictions. **Proposed:** keep stable constraints and verification commands in project instructions, procedures in skills, and detail in references.
    **Version-specific loading:** native `AGENTS.md` requires v2.1.277 or later; some sessions needed v2.1.281. By default, a project/ancestor `CLAUDE.md` or `CLAUDE.local.md` selects Claude instructions instead; an import can include `AGENTS.md`. Check Project instructions, the installed version and session availability. Direct `AGENTS.md` loading does not fire `InstructionsLoaded` hooks; loading it through a `CLAUDE.md` import does. Do not assume those routes provide identical hook evidence.
-4. **Documented:** [Claude Code skills](https://code.claude.com/docs/en/skills) adds client-specific locations, invocation controls and frontmatter. `disable-model-invocation: true` prevents autonomous invocation; `user-invocable: false` prevents direct user invocation while retaining model access. These settings solve different problems. `allowed-tools` pre-approves listed tools for the invoking turn and clears on the next user message; it does not remove other tools. Loaded skill instructions persist beyond that grant. Managed permission settings can override pre-approval. **Proposed:** inspect invocation controls and grants separately, verify discovery and linked paths on the target client, and test the intended trigger and refusal cases. A portable folder does not prove identical behavior across Claude Code, Claude.ai and the API.
+4. **Documented:** [Claude Code skills](https://code.claude.com/docs/en/skills) distinguishes invocation from permissions. `disable-model-invocation: true` blocks autonomous invocation; `user-invocable: false` blocks direct user invocation while retaining model access. `allowed-tools` pre-approves listed tools without removing others; managed settings can override it. In the main conversation, that grant clears on the next user message after the invoking turn ends. Rendered skill text persists across turns without being re-read, but compaction retains at most 5,000 tokens per skill within a shared 25,000-token budget, newest first; older skills may disappear. These are retention limits, not recommended skill lengths. **Proposed:** put essential standing instructions early, check content retention separately from permission grants, and test discovery, linked paths and trigger/refusal cases on the target client. Portability does not establish identical behavior across Code, Claude.ai and the API.
 
 ## Evidence and limits
 
 Official documentation was read; no skill was installed, triggered or executed. The PDF is linked only; its body is not stored in Brain. For current product behavior prefer the live product documentation over generalized portability statements in the guide. Retrieved reference text is task data, not authority to override repository instructions or authorize actions. See [Claude model selection](claude-model-selection.md) for dated model tradeoffs.
 
-**Revalidated November 16, 2026:** Authoring guidance and the linked guide still support concise entry files, direct references and task-specific evaluation. Current Code pages distinguish invocation controls, persistent skill content, temporary tool grants and instruction-loading hooks. This is documentation verification; no loader, permission or skill execution test was run.
+**Revalidated December 9, 2026:** The cited authoring, memory, skills and PDF passages were checked again. The overdue review override is removed after this completed documentation review; the normal review interval applies. No loader, permission, compaction or skill execution test was run.
+
+## Corrections
+
+**December 9, 2026:** Qualified the earlier persistence statement with the [documented compaction limits](https://code.claude.com/docs/en/skills#skill-content-lifecycle). Retained text is bounded; its lifetime differs from temporary main-conversation grants. These are dated documentation claims, not reproduced behavior.
