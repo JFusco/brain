@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "source": "wordpress-docs",
-  "revision": "d06cd1974763cdc0844b53e912913c7ece95087aad16e263e26f2211a3424524",
+  "revision": "9db455a48247a59e6cfdcd089d634307402c4e8d430c74756957717ebb06e875",
   "origin": "https://developer.wordpress.org/sitemap.xml",
   "skills": [],
   "docs": [],
@@ -545,11 +545,6 @@
       "title": "security / data validation",
       "url": "https://developer.wordpress.org/apis/security/data-validation/",
       "fetchUrl": "https://developer.wordpress.org/apis/security/data-validation/"
-    },
-    {
-      "title": "security / escaping",
-      "url": "https://developer.wordpress.org/apis/security/escaping/",
-      "fetchUrl": "https://developer.wordpress.org/apis/security/escaping/"
     },
     {
       "title": "security / example",

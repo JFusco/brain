@@ -22,14 +22,14 @@ aliases: ["contentstack"]
 <!-- brain:official:start -->
 ## Official sources
 
-- **contentstack-kickstart** — 6 skills and 3 docs at a pinned commit; default-branch; revision `76d860a33edc9921ac16071fd7fc0d43ca3da317`; fetched 2026-11-16.
-  - [code-review](https://github.com/contentstack/kickstart-next-ssr/blob/76d860a33edc9921ac16071fd7fc0d43ca3da317/skills/code-review/SKILL.md) — reference only.
-  - [contentstack-kickstart](https://github.com/contentstack/kickstart-next-ssr/blob/76d860a33edc9921ac16071fd7fc0d43ca3da317/skills/contentstack-kickstart/SKILL.md) — reference only.
-  - [dev-workflow](https://github.com/contentstack/kickstart-next-ssr/blob/76d860a33edc9921ac16071fd7fc0d43ca3da317/skills/dev-workflow/SKILL.md) — reference only.
-  - [framework](https://github.com/contentstack/kickstart-next-ssr/blob/76d860a33edc9921ac16071fd7fc0d43ca3da317/skills/framework/SKILL.md) — reference only.
-  - [testing](https://github.com/contentstack/kickstart-next-ssr/blob/76d860a33edc9921ac16071fd7fc0d43ca3da317/skills/testing/SKILL.md) — reference only.
-  - [typescript-style](https://github.com/contentstack/kickstart-next-ssr/blob/76d860a33edc9921ac16071fd7fc0d43ca3da317/skills/typescript-style/SKILL.md) — reference only.
-- **contentstack-docs** — link catalog of 3087 pages; rolling-url; revision `d43dc3138c25b1c02da3825125126f46c212ff2355b4e5dd45d20174d8f76aac`; fetched 2026-12-08.
+- **contentstack-kickstart** — 6 skills and 3 docs at a pinned commit; default-branch; revision `805542b9726640e38d4fe5f9dc787ad46309662e`; fetched 2026-12-09.
+  - [code-review](https://github.com/contentstack/kickstart-next-ssr/blob/805542b9726640e38d4fe5f9dc787ad46309662e/skills/code-review/SKILL.md) — reference only.
+  - [contentstack-kickstart](https://github.com/contentstack/kickstart-next-ssr/blob/805542b9726640e38d4fe5f9dc787ad46309662e/skills/contentstack-kickstart/SKILL.md) — reference only.
+  - [dev-workflow](https://github.com/contentstack/kickstart-next-ssr/blob/805542b9726640e38d4fe5f9dc787ad46309662e/skills/dev-workflow/SKILL.md) — reference only.
+  - [framework](https://github.com/contentstack/kickstart-next-ssr/blob/805542b9726640e38d4fe5f9dc787ad46309662e/skills/framework/SKILL.md) — reference only.
+  - [testing](https://github.com/contentstack/kickstart-next-ssr/blob/805542b9726640e38d4fe5f9dc787ad46309662e/skills/testing/SKILL.md) — reference only.
+  - [typescript-style](https://github.com/contentstack/kickstart-next-ssr/blob/805542b9726640e38d4fe5f9dc787ad46309662e/skills/typescript-style/SKILL.md) — reference only.
+- **contentstack-docs** — link catalog of 3099 pages; rolling-url; revision `d339a24ee317e60cbb2f8b4734644ad4dcabceb55cc4900755e9eee60c821ea8`; fetched 2026-12-09.
   - [Catalog source](https://www.contentstack.com/sitemap.xml); search it with `lookup --domain cms/contentstack`.
 - [Official website](https://www.contentstack.com/llms.txt) — pointer only: Machine-readable index retrieved; mirroring terms remain unverified.
 <!-- brain:official:end -->

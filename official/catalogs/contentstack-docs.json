@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "source": "contentstack-docs",
-  "revision": "d43dc3138c25b1c02da3825125126f46c212ff2355b4e5dd45d20174d8f76aac",
+  "revision": "d339a24ee317e60cbb2f8b4734644ad4dcabceb55cc4900755e9eee60c821ea8",
   "origin": "https://www.contentstack.com/sitemap.xml",
   "skills": [],
   "docs": [],
@@ -1922,6 +1922,26 @@
       "fetchUrl": "https://www.contentstack.com/docs/developers/apis/analytics-api.md"
     },
     {
+      "title": "analytics api / agents",
+      "url": "https://www.contentstack.com/docs/developers/apis/analytics-api/agents",
+      "fetchUrl": "https://www.contentstack.com/docs/developers/apis/analytics-api/agents.md"
+    },
+    {
+      "title": "analytics api / ai credits",
+      "url": "https://www.contentstack.com/docs/developers/apis/analytics-api/ai-credits",
+      "fetchUrl": "https://www.contentstack.com/docs/developers/apis/analytics-api/ai-credits.md"
+    },
+    {
+      "title": "analytics api / assets",
+      "url": "https://www.contentstack.com/docs/developers/apis/analytics-api/assets",
+      "fetchUrl": "https://www.contentstack.com/docs/developers/apis/analytics-api/assets.md"
+    },
+    {
+      "title": "analytics api / brand kit",
+      "url": "https://www.contentstack.com/docs/developers/apis/analytics-api/brand-kit",
+      "fetchUrl": "https://www.contentstack.com/docs/developers/apis/analytics-api/brand-kit.md"
+    },
+    {
       "title": "analytics api / cache usage",
       "url": "https://www.contentstack.com/docs/developers/apis/analytics-api/cache-usage",
       "fetchUrl": "https://www.contentstack.com/docs/developers/apis/analytics-api/cache-usage.md"
@@ -1932,9 +1952,24 @@
       "fetchUrl": "https://www.contentstack.com/docs/developers/apis/analytics-api/device-usage.md"
     },
     {
+      "title": "analytics api / digital concierge",
+      "url": "https://www.contentstack.com/docs/developers/apis/analytics-api/digital-concierge",
+      "fetchUrl": "https://www.contentstack.com/docs/developers/apis/analytics-api/digital-concierge.md"
+    },
+    {
       "title": "analytics api / jobs",
       "url": "https://www.contentstack.com/docs/developers/apis/analytics-api/jobs",
       "fetchUrl": "https://www.contentstack.com/docs/developers/apis/analytics-api/jobs.md"
+    },
+    {
+      "title": "analytics api / personalize",
+      "url": "https://www.contentstack.com/docs/developers/apis/analytics-api/personalize",
+      "fetchUrl": "https://www.contentstack.com/docs/developers/apis/analytics-api/personalize.md"
+    },
+    {
+      "title": "analytics api / polaris",
+      "url": "https://www.contentstack.com/docs/developers/apis/analytics-api/polaris",
+      "fetchUrl": "https://www.contentstack.com/docs/developers/apis/analytics-api/polaris.md"
     },
     {
       "title": "analytics api / postman collection",
@@ -1970,6 +2005,11 @@
       "title": "analytics api / traffic",
       "url": "https://www.contentstack.com/docs/developers/apis/analytics-api/traffic",
       "fetchUrl": "https://www.contentstack.com/docs/developers/apis/analytics-api/traffic.md"
+    },
+    {
+      "title": "analytics api / traffic explorer",
+      "url": "https://www.contentstack.com/docs/developers/apis/analytics-api/traffic-explorer",
+      "fetchUrl": "https://www.contentstack.com/docs/developers/apis/analytics-api/traffic-explorer.md"
     },
     {
       "title": "analytics api / usage",
@@ -2555,6 +2595,11 @@
       "title": "launch api / server logs",
       "url": "https://www.contentstack.com/docs/developers/apis/launch-api/server-logs",
       "fetchUrl": "https://www.contentstack.com/docs/developers/apis/launch-api/server-logs.md"
+    },
+    {
+      "title": "launch api / traffic analytics",
+      "url": "https://www.contentstack.com/docs/developers/apis/launch-api/traffic-analytics",
+      "fetchUrl": "https://www.contentstack.com/docs/developers/apis/launch-api/traffic-analytics.md"
     },
     {
       "title": "apis / lytics api",
@@ -12192,6 +12237,11 @@
       "fetchUrl": "https://www.contentstack.com/docs/launch/cloud-functions.md"
     },
     {
+      "title": "launch / compute usage",
+      "url": "https://www.contentstack.com/docs/launch/compute-usage",
+      "fetchUrl": "https://www.contentstack.com/docs/launch/compute-usage.md"
+    },
+    {
       "title": "launch / contentstack authentication",
       "url": "https://www.contentstack.com/docs/launch/contentstack-authentication",
       "fetchUrl": "https://www.contentstack.com/docs/launch/contentstack-authentication.md"
@@ -12585,6 +12635,11 @@
       "title": "lytics / acoustic",
       "url": "https://www.contentstack.com/docs/lytics/acoustic",
       "fetchUrl": "https://www.contentstack.com/docs/lytics/acoustic.md"
+    },
+    {
+      "title": "lytics / acoustic connect",
+      "url": "https://www.contentstack.com/docs/lytics/acoustic-connect",
+      "fetchUrl": "https://www.contentstack.com/docs/lytics/acoustic-connect.md"
     },
     {
       "title": "lytics / adobe",
@@ -13650,6 +13705,11 @@
       "title": "lytics / reddit",
       "url": "https://www.contentstack.com/docs/lytics/reddit",
       "fetchUrl": "https://www.contentstack.com/docs/lytics/reddit.md"
+    },
+    {
+      "title": "lytics / reference tables",
+      "url": "https://www.contentstack.com/docs/lytics/reference-tables",
+      "fetchUrl": "https://www.contentstack.com/docs/lytics/reference-tables.md"
     },
     {
       "title": "lytics / reports components",

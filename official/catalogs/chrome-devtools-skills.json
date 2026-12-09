@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
   "source": "chrome-devtools-skills",
-  "revision": "df9c2410fd016eb67514afb07f5b2d8c548b6cc7",
-  "origin": "https://github.com/ChromeDevTools/chrome-devtools-mcp/tree/df9c2410fd016eb67514afb07f5b2d8c548b6cc7/",
+  "revision": "eed66ae3859a5f93dfa2d150001358482dbd7c62",
+  "origin": "https://github.com/ChromeDevTools/chrome-devtools-mcp/tree/eed66ae3859a5f93dfa2d150001358482dbd7c62/",
   "skills": [
     {
       "id": "chrome-devtools-skills/a11y-debugging",
@@ -13,8 +13,8 @@
       "installable": false,
       "policy": "reference-only",
       "preferred": false,
-      "url": "https://github.com/ChromeDevTools/chrome-devtools-mcp/blob/df9c2410fd016eb67514afb07f5b2d8c548b6cc7/skills/a11y-debugging/SKILL.md",
-      "fetchUrl": "https://raw.githubusercontent.com/ChromeDevTools/chrome-devtools-mcp/df9c2410fd016eb67514afb07f5b2d8c548b6cc7/skills/a11y-debugging/SKILL.md",
+      "url": "https://github.com/ChromeDevTools/chrome-devtools-mcp/blob/eed66ae3859a5f93dfa2d150001358482dbd7c62/skills/a11y-debugging/SKILL.md",
+      "fetchUrl": "https://raw.githubusercontent.com/ChromeDevTools/chrome-devtools-mcp/eed66ae3859a5f93dfa2d150001358482dbd7c62/skills/a11y-debugging/SKILL.md",
       "gitBlobSha": "d6b2413b7aa090c8a5c605982456811767a3c622"
     },
     {
@@ -26,8 +26,8 @@
       "installable": false,
       "policy": "reference-only",
       "preferred": false,
-      "url": "https://github.com/ChromeDevTools/chrome-devtools-mcp/blob/df9c2410fd016eb67514afb07f5b2d8c548b6cc7/skills/chrome-devtools/SKILL.md",
-      "fetchUrl": "https://raw.githubusercontent.com/ChromeDevTools/chrome-devtools-mcp/df9c2410fd016eb67514afb07f5b2d8c548b6cc7/skills/chrome-devtools/SKILL.md",
+      "url": "https://github.com/ChromeDevTools/chrome-devtools-mcp/blob/eed66ae3859a5f93dfa2d150001358482dbd7c62/skills/chrome-devtools/SKILL.md",
+      "fetchUrl": "https://raw.githubusercontent.com/ChromeDevTools/chrome-devtools-mcp/eed66ae3859a5f93dfa2d150001358482dbd7c62/skills/chrome-devtools/SKILL.md",
       "gitBlobSha": "51ca9a2f0158d50dc6eb8798f1e5ae2b98179306"
     },
     {
@@ -39,8 +39,8 @@
       "installable": false,
       "policy": "reference-only",
       "preferred": false,
-      "url": "https://github.com/ChromeDevTools/chrome-devtools-mcp/blob/df9c2410fd016eb67514afb07f5b2d8c548b6cc7/skills/chrome-devtools-cli/SKILL.md",
-      "fetchUrl": "https://raw.githubusercontent.com/ChromeDevTools/chrome-devtools-mcp/df9c2410fd016eb67514afb07f5b2d8c548b6cc7/skills/chrome-devtools-cli/SKILL.md",
+      "url": "https://github.com/ChromeDevTools/chrome-devtools-mcp/blob/eed66ae3859a5f93dfa2d150001358482dbd7c62/skills/chrome-devtools-cli/SKILL.md",
+      "fetchUrl": "https://raw.githubusercontent.com/ChromeDevTools/chrome-devtools-mcp/eed66ae3859a5f93dfa2d150001358482dbd7c62/skills/chrome-devtools-cli/SKILL.md",
       "gitBlobSha": "85881496c2c923a74c77c3cee025e113715bf4ac"
     },
     {
@@ -52,8 +52,8 @@
       "installable": false,
       "policy": "reference-only",
       "preferred": false,
-      "url": "https://github.com/ChromeDevTools/chrome-devtools-mcp/blob/df9c2410fd016eb67514afb07f5b2d8c548b6cc7/skills/cookie-debugging/SKILL.md",
-      "fetchUrl": "https://raw.githubusercontent.com/ChromeDevTools/chrome-devtools-mcp/df9c2410fd016eb67514afb07f5b2d8c548b6cc7/skills/cookie-debugging/SKILL.md",
+      "url": "https://github.com/ChromeDevTools/chrome-devtools-mcp/blob/eed66ae3859a5f93dfa2d150001358482dbd7c62/skills/cookie-debugging/SKILL.md",
+      "fetchUrl": "https://raw.githubusercontent.com/ChromeDevTools/chrome-devtools-mcp/eed66ae3859a5f93dfa2d150001358482dbd7c62/skills/cookie-debugging/SKILL.md",
       "gitBlobSha": "2a0d5663dd94cba6c89a3c9d1a76d066b949f1d6"
     },
     {
@@ -65,8 +65,8 @@
       "installable": false,
       "policy": "reference-only",
       "preferred": false,
-      "url": "https://github.com/ChromeDevTools/chrome-devtools-mcp/blob/df9c2410fd016eb67514afb07f5b2d8c548b6cc7/skills/debug-optimize-lcp/SKILL.md",
-      "fetchUrl": "https://raw.githubusercontent.com/ChromeDevTools/chrome-devtools-mcp/df9c2410fd016eb67514afb07f5b2d8c548b6cc7/skills/debug-optimize-lcp/SKILL.md",
+      "url": "https://github.com/ChromeDevTools/chrome-devtools-mcp/blob/eed66ae3859a5f93dfa2d150001358482dbd7c62/skills/debug-optimize-lcp/SKILL.md",
+      "fetchUrl": "https://raw.githubusercontent.com/ChromeDevTools/chrome-devtools-mcp/eed66ae3859a5f93dfa2d150001358482dbd7c62/skills/debug-optimize-lcp/SKILL.md",
       "gitBlobSha": "89b48b64b0352c850e64c8db7cdfbd3527361f54"
     },
     {
@@ -78,8 +78,8 @@
       "installable": false,
       "policy": "reference-only",
       "preferred": false,
-      "url": "https://github.com/ChromeDevTools/chrome-devtools-mcp/blob/df9c2410fd016eb67514afb07f5b2d8c548b6cc7/skills/inspect-in-devtools/SKILL.md",
-      "fetchUrl": "https://raw.githubusercontent.com/ChromeDevTools/chrome-devtools-mcp/df9c2410fd016eb67514afb07f5b2d8c548b6cc7/skills/inspect-in-devtools/SKILL.md",
+      "url": "https://github.com/ChromeDevTools/chrome-devtools-mcp/blob/eed66ae3859a5f93dfa2d150001358482dbd7c62/skills/inspect-in-devtools/SKILL.md",
+      "fetchUrl": "https://raw.githubusercontent.com/ChromeDevTools/chrome-devtools-mcp/eed66ae3859a5f93dfa2d150001358482dbd7c62/skills/inspect-in-devtools/SKILL.md",
       "gitBlobSha": "725610f3076d67a7ade9f7a68a745db350afe2b8"
     },
     {
@@ -91,8 +91,8 @@
       "installable": false,
       "policy": "reference-only",
       "preferred": false,
-      "url": "https://github.com/ChromeDevTools/chrome-devtools-mcp/blob/df9c2410fd016eb67514afb07f5b2d8c548b6cc7/skills/memory-leak-debugging/SKILL.md",
-      "fetchUrl": "https://raw.githubusercontent.com/ChromeDevTools/chrome-devtools-mcp/df9c2410fd016eb67514afb07f5b2d8c548b6cc7/skills/memory-leak-debugging/SKILL.md",
+      "url": "https://github.com/ChromeDevTools/chrome-devtools-mcp/blob/eed66ae3859a5f93dfa2d150001358482dbd7c62/skills/memory-leak-debugging/SKILL.md",
+      "fetchUrl": "https://raw.githubusercontent.com/ChromeDevTools/chrome-devtools-mcp/eed66ae3859a5f93dfa2d150001358482dbd7c62/skills/memory-leak-debugging/SKILL.md",
       "gitBlobSha": "5f2adc3abf021b118892ed87fdba803e702947e3"
     },
     {
@@ -104,87 +104,87 @@
       "installable": false,
       "policy": "reference-only",
       "preferred": false,
-      "url": "https://github.com/ChromeDevTools/chrome-devtools-mcp/blob/df9c2410fd016eb67514afb07f5b2d8c548b6cc7/skills/troubleshooting/SKILL.md",
-      "fetchUrl": "https://raw.githubusercontent.com/ChromeDevTools/chrome-devtools-mcp/df9c2410fd016eb67514afb07f5b2d8c548b6cc7/skills/troubleshooting/SKILL.md",
-      "gitBlobSha": "94a23d4cb7f4dfce11eacf6f0e418d445f12fb50"
+      "url": "https://github.com/ChromeDevTools/chrome-devtools-mcp/blob/eed66ae3859a5f93dfa2d150001358482dbd7c62/skills/troubleshooting/SKILL.md",
+      "fetchUrl": "https://raw.githubusercontent.com/ChromeDevTools/chrome-devtools-mcp/eed66ae3859a5f93dfa2d150001358482dbd7c62/skills/troubleshooting/SKILL.md",
+      "gitBlobSha": "4766009eebcdcc0f9be6adab6ef3f28df55a6e64"
     }
   ],
   "docs": [
     {
       "path": "README.md",
       "title": "Chrome DevTools for agents",
-      "url": "https://github.com/ChromeDevTools/chrome-devtools-mcp/blob/df9c2410fd016eb67514afb07f5b2d8c548b6cc7/README.md",
-      "fetchUrl": "https://raw.githubusercontent.com/ChromeDevTools/chrome-devtools-mcp/df9c2410fd016eb67514afb07f5b2d8c548b6cc7/README.md",
-      "gitBlobSha": "aa8b37a5b9cfc21c058ff690e0ba03034be8b8d7"
+      "url": "https://github.com/ChromeDevTools/chrome-devtools-mcp/blob/eed66ae3859a5f93dfa2d150001358482dbd7c62/README.md",
+      "fetchUrl": "https://raw.githubusercontent.com/ChromeDevTools/chrome-devtools-mcp/eed66ae3859a5f93dfa2d150001358482dbd7c62/README.md",
+      "gitBlobSha": "5860e9ae5dc6c25549e64b470ef70d6e34f28f79"
     },
     {
       "path": "skills/a11y-debugging/references/a11y-snippets.md",
       "title": "Accessibility Debugging Snippets",
-      "url": "https://github.com/ChromeDevTools/chrome-devtools-mcp/blob/df9c2410fd016eb67514afb07f5b2d8c548b6cc7/skills/a11y-debugging/references/a11y-snippets.md",
-      "fetchUrl": "https://raw.githubusercontent.com/ChromeDevTools/chrome-devtools-mcp/df9c2410fd016eb67514afb07f5b2d8c548b6cc7/skills/a11y-debugging/references/a11y-snippets.md",
+      "url": "https://github.com/ChromeDevTools/chrome-devtools-mcp/blob/eed66ae3859a5f93dfa2d150001358482dbd7c62/skills/a11y-debugging/references/a11y-snippets.md",
+      "fetchUrl": "https://raw.githubusercontent.com/ChromeDevTools/chrome-devtools-mcp/eed66ae3859a5f93dfa2d150001358482dbd7c62/skills/a11y-debugging/references/a11y-snippets.md",
       "gitBlobSha": "87fbf0cd12d28c035dcbee7e004224ca1d82ebfa"
     },
     {
       "path": "skills/chrome-devtools-cli/references/debugging-and-network.md",
       "title": "Debugging & Network Reference",
-      "url": "https://github.com/ChromeDevTools/chrome-devtools-mcp/blob/df9c2410fd016eb67514afb07f5b2d8c548b6cc7/skills/chrome-devtools-cli/references/debugging-and-network.md",
-      "fetchUrl": "https://raw.githubusercontent.com/ChromeDevTools/chrome-devtools-mcp/df9c2410fd016eb67514afb07f5b2d8c548b6cc7/skills/chrome-devtools-cli/references/debugging-and-network.md",
+      "url": "https://github.com/ChromeDevTools/chrome-devtools-mcp/blob/eed66ae3859a5f93dfa2d150001358482dbd7c62/skills/chrome-devtools-cli/references/debugging-and-network.md",
+      "fetchUrl": "https://raw.githubusercontent.com/ChromeDevTools/chrome-devtools-mcp/eed66ae3859a5f93dfa2d150001358482dbd7c62/skills/chrome-devtools-cli/references/debugging-and-network.md",
       "gitBlobSha": "98d74d055e5a2fda8adacef6d57da6b23abb09ff"
     },
     {
       "path": "skills/chrome-devtools-cli/references/emulation-extensions-and-pwa.md",
       "title": "Emulation, Extensions, PWA & Experimental Reference",
-      "url": "https://github.com/ChromeDevTools/chrome-devtools-mcp/blob/df9c2410fd016eb67514afb07f5b2d8c548b6cc7/skills/chrome-devtools-cli/references/emulation-extensions-and-pwa.md",
-      "fetchUrl": "https://raw.githubusercontent.com/ChromeDevTools/chrome-devtools-mcp/df9c2410fd016eb67514afb07f5b2d8c548b6cc7/skills/chrome-devtools-cli/references/emulation-extensions-and-pwa.md",
+      "url": "https://github.com/ChromeDevTools/chrome-devtools-mcp/blob/eed66ae3859a5f93dfa2d150001358482dbd7c62/skills/chrome-devtools-cli/references/emulation-extensions-and-pwa.md",
+      "fetchUrl": "https://raw.githubusercontent.com/ChromeDevTools/chrome-devtools-mcp/eed66ae3859a5f93dfa2d150001358482dbd7c62/skills/chrome-devtools-cli/references/emulation-extensions-and-pwa.md",
       "gitBlobSha": "6fc17cbb8ca3fa5931406e757bc652960f5b880a"
     },
     {
       "path": "skills/chrome-devtools-cli/references/installation.md",
       "title": "Installation",
-      "url": "https://github.com/ChromeDevTools/chrome-devtools-mcp/blob/df9c2410fd016eb67514afb07f5b2d8c548b6cc7/skills/chrome-devtools-cli/references/installation.md",
-      "fetchUrl": "https://raw.githubusercontent.com/ChromeDevTools/chrome-devtools-mcp/df9c2410fd016eb67514afb07f5b2d8c548b6cc7/skills/chrome-devtools-cli/references/installation.md",
+      "url": "https://github.com/ChromeDevTools/chrome-devtools-mcp/blob/eed66ae3859a5f93dfa2d150001358482dbd7c62/skills/chrome-devtools-cli/references/installation.md",
+      "fetchUrl": "https://raw.githubusercontent.com/ChromeDevTools/chrome-devtools-mcp/eed66ae3859a5f93dfa2d150001358482dbd7c62/skills/chrome-devtools-cli/references/installation.md",
       "gitBlobSha": "179ecb401c90e1cb94ecc19c7dd04392ad9448fa"
     },
     {
       "path": "skills/chrome-devtools-cli/references/performance-and-memory.md",
       "title": "Performance & Memory Reference",
-      "url": "https://github.com/ChromeDevTools/chrome-devtools-mcp/blob/df9c2410fd016eb67514afb07f5b2d8c548b6cc7/skills/chrome-devtools-cli/references/performance-and-memory.md",
-      "fetchUrl": "https://raw.githubusercontent.com/ChromeDevTools/chrome-devtools-mcp/df9c2410fd016eb67514afb07f5b2d8c548b6cc7/skills/chrome-devtools-cli/references/performance-and-memory.md",
+      "url": "https://github.com/ChromeDevTools/chrome-devtools-mcp/blob/eed66ae3859a5f93dfa2d150001358482dbd7c62/skills/chrome-devtools-cli/references/performance-and-memory.md",
+      "fetchUrl": "https://raw.githubusercontent.com/ChromeDevTools/chrome-devtools-mcp/eed66ae3859a5f93dfa2d150001358482dbd7c62/skills/chrome-devtools-cli/references/performance-and-memory.md",
       "gitBlobSha": "5958f2c33db43c29b1b33daeb905b32b79096ca8"
     },
     {
       "path": "skills/debug-optimize-lcp/references/elements-and-size.md",
       "title": "Elements and Size for LCP",
-      "url": "https://github.com/ChromeDevTools/chrome-devtools-mcp/blob/df9c2410fd016eb67514afb07f5b2d8c548b6cc7/skills/debug-optimize-lcp/references/elements-and-size.md",
-      "fetchUrl": "https://raw.githubusercontent.com/ChromeDevTools/chrome-devtools-mcp/df9c2410fd016eb67514afb07f5b2d8c548b6cc7/skills/debug-optimize-lcp/references/elements-and-size.md",
+      "url": "https://github.com/ChromeDevTools/chrome-devtools-mcp/blob/eed66ae3859a5f93dfa2d150001358482dbd7c62/skills/debug-optimize-lcp/references/elements-and-size.md",
+      "fetchUrl": "https://raw.githubusercontent.com/ChromeDevTools/chrome-devtools-mcp/eed66ae3859a5f93dfa2d150001358482dbd7c62/skills/debug-optimize-lcp/references/elements-and-size.md",
       "gitBlobSha": "a75fc729c1f4f131c5b6606c420c0ade95068c9e"
     },
     {
       "path": "skills/debug-optimize-lcp/references/lcp-breakdown.md",
       "title": "Largest Contentful Paint (LCP) Breakdown",
-      "url": "https://github.com/ChromeDevTools/chrome-devtools-mcp/blob/df9c2410fd016eb67514afb07f5b2d8c548b6cc7/skills/debug-optimize-lcp/references/lcp-breakdown.md",
-      "fetchUrl": "https://raw.githubusercontent.com/ChromeDevTools/chrome-devtools-mcp/df9c2410fd016eb67514afb07f5b2d8c548b6cc7/skills/debug-optimize-lcp/references/lcp-breakdown.md",
+      "url": "https://github.com/ChromeDevTools/chrome-devtools-mcp/blob/eed66ae3859a5f93dfa2d150001358482dbd7c62/skills/debug-optimize-lcp/references/lcp-breakdown.md",
+      "fetchUrl": "https://raw.githubusercontent.com/ChromeDevTools/chrome-devtools-mcp/eed66ae3859a5f93dfa2d150001358482dbd7c62/skills/debug-optimize-lcp/references/lcp-breakdown.md",
       "gitBlobSha": "6194cda51d2dfbe386cb70a40e97d2df910b8720"
     },
     {
       "path": "skills/debug-optimize-lcp/references/lcp-snippets.md",
       "title": "LCP Debugging Snippets",
-      "url": "https://github.com/ChromeDevTools/chrome-devtools-mcp/blob/df9c2410fd016eb67514afb07f5b2d8c548b6cc7/skills/debug-optimize-lcp/references/lcp-snippets.md",
-      "fetchUrl": "https://raw.githubusercontent.com/ChromeDevTools/chrome-devtools-mcp/df9c2410fd016eb67514afb07f5b2d8c548b6cc7/skills/debug-optimize-lcp/references/lcp-snippets.md",
+      "url": "https://github.com/ChromeDevTools/chrome-devtools-mcp/blob/eed66ae3859a5f93dfa2d150001358482dbd7c62/skills/debug-optimize-lcp/references/lcp-snippets.md",
+      "fetchUrl": "https://raw.githubusercontent.com/ChromeDevTools/chrome-devtools-mcp/eed66ae3859a5f93dfa2d150001358482dbd7c62/skills/debug-optimize-lcp/references/lcp-snippets.md",
       "gitBlobSha": "343776d720d1019497f5fdec3e3d295112de3b6f"
     },
     {
       "path": "skills/debug-optimize-lcp/references/optimization-strategies.md",
       "title": "LCP Optimization Strategies",
-      "url": "https://github.com/ChromeDevTools/chrome-devtools-mcp/blob/df9c2410fd016eb67514afb07f5b2d8c548b6cc7/skills/debug-optimize-lcp/references/optimization-strategies.md",
-      "fetchUrl": "https://raw.githubusercontent.com/ChromeDevTools/chrome-devtools-mcp/df9c2410fd016eb67514afb07f5b2d8c548b6cc7/skills/debug-optimize-lcp/references/optimization-strategies.md",
+      "url": "https://github.com/ChromeDevTools/chrome-devtools-mcp/blob/eed66ae3859a5f93dfa2d150001358482dbd7c62/skills/debug-optimize-lcp/references/optimization-strategies.md",
+      "fetchUrl": "https://raw.githubusercontent.com/ChromeDevTools/chrome-devtools-mcp/eed66ae3859a5f93dfa2d150001358482dbd7c62/skills/debug-optimize-lcp/references/optimization-strategies.md",
       "gitBlobSha": "e96e00bccd5f5cf0aabf5d747f10ffabcbd65887"
     },
     {
       "path": "skills/memory-leak-debugging/references/common-leaks.md",
       "title": "Common Memory Leaks",
-      "url": "https://github.com/ChromeDevTools/chrome-devtools-mcp/blob/df9c2410fd016eb67514afb07f5b2d8c548b6cc7/skills/memory-leak-debugging/references/common-leaks.md",
-      "fetchUrl": "https://raw.githubusercontent.com/ChromeDevTools/chrome-devtools-mcp/df9c2410fd016eb67514afb07f5b2d8c548b6cc7/skills/memory-leak-debugging/references/common-leaks.md",
+      "url": "https://github.com/ChromeDevTools/chrome-devtools-mcp/blob/eed66ae3859a5f93dfa2d150001358482dbd7c62/skills/memory-leak-debugging/references/common-leaks.md",
+      "fetchUrl": "https://raw.githubusercontent.com/ChromeDevTools/chrome-devtools-mcp/eed66ae3859a5f93dfa2d150001358482dbd7c62/skills/memory-leak-debugging/references/common-leaks.md",
       "gitBlobSha": "2155a8827eb8fd2d5ec7e5556842cfe07aab714f"
     }
   ],

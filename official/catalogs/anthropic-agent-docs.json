@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "source": "anthropic-agent-docs",
-  "revision": "ca4b796f7347641927bb83a5175d28cec9a8bfe1297e5715edddda4615f7f0ba",
+  "revision": "b52356bd9980b54b13b051938a151c08c5d647738c86af5509dc6bfa9453edab",
   "origin": "https://platform.claude.com/llms.txt",
   "skills": [],
   "docs": [],
@@ -92,6 +92,26 @@
       "fetchUrl": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/advisor-tool.md"
     },
     {
+      "title": "Async tool errors",
+      "url": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/async-tool-errors",
+      "fetchUrl": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/async-tool-errors.md"
+    },
+    {
+      "title": "Build an async tool loop",
+      "url": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/async-tool-loop",
+      "fetchUrl": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/async-tool-loop.md"
+    },
+    {
+      "title": "Overview",
+      "url": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/async-tools",
+      "fetchUrl": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/async-tools.md"
+    },
+    {
+      "title": "Async tools with other features",
+      "url": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/async-tools-with-other-features",
+      "fetchUrl": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/async-tools-with-other-features.md"
+    },
+    {
       "title": "Bash tool",
       "url": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/bash-tool",
       "fetchUrl": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/bash-tool.md"
@@ -132,6 +152,11 @@
       "fetchUrl": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/fine-grained-tool-streaming.md"
     },
     {
+      "title": "Handle async tool output safely",
+      "url": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/handle-async-tool-output-safely",
+      "fetchUrl": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/handle-async-tool-output-safely.md"
+    },
+    {
       "title": "Handle tool calls",
       "url": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/handle-tool-calls",
       "fetchUrl": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/handle-tool-calls.md"
@@ -140,6 +165,16 @@
       "title": "How tool use works",
       "url": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/how-tool-use-works",
       "fetchUrl": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/how-tool-use-works.md"
+    },
+    {
+      "title": "Make tool calls async",
+      "url": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/make-tool-calls-async",
+      "fetchUrl": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/make-tool-calls-async.md"
+    },
+    {
+      "title": "Manage async tool calls",
+      "url": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/manage-async-tool-calls",
+      "fetchUrl": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/manage-async-tool-calls.md"
     },
     {
       "title": "Manage tool context",

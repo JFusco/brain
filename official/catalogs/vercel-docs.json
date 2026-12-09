@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "source": "vercel-docs",
-  "revision": "5c8ab36c0c4a32f187587cf1767b1fa9d6cc8ee52e241946275d449988ea3518",
+  "revision": "debb0b540e9e0b52db5672a552b530781f09ff55cf460d497503ff6a0f3cd953",
   "origin": "https://vercel.com/docs/sitemap.md",
   "skills": [],
   "docs": [],
@@ -2662,7 +2662,7 @@
       "fetchUrl": "https://vercel.com/docs/ai-gateway/security-and-compliance/zdr.md"
     },
     {
-      "title": "Token Pass",
+      "title": "Vercel Token Pass",
       "url": "https://vercel.com/docs/ai-gateway/token-pass",
       "fetchUrl": "https://vercel.com/docs/ai-gateway/token-pass.md"
     },
@@ -9170,6 +9170,11 @@
       "title": "Vercel Storage overview",
       "url": "https://vercel.com/docs/storage",
       "fetchUrl": "https://vercel.com/docs/storage.md"
+    },
+    {
+      "title": "Sudo Mode",
+      "url": "https://vercel.com/docs/sudo-mode",
+      "fetchUrl": "https://vercel.com/docs/sudo-mode.md"
     },
     {
       "title": "Support Center",
