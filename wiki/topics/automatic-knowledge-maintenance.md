@@ -417,3 +417,8 @@ The [design evidence journal](../journal/2026-12-08-design-evidence-and-react-cl
 ## December 9 Claude skill retention
 
 The [skill retention journal](../journal/2026-12-09-claude-skill-retention.md) records full source revalidation of the existing Claude authoring playbook. Compaction retention and tool-grant duration are separate documented contracts. Proposed checks remain unexercised, version limits stay explicit, and unrelated stale signals remain visible. Independent review and native merged-byte verification continue to gate publication acceptance.
+
+
+## December 10 fresh review after privacy repair
+
+The [privacy repair journal](../journal/2026-12-10-fresh-review-after-privacy-repair.md) records that a privacy-rejected head is never prepared or pushed. The repaired commit needs a fresh content review. That review approves every changed note or hub prose again and confirms that the rejected material is absent from the public diff. Existing exact-head and per-note validation already enforce the review shape, and a focused regression now covers it.
