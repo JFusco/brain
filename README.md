@@ -606,6 +606,7 @@ Link checks rotate through a bounded sample (24 by default, maximum 100), favori
 - **Routine catalog drift:** the nightly local refresh picks it up. On an issue branch, run `official sync` and `check`, then open a catalog-refresh PR containing only the catalogs, the lock and regenerated hubs. It merges once local checks and the exact-head review pass.
 - **Notes citing changed sources:** re-verify each one through a knowledge PR.
 - **Dead links and failing sources:** fix them through an ordinary registry PR, which stops for review.
+- **Pages a web reader retrieves while the checker still fails:** record the retrieved content and the local checker observation separately. Supported page content may inform claim review; it is not local recovery. The warning stays unresolved until a bounded `links check` (normally `--retry-failures` once the warning is due) records a healthy or redirected observation. Read any retained investigation before the next run, then use that recheck rather than repeating alternate retrieval.
 
 A redirect or changed hash is never evidence that a claim is correct.
 
