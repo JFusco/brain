@@ -623,6 +623,8 @@ Browser access alone does not prove a CLI sync will work: Contentful's indexes o
 
 Run these commands from the primary checkout. Keep it on `main`; publishing uses temporary registered issue branches. Create and read back the issue before `checkout`. Use `--kind catalog` for catalogs/lock/official hub sections, or `--kind knowledge` for knowledge/wiki changes. At most one of each is published per run.
 
+A catalog commit must stage the complete generated refresh: the refreshed catalogs, the lock and every hub whose official section `official sync` or `curation hubs` regenerated. In the clean catalog worktree, run `git add official/catalogs official/sources.lock.json 'knowledge/*/INDEX.md'` and confirm `git diff --name-only` is empty before committing. The pre-commit `check --staged` compares staged hubs with the staged lock and catalogs; `Stale official section: <domain>` means that domain's regenerated hub is unstaged. Stage it and commit again; never bypass the hook.
+
 ```sh
 node scripts/nightly.mjs claim --trigger scheduled-agent --author-id <actual-agent-id>
 node scripts/nightly.mjs checkout --run-id <id> --issue <n> --slug <short-slug> --kind knowledge
