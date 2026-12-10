@@ -417,3 +417,7 @@ The [design evidence journal](../journal/2026-12-08-design-evidence-and-react-cl
 ## December 9 Claude skill retention
 
 The [skill retention journal](../journal/2026-12-09-claude-skill-retention.md) records full source revalidation of the existing Claude authoring playbook. Compaction retention and tool-grant duration are separate documented contracts. Proposed checks remain unexercised, version limits stay explicit, and unrelated stale signals remain visible. Independent review and native merged-byte verification continue to gate publication acceptance.
+
+## December 10 capture coverage records
+
+The [coverage record journal](../journal/2026-12-10-capture-coverage-records.md) defines the private record behind a fully accounted-for capture: original body hash, claim-to-note-section mappings by evidence type and explicit exclusion reasons. Unreproduced historical outcomes stay separate from proposed practices, and acceptance still follows publication verification and completion. The README holds the detail; AGENTS.md points to it.
