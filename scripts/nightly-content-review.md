@@ -44,7 +44,11 @@ code quality is covered separately by `pnpm run verify:ci`.
 Return an honest verdict (`approved`, `changes-required` or `uncertain`) and the
 actual review time. Each changed note/hub prose needs its own decision. Rejection
 or uncertainty blocks preparation; the author may repair it and request a new
-review on the resulting commit. The author saves the actual returned report in
+review on the resulting commit. Never prepare or push a rejected head. After a
+privacy rejection, give a fresh reviewer the repaired head and the rejected
+findings from ignored local storage. It decides every changed note/hub prose
+again and records in each `privacy` field that the rejected material is absent
+from the whole base-to-head public diff, not only the repaired passage. The author saves the actual returned report in
 ignored local storage, adding only the actual agent IDs supplied by delegation.
 Use this shape (the CLI never invokes a model):
 

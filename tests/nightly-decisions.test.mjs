@@ -139,6 +139,23 @@ test('knowledge changes need a fresh, separate content review of the exact head'
   );
 });
 
+test('a privacy repair needs fresh approval of the repaired head and every note', () => {
+  const repaired = (r, notes) => () => validateReview(r, entry, 'repaired', notes, 'author');
+  const paths = ['knowledge/react/a.md', 'knowledge/react/b.md'];
+  const b = note({ path: 'knowledge/react/b.md' });
+  const fresh = (extra = {}) => review({ headSha: 'repaired', notes: [note(), b], ...extra });
+  assert.doesNotThrow(repaired(fresh(), paths));
+  // Approval of the rejected head does not carry over to the repaired commit.
+  assert.throws(repaired(review({ notes: [note(), b] }), paths), /fresh approved review/);
+  assert.throws(repaired(fresh({ verdict: 'changes-required' }), paths), /fresh approved/);
+  // Each changed note is decided again, including its privacy conclusion.
+  assert.throws(repaired(fresh({ notes: [note()] }), paths), /every changed knowledge note/);
+  const still = note({ path: 'knowledge/react/b.md', verdict: 'changes-required' });
+  assert.throws(repaired(fresh({ notes: [note(), still] }), paths), /privacy decisions/);
+  const silent = note({ path: 'knowledge/react/b.md', privacy: ' ' });
+  assert.throws(repaired(fresh({ notes: [note(), silent] }), paths), /privacy decisions/);
+});
+
 test('catalog-only changes may be reviewed by the run author', () => {
   const own = review({ role: 'author', reviewerId: 'author', notes: [] });
   assert.doesNotThrow(check(own, []));
