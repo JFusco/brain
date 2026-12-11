@@ -90,38 +90,38 @@ No curated notes yet.
   - [Catalog source](https://university.webflow.com/sitemap.xml); search it with `lookup --domain cms/webflow`.
 - **webflow-mcp-server** — 0 skills and 1 docs at a pinned commit; default-branch; revision `f995c6335cc65dcc77f0d7105dccd958ecd7eec0`; fetched 2026-11-18.
   - [README.md](https://github.com/webflow/mcp-server/blob/f995c6335cc65dcc77f0d7105dccd958ecd7eec0/README.md).
-- **webflow-skills** — 33 skills and 27 docs at a pinned commit; default-branch; revision `30e5b566885dc4772e971ae3ead0222932980311`; fetched 2026-12-04.
-  - [accessibility-audit](https://github.com/webflow/webflow-skills/blob/30e5b566885dc4772e971ae3ead0222932980311/plugins/webflow-skills/skills/accessibility-audit/SKILL.md) — reference only.
-  - [asset-audit](https://github.com/webflow/webflow-skills/blob/30e5b566885dc4772e971ae3ead0222932980311/plugins/webflow-skills/skills/asset-audit/SKILL.md) — reference only.
-  - [bulk-cms-update](https://github.com/webflow/webflow-skills/blob/30e5b566885dc4772e971ae3ead0222932980311/plugins/webflow-skills/skills/bulk-cms-update/SKILL.md) — reference only.
-  - [cloud-apps](https://github.com/webflow/webflow-skills/blob/30e5b566885dc4772e971ae3ead0222932980311/plugins/webflow-skills/skills/cloud-apps/SKILL.md) — reference only.
-  - [cms-best-practices](https://github.com/webflow/webflow-skills/blob/30e5b566885dc4772e971ae3ead0222932980311/plugins/webflow-skills/skills/cms-best-practices/SKILL.md) — reference only.
-  - [cms-collection-setup](https://github.com/webflow/webflow-skills/blob/30e5b566885dc4772e971ae3ead0222932980311/plugins/webflow-skills/skills/cms-collection-setup/SKILL.md) — reference only.
-  - [code-component-command](https://github.com/webflow/webflow-skills/blob/30e5b566885dc4772e971ae3ead0222932980311/plugins/webflow-skills/skills/code-component-command/SKILL.md) — reference only.
-  - [component-audit](https://github.com/webflow/webflow-skills/blob/30e5b566885dc4772e971ae3ead0222932980311/plugins/webflow-skills/skills/component-audit/SKILL.md) — reference only.
-  - [component-scaffold](https://github.com/webflow/webflow-skills/blob/30e5b566885dc4772e971ae3ead0222932980311/plugins/webflow-skills/skills/component-scaffold/SKILL.md) — reference only.
-  - [convert-component](https://github.com/webflow/webflow-skills/blob/30e5b566885dc4772e971ae3ead0222932980311/plugins/webflow-skills/skills/convert-component/SKILL.md) — reference only.
-  - [custom-code-management](https://github.com/webflow/webflow-skills/blob/30e5b566885dc4772e971ae3ead0222932980311/plugins/webflow-skills/skills/custom-code-management/SKILL.md) — reference only.
-  - [deploy-guide](https://github.com/webflow/webflow-skills/blob/30e5b566885dc4772e971ae3ead0222932980311/plugins/webflow-skills/skills/deploy-guide/SKILL.md) — reference only.
-  - [designer-extension-command](https://github.com/webflow/webflow-skills/blob/30e5b566885dc4772e971ae3ead0222932980311/plugins/webflow-skills/skills/designer-extension-command/SKILL.md) — reference only.
-  - [designer-tools](https://github.com/webflow/webflow-skills/blob/30e5b566885dc4772e971ae3ead0222932980311/plugins/webflow-skills/skills/designer-tools/SKILL.md) — reference only.
-  - [devlink-command](https://github.com/webflow/webflow-skills/blob/30e5b566885dc4772e971ae3ead0222932980311/plugins/webflow-skills/skills/devlink-command/SKILL.md) — reference only.
-  - [figma-to-webflow](https://github.com/webflow/webflow-skills/blob/30e5b566885dc4772e971ae3ead0222932980311/plugins/webflow-skills/skills/figma-to-webflow/SKILL.md) — reference only.
-  - [flowkit-naming](https://github.com/webflow/webflow-skills/blob/30e5b566885dc4772e971ae3ead0222932980311/plugins/webflow-skills/skills/flowkit-naming/SKILL.md) — reference only.
-  - [interactions](https://github.com/webflow/webflow-skills/blob/30e5b566885dc4772e971ae3ead0222932980311/plugins/webflow-skills/skills/interactions/SKILL.md) — reference only.
-  - [link-checker](https://github.com/webflow/webflow-skills/blob/30e5b566885dc4772e971ae3ead0222932980311/plugins/webflow-skills/skills/link-checker/SKILL.md) — reference only.
-  - [local-dev-setup](https://github.com/webflow/webflow-skills/blob/30e5b566885dc4772e971ae3ead0222932980311/plugins/webflow-skills/skills/local-dev-setup/SKILL.md) — reference only.
-  - [pre-deploy-check](https://github.com/webflow/webflow-skills/blob/30e5b566885dc4772e971ae3ead0222932980311/plugins/webflow-skills/skills/pre-deploy-check/SKILL.md) — reference only.
-  - [review-comments](https://github.com/webflow/webflow-skills/blob/30e5b566885dc4772e971ae3ead0222932980311/plugins/webflow-skills/skills/review-comments/SKILL.md) — reference only.
-  - [safe-publish](https://github.com/webflow/webflow-skills/blob/30e5b566885dc4772e971ae3ead0222932980311/plugins/webflow-skills/skills/safe-publish/SKILL.md) — reference only.
-  - [site-activity](https://github.com/webflow/webflow-skills/blob/30e5b566885dc4772e971ae3ead0222932980311/plugins/webflow-skills/skills/site-activity/SKILL.md) — reference only.
-  - [site-audit](https://github.com/webflow/webflow-skills/blob/30e5b566885dc4772e971ae3ead0222932980311/plugins/webflow-skills/skills/site-audit/SKILL.md) — reference only.
-  - [troubleshoot-deploy](https://github.com/webflow/webflow-skills/blob/30e5b566885dc4772e971ae3ead0222932980311/plugins/webflow-skills/skills/troubleshoot-deploy/SKILL.md) — reference only.
-  - [waf-rules](https://github.com/webflow/webflow-skills/blob/30e5b566885dc4772e971ae3ead0222932980311/plugins/webflow-skills/skills/waf-rules/SKILL.md) — reference only.
-  - [webflow-cli-troubleshooter](https://github.com/webflow/webflow-skills/blob/30e5b566885dc4772e971ae3ead0222932980311/plugins/webflow-skills/skills/webflow-cli-troubleshooter/SKILL.md) — reference only.
-  - [webflow-cloud-command](https://github.com/webflow/webflow-skills/blob/30e5b566885dc4772e971ae3ead0222932980311/plugins/webflow-skills/skills/webflow-cloud-command/SKILL.md) — reference only.
-  - [webflow-compress-cms-image](https://github.com/webflow/webflow-skills/blob/30e5b566885dc4772e971ae3ead0222932980311/plugins/webflow-skills/skills/webflow-compress-cms-image/SKILL.md) — reference only.
-  - [wfu-mcp-getting-started](https://github.com/webflow/webflow-skills/blob/30e5b566885dc4772e971ae3ead0222932980311/plugins/webflow-skills/skills/wfu-mcp-getting-started/SKILL.md) — reference only.
-  - [wfu-migrate-cms](https://github.com/webflow/webflow-skills/blob/30e5b566885dc4772e971ae3ead0222932980311/plugins/webflow-skills/skills/wfu-migrate-cms/SKILL.md) — reference only.
-  - [wfu-new-cms-plan](https://github.com/webflow/webflow-skills/blob/30e5b566885dc4772e971ae3ead0222932980311/plugins/webflow-skills/skills/wfu-new-cms-plan/SKILL.md) — reference only.
+- **webflow-skills** — 33 skills and 27 docs at a pinned commit; default-branch; revision `b330d73b575d44b30093b466f2290ab2a3cab084`; fetched 2026-12-11.
+  - [accessibility-audit](https://github.com/webflow/webflow-skills/blob/b330d73b575d44b30093b466f2290ab2a3cab084/plugins/webflow-skills/skills/accessibility-audit/SKILL.md) — reference only.
+  - [asset-audit](https://github.com/webflow/webflow-skills/blob/b330d73b575d44b30093b466f2290ab2a3cab084/plugins/webflow-skills/skills/asset-audit/SKILL.md) — reference only.
+  - [bulk-cms-update](https://github.com/webflow/webflow-skills/blob/b330d73b575d44b30093b466f2290ab2a3cab084/plugins/webflow-skills/skills/bulk-cms-update/SKILL.md) — reference only.
+  - [cloud-apps](https://github.com/webflow/webflow-skills/blob/b330d73b575d44b30093b466f2290ab2a3cab084/plugins/webflow-skills/skills/cloud-apps/SKILL.md) — reference only.
+  - [cms-best-practices](https://github.com/webflow/webflow-skills/blob/b330d73b575d44b30093b466f2290ab2a3cab084/plugins/webflow-skills/skills/cms-best-practices/SKILL.md) — reference only.
+  - [cms-collection-setup](https://github.com/webflow/webflow-skills/blob/b330d73b575d44b30093b466f2290ab2a3cab084/plugins/webflow-skills/skills/cms-collection-setup/SKILL.md) — reference only.
+  - [code-component-command](https://github.com/webflow/webflow-skills/blob/b330d73b575d44b30093b466f2290ab2a3cab084/plugins/webflow-skills/skills/code-component-command/SKILL.md) — reference only.
+  - [component-audit](https://github.com/webflow/webflow-skills/blob/b330d73b575d44b30093b466f2290ab2a3cab084/plugins/webflow-skills/skills/component-audit/SKILL.md) — reference only.
+  - [component-scaffold](https://github.com/webflow/webflow-skills/blob/b330d73b575d44b30093b466f2290ab2a3cab084/plugins/webflow-skills/skills/component-scaffold/SKILL.md) — reference only.
+  - [convert-component](https://github.com/webflow/webflow-skills/blob/b330d73b575d44b30093b466f2290ab2a3cab084/plugins/webflow-skills/skills/convert-component/SKILL.md) — reference only.
+  - [custom-code-management](https://github.com/webflow/webflow-skills/blob/b330d73b575d44b30093b466f2290ab2a3cab084/plugins/webflow-skills/skills/custom-code-management/SKILL.md) — reference only.
+  - [deploy-guide](https://github.com/webflow/webflow-skills/blob/b330d73b575d44b30093b466f2290ab2a3cab084/plugins/webflow-skills/skills/deploy-guide/SKILL.md) — reference only.
+  - [designer-extension-command](https://github.com/webflow/webflow-skills/blob/b330d73b575d44b30093b466f2290ab2a3cab084/plugins/webflow-skills/skills/designer-extension-command/SKILL.md) — reference only.
+  - [designer-tools](https://github.com/webflow/webflow-skills/blob/b330d73b575d44b30093b466f2290ab2a3cab084/plugins/webflow-skills/skills/designer-tools/SKILL.md) — reference only.
+  - [devlink-command](https://github.com/webflow/webflow-skills/blob/b330d73b575d44b30093b466f2290ab2a3cab084/plugins/webflow-skills/skills/devlink-command/SKILL.md) — reference only.
+  - [figma-to-webflow](https://github.com/webflow/webflow-skills/blob/b330d73b575d44b30093b466f2290ab2a3cab084/plugins/webflow-skills/skills/figma-to-webflow/SKILL.md) — reference only.
+  - [flowkit-naming](https://github.com/webflow/webflow-skills/blob/b330d73b575d44b30093b466f2290ab2a3cab084/plugins/webflow-skills/skills/flowkit-naming/SKILL.md) — reference only.
+  - [interactions](https://github.com/webflow/webflow-skills/blob/b330d73b575d44b30093b466f2290ab2a3cab084/plugins/webflow-skills/skills/interactions/SKILL.md) — reference only.
+  - [link-checker](https://github.com/webflow/webflow-skills/blob/b330d73b575d44b30093b466f2290ab2a3cab084/plugins/webflow-skills/skills/link-checker/SKILL.md) — reference only.
+  - [local-dev-setup](https://github.com/webflow/webflow-skills/blob/b330d73b575d44b30093b466f2290ab2a3cab084/plugins/webflow-skills/skills/local-dev-setup/SKILL.md) — reference only.
+  - [pre-deploy-check](https://github.com/webflow/webflow-skills/blob/b330d73b575d44b30093b466f2290ab2a3cab084/plugins/webflow-skills/skills/pre-deploy-check/SKILL.md) — reference only.
+  - [review-comments](https://github.com/webflow/webflow-skills/blob/b330d73b575d44b30093b466f2290ab2a3cab084/plugins/webflow-skills/skills/review-comments/SKILL.md) — reference only.
+  - [safe-publish](https://github.com/webflow/webflow-skills/blob/b330d73b575d44b30093b466f2290ab2a3cab084/plugins/webflow-skills/skills/safe-publish/SKILL.md) — reference only.
+  - [site-activity](https://github.com/webflow/webflow-skills/blob/b330d73b575d44b30093b466f2290ab2a3cab084/plugins/webflow-skills/skills/site-activity/SKILL.md) — reference only.
+  - [site-audit](https://github.com/webflow/webflow-skills/blob/b330d73b575d44b30093b466f2290ab2a3cab084/plugins/webflow-skills/skills/site-audit/SKILL.md) — reference only.
+  - [troubleshoot-deploy](https://github.com/webflow/webflow-skills/blob/b330d73b575d44b30093b466f2290ab2a3cab084/plugins/webflow-skills/skills/troubleshoot-deploy/SKILL.md) — reference only.
+  - [waf-rules](https://github.com/webflow/webflow-skills/blob/b330d73b575d44b30093b466f2290ab2a3cab084/plugins/webflow-skills/skills/waf-rules/SKILL.md) — reference only.
+  - [webflow-cli-troubleshooter](https://github.com/webflow/webflow-skills/blob/b330d73b575d44b30093b466f2290ab2a3cab084/plugins/webflow-skills/skills/webflow-cli-troubleshooter/SKILL.md) — reference only.
+  - [webflow-cloud-command](https://github.com/webflow/webflow-skills/blob/b330d73b575d44b30093b466f2290ab2a3cab084/plugins/webflow-skills/skills/webflow-cloud-command/SKILL.md) — reference only.
+  - [webflow-compress-cms-image](https://github.com/webflow/webflow-skills/blob/b330d73b575d44b30093b466f2290ab2a3cab084/plugins/webflow-skills/skills/webflow-compress-cms-image/SKILL.md) — reference only.
+  - [wfu-mcp-getting-started](https://github.com/webflow/webflow-skills/blob/b330d73b575d44b30093b466f2290ab2a3cab084/plugins/webflow-skills/skills/wfu-mcp-getting-started/SKILL.md) — reference only.
+  - [wfu-migrate-cms](https://github.com/webflow/webflow-skills/blob/b330d73b575d44b30093b466f2290ab2a3cab084/plugins/webflow-skills/skills/wfu-migrate-cms/SKILL.md) — reference only.
+  - [wfu-new-cms-plan](https://github.com/webflow/webflow-skills/blob/b330d73b575d44b30093b466f2290ab2a3cab084/plugins/webflow-skills/skills/wfu-new-cms-plan/SKILL.md) — reference only.
 <!-- brain:official:end -->

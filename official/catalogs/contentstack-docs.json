@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "source": "contentstack-docs",
-  "revision": "d339a24ee317e60cbb2f8b4734644ad4dcabceb55cc4900755e9eee60c821ea8",
+  "revision": "5b745ba812d9b1b7e442865692e4dcaf586cd15805d24ffb1535b95c4b84f1c3",
   "origin": "https://www.contentstack.com/sitemap.xml",
   "skills": [],
   "docs": [],
@@ -60,6 +60,11 @@
       "title": "administration / about teams",
       "url": "https://www.contentstack.com/docs/administration/about-teams",
       "fetchUrl": "https://www.contentstack.com/docs/administration/about-teams.md"
+    },
+    {
+      "title": "administration / access organization audit logs with an m2m app",
+      "url": "https://www.contentstack.com/docs/administration/access-organization-audit-logs-with-an-m2m-app",
+      "fetchUrl": "https://www.contentstack.com/docs/administration/access-organization-audit-logs-with-an-m2m-app.md"
     },
     {
       "title": "administration / account lockout policy",
@@ -1065,6 +1070,11 @@
       "title": "agent os / typesense cloud",
       "url": "https://www.contentstack.com/docs/agent-os/typesense-cloud",
       "fetchUrl": "https://www.contentstack.com/docs/agent-os/typesense-cloud.md"
+    },
+    {
+      "title": "agent os / use plan mode in polaris",
+      "url": "https://www.contentstack.com/docs/agent-os/use-plan-mode-in-polaris",
+      "fetchUrl": "https://www.contentstack.com/docs/agent-os/use-plan-mode-in-polaris.md"
     },
     {
       "title": "agent os / using conditional paths to customize automations",
@@ -7120,6 +7130,16 @@
       "title": "reference / taxonomymodel",
       "url": "https://www.contentstack.com/docs/developers/sdks/content-management-sdk/dot-net/reference/taxonomymodel",
       "fetchUrl": "https://www.contentstack.com/docs/developers/sdks/content-management-sdk/dot-net/reference/taxonomymodel.md"
+    },
+    {
+      "title": "reference / taxonomypublishitem",
+      "url": "https://www.contentstack.com/docs/developers/sdks/content-management-sdk/dot-net/reference/taxonomypublishitem",
+      "fetchUrl": "https://www.contentstack.com/docs/developers/sdks/content-management-sdk/dot-net/reference/taxonomypublishitem.md"
+    },
+    {
+      "title": "reference / taxonomypublishmodel",
+      "url": "https://www.contentstack.com/docs/developers/sdks/content-management-sdk/dot-net/reference/taxonomypublishmodel",
+      "fetchUrl": "https://www.contentstack.com/docs/developers/sdks/content-management-sdk/dot-net/reference/taxonomypublishmodel.md"
     },
     {
       "title": "reference / term",

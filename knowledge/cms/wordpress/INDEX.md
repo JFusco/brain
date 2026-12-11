@@ -41,7 +41,7 @@ No curated notes yet.
 <!-- brain:official:start -->
 ## Official sources
 
-- **wordpress-docs** — link catalog of 1016 pages; rolling-url; revision `9db455a48247a59e6cfdcd089d634307402c4e8d430c74756957717ebb06e875`; fetched 2026-12-09.
+- **wordpress-docs** — link catalog of 1018 pages; rolling-url; revision `7d4e897264c24f8c42a7cd0a35251cc29f302550701938c45001551195c24fe2`; fetched 2026-12-11.
   - [Catalog source](https://developer.wordpress.org/sitemap.xml); search it with `lookup --domain cms/wordpress`.
 - **wordpress-agent-skills** — 20 skills and 96 docs at a pinned commit; default-branch; revision `2410a9f553542c213f1605db8e02e70acae8e43a`; fetched 2026-12-04.
   - [blueprint](https://github.com/WordPress/agent-skills/blob/2410a9f553542c213f1605db8e02e70acae8e43a/skills/blueprint/SKILL.md) — reference only.

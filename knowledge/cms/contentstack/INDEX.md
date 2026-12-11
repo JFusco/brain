@@ -29,7 +29,7 @@ aliases: ["contentstack"]
   - [framework](https://github.com/contentstack/kickstart-next-ssr/blob/805542b9726640e38d4fe5f9dc787ad46309662e/skills/framework/SKILL.md) — reference only.
   - [testing](https://github.com/contentstack/kickstart-next-ssr/blob/805542b9726640e38d4fe5f9dc787ad46309662e/skills/testing/SKILL.md) — reference only.
   - [typescript-style](https://github.com/contentstack/kickstart-next-ssr/blob/805542b9726640e38d4fe5f9dc787ad46309662e/skills/typescript-style/SKILL.md) — reference only.
-- **contentstack-docs** — link catalog of 3099 pages; rolling-url; revision `d339a24ee317e60cbb2f8b4734644ad4dcabceb55cc4900755e9eee60c821ea8`; fetched 2026-12-09.
+- **contentstack-docs** — link catalog of 3103 pages; rolling-url; revision `5b745ba812d9b1b7e442865692e4dcaf586cd15805d24ffb1535b95c4b84f1c3`; fetched 2026-12-11.
   - [Catalog source](https://www.contentstack.com/sitemap.xml); search it with `lookup --domain cms/contentstack`.
 - [Official website](https://www.contentstack.com/llms.txt) — pointer only: Machine-readable index retrieved; mirroring terms remain unverified.
 <!-- brain:official:end -->

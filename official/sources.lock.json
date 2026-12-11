@@ -2,10 +2,10 @@
   "schemaVersion": 2,
   "sources": {
     "sitecore-content-sdk": {
-      "revision": "9b106d9fb81ae0e5c588fb4448612ada3322032f",
-      "fetchedAt": "2026-12-08T22:06:53.878Z",
+      "revision": "f454d2a319a9a097bac33fa2ed8950aba176ddf2",
+      "fetchedAt": "2026-12-11T22:16:29.359Z",
       "track": "default-branch",
-      "catalogSha256": "e2fadb382c99519151f6eb64d0c3298abb62ca555564a76dc52556d3db18c131"
+      "catalogSha256": "9572c8937e68a170e8d27452d105baecec69ec5a5dbbb66037e6f3c79187fc4d"
     },
     "contentstack-kickstart": {
       "revision": "805542b9726640e38d4fe5f9dc787ad46309662e",
@@ -14,28 +14,28 @@
       "catalogSha256": "5afb0c8de9274ce180a422f7a164b97f49de25e3ec0712e800f534f34efa7cad"
     },
     "vercel-agent-skills": {
-      "revision": "5a37a6329fbad3666c3207392a6a7c0110e92efb",
-      "fetchedAt": "2026-11-20T22:44:50.512Z",
+      "revision": "18e8440f8e9eebe072fe1617bf19af957e942a97",
+      "fetchedAt": "2026-12-11T22:16:33.121Z",
       "track": "default-branch",
-      "catalogSha256": "033f8e362c8b0a8058f69a3a7f2f3533a9adc502a8c39dba0608f05f7630fe26"
+      "catalogSha256": "3b973039216033c15e7dcc72f19bda6d23ecc3f12adcc1dcf11345f9b1369942"
     },
     "vercel-plugin": {
-      "revision": "da184e1938fcaa2c2740f09d43e0f8b09f89cfb5",
-      "fetchedAt": "2026-12-09T22:03:44.750Z",
+      "revision": "1129d3bd15f2bbcb5a0596c58b0e75cc7e8d03e7",
+      "fetchedAt": "2026-12-11T22:16:35.119Z",
       "track": "default-branch",
-      "catalogSha256": "b7c7c9e721451eafbb31783c213335adbb42b993aafc6f33aadb5969f202689c"
+      "catalogSha256": "49a5c31bf088116a9eea5011c081aacf9ec9cf3125299474a44de6c31bb43589"
     },
     "contentful-skills": {
-      "revision": "d3d4416aad5a2256e62ae3c16bfd21cad2fefffb",
-      "fetchedAt": "2026-12-09T22:03:46.897Z",
+      "revision": "42bc54bcd53f9e8864ececb0a92e151b6bf484c5",
+      "fetchedAt": "2026-12-11T22:16:37.388Z",
       "track": "default-branch",
-      "catalogSha256": "72798dc7e52602f2ed076bc9ee2225a73cfde8381e5608b33aa28375537261ba"
+      "catalogSha256": "3e3d3c3bbcdbbb0dcdc27c57cde7b9ff6eb2ca0a7a6a72974458e5f5b3ca41d5"
     },
     "optimizely-sdk": {
-      "revision": "53dee51f66dad9958f94ab55f02bc1cb9ee6ef45",
-      "fetchedAt": "2026-12-08T22:07:10.682Z",
+      "revision": "30dd0ce845bcb4e44c8e3962fb9a7216c26cf632",
+      "fetchedAt": "2026-12-11T22:16:40.729Z",
       "track": "default-branch",
-      "catalogSha256": "c0bc9195ab6657faf00cd45df36319f165b25641b456d86eeb341d9336750ee3"
+      "catalogSha256": "f54c0c7a516cad7f93e49041a7f01acf86eba10ef574539620cc32d96099de3d"
     },
     "nextjs-index": {
       "revision": "da25cfdcba7378414dedb3bfd258d0208ae7489ef1c9bdc9f75678a358bb32c3",
@@ -50,16 +50,16 @@
       "catalogSha256": "a03215f816e8ed573114594350555ac0c8c41d8e8aabe4282e355d5cf44a7c74"
     },
     "vercel-docs": {
-      "revision": "debb0b540e9e0b52db5672a552b530781f09ff55cf460d497503ff6a0f3cd953",
-      "fetchedAt": "2026-12-09T22:03:53.400Z",
+      "revision": "6b358c231de763be192b190b07e341a9f5c60b11eb243a5f39edda1efd0e9e3a",
+      "fetchedAt": "2026-12-11T22:16:44.446Z",
       "track": "rolling-url",
-      "catalogSha256": "320ba9d5891930cd6c4fd10d830585d8b32f40202fa8d65575ced68f5a49edb6"
+      "catalogSha256": "fec4cc4fa3154eea87d0e9b4cdffb2829cc1693b6c8b2a03468cdb8bc4603a65"
     },
     "contentstack-docs": {
-      "revision": "d339a24ee317e60cbb2f8b4734644ad4dcabceb55cc4900755e9eee60c821ea8",
-      "fetchedAt": "2026-12-09T22:03:57.162Z",
+      "revision": "5b745ba812d9b1b7e442865692e4dcaf586cd15805d24ffb1535b95c4b84f1c3",
+      "fetchedAt": "2026-12-11T22:16:49.547Z",
       "track": "rolling-url",
-      "catalogSha256": "48dd3e1a5cfdfaf569858753f9c6970e267e16ec09c1871a560c3ad2d82d146e"
+      "catalogSha256": "de16814231d7ad13230d2e13ffcec42960aa475578663486000e3460f17f51f6"
     },
     "react-docs": {
       "revision": "3d9862bce9612a3aefb110d6e1f623e907e8bce2",
@@ -128,10 +128,10 @@
       "catalogSha256": "586caf041080da9b201ed3764ea1280b38365fd501b61281c3ebc485aa974004"
     },
     "wordpress-docs": {
-      "revision": "9db455a48247a59e6cfdcd089d634307402c4e8d430c74756957717ebb06e875",
-      "fetchedAt": "2026-12-09T22:04:19.483Z",
+      "revision": "7d4e897264c24f8c42a7cd0a35251cc29f302550701938c45001551195c24fe2",
+      "fetchedAt": "2026-12-11T22:17:22.818Z",
       "track": "rolling-url",
-      "catalogSha256": "48b6b46aea8046fe05f9979f22123facba987426f9864c74e200df06b4c457b1"
+      "catalogSha256": "cd654d5076449d292e6f6e581db6be5be8e3c09c8d0195baec6d79507e363f46"
     },
     "wordpress-agent-skills": {
       "revision": "2410a9f553542c213f1605db8e02e70acae8e43a",
@@ -170,10 +170,10 @@
       "catalogSha256": "665e891b1788f2f24ba86bbfb0dcd417c90a8b45f844e8dbec97ef022176a47d"
     },
     "mdn-web-docs": {
-      "revision": "e4a654a793a2fc9003137ace9eb16d5d236a46e7410745c0060ae2788df88e26",
-      "fetchedAt": "2026-12-04T22:20:46.704Z",
+      "revision": "0e39ea96b8850ae2af593c530418fba864f9b6270a767f18e98c485d409a6a8d",
+      "fetchedAt": "2026-12-11T22:17:38.966Z",
       "track": "rolling-url",
-      "catalogSha256": "688da6486fd08ebf2fdda9fcab2862683b77c1b420c02de9db3cb42a9c085b7f"
+      "catalogSha256": "39d5f0f61d3eb8ecc9cf5789c25792d32b09b051a720a2d71329d1af4cc080e6"
     },
     "w3c-internationalization": {
       "revision": "425522bbf10fc262bbd5382aa0cad63f55c5ad56aecf2c92034bc618b5329f65",
@@ -200,10 +200,10 @@
       "catalogSha256": "454897787813334dee8773f0620386bbfa1f13ba1a698f2b2301af8697d81a32"
     },
     "web-features-baseline": {
-      "revision": "e77de5de653158190dbcef606f1d77d216cf7bd9",
-      "fetchedAt": "2026-12-08T22:08:24.728Z",
+      "revision": "8342facf9a23d4cb4d1dbad96181cd36bff93fee",
+      "fetchedAt": "2026-12-11T22:17:48.613Z",
       "track": "default-branch",
-      "catalogSha256": "f6c30a59ac462b529321f7b8db6161530897864a7d1880611042d1a9a1aaa975"
+      "catalogSha256": "203b3cec673a9dd1ef9c1f9779e428519424220052c41afd5eaea0b63e170b26"
     },
     "vite-docs": {
       "revision": "3775d0f7cb461ad88a27fa13ae51dbc82d130d09febbe7e9796894b5ce1152ef",
@@ -296,16 +296,16 @@
       "catalogSha256": "335aa5dedc1c553d3b68bcead3f1f71964959334a8b6a2b0ab58b0a8db0bad1e"
     },
     "chrome-devtools-skills": {
-      "revision": "eed66ae3859a5f93dfa2d150001358482dbd7c62",
-      "fetchedAt": "2026-12-09T22:04:53.251Z",
+      "revision": "09ccf1c00bcbe3fa8d4d89fd1313c6cca69bc0e9",
+      "fetchedAt": "2026-12-11T22:18:17.451Z",
       "track": "default-branch",
-      "catalogSha256": "a1420d9a2aca32c695c4b0cae9fe140acfdec3f2e40fd5030991076e80c22360"
+      "catalogSha256": "6888f9a5cdd82f1d074cec002d0e2a2c347e959c66136c695bfeda95c6ff04da"
     },
     "agent-browser-skills": {
-      "revision": "95bad4a1944efb5f38824f9a81ab0b4c27825be6",
-      "fetchedAt": "2026-12-09T22:04:55.489Z",
+      "revision": "773f26e7a8913fb424aee166bfe63a06c4a887b8",
+      "fetchedAt": "2026-12-11T22:18:20.932Z",
       "track": "default-branch",
-      "catalogSha256": "8e72de055ef4acd2d88620e341b86bf5724cb23bbb5795150e7a9a9d0685f73a"
+      "catalogSha256": "ceb6fc815ee23c67dfa4d6b4fa94912a811c71c02a446510414d76b9aab181b3"
     },
     "agent-skills-docs": {
       "revision": "c559c83aa7aab907d45f60db66e0656c40ad908ea412d9bb9647b2bda197e798",
@@ -332,10 +332,10 @@
       "catalogSha256": "9314c68178793ff2e4429fe7d591dc0bd9e867031c8f092e5ea39fe42ed2f0d9"
     },
     "openai-agent-docs": {
-      "revision": "9488c3571c93d7223c0483b8ddddc71cf3f05bd96211d5921d078824c969ad6e",
-      "fetchedAt": "2026-12-08T22:09:16.069Z",
+      "revision": "0a639d5c6b0cbfbc645e4187b47ade83fb045ac3ae0fc46a5698d552c468e92b",
+      "fetchedAt": "2026-12-11T22:18:27.801Z",
       "track": "rolling-url",
-      "catalogSha256": "ede850801a9743fe99d184691f1cb72463b39a1af6dc9e0fd9ea99478d7cbf27"
+      "catalogSha256": "1439f54b5822fe47ceab14319909159193ae0f51007eaa0ff82b34891c3a002e"
     },
     "postgresql-18-docs": {
       "revision": "47a8f7958b6b19e6607b2b546a5f043d0afc84dbf0d1e4ccbad18362331c957d",
@@ -368,16 +368,16 @@
       "catalogSha256": "92d1d55a361cd5573abe4e941ca265dce9868b8de489189bb85db8a73d574084"
     },
     "microsoft-postgres-skills": {
-      "revision": "eb191ef09bc0a71c64a3916e5ac9f094021e1c7e",
-      "fetchedAt": "2026-12-04T22:21:24.870Z",
+      "revision": "b10cde4de34568635468280fe3ac6ce4ba9f50e2",
+      "fetchedAt": "2026-12-11T22:18:42.655Z",
       "track": "default-branch",
-      "catalogSha256": "8305ad6afe8b07b18c838db5905afc7f804e45def41b90b2498cb6a1b3041df9"
+      "catalogSha256": "d23f4e36f3c0e4e47f9100c3358c2960c050ad99df9470eb98aae6e6f2f1ea83"
     },
     "webflow-skills": {
-      "revision": "30e5b566885dc4772e971ae3ead0222932980311",
-      "fetchedAt": "2026-12-04T22:21:26.542Z",
+      "revision": "b330d73b575d44b30093b466f2290ab2a3cab084",
+      "fetchedAt": "2026-12-11T22:18:45.626Z",
       "track": "default-branch",
-      "catalogSha256": "c6691c193b0566faddf01de3e7e4a648243965020a8b18f709df77c0bd167072"
+      "catalogSha256": "c34371d228149e4254cf5f02b28685f64101a82c5abf3e9c548bac93caba9d11"
     }
   },
   "toolchain": {
