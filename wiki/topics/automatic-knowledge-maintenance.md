@@ -425,3 +425,8 @@ The [privacy repair journal](../journal/2026-12-10-fresh-review-after-privacy-re
 ## December 10 capture coverage records
 
 The [coverage record journal](../journal/2026-12-10-capture-coverage-records.md) defines the private record behind a fully accounted-for capture: original body hash, claim-to-note-section mappings by evidence type and explicit exclusion reasons. Unreproduced historical outcomes stay separate from proposed practices, and acceptance still follows publication verification and completion. The README holds the detail; AGENTS.md points to it.
+
+
+## December 11 hydration storage scope
+
+The [hydration scope journal](../journal/2026-12-11-hydration-storage-scope.md) distinguishes stored state applied after hydration from an entire browser-only component. Current React references support the narrower action and its version limits; no application result is claimed. Other stale signals remain visible, and exact-head independent review and native completion continue to gate publication.
