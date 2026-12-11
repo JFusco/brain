@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "source": "vercel-docs",
-  "revision": "debb0b540e9e0b52db5672a552b530781f09ff55cf460d497503ff6a0f3cd953",
+  "revision": "6b358c231de763be192b190b07e341a9f5c60b11eb243a5f39edda1efd0e9e3a",
   "origin": "https://vercel.com/docs/sitemap.md",
   "skills": [],
   "docs": [],
@@ -827,6 +827,11 @@
       "fetchUrl": "https://vercel.com/docs/agent-resources/vercel-mcp/tools/firewall.md"
     },
     {
+      "title": "add_bypass_ip",
+      "url": "https://vercel.com/docs/agent-resources/vercel-mcp/tools/firewall/add_bypass_ip",
+      "fetchUrl": "https://vercel.com/docs/agent-resources/vercel-mcp/tools/firewall/add_bypass_ip.md"
+    },
+    {
       "title": "get_active_attack_status",
       "url": "https://vercel.com/docs/agent-resources/vercel-mcp/tools/firewall/get_active_attack_status",
       "fetchUrl": "https://vercel.com/docs/agent-resources/vercel-mcp/tools/firewall/get_active_attack_status.md"
@@ -845,6 +850,11 @@
       "title": "put_firewall_config",
       "url": "https://vercel.com/docs/agent-resources/vercel-mcp/tools/firewall/put_firewall_config",
       "fetchUrl": "https://vercel.com/docs/agent-resources/vercel-mcp/tools/firewall/put_firewall_config.md"
+    },
+    {
+      "title": "remove_bypass_ip",
+      "url": "https://vercel.com/docs/agent-resources/vercel-mcp/tools/firewall/remove_bypass_ip",
+      "fetchUrl": "https://vercel.com/docs/agent-resources/vercel-mcp/tools/firewall/remove_bypass_ip.md"
     },
     {
       "title": "update_attack_challenge_mode",

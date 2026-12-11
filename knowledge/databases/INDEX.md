@@ -43,6 +43,6 @@ Vendor skills are reference material. Cataloging does not install them, enable a
   - [Catalog source](https://sqlite.org/doclist.html); search it with `lookup --domain databases`.
 - **azure-postgresql-docs** — link catalog of 63 pages; rolling-url; revision `a7e7da83abc7f95680183119b235063dff75a184778eda28e35d173d5471b279`; fetched 2026-10-28.
   - [Catalog source](https://learn.microsoft.com/en-us/azure/postgresql/); search it with `lookup --domain databases`.
-- **microsoft-postgres-skills** — 1 skills and 24 docs at a pinned commit; default-branch; revision `eb191ef09bc0a71c64a3916e5ac9f094021e1c7e`; fetched 2026-12-04.
-  - [postgresql-best-practices](https://github.com/microsoft/postgres-skills/blob/eb191ef09bc0a71c64a3916e5ac9f094021e1c7e/plugin/skills/postgresql-best-practices/SKILL.md) — reference only.
+- **microsoft-postgres-skills** — 1 skills and 24 docs at a pinned commit; default-branch; revision `b10cde4de34568635468280fe3ac6ce4ba9f50e2`; fetched 2026-12-11.
+  - [postgresql-best-practices](https://github.com/microsoft/postgres-skills/blob/b10cde4de34568635468280fe3ac6ce4ba9f50e2/plugin/skills/postgresql-best-practices/SKILL.md) — reference only.
 <!-- brain:official:end -->

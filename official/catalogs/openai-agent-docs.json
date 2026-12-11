@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "source": "openai-agent-docs",
-  "revision": "9488c3571c93d7223c0483b8ddddc71cf3f05bd96211d5921d078824c969ad6e",
+  "revision": "0a639d5c6b0cbfbc645e4187b47ade83fb045ac3ae0fc46a5698d552c468e92b",
   "origin": "https://developers.openai.com/api/docs/llms.txt",
   "skills": [],
   "docs": [],
@@ -322,6 +322,11 @@
       "fetchUrl": "https://developers.openai.com/api/docs/guides/audio-chat-completions.md"
     },
     {
+      "title": "Audio understanding",
+      "url": "https://developers.openai.com/api/docs/guides/audio-understanding",
+      "fetchUrl": "https://developers.openai.com/api/docs/guides/audio-understanding.md"
+    },
+    {
       "title": "Background mode",
       "url": "https://developers.openai.com/api/docs/guides/background",
       "fetchUrl": "https://developers.openai.com/api/docs/guides/background.md"
@@ -612,6 +617,11 @@
       "fetchUrl": "https://developers.openai.com/api/docs/guides/latest-model/gpt-6.2-astra.md"
     },
     {
+      "title": "Using GPT-6.3",
+      "url": "https://developers.openai.com/api/docs/guides/latest-model/gpt-6.3-astra",
+      "fetchUrl": "https://developers.openai.com/api/docs/guides/latest-model/gpt-6.3-astra.md"
+    },
+    {
       "title": "Getting started with GPT-Live",
       "url": "https://developers.openai.com/api/docs/guides/live",
       "fetchUrl": "https://developers.openai.com/api/docs/guides/live.md"
@@ -680,6 +690,11 @@
       "title": "API organization blocking",
       "url": "https://developers.openai.com/api/docs/guides/organization-blocking",
       "fetchUrl": "https://developers.openai.com/api/docs/guides/organization-blocking.md"
+    },
+    {
+      "title": "Persistent reasoning",
+      "url": "https://developers.openai.com/api/docs/guides/persistent-reasoning",
+      "fetchUrl": "https://developers.openai.com/api/docs/guides/persistent-reasoning.md"
     },
     {
       "title": "Predicted Outputs",
@@ -1005,6 +1020,11 @@
       "title": "Tool search",
       "url": "https://developers.openai.com/api/docs/guides/tools-tool-search",
       "fetchUrl": "https://developers.openai.com/api/docs/guides/tools-tool-search.md"
+    },
+    {
+      "title": "Video understanding",
+      "url": "https://developers.openai.com/api/docs/guides/tools-video-understanding",
+      "fetchUrl": "https://developers.openai.com/api/docs/guides/tools-video-understanding.md"
     },
     {
       "title": "Web search",

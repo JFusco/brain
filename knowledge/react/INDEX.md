@@ -23,13 +23,13 @@ aliases: ["react", "hooks"]
 <!-- brain:official:start -->
 ## Official sources
 
-- **vercel-agent-skills** — 3 skills and 87 docs at a pinned commit; default-branch; revision `5a37a6329fbad3666c3207392a6a7c0110e92efb`; fetched 2026-11-20.
-  - [composition-patterns](https://github.com/vercel-labs/agent-skills/blob/5a37a6329fbad3666c3207392a6a7c0110e92efb/skills/composition-patterns/SKILL.md).
-  - [react-best-practices](https://github.com/vercel-labs/agent-skills/blob/5a37a6329fbad3666c3207392a6a7c0110e92efb/skills/react-best-practices/SKILL.md).
-  - [web-design-guidelines](https://github.com/vercel-labs/agent-skills/blob/5a37a6329fbad3666c3207392a6a7c0110e92efb/skills/web-design-guidelines/SKILL.md).
-- **vercel-plugin** — 41 skills and 247 docs at a pinned commit; default-branch; revision `da184e1938fcaa2c2740f09d43e0f8b09f89cfb5`; fetched 2026-12-09.
+- **vercel-agent-skills** — 3 skills and 87 docs at a pinned commit; default-branch; revision `18e8440f8e9eebe072fe1617bf19af957e942a97`; fetched 2026-12-11.
+  - [composition-patterns](https://github.com/vercel-labs/agent-skills/blob/18e8440f8e9eebe072fe1617bf19af957e942a97/skills/composition-patterns/SKILL.md).
+  - [react-best-practices](https://github.com/vercel-labs/agent-skills/blob/18e8440f8e9eebe072fe1617bf19af957e942a97/skills/react-best-practices/SKILL.md).
+  - [web-design-guidelines](https://github.com/vercel-labs/agent-skills/blob/18e8440f8e9eebe072fe1617bf19af957e942a97/skills/web-design-guidelines/SKILL.md).
+- **vercel-plugin** — 41 skills and 247 docs at a pinned commit; default-branch; revision `1129d3bd15f2bbcb5a0596c58b0e75cc7e8d03e7`; fetched 2026-12-11.
   - [Complete Vercel plugin catalog](../vercel/INDEX.md).
-  - [react-best-practices](https://github.com/vercel/vercel-plugin/blob/da184e1938fcaa2c2740f09d43e0f8b09f89cfb5/skills/react-best-practices/SKILL.md).
+  - [react-best-practices](https://github.com/vercel/vercel-plugin/blob/1129d3bd15f2bbcb5a0596c58b0e75cc7e8d03e7/skills/react-best-practices/SKILL.md).
 - **react-index** — link catalog of 181 pages; rolling-url; revision `f11f98b97a8058eb49961acbe5ea184220de3e923819806e755d37f87d922175`; fetched 2026-11-12.
   - [Catalog source](https://react.dev/llms.txt); search it with `lookup --domain react`.
 - **react-docs** — link catalog of 227 pages; default-branch; revision `3d9862bce9612a3aefb110d6e1f623e907e8bce2`; fetched 2026-12-07.

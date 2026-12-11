@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "source": "wordpress-docs",
-  "revision": "9db455a48247a59e6cfdcd089d634307402c4e8d430c74756957717ebb06e875",
+  "revision": "7d4e897264c24f8c42a7cd0a35251cc29f302550701938c45001551195c24fe2",
   "origin": "https://developer.wordpress.org/sitemap.xml",
   "skills": [],
   "docs": [],
@@ -545,6 +545,11 @@
       "title": "security / data validation",
       "url": "https://developer.wordpress.org/apis/security/data-validation/",
       "fetchUrl": "https://developer.wordpress.org/apis/security/data-validation/"
+    },
+    {
+      "title": "security / escaping data",
+      "url": "https://developer.wordpress.org/apis/security/escaping-data/",
+      "fetchUrl": "https://developer.wordpress.org/apis/security/escaping-data/"
     },
     {
       "title": "security / example",
@@ -2940,6 +2945,11 @@
       "title": "packages / packages date",
       "url": "https://developer.wordpress.org/block-editor/reference-guides/packages/packages-date/",
       "fetchUrl": "https://developer.wordpress.org/block-editor/reference-guides/packages/packages-date/"
+    },
+    {
+      "title": "packages / packages dependency extraction rolldown plugin",
+      "url": "https://developer.wordpress.org/block-editor/reference-guides/packages/packages-dependency-extraction-rolldown-plugin/",
+      "fetchUrl": "https://developer.wordpress.org/block-editor/reference-guides/packages/packages-dependency-extraction-rolldown-plugin/"
     },
     {
       "title": "packages / packages dependency extraction webpack plugin",

@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "source": "mdn-web-docs",
-  "revision": "e4a654a793a2fc9003137ace9eb16d5d236a46e7410745c0060ae2788df88e26",
+  "revision": "0e39ea96b8850ae2af593c530418fba864f9b6270a767f18e98c485d409a6a8d",
   "origin": "https://developer.mozilla.org/sitemaps/en-us/sitemap.xml.gz",
   "skills": [],
   "docs": [],
@@ -1167,6 +1167,11 @@
       "fetchUrl": "https://developer.mozilla.org/en-US/docs/Web/HTML/Guides/Microformats"
     },
     {
+      "title": "Guides / Permission_elements",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/HTML/Guides/Permission_elements",
+      "fetchUrl": "https://developer.mozilla.org/en-US/docs/Web/HTML/Guides/Permission_elements"
+    },
+    {
       "title": "Guides / Quirks_mode_and_standards_mode",
       "url": "https://developer.mozilla.org/en-US/docs/Web/HTML/Guides/Quirks_mode_and_standards_mode",
       "fetchUrl": "https://developer.mozilla.org/en-US/docs/Web/HTML/Guides/Quirks_mode_and_standards_mode"
@@ -1805,6 +1810,11 @@
       "title": "Elements / ins",
       "url": "https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/ins",
       "fetchUrl": "https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/ins"
+    },
+    {
+      "title": "Elements / install",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/install",
+      "fetchUrl": "https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/install"
     },
     {
       "title": "Elements / kbd",
@@ -3455,6 +3465,11 @@
       "title": "Permissions Policy / usb",
       "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Permissions-Policy/usb",
       "fetchUrl": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Permissions-Policy/usb"
+    },
+    {
+      "title": "Permissions Policy / web app installation",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Permissions-Policy/web-app-installation",
+      "fetchUrl": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Permissions-Policy/web-app-installation"
     },
     {
       "title": "Permissions Policy / web share",
