@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
 import test from 'node:test';
+import { officialSections } from '../scripts/lib/branch/official/hubs.mjs';
 import { officialProblems } from '../scripts/lib/branch/official/validate.mjs';
 import { ROOT } from './helpers.mjs';
 
@@ -62,4 +63,36 @@ test('unexpected official files are issues when staged and warnings otherwise', 
     officialProblems(tracked, extra, { unexpected: 'issues' }).issues.join(),
     /unexpected files under official/,
   );
+});
+
+test('a staged catalog refresh must include every affected hub official section', () => {
+  const LOCK = 'official/sources.lock.json',
+    OFFICIAL = /(<!-- brain:official:start -->\n)[\s\S]*?(<!-- brain:official:end -->)/;
+  const reg = JSON.parse(tracked(REGISTRY)),
+    lock = JSON.parse(tracked(LOCK));
+  const [id, entry] = Object.entries(lock.sources).find(
+    ([source]) => reg.sources.find(s => s.id === source)?.domains.length > 1,
+  );
+  const affected = reg.sources.find(s => s.id === id).domains,
+    omitted = affected.at(-1);
+  entry.fetchedAt = '2099-01-01T00:00:00.000Z';
+  const sections = officialSections({
+    reg,
+    active: lock,
+    catalog: source => JSON.parse(tracked(`official/catalogs/${source}.json`)),
+  });
+  const hub = domain => `knowledge/${domain}/INDEX.md`;
+  const refreshed = domain =>
+    Buffer.from(tracked(hub(domain)).toString().replace(OFFICIAL, `$1${sections[domain]}$2`));
+  const index = domains => name =>
+    name === LOCK
+      ? Buffer.from(JSON.stringify(lock))
+      : domains.some(domain => hub(domain) === name)
+        ? refreshed(name.split('/')[1])
+        : tracked(name);
+  const partial = officialProblems(index(affected.slice(0, -1)), names(), {
+    unexpected: 'issues',
+  }).issues;
+  assert.deepEqual(partial, [`Stale official section: ${omitted}; run curation hubs`]);
+  assert.deepEqual(officialProblems(index(affected), names(), { unexpected: 'issues' }).issues, []);
 });
