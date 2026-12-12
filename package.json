@@ -1,6 +1,6 @@
 {
   "name": "personal-brain",
-  "packageManager": "pnpm@12.26.0",
+  "packageManager": "pnpm@12.27.0",
   "private": true,
   "type": "module",
   "engines": {
@@ -29,11 +29,11 @@
     "verify:ci": "pnpm run verify:push && pnpm run test:tooling && pnpm run brain:check && pnpm run wiki:check && pnpm run viewer:build"
   },
   "devDependencies": {
-    "@commitlint/cli": "21.2.4",
-    "@commitlint/config-conventional": "21.2.4",
+    "@commitlint/cli": "21.3.0",
+    "@commitlint/config-conventional": "21.3.0",
     "@eslint/js": "10.0.1",
-    "eslint": "10.15.0",
-    "globals": "17.14.0",
-    "prettier": "3.10.1"
+    "eslint": "10.16.0",
+    "globals": "17.15.0",
+    "prettier": "3.10.2"
   }
 }
