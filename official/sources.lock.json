@@ -26,10 +26,10 @@
       "catalogSha256": "49a5c31bf088116a9eea5011c081aacf9ec9cf3125299474a44de6c31bb43589"
     },
     "contentful-skills": {
-      "revision": "42bc54bcd53f9e8864ececb0a92e151b6bf484c5",
-      "fetchedAt": "2026-12-11T22:16:37.388Z",
+      "revision": "e619cf71f047fa95796d299985797052b209f162",
+      "fetchedAt": "2026-12-13T22:07:12.482Z",
       "track": "default-branch",
-      "catalogSha256": "3e3d3c3bbcdbbb0dcdc27c57cde7b9ff6eb2ca0a7a6a72974458e5f5b3ca41d5"
+      "catalogSha256": "b678e8058818d55c211edb1a454f417ac6b95d4507d5b206cab3f82680286489"
     },
     "optimizely-sdk": {
       "revision": "30dd0ce845bcb4e44c8e3962fb9a7216c26cf632",
@@ -50,10 +50,10 @@
       "catalogSha256": "a03215f816e8ed573114594350555ac0c8c41d8e8aabe4282e355d5cf44a7c74"
     },
     "vercel-docs": {
-      "revision": "6b358c231de763be192b190b07e341a9f5c60b11eb243a5f39edda1efd0e9e3a",
-      "fetchedAt": "2026-12-11T22:16:44.446Z",
+      "revision": "233f2d2b188972a3e0f0920d5966cac3e7452551eb36bb96a751427c1158be44",
+      "fetchedAt": "2026-12-13T22:07:18.955Z",
       "track": "rolling-url",
-      "catalogSha256": "fec4cc4fa3154eea87d0e9b4cdffb2829cc1693b6c8b2a03468cdb8bc4603a65"
+      "catalogSha256": "dbcdbf86259be401552da34f7f7c53818c53633fa3d122b9f9ab9aeec3602625"
     },
     "contentstack-docs": {
       "revision": "5b745ba812d9b1b7e442865692e4dcaf586cd15805d24ffb1535b95c4b84f1c3",
@@ -302,10 +302,10 @@
       "catalogSha256": "6888f9a5cdd82f1d074cec002d0e2a2c347e959c66136c695bfeda95c6ff04da"
     },
     "agent-browser-skills": {
-      "revision": "773f26e7a8913fb424aee166bfe63a06c4a887b8",
-      "fetchedAt": "2026-12-11T22:18:20.932Z",
+      "revision": "8e9f220d597179f9176e1b0c99f569fd2ef40f8e",
+      "fetchedAt": "2026-12-13T22:08:16.616Z",
       "track": "default-branch",
-      "catalogSha256": "ceb6fc815ee23c67dfa4d6b4fa94912a811c71c02a446510414d76b9aab181b3"
+      "catalogSha256": "e21d7aa378d12b772e471d8deac994bd606295d2f7cc73b5d8073aec16a50c55"
     },
     "agent-skills-docs": {
       "revision": "c559c83aa7aab907d45f60db66e0656c40ad908ea412d9bb9647b2bda197e798",
