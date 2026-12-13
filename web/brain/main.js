@@ -1,5 +1,6 @@
 import './style.css';
 import './ui/memory/memory.css';
+import './ui/memory/skipped.css';
 import { bindMemory } from './ui/memory/switch.js';
 import { $ } from './lib/dom.js';
 import { eventStream } from './live/events.js';

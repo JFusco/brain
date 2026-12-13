@@ -276,6 +276,12 @@ Knowledge opens by default. Search includes authored aliases and note sections. 
 
 Project Memory is optional. Start the companion from its own checkout with `pnpm run memory viewer`, open **Project Memory**, then enter its temporary pairing key. Choose an enabled project, worktree and task. Select a timeline entry to inspect it. **Resume work** claims the displayed handoff once. **Consult Brain** prepares a generic editable question. Edit it and press Search only if it is safe to send to the normal Knowledge flow.
 
+Choose a worktree and task, then expand **Skipped events** to see why events were left out. The counts cover the whole task, including other pages and dates. **Refresh** checks for new activity without disconnecting. Older counts appear as **Reason unavailable** when the companion has no breakdown. Skipped content stays out of the timeline and search.
+
+Brain permits local Project Memory capture hooks only after a separate approval for this checkout. The guard verifies a private runtime against the approved SHA-256 digest outside the repository, then compares each settings file byte for byte with the expected command for this checkout and client. It never executes a hook. Keep the runtime and hook directories owner-only (0700), files owner-only (0600), and settings untracked and ignored locally. Additional commands, links, altered code or a copied approval fail verification. Staged agent discovery files are always rejected.
+
+When changing the runtime or moving a checkout, review the new bundle and settings before renewing approval. A setup without capture needs no approval. Removing the local settings and their now-empty discovery directories restores the default. The private dashboard can still read an explicitly paired companion.
+
 The local server forwards only the tab's fixed set of operations over an owner-only Unix socket. Keep this viewer on loopback and protect the key. Disconnect or reload to clear the tab's pairing. The companion can be stopped without interrupting Knowledge. Changing tabs never opts an agent into capture or publishes private context.
 
 ## Visual Brain details
