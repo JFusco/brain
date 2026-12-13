@@ -9,6 +9,20 @@
     <div id="scene" aria-hidden="true"></div>
     <header>
       <a class="brand" href="/">BRAIN</a>
+      <div id="views" role="tablist" aria-label="Brain view">
+        <button role="tab" id="knowledge-tab" aria-controls="knowledge-panel" aria-selected="true">
+          Knowledge
+        </button>
+        <button
+          role="tab"
+          id="memory-tab"
+          aria-controls="memory-panel"
+          aria-selected="false"
+          tabindex="-1"
+        >
+          Project Memory
+        </button>
+      </div>
       <div id="inventory" aria-label="Indexed knowledge"></div>
       <button id="pending-summary" aria-expanded="false">Pending teachings</button>
       <div class="connection">
@@ -17,7 +31,11 @@
         <i id="signal"></i><span id="connection">Connecting</span>
       </div>
     </header>
-    <main>
+    <section id="memory-panel" role="tabpanel" aria-labelledby="memory-tab" hidden>
+      <div class="pm-eyebrow">Private · This Mac</div>
+      <div id="pm-body"></div>
+    </section>
+    <main id="knowledge-panel" role="tabpanel" aria-labelledby="knowledge-tab">
       <aside id="intake-panel" hidden aria-label="Pending teachings">
         <h2>Pending teachings</h2>
         <p>

@@ -1,8 +1,11 @@
+import { indexLinks, indexNote, searchID } from '../search/sections.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
 import { scalar } from '../../leaf/frontmatter.mjs';
 import { registry, lock, readCatalog } from '../official/registry.mjs';
 import { publishedGuidance } from '../guidance/published.mjs';
+import { createGraph } from '../visual/snapshot/graph.mjs';
+import { addLinks } from '../visual/snapshot/links.mjs';
 
 // Catalog links must be HTTPS without credentials on the default port; anything else throws.
 export function webURL(value) {
@@ -11,8 +14,21 @@ export function webURL(value) {
     throw new Error('Catalog URL must use HTTPS without credentials');
   return url;
 }
+
+export function indexLookupLinks(entries, bodies) {
+  const graph = createGraph();
+  for (const item of entries) {
+    const id = searchID(item);
+    if (id) graph.nodes.set(id, item);
+  }
+  for (const [id, body] of bodies) graph.bodies.set(id, body);
+  addLinks(graph);
+  indexLinks(graph);
+}
+
 export function lookupEntries(domain) {
   const result = [],
+    bodies = new Map(),
     active = lock(),
     reg = registry();
   for (const page of publishedGuidance()) {
@@ -21,21 +37,27 @@ export function lookupEntries(domain) {
       ['superseded', 'retired'].includes(page.freshness.status)
     )
       continue;
-    result.push({
-      kind: 'curated-note',
-      title: page.title,
-      path: page.path,
-      domain: page.domain,
-      summary: page.body
-        .replace(/^#+.*$/gm, '')
-        .trim()
-        .slice(0, 500),
-      evidenceDate: scalar(page.raw, 'evidence_date'),
-      applicability: scalar(page.raw, 'applicability'),
-      versions: page.versions,
-      freshness: page.freshness,
-      sha256: page.sha256,
-    });
+    bodies.set(page.path, page.body);
+    result.push(
+      indexNote(
+        {
+          kind: 'curated-note',
+          title: page.title,
+          path: page.path,
+          domain: page.domain,
+          summary: page.body
+            .replace(/^#+.*$/gm, '')
+            .trim()
+            .slice(0, 500),
+          evidenceDate: scalar(page.raw, 'evidence_date'),
+          applicability: scalar(page.raw, 'applicability'),
+          versions: page.versions,
+          freshness: page.freshness,
+          sha256: page.sha256,
+        },
+        page,
+      ),
+    );
   }
   for (const spec of reg.sources) {
     if (domain && !spec.domains.includes(domain)) continue;
@@ -87,6 +109,7 @@ export function lookupEntries(domain) {
       coverage: 'website pointer; contents not catalogued',
     });
   }
+  indexLookupLinks(result, bodies);
   return result;
 }
 export function installedEntries(context, domain) {

@@ -1156,3 +1156,25 @@ button:disabled {
     bottom: 295px;
   }
 }
+
+/* Keep the indicator inset even when the selected option is truncated. */
+select {
+  appearance: none;
+  padding-inline-end: 38px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5 6 6.5 11 1.5' fill='none' stroke='%239fc7da' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  background-position: right 14px center;
+  background-repeat: no-repeat;
+  background-size: 12px 8px;
+}
+.dashboard-top select,
+.filters select {
+  padding-inline-end: 27px;
+  background-position: right 10px center;
+  background-size: 9px 6px;
+}
+@media (forced-colors: active) {
+  select {
+    appearance: auto;
+    background-image: none;
+  }
+}

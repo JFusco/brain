@@ -4,6 +4,8 @@ This wiki is the durable project record for decisions, executed plans, and subst
 
 ## Start here
 
+- [Private viewer boundary](./topics/private-view.md) — published search and the companion tab.
+
 - [Wiki mechanics](./MECHANICS.md) — authoring, plan capture, validation, and automation.
 - [Plan ledger](./plans/INDEX.md) — executed-plan archives and historical audit results.
 - [Automatic knowledge maintenance](./topics/automatic-knowledge-maintenance.md) — curation, documentation coverage, privacy, automation, and audit findings.

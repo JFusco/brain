@@ -1,3 +1,4 @@
+import { memory } from './memory.mjs';
 import { randomUUID } from 'node:crypto';
 import { reportActivity } from '../../../branch/activity/reporting.mjs';
 import { sessionInfo, startSession } from '../../../branch/activity/sessions.mjs';
@@ -57,6 +58,7 @@ export async function postApi(req, url, origin, send) {
   if (req.headers.origin !== origin) send(403, { error: 'Same-origin request required' });
   else if (!String(req.headers['content-type']).startsWith('application/json'))
     send(415, { error: 'JSON required' });
+  else if (url.pathname === '/api/memory') await memory(req, url, send);
   else if (url.pathname === '/api/session') {
     strict(await body(req), []);
     send(200, await startSession(snapshot().revision));
