@@ -168,6 +168,7 @@ test('skipped events show only safe reasons and reconcile older counts', t => {
 });
 
 test('correction rejection retains pairing and connection failures require fresh selections', async t => {
+  t.mock.timers.enable({ apis: ['Date'], now: new Date(2026, 11, 13, 23, 30) });
   const nodes = new Map(
     ['knowledge-tab', 'memory-tab', 'memory-panel', 'knowledge-panel', 'pm-body'].map(id => [
       id,
@@ -212,13 +213,12 @@ test('correction rejection retains pairing and connection failures require fresh
     ],
   };
   const calls = [];
-  let historyStatus = 200;
+  const statuses = { correct: 400 };
   t.mock.method(globalThis, 'fetch', async (path, options) => {
     assert.equal(path, '/api/memory');
     const data = JSON.parse(options.body);
     calls.push({ data, key: options.headers['X-Memory-Key'] });
-    const status =
-      data.action === 'correct' ? 400 : data.action === 'history' ? historyStatus : 200;
+    const status = statuses[data.action] ?? 200;
     return { status, ok: status === 200, json: async () => responses[data.action] };
   });
 
@@ -239,6 +239,11 @@ test('correction rejection retains pairing and connection failures require fresh
     picker.onchange();
     await nextTurn();
   };
+  const refresh = async () => {
+    get('textContent', 'Refresh').onclick();
+    await nextTurn();
+  };
+  const activityPanel = () => get('className', 'pm-skipped pm-activity');
 
   bindMemory();
   nodes.get('memory-tab').onclick();
@@ -246,22 +251,68 @@ test('correction rejection retains pairing and connection failures require fresh
   await select('Choose a project', project);
   await select('Choose worktree and task', '0');
   get('textContent', 'No skipped events');
+  assert.ok(!calls.some(call => call.data.action === 'activity'));
+  responses.tasks[0].activityAvailable = true;
+  const activityRows = [
+    { day: '2026-12-13', collector: 2, outcome: 'saved', band: 'to8k', total: 7 },
+    { day: '2026-12-12', collector: 2, outcome: 'longPrompt', band: 'over16k', total: 1 },
+  ];
+  responses.activity = activityRows;
   const record = responses.history;
   responses.history = [];
   Object.assign(responses.tasks[0], { skipped: 2, skipReasons: { unsupportedTool: 1 } });
-  get('textContent', 'Refresh').onclick();
-  await nextTurn();
+  await refresh();
   get('textContent', 'Skipped events');
   get('textContent', 'Unrecognized tool');
   get('textContent', 'Reason unavailable');
   get('textContent', 'No records on this page.');
-  const reasons = get('tag', 'details');
+  assert.deepEqual(calls.at(-2).data, {
+    action: 'activity',
+    project,
+    tree: 'worktree',
+    root: '/example',
+    task,
+  });
+  get('textContent', 'Capture activity');
+  get('textContent', '7');
+  await select('Local date and collector', '2026-12-12/2');
+  get('textContent', 'Prompt too long');
+  const reasons = get('className', 'pm-skipped');
   reasons.open = true;
   reasons.ontoggle();
+  const disclosure = activityPanel();
+  assert.equal(disclosure.tag, 'details');
+  disclosure.open = true;
+  disclosure.ontoggle();
   responses.history = record;
-  get('textContent', 'Refresh').onclick();
-  await nextTurn();
-  assert.equal(get('tag', 'details').open, true);
+  await refresh();
+  assert.equal(get('className', 'pm-skipped').open, true);
+  assert.equal(activityPanel().open, true);
+  assert.equal(get('aria-label', 'Local date and collector').value, '2026-12-12/2');
+
+  responses.tasks.push({ ...responses.tasks[0], task: 'other-task' });
+  await select('Choose worktree and task', '1');
+  assert.equal(calls.at(-2).data.task, 'other-task');
+  assert.equal(activityPanel().open, false);
+  assert.equal(get('aria-label', 'Local date and collector').value, '2026-12-13/2');
+  await select('Choose worktree and task', '0');
+
+  for (const status of [400, 409]) {
+    statuses.activity = status;
+    await refresh();
+    get('textContent', 'Capture activity unavailable');
+    get('textContent', 'Review fixture');
+  }
+  statuses.activity = 200;
+  for (const day of ['2026-11-13', '2026-12-14']) {
+    responses.activity = [...activityRows, { ...activityRows[0], day }];
+    await refresh();
+    get('textContent', 'Capture activity unavailable');
+    get('textContent', 'Reason unavailable');
+    get('textContent', 'Review fixture');
+  }
+  responses.activity = activityRows;
+  await refresh();
   get('textContent', 'Correct').onclick();
   get('textContent', 'Save correction').parent.onsubmit({ preventDefault() {} });
   await nextTurn();
@@ -278,16 +329,18 @@ test('correction rejection retains pairing and connection failures require fresh
   assert.equal(calls.at(-1).data.action, 'history');
   assert.equal(calls.at(-1).key, correction.key);
 
-  for (const [status, replacement, message] of [
-    [403, 'b'.repeat(16), 'Key rejected. Enter the key from the current companion.'],
-    [503, 'c'.repeat(16), 'Companion offline. Start it locally and reconnect.'],
+  for (const [action, status, replacement, message] of [
+    ['activity', 403, 'b'.repeat(16), 'Key rejected. Enter the key from the current companion.'],
+    ['history', 403, 'c'.repeat(16), 'Key rejected. Enter the key from the current companion.'],
+    ['history', 503, 'd'.repeat(16), 'Companion offline. Start it locally and reconnect.'],
   ]) {
-    historyStatus = status;
+    statuses[action] = status;
     await submit(get('placeholder', 'Search this task'), 'Fixture search');
-    assert.equal(calls.at(-1).data.query, 'Fixture search');
+    assert.equal(calls.at(-1).data.action, action);
+    if (action === 'history') assert.equal(calls.at(-1).data.query, 'Fixture search');
     get('textContent', message);
 
-    historyStatus = 200;
+    statuses[action] = 200;
     const cursor = calls.length;
     await pair(replacement);
     assert.deepEqual(calls.slice(cursor), [{ data: { action: 'projects' }, key: replacement }]);
@@ -301,5 +354,6 @@ test('correction rejection retains pairing and connection failures require fresh
     await select('Choose worktree and task', '0');
     assert.equal(calls.at(-1).data.action, 'history');
     assert.equal(calls.at(-1).data.query, '');
+    assert.equal(get('aria-label', 'Local date and collector').value, '2026-12-13/2');
   }
 });

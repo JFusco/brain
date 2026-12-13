@@ -1,7 +1,7 @@
 import { element } from '../../lib/dom.js';
 
 // The companion sends counts only. Never render an unrecognized label from the socket.
-const explanations = [
+export const explanations = [
   [
     'privacy',
     'Privacy check',
@@ -66,7 +66,7 @@ export function skipped(task, state) {
     list,
     element(
       'p',
-      'Counts include all sessions for this task in this worktree. Timeline filters don’t change these totals.',
+      'Lifetime totals include all sessions for this task in this worktree. Timeline filters don’t change these totals.',
     ),
   );
   return panel;

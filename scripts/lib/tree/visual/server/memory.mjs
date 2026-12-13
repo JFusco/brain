@@ -7,6 +7,7 @@ import { body, strict } from './request.mjs';
 const allowed = [
   'projects',
   'tasks',
+  'activity',
   'history',
   'preview',
   'claim',
@@ -68,6 +69,7 @@ export async function memory(req, url, send, connect = companion) {
     'action',
     'project',
     'tree',
+    'root',
     'task',
     'query',
     'kind',
