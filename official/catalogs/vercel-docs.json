@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "source": "vercel-docs",
-  "revision": "6b358c231de763be192b190b07e341a9f5c60b11eb243a5f39edda1efd0e9e3a",
+  "revision": "233f2d2b188972a3e0f0920d5966cac3e7452551eb36bb96a751427c1158be44",
   "origin": "https://vercel.com/docs/sitemap.md",
   "skills": [],
   "docs": [],
@@ -95,6 +95,11 @@
       "title": "Agent Resources",
       "url": "https://vercel.com/docs/agent-resources",
       "fetchUrl": "https://vercel.com/docs/agent-resources.md"
+    },
+    {
+      "title": "Generative UI",
+      "url": "https://vercel.com/docs/agent-resources/generative-ui",
+      "fetchUrl": "https://vercel.com/docs/agent-resources/generative-ui.md"
     },
     {
       "title": "Build with AI agents on Vercel",
