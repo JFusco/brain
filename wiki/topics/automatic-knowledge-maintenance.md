@@ -430,3 +430,7 @@ The [coverage record journal](../journal/2026-12-10-capture-coverage-records.md)
 ## December 11 hydration storage scope
 
 The [hydration scope journal](../journal/2026-12-11-hydration-storage-scope.md) distinguishes stored state applied after hydration from an entire browser-only component. Current React references support the narrower action and its version limits; no application result is claimed. Other stale signals remain visible, and exact-head independent review and native completion continue to gate publication.
+
+## December 13 asset folder revalidation
+
+The [asset folder journal](../journal/2026-12-13-asset-folder-revalidation.md) records support-reviewed folder limits, local-folder copy boundaries and AEM version-specific guidance. Existing proposals remain distinct from documented mechanisms. Other stale signals remain visible; no pending captures were selected. Independent review and native verification continue to gate publication acceptance.
