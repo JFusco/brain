@@ -270,6 +270,14 @@ the same stopped-process directory backup guidance applies. A stale snapshot is
 refused before feedback can be recorded. Briefing previews are not recorded as
 full note reads; opening a note retains the existing read behavior.
 
+## Knowledge and Project Memory
+
+Knowledge opens by default. Search includes authored aliases and note sections. Links between matching results can break ties. The published CLI retains its versioned response and version exclusions.
+
+Project Memory is optional. Start the companion from its own checkout with `pnpm run memory viewer`, open **Project Memory**, then enter its temporary pairing key. Choose an enabled project, worktree and task. Select a timeline entry to inspect it. **Resume work** claims the displayed handoff once. **Consult Brain** prepares a generic editable question. Edit it and press Search only if it is safe to send to the normal Knowledge flow.
+
+The local server forwards only the tab's fixed set of operations over an owner-only Unix socket. Keep this viewer on loopback and protect the key. Disconnect or reload to clear the tab's pairing. The companion can be stopped without interrupting Knowledge. Changing tabs never opts an agent into capture or publishes private context.
+
 ## Visual Brain details
 
 The knowledge visualization is separate from the wiki. It runs locally and reads one committed local `main` snapshot, never working edits or private inbox content. Update local `main` through your normal Git workflow; the viewer does not fetch remotes. Node 24 is required; its built-in SQLite support currently emits an experimental warning.

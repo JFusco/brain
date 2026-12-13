@@ -1,3 +1,4 @@
+import { indexLinks } from '../../search/sections.mjs';
 import { parseJSON } from '../../../leaf/json.mjs';
 import { committedBlobs, mainRevision } from './blobs.mjs';
 import { addCatalogs, addPointers } from './catalog-nodes.mjs';
@@ -21,6 +22,7 @@ export function snapshot(revision = mainRevision()) {
   addCatalogs(graph, contents, registry, lock);
   addPointers(graph, registry);
   addLinks(graph);
+  indexLinks(graph);
   const { nodes, edges, entries, bodies } = graph;
   cached = {
     revision,

@@ -1,3 +1,4 @@
+import { indexNote } from '../../search/sections.mjs';
 import { sha } from '../../../leaf/hash.mjs';
 import { splitFrontmatter, scalar, list } from '../../../leaf/frontmatter.mjs';
 import { validateKnowledge } from '../../guidance/knowledge.mjs';
@@ -43,6 +44,6 @@ export function addKnowledge(graph, contents, lock) {
     };
     addNode(n);
     bodies.set(id, parsed.body);
-    if (!index) entries.push(n);
+    if (!index) entries.push(indexNote(n, parsed));
   }
 }

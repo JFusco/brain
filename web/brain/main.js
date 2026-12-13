@@ -1,4 +1,6 @@
 import './style.css';
+import './ui/memory/memory.css';
+import { bindMemory } from './ui/memory/switch.js';
 import { $ } from './lib/dom.js';
 import { eventStream } from './live/events.js';
 import { loadGraph } from './live/graph.js';
@@ -20,6 +22,7 @@ import { bindSearch } from './ui/search.js';
 setNavigator(choose);
 bindSearch();
 bindControls();
+bindMemory();
 state.guidance = createGuidance();
 try {
   await loadGraph();
