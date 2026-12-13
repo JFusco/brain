@@ -1,7 +1,5 @@
 {
   "0": "at",
-  "1": "$",
-  "2": "snapshot",
   "3": "hosted/setup.mjs",
   "4": "ref_node_path",
   "5": "blobs.mjs",
@@ -14,8 +12,5 @@
   "14": "plans.cjs",
   "15": "on-merge-sync.cjs",
   "16": "check.cjs",
-  "18": "deliver.mjs",
-  "20": "check-architecture.mjs",
-  "21": "validate_pr_body.cjs",
-  "22": "is-pin-courier-pr.cjs"
+  "21": "validate_pr_body.cjs"
 }
