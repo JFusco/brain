@@ -18,7 +18,7 @@ const location = path.join(
   'Project Memory Runtime',
 );
 
-function expected(client, cli, tree) {
+function expected(client, cli, tree, startup = false) {
   const command = [
     process.execPath,
     '--disable-warning=ExperimentalWarning',
@@ -33,9 +33,24 @@ function expected(client, cli, tree) {
   const events = cursor
     ? ['beforeSubmitPrompt', 'postToolUse', 'stop']
     : ['UserPromptSubmit', 'PostToolUse', 'Stop'];
+  if (cursor && startup) events.push('sessionStart');
   const entry = cursor ? { command } : { hooks: [{ type: 'command', command }] };
   const hooks = Object.fromEntries(events.map(event => [event, [entry]]));
   return JSON.stringify(cursor ? { version: 1, hooks } : { hooks }, null, 2) + '\n';
+}
+
+function verifyTerminal(file, cli, tree, git) {
+  git('check-ignore', '--quiet', '--', '.grok/config.toml');
+  privateEntry(file);
+  const args = ['--disable-warning=ExperimentalWarning', cli, 'baseline-mcp', tree];
+  const bytes = [
+    '[mcp_servers.project_memory_baseline]',
+    'command = ' + JSON.stringify(process.execPath),
+    'args = ' + JSON.stringify(args),
+    'enabled = true',
+    '',
+  ].join('\n');
+  return fs.readFileSync(file).equals(Buffer.from(bytes));
 }
 
 export function approvedMemoryHooks(root, directories, home = location) {
@@ -59,12 +74,22 @@ export function approvedMemoryHooks(root, directories, home = location) {
       for (const part of rel.split('/')) {
         privateEntry(file, true);
         const entries = fs.readdirSync(file);
-        if (entries.length !== 1 || entries[0] !== part) return false;
+        if (
+          name === '.grok' &&
+          part === 'hooks' &&
+          entries.length === 2 &&
+          entries.includes('config.toml') &&
+          entries.includes(part)
+        ) {
+          if (!verifyTerminal(path.join(file, 'config.toml'), cli, tree, git)) return false;
+        } else if (entries.length !== 1 || entries[0] !== part) return false;
         file = path.join(file, part);
       }
       privateEntry(file);
-      if (!fs.readFileSync(file).equals(Buffer.from(expected(name.slice(1), cli, tree))))
-        return false;
+      const bytes = fs.readFileSync(file);
+      if (name === '.cursor' && bytes.equals(Buffer.from(expected('cursor', cli, tree, true))))
+        continue;
+      if (!bytes.equals(Buffer.from(expected(name.slice(1), cli, tree)))) return false;
     }
     return true;
   } catch {

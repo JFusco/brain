@@ -142,3 +142,55 @@ test('hook settings must stay ignored and cannot be force-staged', t => {
   );
   assert.deepEqual(JSON.parse(staged), [['Tool discovery files cannot be staged'], 0]);
 });
+
+test('desktop startup and read-only terminal access require the exact private checkout and companion', t => {
+  const { root, cli, tree, bytes, write, problems, reject, ignore, git } = setup(t);
+  const cursor = path.join(root, '.cursor/hooks.json');
+  const grok = path.join(root, '.grok/hooks/project-memory.json');
+  const config = path.join(root, '.grok/config.toml');
+  for (const file of [cursor, grok])
+    fs.mkdirSync(path.dirname(file), { recursive: true, mode: 0o700 });
+  const hooks = JSON.parse(bytes).hooks;
+  const command = hooks.Stop[0].hooks[0].command.replace(/'codex'$/, "'cursor'");
+  const entry = [{ command }];
+  const desktop = {
+    version: 1,
+    hooks: { beforeSubmitPrompt: entry, postToolUse: entry, stop: entry },
+  };
+  const render = () => JSON.stringify(desktop, null, 2) + '\n';
+  write(cursor, render());
+  write(grok, bytes.replaceAll("'codex'", "'grok'"));
+  fs.appendFileSync(ignore, '/.cursor/hooks.json\n/.grok/hooks/project-memory.json\n');
+  assert.deepEqual(problems(), []);
+  desktop.hooks.sessionStart = entry;
+  write(cursor, render());
+  assert.deepEqual(problems(), []);
+  write(cursor, render().replace('sessionStart', 'sessionEnd'));
+  reject();
+  write(cursor, render());
+  const args = ['--disable-warning=ExperimentalWarning', cli, 'baseline-mcp', tree];
+  const text =
+    '[mcp_servers.project_memory_baseline]\ncommand = ' +
+    JSON.stringify(process.execPath) +
+    '\nargs = ' +
+    JSON.stringify(args) +
+    '\nenabled = true\n';
+  write(config, text);
+  reject();
+  fs.appendFileSync(ignore, '/.grok/config.toml\n');
+  assert.deepEqual(problems(), []);
+  for (const bad of [
+    text.replace(tree, '0'.repeat(64)),
+    text.replace('baseline-mcp', 'mcp'),
+    text + 'extra = true\n',
+  ]) {
+    write(config, bad);
+    reject();
+  }
+  write(config, text);
+  fs.chmodSync(config, 0o644);
+  reject();
+  fs.chmodSync(config, 0o600);
+  git('add', '--force', config);
+  reject();
+});

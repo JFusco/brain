@@ -1,8 +1,9 @@
+import { loadBaseline } from './baseline.js';
 import { loadActivity } from './activity.js';
 import { taskSelection } from './task.js';
 import { request } from './request.js';
 import { $, element } from '../../lib/dom.js';
-import { button, picker, pair, notice } from './panel.js';
+import { button, picker, pair, notice, disableButton } from './panel.js';
 import { skipped } from './skipped.js';
 import { timeline } from './timeline.js';
 
@@ -15,6 +16,7 @@ const fresh = () => ({
   offset: 0,
   selected: '',
   skipOpen: false,
+  baselineOpen: false,
   activityOpen: false,
   activityDay: '',
 });
@@ -103,21 +105,17 @@ export function bindMemory() {
             ? 'Select an enabled project to browse its memory.'
             : 'No enabled projects. Enable a permitted repository in the companion first.',
         );
+      if (current.baselineAvailable === true) {
+        const report = await loadBaseline(fetchData, project, state);
+        if (signal.aborted) return;
+        container.insertBefore(report, content);
+      }
       const tasks = await fetchData('tasks', { project });
       const { chosen, taskPicker } = taskSelection(tasks, state, next =>
-        update({ ...fresh(), project, ...next }),
+        update({ ...fresh(), project, baselineOpen: state.baselineOpen, ...next }),
       );
       controls.insertBefore(taskPicker, refresh);
-      controls.append(
-        button('Disable project', () => {
-          if (
-            window.confirm(
-              'Disable this project and revoke its sessions? Existing records stay on this Mac.',
-            )
-          )
-            load({ action: 'disable' });
-        }),
-      );
+      controls.append(disableButton(load));
       if (!chosen)
         return notice(
           tasks.length

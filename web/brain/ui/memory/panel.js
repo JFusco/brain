@@ -46,3 +46,14 @@ export function notice(message) {
   text.setAttribute('role', 'status');
   $('pm-content').replaceChildren(text);
 }
+
+export function disableButton(load) {
+  return button('Disable project', () => {
+    if (
+      window.confirm(
+        'Disable this project and revoke its sessions? Existing records stay on this Mac.',
+      )
+    )
+      load({ action: 'disable' });
+  });
+}

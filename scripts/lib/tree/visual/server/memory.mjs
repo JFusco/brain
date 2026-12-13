@@ -7,6 +7,7 @@ import { body, strict } from './request.mjs';
 const allowed = [
   'projects',
   'tasks',
+  'baseline',
   'activity',
   'history',
   'preview',
