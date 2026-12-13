@@ -9,7 +9,6 @@
   "10": "routing.cjs",
   "12": "refresh-issue-state.cjs",
   "14": "plans.cjs",
-  "15": "on-merge-sync.cjs",
   "16": "check.cjs",
   "21": "validate_pr_body.cjs"
 }
