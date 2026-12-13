@@ -11,3 +11,5 @@ The private tab presents fixed, human-readable reasons for skipped events. Unkno
 The local checker verifies Project Memory settings using an external approval tied to the worktree. This limited exception never allows staged discovery files. See [capture settings](../../README.md#knowledge-and-project-memory).
 
 See [Inspect recent private capture activity](../journal/2026-12-13-private-capture-activity.md) for the 30-day activity window and the limits of historical counts.
+
+See [Inspect private project baselines](../journal/2026-12-13-project-baseline.md) for source freshness and private agent context.

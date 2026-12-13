@@ -2,6 +2,7 @@ import './style.css';
 import './ui/memory/memory.css';
 import './ui/memory/skipped.css';
 import './ui/memory/activity.css';
+import './ui/memory/baseline.css';
 import { bindMemory } from './ui/memory/switch.js';
 import { $ } from './lib/dom.js';
 import { eventStream } from './live/events.js';

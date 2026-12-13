@@ -356,4 +356,29 @@ test('correction rejection retains pairing and connection failures require fresh
     assert.equal(calls.at(-1).data.query, '');
     assert.equal(get('aria-label', 'Local date and collector').value, '2026-12-13/2');
   }
+  assert.ok(!calls.some(call => call.data.action === 'baseline'));
+  responses.projects[0].baselineAvailable = true;
+  responses.tasks = [];
+  responses.baseline = [
+    {
+      section: 'architecture',
+      source: 'README.md',
+      current: true,
+      text: 'Approved note',
+      revision: 'a'.repeat(12),
+    },
+  ];
+  await select('Choose a project', project);
+  assert.deepEqual(calls.at(-2).data, { action: 'baseline', project });
+  get('textContent', 'Approved note');
+  const report = get('className', 'pm-skipped pm-baseline');
+  report.open = true;
+  report.ontoggle();
+  responses.baseline[0].current = false;
+  await refresh();
+  assert.equal(get('className', 'pm-skipped pm-baseline').open, true);
+  get('textContent', 'Needs review');
+  assert.ok(![...panel.descendants()].some(node => node.textContent === 'Approved note'));
+  get('textContent', 'Disconnect').onclick();
+  assert.ok(![...panel.descendants()].some(node => node.textContent === 'Project baseline'));
 });
