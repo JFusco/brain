@@ -1,3 +1,5 @@
+import { loadActivity } from './activity.js';
+import { taskSelection } from './task.js';
 import { request } from './request.js';
 import { $, element } from '../../lib/dom.js';
 import { button, picker, pair, notice } from './panel.js';
@@ -13,6 +15,8 @@ const fresh = () => ({
   offset: 0,
   selected: '',
   skipOpen: false,
+  activityOpen: false,
+  activityDay: '',
 });
 export function bindMemory() {
   const tabs = [$('knowledge-tab'), $('memory-tab')];
@@ -100,18 +104,8 @@ export function bindMemory() {
             : 'No enabled projects. Enable a permitted repository in the companion first.',
         );
       const tasks = await fetchData('tasks', { project });
-      const chosen = tasks.find(t => t.tree === tree && t.task === task);
-      const taskPicker = picker(
-        'Choose worktree and task',
-        tasks.map((t, i) => [
-          String(i),
-          t.task + ' · ' + t.root.split('/').at(-1) + ' · ' + t.tree.slice(0, 6),
-        ]),
-        chosen ? String(tasks.indexOf(chosen)) : '',
-        value => {
-          const next = tasks[value];
-          update({ ...fresh(), project, tree: next?.tree || '', task: next?.task || '' });
-        },
+      const { chosen, taskPicker } = taskSelection(tasks, state, next =>
+        update({ ...fresh(), project, ...next }),
       );
       controls.insertBefore(taskPicker, refresh);
       controls.append(
@@ -130,6 +124,10 @@ export function bindMemory() {
             ? 'Select a worktree and task.'
             : 'Send a prompt in an approved chat or bind a task, then select Refresh.',
         );
+      const daily =
+        chosen.activityAvailable === true
+          ? [await loadActivity(fetchData, { ...scope, root: chosen.root }, state)]
+          : [];
       const items = await fetchData('history', { ...scope, query, kind, offset });
       const line = element(
         'small',
@@ -141,6 +139,7 @@ export function bindMemory() {
       content.replaceChildren(
         line,
         skipped(chosen, state),
+        ...daily,
         timeline(
           items,
           state,

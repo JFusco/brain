@@ -278,6 +278,10 @@ Project Memory is optional. Start the companion from its own checkout with `pnpm
 
 Choose a worktree and task, then expand **Skipped events** to see why events were left out. The counts cover the whole task, including other pages and dates. **Refresh** checks for new activity without disconnecting. Older counts appear as **Reason unavailable** when the companion has no breakdown. Skipped content stays out of the timeline and search.
 
+Expand **Capture activity** and choose a local date and collector version. The table splits saved and skipped prompts by length. The reason list also counts skipped tools and attempts with missing prompt text. Retries can increase skip counts. The last 30 local dates include today. Earlier collectors may have only lifetime totals. A missing day cannot establish that nothing was skipped.
+
+Collector v2 checks the entire prompt up to 16,000 UTF-16 units. Longer prompts lose their summary. Context words such as decision and constraint indicate mentions only. Use an explicit checkpoint to preserve an agreed decision.
+
 Brain permits local Project Memory capture hooks only after a separate approval for this checkout. The guard verifies a private runtime against the approved SHA-256 digest outside the repository, then compares each settings file byte for byte with the expected command for this checkout and client. It never executes a hook. Keep the runtime and hook directories owner-only (0700), files owner-only (0600), and settings untracked and ignored locally. Additional commands, links, altered code or a copied approval fail verification. Staged agent discovery files are always rejected.
 
 When changing the runtime or moving a checkout, review the new bundle and settings before renewing approval. A setup without capture needs no approval. Removing the local settings and their now-empty discovery directories restores the default. The private dashboard can still read an explicitly paired companion.

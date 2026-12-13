@@ -1,0 +1,73 @@
+.pm-activity label {
+  margin: 10px 17px 0;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 14px;
+  font-size: 13px;
+  color: #b3cfe0;
+}
+.pm-activity select {
+  max-width: 100%;
+  min-width: 0;
+}
+.pm-activity-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 330px), 1fr));
+  align-items: start;
+  margin: 16px 17px;
+  gap: 18px 36px;
+}
+.pm-activity h3,
+.pm-activity caption {
+  text-align: left;
+  margin: 0 0 8px;
+  font-size: 14px;
+  font-weight: 550;
+  color: #a6ecd9;
+}
+.pm-activity table {
+  border-collapse: collapse;
+  width: 100%;
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+}
+.pm-activity :is(th, td),
+.pm-count {
+  padding: 7px 0;
+  font-weight: 400;
+  border-top: 1px solid #213c4e;
+  text-align: right;
+}
+.pm-activity th {
+  color: #b3cfe0;
+}
+.pm-activity th:first-child {
+  text-align: left;
+}
+.pm-activity td:nth-child(2) {
+  color: #9ce2c6;
+}
+.pm-count {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+}
+.pm-count span {
+  font: inherit;
+  font-size: 13px;
+  color: inherit;
+}
+.pm-count b,
+.pm-activity td:last-child {
+  font-weight: 500;
+  color: #f2ca98;
+}
+@media (max-width: 480px) {
+  .pm-activity :is(td, th, select) {
+    font-size: 12px;
+  }
+  .pm-activity summary span {
+    font-size: 11px;
+  }
+}

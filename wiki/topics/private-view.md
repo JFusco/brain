@@ -9,3 +9,5 @@ See [the implementation journal](../journal/2026-12-13-private-view.md).
 The private tab presents fixed, human-readable reasons for skipped events. Unknown counts remain unattributed. The tab can refresh without using a knowledge query. See [the decision record](../journal/2026-12-13-private-view-skip-reasons.md).
 
 The local checker verifies Project Memory settings using an external approval tied to the worktree. This limited exception never allows staged discovery files. See [capture settings](../../README.md#knowledge-and-project-memory).
+
+See [Inspect recent private capture activity](../journal/2026-12-13-private-capture-activity.md) for the 30-day activity window and the limits of historical counts.
