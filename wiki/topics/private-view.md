@@ -5,3 +5,7 @@ The default tab browses published guidance. Aliases, note sections and explicit 
 The separate Project Memory tab requires explicit pairing with a local companion. It offers bounded requests through a private socket. A tab selection never changes the published CLI, activity, curation, agent permissions or capture settings. The only transition into a knowledge search starts a general editable question. No project text is sent automatically.
 
 See [the implementation journal](../journal/2026-12-13-private-view.md).
+
+The private tab presents fixed, human-readable reasons for skipped events. Unknown counts remain unattributed. The tab can refresh without using a knowledge query. See [the decision record](../journal/2026-12-13-private-view-skip-reasons.md).
+
+The local checker verifies Project Memory settings using an external approval tied to the worktree. This limited exception never allows staged discovery files. See [capture settings](../../README.md#knowledge-and-project-memory).

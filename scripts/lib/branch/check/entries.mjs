@@ -2,6 +2,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { spawnSync } from 'node:child_process';
 import { safePath, walk } from '../../leaf/fs-safe.mjs';
+import { discovered } from './memory-hooks.mjs';
 import { at, ROOT } from '../../leaf/paths.mjs';
 
 const CONFIG_FILES = [
@@ -49,6 +50,10 @@ export function stagedEntries(issues) {
       continue;
     }
     safePath(name);
+    if (name.split('/').some(discovered)) {
+      issues.push('Tool discovery files cannot be staged');
+      continue;
+    }
     if (/^(?:inbox\/|\.state\/|brain\.config\.local\.json$)/.test(name)) {
       issues.push('Private content is staged');
       continue;

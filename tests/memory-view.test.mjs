@@ -4,6 +4,7 @@ import { Readable } from 'node:stream';
 import { setImmediate as nextTurn } from 'node:timers/promises';
 import { memory } from '../scripts/lib/tree/visual/server/memory.mjs';
 import { postApi } from '../scripts/lib/tree/visual/server/api-post.mjs';
+import { skipped } from '../web/brain/ui/memory/skipped.js';
 import { bindMemory } from '../web/brain/ui/memory/switch.js';
 
 const url = new URL('http://127.0.0.1:4174/api/memory');
@@ -132,6 +133,40 @@ class FixtureElement {
   focus() {}
 }
 
+test('skipped events show only safe reasons and reconcile older counts', t => {
+  globalThis.document = { createElement: tag => new FixtureElement(tag) };
+  t.after(() => {
+    delete globalThis.document;
+  });
+  const entries = task => {
+    const el = skipped(task, { skipOpen: true });
+    assert.ok(el.open);
+    return el
+      .querySelector('ul')
+      .children.map(row => [
+        row.querySelector('strong').textContent,
+        row.querySelector('span').textContent,
+      ]);
+  };
+  assert.deepEqual(entries({ skipped: 4 }), [['Reason unavailable', '4']]);
+  assert.deepEqual(
+    entries({
+      skipped: 9,
+      skipReasons: { noTopic: 3, privacy: 4, privateCanary: 1, unsupportedTool: 'canary' },
+    }),
+    [
+      ['Privacy check', '4'],
+      ['No recognized topic', '3'],
+      ['Reason unavailable', '2'],
+    ],
+  );
+  assert.deepEqual(entries({ skipped: 3, skipReasons: { noTopic: 2, privacy: 2 } }), [
+    ['Reason unavailable', '3'],
+  ]);
+  assert.equal(skipped({ skipped: 0 }, {}).textContent, 'No skipped events');
+  assert.equal(skipped({ skipped: 'canary' }, {}).textContent, 'Skip count unavailable');
+});
+
 test('correction rejection retains pairing and connection failures require fresh selections', async t => {
   const nodes = new Map(
     ['knowledge-tab', 'memory-tab', 'memory-panel', 'knowledge-panel', 'pm-body'].map(id => [
@@ -210,6 +245,23 @@ test('correction rejection retains pairing and connection failures require fresh
   await pair('a'.repeat(16));
   await select('Choose a project', project);
   await select('Choose worktree and task', '0');
+  get('textContent', 'No skipped events');
+  const record = responses.history;
+  responses.history = [];
+  Object.assign(responses.tasks[0], { skipped: 2, skipReasons: { unsupportedTool: 1 } });
+  get('textContent', 'Refresh').onclick();
+  await nextTurn();
+  get('textContent', 'Skipped events');
+  get('textContent', 'Unrecognized tool');
+  get('textContent', 'Reason unavailable');
+  get('textContent', 'No records on this page.');
+  const reasons = get('tag', 'details');
+  reasons.open = true;
+  reasons.ontoggle();
+  responses.history = record;
+  get('textContent', 'Refresh').onclick();
+  await nextTurn();
+  assert.equal(get('tag', 'details').open, true);
   get('textContent', 'Correct').onclick();
   get('textContent', 'Save correction').parent.onsubmit({ preventDefault() {} });
   await nextTurn();
