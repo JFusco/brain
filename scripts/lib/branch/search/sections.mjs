@@ -59,3 +59,16 @@ export function sectionMatch(item, words) {
     links: note.links,
   };
 }
+
+// Give a replay its own link votes. The live snapshot and its index stay unchanged.
+export function replayNote(item, links) {
+  const copy = { ...item };
+  const original = index.get(item);
+  if (!original) throw new Error('Missing search index for replay');
+  index.set(copy, { ...original, links: new Set(links) });
+  return copy;
+}
+
+export function noteAliases(item) {
+  return index.get(item)?.aliases.slice() ?? [];
+}
