@@ -13,3 +13,5 @@ The local checker verifies Project Memory settings using an external approval ti
 See [Inspect recent private capture activity](../journal/2026-12-13-private-capture-activity.md) for the 30-day activity window and the limits of historical counts.
 
 See [Inspect private project baselines](../journal/2026-12-13-project-baseline.md) for source freshness and private agent context.
+
+The [project explorer](../journal/2026-12-13-project-explorer.md) keeps baseline review and retained activity in the paired tab. The graph uses recorded relationships and has no link to the published graph.

@@ -8,6 +8,10 @@ const allowed = [
   'projects',
   'tasks',
   'baseline',
+  'explorer',
+  'records',
+  'review',
+  'refresh',
   'activity',
   'history',
   'preview',
@@ -83,7 +87,7 @@ export async function memory(req, url, send, connect = companion) {
     return send(403, {});
   const target = input.action === 'disable' ? input.project : input.id;
   if (
-    ['claim', 'correct', 'forget', 'disable'].includes(input.action) &&
+    ['claim', 'correct', 'forget', 'disable', 'review', 'refresh'].includes(input.action) &&
     (typeof target !== 'string' || !target.trim())
   )
     return send(400, {});

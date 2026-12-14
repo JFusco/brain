@@ -1,0 +1,121 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { connections, edges } from '../web/brain/ui/memory/connections.js';
+import { reviewButton } from '../web/brain/ui/memory/review.js';
+import { memory } from '../scripts/lib/tree/visual/server/memory.mjs';
+import { Readable } from 'node:stream';
+
+test('each selection lights only recorded paths and preserves full agent totals across pages', () => {
+  const row = {
+    tree: 'first',
+    worktree: 'same',
+    task: 'draft',
+    agent: 'codex',
+    treeTotal: 18,
+    agentTotal: 24,
+    records: 4,
+  };
+  const {
+    columns: [trees, tasks, agents],
+    paths,
+  } = connections([
+    row,
+    { ...row, agent: 'claude', records: 1 },
+    { ...row, tree: 'second' },
+    {
+      ...row,
+      task: 'auto-codex-123456789abc',
+      automatic: true,
+      topics: 'fix keyboard focus bug mobile',
+    },
+  ]);
+  assert.equal(trees.length, 2);
+  assert.equal(tasks.length, 3);
+  assert.equal(tasks[0].count, 5);
+  assert.equal(tasks[2].label, 'fix keyboard focus bug');
+  assert.equal(agents[0].count, 24);
+  const lit = node => edges(paths, node).filter(edge => edge.active);
+  assert.equal(lit(tasks[0]).length, 3);
+  assert.equal(lit(trees[1]).length, 2);
+  assert.equal(lit(agents[0]).length, 6);
+  assert.ok(lit(agents[0]).every(edge => edge.reverse));
+  assert.deepEqual(tasks[1].filter, { tree: 'second', task: 'draft' });
+});
+
+test('the paired bridge forwards explorer requests and rejects a missing review target', async () => {
+  const calls = [];
+  for (const action of ['explorer', 'records', 'review', 'refresh']) {
+    const data = { action, project: 'sample' };
+    const req = Object.assign(Readable.from([Buffer.from(JSON.stringify(data))]), {
+      headers: { 'x-memory-key': 'a'.repeat(16) },
+    });
+    await memory(
+      req,
+      new URL('http://localhost/'),
+      code => calls.push(code),
+      async input => ({ status: 200, data: input }),
+    );
+  }
+  assert.deepEqual(calls, [200, 200, 400, 400]);
+});
+
+test('review confirms the edited note only and preserves the pinned section and version', async t => {
+  const nodes = [];
+  globalThis.document = {
+    createElement(tag) {
+      const node = { tag, append() {}, setAttribute() {}, focus() {}, replaceWith() {} };
+      nodes.push(node);
+      return node;
+    },
+  };
+  t.after(() => {
+    delete globalThis.document;
+  });
+  const calls = [];
+  const row = { section: 'state', source: 'README.md', revision: 'b'.repeat(12) };
+  const version = 'a'.repeat(64);
+  const panel = { replaceWith() {} };
+  let reloads = 0;
+  const trigger = reviewButton(panel, row, 'Current state', {
+    project: 'sample',
+    load() {
+      reloads++;
+    },
+    fail: assert.fail,
+    async fetchData(action, input) {
+      calls.push([action, input]);
+      if (action === 'review')
+        return {
+          ...row,
+          available: true,
+          changed: false,
+          version,
+          previous: 'b'.repeat(40),
+          head: 'c'.repeat(40),
+          text: 'Old fact',
+        };
+    },
+  });
+  await trigger.onclick();
+  const pick = tag => nodes.find(n => n.tag === tag);
+  const submit = nodes.find(n => n.textContent === 'Approve section');
+  const check = pick('input'),
+    text = pick('textarea');
+  assert.ok(submit.disabled);
+  check.checked = true;
+  check.onchange();
+  text.value = 'Reviewed';
+  text.oninput();
+  assert.equal(check.checked, false);
+  const send = () => pick('form').onsubmit({ preventDefault() {} });
+  await send();
+  assert.equal(calls.length, 1);
+  check.checked = true;
+  check.onchange();
+  await send();
+  assert.deepEqual(calls[1], [
+    'refresh',
+    { project: 'sample', id: 'state', details: { version, text: 'Reviewed', confirmed: true } },
+  ]);
+  assert.equal(reloads, 1);
+});

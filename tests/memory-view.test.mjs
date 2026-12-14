@@ -372,6 +372,7 @@ test('correction rejection retains pairing and connection failures require fresh
   assert.deepEqual(calls.at(-2).data, { action: 'baseline', project });
   get('textContent', 'Approved note');
   const report = get('className', 'pm-skipped pm-baseline');
+  assert.equal(report.open, true);
   report.open = true;
   report.ontoggle();
   responses.baseline[0].current = false;

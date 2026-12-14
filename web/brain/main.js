@@ -3,6 +3,8 @@ import './ui/memory/memory.css';
 import './ui/memory/skipped.css';
 import './ui/memory/activity.css';
 import './ui/memory/baseline.css';
+import './ui/memory/explore.css';
+import './ui/memory/graph.css';
 import { bindMemory } from './ui/memory/switch.js';
 import { $ } from './lib/dom.js';
 import { eventStream } from './live/events.js';
