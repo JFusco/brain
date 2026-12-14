@@ -1,10 +1,8 @@
 {
-  "0": "at",
   "3": "hosted/setup.mjs",
   "4": "ref_node_path",
   "5": "blobs.mjs",
   "7": "refresh-issue-state.cjs",
-  "8": "audit-plan-candidates.cjs",
   "9": "plans.cjs",
   "10": "routing.cjs",
   "12": "refresh-issue-state.cjs",
