@@ -3,11 +3,12 @@ title: "Plan migrated asset folders by editorial use"
 domain: "_unsorted"
 aliases: []
 evidence_date: "2026-12-13"
-reviewed_at: "2026-12-13"
+reviewed_at: "2026-12-14"
+review_after: "2026-12-14"
 status: "current"
 versions: []
 applicability: "Proposed CMS media and DAM organization policy; adapt to Optimizely CMS SaaS, CMP and Contentstack capabilities; no implementation acceptance"
-provenance: "optimizely-cms-saas-docs@6a05595c6fc6ffb7d0543ca469f350ba3435ad6a19fab194a5b2584c40cd20e3; contentstack-docs@5b745ba812d9b1b7e442865692e4dcaf586cd15805d24ffb1535b95c4b84f1c3; official organization and folder pages read 2026-12-13; Adobe Experience League AEM Assets guidance dated 2025-09-24; authored policy proposal"
+provenance: "optimizely-cms-saas-docs@6a05595c6fc6ffb7d0543ca469f350ba3435ad6a19fab194a5b2584c40cd20e3; contentstack-docs@43423f692d63a1bb074c69acb489b5b609280e9db57e1e09503c38e02df1cd50; official organization, folder and CMA pages read 2026-12-14; Adobe Experience League AEM Assets guidance dated 2025-09-24; authored policy proposal"
 ---
 
 # Plan migrated asset folders by editorial use
@@ -23,7 +24,7 @@ Use this when a migration would otherwise copy legacy paths or leave a flat asse
 3. **Proposed:** use readable source-derived names or editor-reviewed text, with deterministic short-hash suffixes for every member of a collision group. Keep full hashes in import identity rather than opaque editor titles. Avoid unreviewed dates, status words or personal names in stable folder paths. Do not blindly mirror legacy media URLs, duplicate locale-invariant binaries by language, or reorganize live folders without assessing references.
 4. **Proposed:** compute assignments over the captured corpus before expansion and compare them with the pilot. Newly captured usage can move a file from a section to shared scope; review this change explicitly rather than silently moving production assets.
 5. **Documented boundaries:** [Optimizely organization guidance](https://docs.optimizely.com/cms-saas/docs/best-practices-for-organizing-assets) prioritizes existing organizational standards, simple folders, readable names and global versus local reuse. Its [folder guide](https://docs.optimizely.com/cms-saas/docs/folders) says media/shared blocks share a tree, folders lack language versions, local folders inherit content rights, and external links/indexing may break on moves. Copying page content does not copy an image from its local folder into the destination page’s local folder; a cached image can conceal the broken link. **Proposed:** verify copied-page asset references independently before treating a page copy as complete. **Proposed:** confirm CMS subfolder creation and chosen availability in the target API before planning writes; an observed root folder does not prove subfolder creation support.
-6. **Documented boundaries:** Contentstack's [folder limits](https://www.contentstack.com/docs/headless-cms/limitations-on-asset-folders) list up to 10,000 folders per stack and five nesting levels, and direct customers to support for increases. **Proposed:** confirm any approved increase before planning a larger tree; these published limits do not prove an account-specific allowance. **Documented guidance:** [Adobe AEM guidance](https://experienceleague.adobe.com/en/perspectives/folder-structure-best-practices-for-aem-assets) instead favors governance-led, metadata-assisted organization and warns against ad-hoc project folders. CMS media folders and CMP folders are separate systems; verify CMP editor visibility rather than assuming CMS rights carry over.
+6. **Documented boundaries:** Contentstack's [folder limits](https://www.contentstack.com/docs/headless-cms/limitations-on-asset-folders) list up to 10,000 folders per stack and five nesting levels, but the [CMA folder reference](https://www.contentstack.com/docs/developers/apis/content-management-api/assets#create-a-folder) says 300 folders. **Proposed:** resolve this documentation conflict for the intended stack and API workflow before relying on either total; confirm any approved increase with support. See the decision boundary below. **Documented guidance:** [Adobe AEM guidance](https://experienceleague.adobe.com/en/perspectives/folder-structure-best-practices-for-aem-assets) instead favors governance-led, metadata-assisted organization and warns against ad-hoc project folders. CMS media folders and CMP folders are separate systems; verify CMP editor visibility rather than assuming CMS rights carry over.
 
 ## Evidence and limits
 
@@ -34,3 +35,14 @@ The placement, naming and collision-handling procedures are proposed practices r
 **Revalidated October 26, 2026:** The Contentstack folder page still states 10,000 folders and five nesting levels; Optimizely organization and folder guidance still distinguish governance, reuse and the shared block/media tree. The separate AEM context and unverified target-write/access limits are unchanged; no CMS operation ran.
 
 **Revalidated December 13, 2026:** All four linked organization/folder references were re-read. Contentstack support may review limit increases; Optimizely local-folder copy behavior requires explicit reference validation; AEM capacity guidance retains its product/version limits. The proposal does not establish target API writes, editor access or performance acceptance.
+
+
+## Where guidance differs
+
+**Documentation conflict, checked December 14, 2026:** the stack folder-limits page states 10,000 folders per stack, while the CMA create-folder and update/move-folder sections state a maximum of 300. Both state five nesting levels. The sources do not explain the difference; do not assume it is a UI/API distinction, choose the larger number as an entitlement, or treat the smaller number as a verified universal limit.
+
+**Proposed:** record the planned folder count and intended operation, then obtain current vendor confirmation of the applicable stack/API limit before capacity-dependent writes. Keep an approved increase as separate evidence. No account check or boundary test was performed. This note remains due for review until that conflict has an evidenced resolution.
+
+## Corrections
+
+**2026-12-14:** Narrowed the earlier capacity guidance, which cited only the 10,000-folder page. The additional official CMA reference states 300 folders for create/update operations, so the current advice now discloses the conflict instead of implying one settled total. Optimizely organization/folder guidance and the dated AEM guidance were also re-read; their separate product and version limits remain. The existing folder-governance proposal is unchanged.

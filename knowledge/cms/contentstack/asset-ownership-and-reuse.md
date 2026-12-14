@@ -3,11 +3,11 @@ title: "Organize Contentstack assets by ownership and reuse"
 domain: "cms/contentstack"
 aliases: ["asset folders", "asset metadata", "editorial asset library"]
 evidence_date: "2026-10-21"
-reviewed_at: "2026-10-26"
+reviewed_at: "2026-12-14"
 status: "current"
 versions: []
 applicability: "Editorial asset-library planning; distinguish stack assets from the separately enabled Assets service"
-provenance: "contentstack-docs@4d7e54b65fe30d5c61704a2a22f9b19b91d49c345276593c93c1866ac9d12eb0; relevant rolling official pages read 2026-10-21; proposed practices, no bulk runtime validation"
+provenance: "contentstack-docs@43423f692d63a1bb074c69acb489b5b609280e9db57e1e09503c38e02df1cd50; linked rolling official pages re-read 2026-12-14; proposed practices, no bulk runtime validation"
 ---
 
 # Organize Contentstack assets by ownership and reuse
@@ -27,7 +27,7 @@ Use this before a large import or when editors cannot reliably find, maintain or
 
 ## Evidence and limits
 
-[Getting Started with Assets](https://www.contentstack.com/docs/assets/getting-started-with-assets) describes spaces, metadata and links to multiple CMS stacks for the newer Assets service. Do not infer those entitlements or cross-stack behaviors from ordinary stack assets; verify availability and field support. Its illustrative taxonomy is not a universal requirement.
+[Getting Started with Assets](https://www.contentstack.com/docs/assets/getting-started-with-assets) describes spaces, metadata and links to multiple CMS stacks for the newer Assets service. Do not infer those entitlements or cross-stack behaviors from ordinary stack assets; verify availability and field support. Its illustrative taxonomy is not a universal requirement. **Documented, checked December 14, 2026:** although the guide illustrates more field types, its current support note lists only single-line, number and group fields; the remaining illustrated types are described as forthcoming. **Proposed:** check supported types before designing rights, expiry or locale metadata; an example field is not evidence that its type is available.
 
 Official pages were read on October 21. No account entitlement, production taxonomy, editor acceptance or asset delivery was exercised. The proposed folder depth, vocabulary and placement/master strategy extend documented mechanisms; they are not vendor requirements. For transfer state and UID mapping, see [native import guidance](asset-import-state.md).
 
@@ -50,3 +50,10 @@ Official pages were read on October 21. No account entitlement, production taxon
 **Proposed:** when preserving source names is required, flag restricted punctuation and whitespace for a naming decision before upload. Keep the original name in the private mapping and compare the independently retrieved stored filename with the approved name. A mismatch after upload is an existing destination effect to reconcile, not evidence that nothing was created. A fixture that merely echoes the submitted name cannot validate server-side normalization. Treat title metadata separately; a title match does not prove filename preservation, and these pages do not establish unrestricted titles.
 
 The [stack asset URL structure](https://www.contentstack.com/docs/headless-cms/understanding-asset-url) includes stack, asset and file identifiers as well as the filename. **Proposed:** do not add a filename hash solely to supply URL identity already carried by those IDs; keep any separately required collision or naming policy explicit. No upload or whitespace-normalization test was run. Earlier sections retain their own evidence dates; this addition does not revalidate the whole note.
+
+
+**Revalidated December 14, 2026:** The linked stack overview, JSON RTE guide, Assets getting-started guide, stack/service limits, CMA asset reference and asset URL guide were re-read. They support reuse, deletion-reference risk, service separation, parent/branch readback and the existing naming limits. The support note above narrows what can be inferred from the illustrated metadata model. No upload, account entitlement, naming-normalization or editor acceptance was exercised. For folder capacity, use the [documented conflict and confirmation procedure](../../_unsorted/asset-organization-by-use.md#where-guidance-differs); this review does not settle that separate limit.
+
+## Corrections
+
+**2026-12-14:** Made the current field-support restriction explicit beside the Assets service guidance. The earlier instruction to verify field support remains, but the getting-started guide's examples must not be interpreted as a list of available types. This is a documentation clarification, not a verified account configuration.
