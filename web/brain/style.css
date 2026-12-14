@@ -357,6 +357,29 @@ h3 {
   top: 88px;
   width: 280px;
 }
+.knowledge-links {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+.knowledge-links a {
+  padding: 7px 11px;
+  border: 1px solid #28465c;
+  border-radius: 6px;
+  background: #081727ed;
+  color: #bdedff;
+  font-size: 12px;
+  text-decoration: none;
+}
+.knowledge-links a:hover,
+.knowledge-links a:focus-visible {
+  background: #18354a;
+  border-color: #73ddff;
+}
+.knowledge-links span {
+  margin-left: 6px;
+  color: #83cbe6;
+}
 .telemetry summary {
   cursor: pointer;
   font:

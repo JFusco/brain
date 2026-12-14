@@ -1,3 +1,4 @@
+import { assessment } from '../../branch/relationships/report.mjs';
 import fs from 'node:fs';
 import { writeJSON } from '../../leaf/fs-safe.mjs';
 import { sha } from '../../leaf/hash.mjs';
@@ -31,6 +32,7 @@ export async function complete(state, flags) {
       outcome: report.outcome,
       pr: merged.at(-1)?.number,
     });
+  if (attempt.relationships?.ok) attempt.relationships.assessment = assessment(attempt, report);
   attempt.phase = 'completed';
   attempt.completedAt = now();
   attempt.outcome = report.outcome;

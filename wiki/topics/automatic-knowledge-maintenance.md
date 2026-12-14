@@ -434,3 +434,10 @@ The [hydration scope journal](../journal/2026-12-11-hydration-storage-scope.md) 
 ## December 13 asset folder revalidation
 
 The [asset folder journal](../journal/2026-12-13-asset-folder-revalidation.md) records support-reviewed folder limits, local-folder copy boundaries and AEM version-specific guidance. Existing proposals remain distinct from documented mechanisms. Other stale signals remain visible; no pending captures were selected. Independent review and native verification continue to gate publication acceptance.
+
+## Reviewing relationships
+
+The [nightly comparison](../journal/2026-12-14-relationship-review.md) proposes
+connections between published notes without touching the inbox. Only a reviewed
+knowledge change adds a real link. Private analysis can fail without invalidating
+a claim. Preserve the gap instead of treating it as a neutral assessment.
