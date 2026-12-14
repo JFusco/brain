@@ -441,3 +441,8 @@ The [nightly comparison](../journal/2026-12-14-relationship-review.md) proposes
 connections between published notes without touching the inbox. Only a reviewed
 knowledge change adds a real link. Private analysis can fail without invalidating
 a claim. Preserve the gap instead of treating it as a neutral assessment.
+
+
+## December 14 asset capability limits
+
+The [asset capability journal](../journal/2026-12-14-asset-capability-limits.md) records the distinction between illustrated and supported metadata fields, and conflicting published folder counts. A documented conflict stays due for review; it is not resolved by choosing a number or advancing a hash. Existing proposals retain their limits, and independent content review plus native merged-byte verification continue to gate publication.
