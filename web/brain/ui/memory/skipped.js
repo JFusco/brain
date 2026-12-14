@@ -41,7 +41,7 @@ function unavailable(count) {
   };
 }
 
-export function skipped(task, state) {
+export function skipped(task, state, project = false) {
   const total = task.skipped;
   if (!Number.isSafeInteger(total) || total < 0) return element('small', 'Skip count unavailable');
   if (!total) return element('small', 'No skipped events');
@@ -66,7 +66,9 @@ export function skipped(task, state) {
     list,
     element(
       'p',
-      'Lifetime totals include all sessions for this task in this worktree. Timeline filters don’t change these totals.',
+      project
+        ? 'Lifetime totals for all tasks and worktrees, including expired activity.'
+        : 'Lifetime totals include all sessions for this task in this worktree. Timeline filters don’t change these totals.',
     ),
   );
   return panel;

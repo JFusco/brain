@@ -33,7 +33,7 @@ test('show trusted labels and fresh text while withholding outdated content', t 
   assert.equal(panel.open, true);
   const content = JSON.stringify(panel);
   for (const term of [
-    '1 of 2 current',
+    '1 available to agents · 1 to review',
     'Key decisions',
     row.text,
     'Needs review',

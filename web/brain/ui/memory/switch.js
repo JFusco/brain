@@ -1,12 +1,7 @@
-import { loadBaseline } from './baseline.js';
-import { loadActivity } from './activity.js';
-import { taskSelection } from './task.js';
+import { workspace } from './workspace.js';
 import { request } from './request.js';
 import { $, element } from '../../lib/dom.js';
-import { button, picker, pair, notice, disableButton } from './panel.js';
-import { skipped } from './skipped.js';
-import { timeline } from './timeline.js';
-
+import { button, picker, pair, notice } from './panel.js';
 const fresh = () => ({
   project: '',
   tree: '',
@@ -16,7 +11,11 @@ const fresh = () => ({
   offset: 0,
   selected: '',
   skipOpen: false,
-  baselineOpen: false,
+  baselineOpen: true,
+  paused: false,
+  page: 0,
+  node: '',
+  record: '',
   activityOpen: false,
   activityDay: '',
 });
@@ -69,9 +68,12 @@ export function bindMemory() {
       });
     controller = new AbortController();
     const { signal } = controller;
-    const { project, tree, task, query, kind, offset } = state;
+    const { project, tree, task } = state;
     const scope = { project, tree, task };
-    const fetchData = (action, params) => request(key, signal, action, params);
+    const fetchData = (action, params) => {
+      signal.throwIfAborted();
+      return request(key, signal, action, params);
+    };
     const container = $('pm-body');
     const content = element('div', '');
     content.id = 'pm-content';
@@ -84,6 +86,7 @@ export function bindMemory() {
         const { action, id, details } = mutation;
         const result = await fetchData(action, { ...scope, id, details });
         if (action === 'disable') return update(fresh());
+        if (state.record) state.record = result.id || '';
         state.selected = result.id || '';
       }
       const projects = await fetchData('projects');
@@ -94,7 +97,7 @@ export function bindMemory() {
           'Choose a project',
           projects.map(p => [p.key, p.name + ' · ' + p.key.slice(0, 6)]),
           current?.key,
-          value => update({ ...fresh(), project: value }),
+          value => update({ ...fresh(), paused: state.paused, project: value }),
         ),
         refresh,
         button('Disconnect', disconnect),
@@ -105,48 +108,25 @@ export function bindMemory() {
             ? 'Select an enabled project to browse its memory.'
             : 'No enabled projects. Enable a permitted repository in the companion first.',
         );
-      if (current.baselineAvailable === true) {
-        const report = await loadBaseline(fetchData, project, state);
-        if (signal.aborted) return;
-        container.insertBefore(report, content);
-      }
-      const tasks = await fetchData('tasks', { project });
-      const { chosen, taskPicker } = taskSelection(tasks, state, next =>
-        update({ ...fresh(), project, baselineOpen: state.baselineOpen, ...next }),
-      );
-      controls.insertBefore(taskPicker, refresh);
-      controls.append(disableButton(load));
-      if (!chosen)
-        return notice(
-          tasks.length
-            ? 'Select a worktree and task.'
-            : 'Send a prompt in an approved chat or bind a task, then select Refresh.',
-        );
-      const daily =
-        chosen.activityAvailable === true
-          ? [await loadActivity(fetchData, { ...scope, root: chosen.root }, state)]
-          : [];
-      const items = await fetchData('history', { ...scope, query, kind, offset });
-      const line = element(
-        'small',
-        chosen.root.split('/').at(-1) +
-          ' · ' +
-          (current.events ? 'Filtered events on' : 'Checkpoints only'),
-      );
-      line.title = chosen.root;
-      content.replaceChildren(
-        line,
-        skipped(chosen, state),
-        ...daily,
-        timeline(
-          items,
-          state,
-          update,
-          (action, id, details) => load({ action, id, details }),
-          consult,
-        ),
-      );
+      return await workspace({
+        state,
+        current,
+        signal,
+        fetchData,
+        load,
+        fail,
+        update,
+        consult,
+        fresh,
+        refresh,
+        controls,
+        content,
+        container,
+      });
     } catch (error) {
+      fail(error);
+    }
+    function fail(error) {
       if (signal.aborted) return;
       if (['400', '409'].includes(error.message)) {
         content.replaceChildren(
@@ -158,6 +138,7 @@ export function bindMemory() {
         );
         return;
       }
+      reset();
       key = '';
       state = fresh();
       pair(
