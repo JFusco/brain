@@ -102,10 +102,26 @@ export function reviewButton(panel, row, title, { fetchData, project, load, fail
           check.disabled = true;
           input.disabled = true;
           try {
-            await fetchData('refresh', {
+            const final = await fetchData('review', {
               project,
               id: row.section,
-              details: { version: data.version, text: input.value.trim(), confirmed: true },
+              details: { text: input.value.trim() },
+            });
+            if (
+              final?.available !== true ||
+              final.section !== row.section ||
+              final.source !== row.source ||
+              typeof final.version !== 'string' ||
+              !/^[a-f0-9]{64}$/.test(final.version) ||
+              final.head !== data.head ||
+              final.previous !== data.previous ||
+              final.text !== data.text
+            )
+              throw Error('409');
+            await fetchData('approve_refresh', {
+              project,
+              id: row.section,
+              details: { version: final.version, text: input.value.trim(), confirmed: true },
             });
             load();
           } catch (error) {

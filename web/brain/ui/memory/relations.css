@@ -1,0 +1,154 @@
+@import './checkout.css';
+@import './permission-review.css';
+@import './withdrawal.css';
+@import './office.css';
+@import './flow-map.css';
+@import './relationship-layout.css';
+.pm-relations,
+.pm-consent,
+.pm-inspector {
+  display: grid;
+  gap: 1rem;
+  min-width: 0;
+}
+#memory-panel .pm-consent > button,
+#memory-panel .pm-office form > button {
+  justify-self: start;
+}
+.pm-action-row {
+  display: flex;
+  align-items: stretch;
+  gap: 0.625rem;
+  min-width: 0;
+  max-width: 100%;
+  justify-self: start;
+}
+#memory-panel .pm-action-row > button {
+  flex: 0 1 auto;
+  min-width: 0;
+  min-height: 44px;
+  text-wrap: balance;
+}
+@media (max-width: 480px) {
+  #memory-panel .pm-action-row > button {
+    font-size: 0.8125rem;
+    padding-inline: 0.625rem;
+  }
+}
+.pm-rel-list {
+  display: grid;
+  gap: 0.4rem;
+}
+#memory-panel .pm-rel {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 2.75rem minmax(0, 1fr);
+  gap: 0.25rem 0.6rem;
+  align-items: center;
+  text-align: left;
+  min-height: 3.5rem;
+  padding: 0.65rem 0.85rem;
+  color: #deeff7;
+  background: #0c1b28;
+  border: 1px solid #375266;
+  border-radius: 0.6rem;
+  overflow-wrap: anywhere;
+}
+.pm-rel svg {
+  width: 100%;
+  fill: none;
+  stroke: #77ceb4;
+  stroke-width: 2;
+}
+.pm-current-line {
+  stroke: #d8fff3;
+  stroke-dasharray: 5 59;
+}
+.pm-rel small {
+  grid-column: 1/-1;
+  color: #adcadb;
+}
+#memory-panel .pm-rel[aria-pressed='true'] {
+  border-color: #8bdfc8;
+  background: #142d35;
+}
+.pm-inspector:not(:empty),
+.pm-consent {
+  padding: 1rem;
+  border: 1px solid #375266;
+  border-radius: 0.75rem;
+  background: #0c1b28;
+}
+.pm-inspector dl {
+  display: grid;
+  grid-template-columns: minmax(6rem, auto) 1fr;
+  gap: 0.45rem 1rem;
+}
+.pm-inspector dt {
+  color: #a5c3cf;
+}
+.pm-inspector dd {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+.pm-filters,
+.pm-consent fieldset {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr));
+  gap: 0.6rem;
+}
+.pm-filters label,
+.pm-consent label {
+  display: grid;
+  gap: 0.25rem;
+}
+.pm-consent fieldset label {
+  display: flex;
+  align-items: center;
+}
+.pm-consent p,
+.pm-review small {
+  overflow-wrap: anywhere;
+}
+.pm-relations button:focus-visible,
+.pm-consent :focus-visible {
+  outline: 2px solid #b9f4e2;
+  outline-offset: 3px;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .pm-relations[data-paused='false'] .pm-current-line {
+    animation: pm-direction 4s linear infinite;
+  }
+  .pm-inspector:not(:empty) {
+    animation: pm-open 0.18s ease-out;
+  }
+}
+@keyframes pm-direction {
+  to {
+    stroke-dashoffset: -64;
+  }
+}
+@keyframes pm-open {
+  from {
+    opacity: 0.5;
+    transform: translateY(3px);
+  }
+}
+@media (forced-colors: active) {
+  #memory-panel :focus-visible {
+    outline: 2px solid Highlight;
+  }
+  .pm-rel svg {
+    stroke: ButtonText;
+  }
+}
+@media (max-width: 530px) {
+  .pm-inspector dl {
+    grid-template-columns: 1fr;
+  }
+  .pm-inspector dd {
+    margin-bottom: 0.4rem;
+  }
+  #memory-panel .pm-rel {
+    grid-template-columns: minmax(0, 1fr) 1.6rem minmax(0, 1fr);
+  }
+}

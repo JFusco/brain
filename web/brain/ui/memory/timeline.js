@@ -1,6 +1,6 @@
 import { element } from '../../lib/dom.js';
 import { button, picker } from './panel.js';
-import { detail } from './record.js';
+import { detail, recordStatus } from './record.js';
 
 export function timeline(items, state, update, change, consult) {
   const section = element('div', '');
@@ -68,7 +68,11 @@ export function timeline(items, state, update, change, consult) {
           item.revision.slice(0, 7),
       ),
       element('strong', item.details.next || item.details.summary),
-      element('small', item.task + ' · ' + item.kind + ' · ' + item.status),
+      recordStatus(
+        item,
+        status => item.task + ' · ' + item.kind + ' · ' + status,
+        item.reviewHandoff,
+      ),
     );
     history.append(entry);
   }

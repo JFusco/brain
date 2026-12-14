@@ -20,7 +20,7 @@ function figures(totals) {
   return stats;
 }
 
-export async function explore(content, { state, fetchData, signal, fail, open }) {
+export async function explore(content, { state, fetchData, signal, fail, open, reviewed }) {
   const { project } = state;
   const header = element('div', '');
   header.className = 'pm-line';
@@ -60,7 +60,8 @@ export async function explore(content, { state, fetchData, signal, fail, open })
     try {
       const result = await fetchData('records', { project, details: selection?.filter, offset });
       if (current !== sequence || signal.aborted) return;
-      canvas.replaceChildren(projectList(result, offset, selection, view, open));
+      const review = { reviewed, active: () => current === sequence && !signal.aborted };
+      canvas.replaceChildren(projectList(result, offset, selection, view, open, review));
     } catch (error) {
       if (current === sequence) fail(error);
     }

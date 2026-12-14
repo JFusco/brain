@@ -1,3 +1,4 @@
+@import './relations.css';
 .pm-network,
 .pm-headings {
   display: grid;

@@ -31,7 +31,7 @@ function valid(row, first, last) {
   )
     return false;
   if (outcome !== 'saved' && !labels.has(outcome)) return false;
-  if (outcome === 'unsupportedTool') return band === '';
+  if (['unsupportedTool', 'rejectedReport'].includes(outcome)) return band === '';
   if (band === '') return outcome === 'invalidMetadata';
   if (!ranges.has(band)) return false;
   if (collector === 2 && outcome !== 'invalidMetadata')

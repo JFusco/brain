@@ -3,6 +3,11 @@ import { element } from '../../lib/dom.js';
 // The companion sends counts only. Never render an unrecognized label from the socket.
 export const explanations = [
   [
+    'rejectedReport',
+    'Rejected structured report',
+    'The report failed validation. Its contents were discarded.',
+  ],
+  [
     'privacy',
     'Privacy check',
     'The prompt matched a sensitive pattern or contained unsafe characters.',

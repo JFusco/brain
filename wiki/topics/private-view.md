@@ -15,3 +15,5 @@ See [Inspect recent private capture activity](../journal/2026-12-13-private-capt
 See [Inspect private project baselines](../journal/2026-12-13-project-baseline.md) for source freshness and private agent context.
 
 The [project explorer](../journal/2026-12-13-project-explorer.md) keeps baseline review and retained activity in the paired tab. The graph uses recorded relationships and has no link to the published graph.
+
+[Review private outcomes](../journal/2026-12-14-private-view-outcomes.md) explains the evidence boundary. Permission to view an Office result never makes it an agent instruction or a verified resolution.

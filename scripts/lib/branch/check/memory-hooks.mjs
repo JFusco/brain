@@ -18,7 +18,7 @@ const location = path.join(
   'Project Memory Runtime',
 );
 
-function expected(client, cli, tree, startup = false) {
+function expected(client, cli, tree, startup = false, lifecycle = false) {
   const command = [
     process.execPath,
     '--disable-warning=ExperimentalWarning',
@@ -34,6 +34,8 @@ function expected(client, cli, tree, startup = false) {
     ? ['beforeSubmitPrompt', 'postToolUse', 'stop']
     : ['UserPromptSubmit', 'PostToolUse', 'Stop'];
   if (cursor && startup) events.push('sessionStart');
+  if (cursor && startup && lifecycle) events.push('sessionEnd');
+  if (lifecycle && ['claude', 'codex'].includes(client)) events.push('SessionEnd');
   const entry = cursor ? { command } : { hooks: [{ type: 'command', command }] };
   const hooks = Object.fromEntries(events.map(event => [event, [entry]]));
   return JSON.stringify(cursor ? { version: 1, hooks } : { hooks }, null, 2) + '\n';
@@ -87,7 +89,17 @@ export function approvedMemoryHooks(root, directories, home = location) {
       }
       privateEntry(file);
       const bytes = fs.readFileSync(file);
+      if (
+        name === '.cursor' &&
+        bytes.equals(Buffer.from(expected('cursor', cli, tree, true, true)))
+      )
+        continue;
       if (name === '.cursor' && bytes.equals(Buffer.from(expected('cursor', cli, tree, true))))
+        continue;
+      if (
+        ['.claude', '.codex'].includes(name) &&
+        bytes.equals(Buffer.from(expected(name.slice(1), cli, tree, false, true)))
+      )
         continue;
       if (!bytes.equals(Buffer.from(expected(name.slice(1), cli, tree)))) return false;
     }

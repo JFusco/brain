@@ -1,0 +1,11 @@
+---
+issue: 'https://github.com/JFusco/brain/issues/570'
+issues: ['https://github.com/JFusco/brain/issues/570']
+topics: [private-view]
+plans: [2026-12-14-explore-private-outcomes-in-the-paired-viewer-f76e5adc28.md]
+---
+# Review private outcomes in Brain
+
+The [paired viewer](../../web/brain/ui/memory/workspace.js) lets a person review app permissions, inspect source evidence and accept a particular continuation. The [communication map](../../web/brain/ui/memory/flow-map.js) illustrates direction without implying that an agent used the information. Office results remain separate from both private learning and published guidance.
+
+The [paired proxy](../../scripts/lib/tree/visual/server/memory.mjs) restricts actions and parameters. The fixture walkthrough exercises selection, filtering, motion controls, hiding results and disconnecting. Live provider delivery remains a separate check.

@@ -63,7 +63,15 @@ test('review confirms the edited note only and preserves the pinned section and 
   const nodes = [];
   globalThis.document = {
     createElement(tag) {
-      const node = { tag, append() {}, setAttribute() {}, focus() {}, replaceWith() {} };
+      const node = {
+        tag,
+        append() {},
+        setAttribute(name, value) {
+          this[name] = value;
+        },
+        focus() {},
+        replaceWith() {},
+      };
       nodes.push(node);
       return node;
     },
@@ -76,6 +84,7 @@ test('review confirms the edited note only and preserves the pinned section and 
   const version = 'a'.repeat(64);
   const panel = { replaceWith() {} };
   let reloads = 0;
+  let finalPatch = {};
   const trigger = reviewButton(panel, row, 'Current state', {
     project: 'sample',
     load() {
@@ -89,10 +98,11 @@ test('review confirms the edited note only and preserves the pinned section and 
           ...row,
           available: true,
           changed: false,
-          version,
+          version: input.details?.text ? 'd'.repeat(64) : version,
           previous: 'b'.repeat(40),
           head: 'c'.repeat(40),
           text: 'Old fact',
+          ...(input.details?.text ? finalPatch : {}),
         };
     },
   });
@@ -114,8 +124,35 @@ test('review confirms the edited note only and preserves the pinned section and 
   check.onchange();
   await send();
   assert.deepEqual(calls[1], [
-    'refresh',
-    { project: 'sample', id: 'state', details: { version, text: 'Reviewed', confirmed: true } },
+    'review',
+    { project: 'sample', id: 'state', details: { text: 'Reviewed' } },
   ]);
+  assert.deepEqual(calls[2], [
+    'approve_refresh',
+    {
+      project: 'sample',
+      id: 'state',
+      details: { version: 'd'.repeat(64), text: 'Reviewed', confirmed: true },
+    },
+  ]);
+  assert.equal(reloads, 1);
+
+  for (finalPatch of [
+    { source: 'OTHER.md' },
+    { section: 'decisions' },
+    { available: false },
+    { version: 'bad' },
+  ]) {
+    check.checked = true;
+    check.onchange();
+    const before = calls.length;
+    await send();
+    assert.deepEqual(
+      calls.slice(before).map(([action]) => action),
+      ['review'],
+    );
+    assert.equal(check.checked, false);
+    assert.match(nodes.find(n => n.role === 'status').textContent, /Approval rejected/);
+  }
   assert.equal(reloads, 1);
 });

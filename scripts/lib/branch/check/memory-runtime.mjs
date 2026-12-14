@@ -56,7 +56,9 @@ export function approvedCli(home, tree) {
   privateEntry(approvals, true);
   const pin = path.join(approvals, tree + '.sha256');
   privateEntry(pin);
-  const digest = fs.readFileSync(pin, 'utf8').trim();
+  const bytes = fs.readFileSync(pin, 'utf8');
+  if (!/^[0-9a-f]{64}\n?$/.test(bytes)) throw Error('Invalid runtime approval');
+  const digest = bytes.trimEnd();
   if (!/^[0-9a-f]{64}$/.test(digest)) throw Error('Invalid runtime approval');
   const root = path.join(home, digest.slice(0, 20));
   if (bundleHash(root) !== digest) throw Error('Runtime differs from approval');

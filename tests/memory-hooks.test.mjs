@@ -56,7 +56,7 @@ function setup(t) {
   write(ignore, '/.codex/hooks.json\n');
   const problems = () => repositoryProblems(root, home);
   const reject = () => assert.ok(problems().includes('Brain contains a tool-discovered directory'));
-  return { root, home, git, pin, file, bytes, tree, write, problems, reject, cli, ignore };
+  return { root, home, git, pin, file, bytes, tree, write, problems, reject, cli, ignore, digest };
 }
 
 test('allow only the private, locally approved capture command for this checkout', t => {
@@ -165,6 +165,10 @@ test('desktop startup and read-only terminal access require the exact private ch
   desktop.hooks.sessionStart = entry;
   write(cursor, render());
   assert.deepEqual(problems(), []);
+  desktop.hooks.sessionEnd = entry;
+  write(cursor, render());
+  assert.deepEqual(problems(), []);
+  delete desktop.hooks.sessionEnd;
   write(cursor, render().replace('sessionStart', 'sessionEnd'));
   reject();
   write(cursor, render());
@@ -193,4 +197,60 @@ test('desktop startup and read-only terminal access require the exact private ch
   fs.chmodSync(config, 0o600);
   git('add', '--force', config);
   reject();
+});
+
+test('lifecycle entries must match every approved byte', t => {
+  const { bytes, file, write, problems, reject } = setup(t);
+  const config = JSON.parse(bytes);
+  config.hooks.SessionEnd = config.hooks.Stop;
+  const expanded = JSON.stringify(config, null, 2) + '\n';
+  write(file, expanded);
+  assert.deepEqual(problems(), []);
+  write(file, expanded.replace('SessionEnd', 'SessionEnded'));
+  reject();
+  write(file, expanded.replaceAll('auto-hook', 'hook'));
+  reject();
+});
+
+test('Claude settings accept only exact legacy or lifecycle commands and events', t => {
+  const { root, ignore, bytes, write, problems, reject } = setup(t);
+  const file = path.join(root, '.claude/settings.local.json');
+  fs.mkdirSync(path.dirname(file), { mode: 0o700 });
+  fs.appendFileSync(ignore, '/.claude/settings.local.json\n');
+  const legacy = bytes.replaceAll("'codex'", "'claude'");
+  write(file, legacy);
+  assert.deepEqual(problems(), []);
+  const lifecycle = JSON.parse(legacy);
+  lifecycle.hooks.SessionEnd = structuredClone(lifecycle.hooks.Stop);
+  const render = () => JSON.stringify(lifecycle, null, 2) + '\n';
+  write(file, render());
+  assert.deepEqual(problems(), []);
+  lifecycle.hooks.SessionEnd[0].hooks[0].command =
+    lifecycle.hooks.SessionEnd[0].hooks[0].command.replace('auto-hook', 'hook');
+  write(file, render());
+  reject();
+  delete lifecycle.hooks.SessionEnd;
+  lifecycle.hooks.SessionStart = lifecycle.hooks.Stop;
+  write(file, render());
+  reject();
+});
+
+test('runtime approval pins accept a lowercase digest and at most one trailing newline', t => {
+  const { pin, digest, write, problems, reject } = setup(t);
+  for (const exact of [digest + '\n', digest]) {
+    write(pin, exact);
+    assert.deepEqual(problems(), []);
+  }
+  for (const malformed of [
+    ' ' + digest,
+    digest + ' ',
+    digest + '\r\n',
+    digest + '\n\n',
+    digest.toUpperCase(),
+    digest.slice(1),
+    digest + '0',
+  ]) {
+    write(pin, malformed);
+    reject();
+  }
 });

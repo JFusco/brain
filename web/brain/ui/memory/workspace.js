@@ -1,3 +1,6 @@
+import { officePanel } from './office.js';
+import { relationshipView } from './outcome-graph.js';
+import { mountReviews, sourceReviews } from './pending.js';
 import { loadBaseline } from './baseline.js';
 import { loadActivity } from './activity.js';
 import { taskSelection } from './task.js';
@@ -10,6 +13,8 @@ import { timeline } from './timeline.js';
 export async function workspace({
   state,
   current,
+  projects,
+  officeReload,
   signal,
   fetchData,
   load,
@@ -24,8 +29,12 @@ export async function workspace({
 }) {
   const { project, tree, task, query, kind, offset } = state;
   const scope = { project, tree, task };
+  const canReview = current.capabilities?.reviewed === 1;
+  if (!projects.has(project)) projects.set(project, { office: {}, reviews: new Map() });
+  const { office: officeState, reviews } = projects.get(project);
+  const reviewed = canReview && mountReviews(reviews, signal);
   const modern = current.explorerAvailable === true;
-  const showProject = !task && modern;
+  const showProject = !task;
   const select = next =>
     update({
       ...fresh(),
@@ -35,10 +44,16 @@ export async function workspace({
       ...next,
     });
   const back = () => select({ baselineOpen: true });
-  if (current.baselineAvailable === true) {
-    const report = await loadBaseline(fetchData, project, state, modern ? { load, fail } : null);
+  const hasOutcomes = current.capabilities?.outcomes === 1;
+  const hasMap = current.capabilities?.systemMap === 1;
+  const relationships =
+    showProject && ((state.view === 'map' && hasMap) || (state.view === 'outcomes' && hasOutcomes));
+  const hasOffice = current.officeAvailable === true;
+  const office = showProject && hasOffice && state.view === 'office';
+  if (current.baselineAvailable === true && !relationships && !office) {
+    const report = await loadBaseline(fetchData, project, state, canReview ? { load, fail } : null);
     if (signal.aborted) return;
-    if (showProject) {
+    if (showProject && modern) {
       const columns = element('div', '');
       columns.className = 'pm-explore';
       content.replaceWith(columns);
@@ -54,9 +69,58 @@ export async function workspace({
   const { chosen, taskPicker } = taskSelection(tasks, state, select);
   controls.insertBefore(taskPicker, refresh);
   controls.append(disableButton(load));
-  if (showProject)
+  if (!task && !canReview)
+    controls.append(
+      element(
+        'small',
+        'Upgrade the paired runtime to review continuations, decisions and baseline changes.',
+      ),
+    );
+  if (showProject && (hasOutcomes || hasMap || hasOffice)) {
+    const nav = element('nav', '');
+    nav.className = 'pm-modes';
+    nav.setAttribute('aria-label', 'Project Memory views');
+    for (const [id, title] of [
+      ['activity', 'Activity'],
+      ['outcomes', 'Outcomes'],
+      ['map', 'How it works'],
+      ...(hasOffice ? [['office', 'Office results']] : []),
+    ]) {
+      if ((id === 'outcomes' && !hasOutcomes) || (id === 'map' && !hasMap)) continue;
+      const b = button(title, () => update({ view: id, focusView: true }));
+      b.setAttribute('aria-pressed', String((state.view ?? 'activity') === id));
+      nav.append(b);
+    }
+    container.insertBefore(nav, controls.nextSibling);
+    if (state.focusView) {
+      state.focusView = false;
+      nav.querySelector('[aria-pressed="true"]')?.focus();
+    }
+    if (office)
+      return officePanel(content, {
+        project,
+        fetchData,
+        signal,
+        fail,
+        officeReload,
+        officeState,
+        load: (reason = 'settings') => load(undefined, reason),
+      });
+    if (relationships)
+      return relationshipView(content, {
+        map: state.view === 'map',
+        reviewed,
+        state,
+        fetchData,
+        signal,
+        fail,
+        load: () => !signal.aborted && load(),
+      });
+  }
+  if (showProject && modern)
     return explore(content, {
       state,
+      reviewed,
       fetchData,
       fail,
       signal,
@@ -91,11 +155,21 @@ export async function workspace({
     offset,
     id: state.record || undefined,
   });
+  if (reviewed) {
+    const api = (action, params) => fetchData(action, { project, ...params });
+    for (const item of items) {
+      if (item.kind !== 'checkpoint') continue;
+      const { handoff } = sourceReviews(api, item.id, reviewed);
+      if (handoff.value) item.status = 'claimed';
+      item.reviewHandoff = { id: item.id, api, fail, active: () => !signal.aborted, reviewed };
+    }
+  }
   const line = element(
     'small',
     chosen.root.split('/').at(-1) +
       ' · ' +
-      (current.events ? 'Filtered events on' : 'Checkpoints only'),
+      (chosen.coverage ||
+        (current.events ? 'Repository: filtered events on' : 'Repository: checkpoints only')),
   );
   line.title = chosen.root;
   content.replaceChildren(

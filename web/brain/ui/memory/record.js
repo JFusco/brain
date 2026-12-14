@@ -1,5 +1,7 @@
 import { element } from '../../lib/dom.js';
 import { button } from './panel.js';
+import { continuation } from './handoff.js';
+import { onCommit } from './pending.js';
 const labels = {
   decision: 'Decision',
   failed: 'What didn’t work',
@@ -9,6 +11,44 @@ const labels = {
   next: 'Next step',
   summary: 'Observed',
 };
+function recordWarnings(card, item) {
+  if (item.changed)
+    card.append(element('p', 'Source changed since this record. Verify it before acting.'));
+  if (item.corrected)
+    card.append(element('small', 'Corrected ' + new Date(item.corrected).toLocaleString()));
+}
+export function relatedCheckpoint(panel, target, record) {
+  panel.append(element('h3', 'Related checkpoint'));
+  if (!record?.details || record.id !== target.id) {
+    panel.append(element('p', 'The linked checkpoint is unavailable.'));
+    return;
+  }
+  panel.append(element('small', record.id + ' · ' + record.revision));
+  recordWarnings(panel, record);
+  if (record.version == null || target.version == null)
+    panel.append(
+      element('p', 'Current checkpoint only. The linked version could not be verified.'),
+    );
+  else if (record.version !== target.version) {
+    panel.append(
+      element('p', 'The checkpoint changed. Linked version ' + target.version + ' is unavailable.'),
+    );
+    return;
+  } else panel.append(element('small', 'Linked checkpoint version ' + target.version));
+  const entries = element('dl', '');
+  for (const [key, value] of Object.entries(record.details))
+    if (value != null) entries.append(element('dt', key), element('dd', String(value)));
+  panel.append(entries);
+}
+export function recordStatus(item, format, { reviewed, active } = {}) {
+  const status = element('small', format(item.status));
+  const offer = reviewed && item.kind === 'checkpoint' && reviewed.get(item.id)?.handoff;
+  if (offer)
+    onCommit(offer, active, () => {
+      status.textContent = format('claimed');
+    });
+  return status;
+}
 export function detail(item, change, consult) {
   const card = element('article', '');
   card.className = 'pm-card';
@@ -19,23 +59,19 @@ export function detail(item, change, consult) {
     ),
     element('h2', item.kind === 'checkpoint' ? 'Handoff preview' : 'Captured event'),
   );
-  if (item.changed)
-    card.append(element('p', 'Source changed since this record. Verify it before acting.'));
-  if (item.corrected)
-    card.append(element('small', 'Corrected ' + new Date(item.corrected).toLocaleString()));
+  recordWarnings(card, item);
   const dl = element('dl', '');
   for (const [key, label] of Object.entries(labels))
     if (item.details[key]) dl.append(element('dt', label), element('dd', item.details[key]));
-  card.append(
-    dl,
-    element('small', item.status + ' · ' + item.revision),
-    element('small', 'Record ' + item.id),
-  );
+  const status = element('small', item.status + ' · ' + item.revision);
+  card.append(dl, status, element('small', 'Record ' + item.id));
   const controls = element('div', '');
   controls.className = 'pm-controls';
   if (item.kind === 'checkpoint') {
-    if (item.status !== 'claimed')
-      controls.append(button('Resume work', () => change('claim', item.id)));
+    if (item.status !== 'claimed' && item.reviewHandoff)
+      continuation(card, controls, 'Review continuation', item.reviewHandoff, () => {
+        status.textContent = 'claimed · ' + item.revision;
+      });
     controls.append(
       button('Correct', () => {
         const form = element('form', '');
@@ -79,7 +115,7 @@ export function detail(item, change, consult) {
     controls,
     element(
       'p',
-      'Resuming marks this handoff as claimed. It never starts an agent or grants permission. Share only reviewed fields with a connected model.',
+      'A receiving binding can retrieve a continuation after you confirm the exact preview.',
     ),
   );
   return card;
