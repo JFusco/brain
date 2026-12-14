@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "source": "vercel-docs",
-  "revision": "233f2d2b188972a3e0f0920d5966cac3e7452551eb36bb96a751427c1158be44",
+  "revision": "86eaf19d6c1c884b30296f01c1bc4d7aebe8e7e75ecca4cdc16713088ec38fd7",
   "origin": "https://vercel.com/docs/sitemap.md",
   "skills": [],
   "docs": [],
@@ -3392,6 +3392,16 @@
       "fetchUrl": "https://vercel.com/docs/cli/networking.md"
     },
     {
+      "title": "Authenticate Vercel CLI from CI/CD with OIDC",
+      "url": "https://vercel.com/docs/cli/oidc",
+      "fetchUrl": "https://vercel.com/docs/cli/oidc.md"
+    },
+    {
+      "title": "vercel oidc-policies",
+      "url": "https://vercel.com/docs/cli/oidc-policies",
+      "fetchUrl": "https://vercel.com/docs/cli/oidc-policies.md"
+    },
+    {
       "title": "vercel open",
       "url": "https://vercel.com/docs/cli/open",
       "fetchUrl": "https://vercel.com/docs/cli/open.md"
@@ -3907,6 +3917,11 @@
       "fetchUrl": "https://vercel.com/docs/deployments/claim-deployments.md"
     },
     {
+      "title": "Custom Domain Suffix",
+      "url": "https://vercel.com/docs/deployments/custom-domain-suffix",
+      "fetchUrl": "https://vercel.com/docs/deployments/custom-domain-suffix.md"
+    },
+    {
       "title": "Deploying to Vercel Without Logging In",
       "url": "https://vercel.com/docs/deployments/deploy-without-logging-in",
       "fetchUrl": "https://vercel.com/docs/deployments/deploy-without-logging-in.md"
@@ -3940,11 +3955,6 @@
       "title": "Inspecting your Open Graph metadata",
       "url": "https://vercel.com/docs/deployments/og-preview",
       "fetchUrl": "https://vercel.com/docs/deployments/og-preview.md"
-    },
-    {
-      "title": "Preview Deployment Suffix",
-      "url": "https://vercel.com/docs/deployments/preview-deployment-suffix",
-      "fetchUrl": "https://vercel.com/docs/deployments/preview-deployment-suffix.md"
     },
     {
       "title": "Promoting a preview deployment to production",
@@ -7422,6 +7432,11 @@
       "fetchUrl": "https://vercel.com/docs/rest-api/networking/create-a-secure-compute-network.md"
     },
     {
+      "title": "Create a Secure Compute network PrivateLink endpoint",
+      "url": "https://vercel.com/docs/rest-api/networking/create-a-secure-compute-network-privatelink-endpoint",
+      "fetchUrl": "https://vercel.com/docs/rest-api/networking/create-a-secure-compute-network-privatelink-endpoint.md"
+    },
+    {
       "title": "Delete a PrivateLink endpoint",
       "url": "https://vercel.com/docs/rest-api/networking/delete-a-privatelink-endpoint",
       "fetchUrl": "https://vercel.com/docs/rest-api/networking/delete-a-privatelink-endpoint.md"
@@ -7432,9 +7447,19 @@
       "fetchUrl": "https://vercel.com/docs/rest-api/networking/delete-a-secure-compute-network.md"
     },
     {
+      "title": "Delete a Secure Compute network PrivateLink endpoint",
+      "url": "https://vercel.com/docs/rest-api/networking/delete-a-secure-compute-network-privatelink-endpoint",
+      "fetchUrl": "https://vercel.com/docs/rest-api/networking/delete-a-secure-compute-network-privatelink-endpoint.md"
+    },
+    {
       "title": "List PrivateLink endpoints",
       "url": "https://vercel.com/docs/rest-api/networking/list-privatelink-endpoints",
       "fetchUrl": "https://vercel.com/docs/rest-api/networking/list-privatelink-endpoints.md"
+    },
+    {
+      "title": "List Secure Compute network PrivateLink endpoints",
+      "url": "https://vercel.com/docs/rest-api/networking/list-secure-compute-network-privatelink-endpoints",
+      "fetchUrl": "https://vercel.com/docs/rest-api/networking/list-secure-compute-network-privatelink-endpoints.md"
     },
     {
       "title": "List Secure Compute networks",
@@ -7452,6 +7477,11 @@
       "fetchUrl": "https://vercel.com/docs/rest-api/networking/read-a-secure-compute-network.md"
     },
     {
+      "title": "Read a Secure Compute network PrivateLink endpoint",
+      "url": "https://vercel.com/docs/rest-api/networking/read-a-secure-compute-network-privatelink-endpoint",
+      "fetchUrl": "https://vercel.com/docs/rest-api/networking/read-a-secure-compute-network-privatelink-endpoint.md"
+    },
+    {
       "title": "Update a PrivateLink endpoint",
       "url": "https://vercel.com/docs/rest-api/networking/update-a-privatelink-endpoint",
       "fetchUrl": "https://vercel.com/docs/rest-api/networking/update-a-privatelink-endpoint.md"
@@ -7460,6 +7490,11 @@
       "title": "Update a Secure Compute network",
       "url": "https://vercel.com/docs/rest-api/networking/update-a-secure-compute-network",
       "fetchUrl": "https://vercel.com/docs/rest-api/networking/update-a-secure-compute-network.md"
+    },
+    {
+      "title": "Update a Secure Compute network PrivateLink endpoint",
+      "url": "https://vercel.com/docs/rest-api/networking/update-a-secure-compute-network-privatelink-endpoint",
+      "fetchUrl": "https://vercel.com/docs/rest-api/networking/update-a-secure-compute-network-privatelink-endpoint.md"
     },
     {
       "title": "Lists disabled Observability Plus projects",
@@ -7822,6 +7857,16 @@
       "fetchUrl": "https://vercel.com/docs/rest-api/rolling-release/get-the-active-rolling-release-information-for-a-project.md"
     },
     {
+      "title": "Get the rolling release for a project",
+      "url": "https://vercel.com/docs/rest-api/rolling-release/get-the-rolling-release-for-a-project",
+      "fetchUrl": "https://vercel.com/docs/rest-api/rolling-release/get-the-rolling-release-for-a-project.md"
+    },
+    {
+      "title": "List the health checks of a rolling release stage",
+      "url": "https://vercel.com/docs/rest-api/rolling-release/list-the-health-checks-of-a-rolling-release-stage",
+      "fetchUrl": "https://vercel.com/docs/rest-api/rolling-release/list-the-health-checks-of-a-rolling-release-stage.md"
+    },
+    {
       "title": "Start a rolling release for the project",
       "url": "https://vercel.com/docs/rest-api/rolling-release/start-a-rolling-release-for-the-project",
       "fetchUrl": "https://vercel.com/docs/rest-api/rolling-release/start-a-rolling-release-for-the-project.md"
@@ -7982,9 +8027,49 @@
       "fetchUrl": "https://vercel.com/docs/rest-api/sdk.md"
     },
     {
+      "title": "Activate Team Firewall Configuration",
+      "url": "https://vercel.com/docs/rest-api/security/activate-team-firewall-configuration",
+      "fetchUrl": "https://vercel.com/docs/rest-api/security/activate-team-firewall-configuration.md"
+    },
+    {
+      "title": "Approve Page Integrity Inventory Item",
+      "url": "https://vercel.com/docs/rest-api/security/approve-page-integrity-inventory-item",
+      "fetchUrl": "https://vercel.com/docs/rest-api/security/approve-page-integrity-inventory-item.md"
+    },
+    {
+      "title": "Batch Approve Page Integrity Inventory Items",
+      "url": "https://vercel.com/docs/rest-api/security/batch-approve-page-integrity-inventory-items",
+      "fetchUrl": "https://vercel.com/docs/rest-api/security/batch-approve-page-integrity-inventory-items.md"
+    },
+    {
+      "title": "Batch Delete Page Integrity Inventory Items",
+      "url": "https://vercel.com/docs/rest-api/security/batch-delete-page-integrity-inventory-items",
+      "fetchUrl": "https://vercel.com/docs/rest-api/security/batch-delete-page-integrity-inventory-items.md"
+    },
+    {
+      "title": "Batch Reject Page Integrity Inventory Items",
+      "url": "https://vercel.com/docs/rest-api/security/batch-reject-page-integrity-inventory-items",
+      "fetchUrl": "https://vercel.com/docs/rest-api/security/batch-reject-page-integrity-inventory-items.md"
+    },
+    {
+      "title": "Clear Page Integrity Inventory",
+      "url": "https://vercel.com/docs/rest-api/security/clear-page-integrity-inventory",
+      "fetchUrl": "https://vercel.com/docs/rest-api/security/clear-page-integrity-inventory.md"
+    },
+    {
       "title": "Create System Bypass Rule",
       "url": "https://vercel.com/docs/rest-api/security/create-system-bypass-rule",
       "fetchUrl": "https://vercel.com/docs/rest-api/security/create-system-bypass-rule.md"
+    },
+    {
+      "title": "Delete Page Integrity Resource",
+      "url": "https://vercel.com/docs/rest-api/security/delete-page-integrity-resource",
+      "fetchUrl": "https://vercel.com/docs/rest-api/security/delete-page-integrity-resource.md"
+    },
+    {
+      "title": "Delete Team Firewall Configuration Version",
+      "url": "https://vercel.com/docs/rest-api/security/delete-team-firewall-configuration-version",
+      "fetchUrl": "https://vercel.com/docs/rest-api/security/delete-team-firewall-configuration-version.md"
     },
     {
       "title": "Generate a firewall rule from natural language",
@@ -7992,9 +8077,39 @@
       "fetchUrl": "https://vercel.com/docs/rest-api/security/generate-a-firewall-rule-from-natural-language.md"
     },
     {
+      "title": "List Page Integrity Inventory Items",
+      "url": "https://vercel.com/docs/rest-api/security/list-page-integrity-inventory-items",
+      "fetchUrl": "https://vercel.com/docs/rest-api/security/list-page-integrity-inventory-items.md"
+    },
+    {
+      "title": "List Suggested Connect-Src Patterns",
+      "url": "https://vercel.com/docs/rest-api/security/list-suggested-connect-src-patterns",
+      "fetchUrl": "https://vercel.com/docs/rest-api/security/list-suggested-connect-src-patterns.md"
+    },
+    {
+      "title": "List Suggested Script Approval Patterns",
+      "url": "https://vercel.com/docs/rest-api/security/list-suggested-script-approval-patterns",
+      "fetchUrl": "https://vercel.com/docs/rest-api/security/list-suggested-script-approval-patterns.md"
+    },
+    {
+      "title": "Modify Team Firewall Draft Configuration",
+      "url": "https://vercel.com/docs/rest-api/security/modify-team-firewall-draft-configuration",
+      "fetchUrl": "https://vercel.com/docs/rest-api/security/modify-team-firewall-draft-configuration.md"
+    },
+    {
+      "title": "Preview Page Integrity Enforced CSP",
+      "url": "https://vercel.com/docs/rest-api/security/preview-page-integrity-enforced-csp",
+      "fetchUrl": "https://vercel.com/docs/rest-api/security/preview-page-integrity-enforced-csp.md"
+    },
+    {
       "title": "Put Firewall Configuration",
       "url": "https://vercel.com/docs/rest-api/security/put-firewall-configuration",
       "fetchUrl": "https://vercel.com/docs/rest-api/security/put-firewall-configuration.md"
+    },
+    {
+      "title": "Put Team Firewall Configuration",
+      "url": "https://vercel.com/docs/rest-api/security/put-team-firewall-configuration",
+      "fetchUrl": "https://vercel.com/docs/rest-api/security/put-team-firewall-configuration.md"
     },
     {
       "title": "Read active attack data",
@@ -8017,9 +8132,34 @@
       "fetchUrl": "https://vercel.com/docs/rest-api/security/read-firewall-configuration.md"
     },
     {
+      "title": "Read Page Integrity Config",
+      "url": "https://vercel.com/docs/rest-api/security/read-page-integrity-config",
+      "fetchUrl": "https://vercel.com/docs/rest-api/security/read-page-integrity-config.md"
+    },
+    {
+      "title": "Read Project Firewall Configurations for a Team",
+      "url": "https://vercel.com/docs/rest-api/security/read-project-firewall-configurations-for-a-team",
+      "fetchUrl": "https://vercel.com/docs/rest-api/security/read-project-firewall-configurations-for-a-team.md"
+    },
+    {
       "title": "Read System Bypass",
       "url": "https://vercel.com/docs/rest-api/security/read-system-bypass",
       "fetchUrl": "https://vercel.com/docs/rest-api/security/read-system-bypass.md"
+    },
+    {
+      "title": "Read Team Firewall Configuration",
+      "url": "https://vercel.com/docs/rest-api/security/read-team-firewall-configuration",
+      "fetchUrl": "https://vercel.com/docs/rest-api/security/read-team-firewall-configuration.md"
+    },
+    {
+      "title": "Read Team Firewall Configuration Version",
+      "url": "https://vercel.com/docs/rest-api/security/read-team-firewall-configuration-version",
+      "fetchUrl": "https://vercel.com/docs/rest-api/security/read-team-firewall-configuration-version.md"
+    },
+    {
+      "title": "Reject Page Integrity Inventory Item",
+      "url": "https://vercel.com/docs/rest-api/security/reject-page-integrity-inventory-item",
+      "fetchUrl": "https://vercel.com/docs/rest-api/security/reject-page-integrity-inventory-item.md"
     },
     {
       "title": "Remove System Bypass Rule",
@@ -8050,6 +8190,16 @@
       "title": "Update Firewall Configuration",
       "url": "https://vercel.com/docs/rest-api/security/update-firewall-configuration",
       "fetchUrl": "https://vercel.com/docs/rest-api/security/update-firewall-configuration.md"
+    },
+    {
+      "title": "Update Page Integrity Config",
+      "url": "https://vercel.com/docs/rest-api/security/update-page-integrity-config",
+      "fetchUrl": "https://vercel.com/docs/rest-api/security/update-page-integrity-config.md"
+    },
+    {
+      "title": "Update Team Firewall Configuration",
+      "url": "https://vercel.com/docs/rest-api/security/update-team-firewall-configuration",
+      "fetchUrl": "https://vercel.com/docs/rest-api/security/update-team-firewall-configuration.md"
     },
     {
       "title": "Create a Blob store",
