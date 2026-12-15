@@ -18,15 +18,15 @@ aliases: ["optimizely-saas"]
 <!-- brain:official:start -->
 ## Official sources
 
-- **optimizely-sdk** — 0 skills and 39 docs at a pinned commit; default-branch; revision `30dd0ce845bcb4e44c8e3962fb9a7216c26cf632`; fetched 2026-12-11.
-  - [docs/guides/agent-skills.md](https://github.com/episerver/content-js-sdk/blob/30dd0ce845bcb4e44c8e3962fb9a7216c26cf632/docs/guides/agent-skills.md).
-  - [docs/guides/authentication.md](https://github.com/episerver/content-js-sdk/blob/30dd0ce845bcb4e44c8e3962fb9a7216c26cf632/docs/guides/authentication.md).
-  - [docs/guides/cms-paas.md](https://github.com/episerver/content-js-sdk/blob/30dd0ce845bcb4e44c8e3962fb9a7216c26cf632/docs/guides/cms-paas.md).
-  - [docs/guides/content-types.md](https://github.com/episerver/content-js-sdk/blob/30dd0ce845bcb4e44c8e3962fb9a7216c26cf632/docs/guides/content-types.md).
-  - [docs/guides/contracts.md](https://github.com/episerver/content-js-sdk/blob/30dd0ce845bcb4e44c8e3962fb9a7216c26cf632/docs/guides/contracts.md).
-  - [docs/guides/dam-assets.md](https://github.com/episerver/content-js-sdk/blob/30dd0ce845bcb4e44c8e3962fb9a7216c26cf632/docs/guides/dam-assets.md).
-  - [docs/guides/deploy-to-frontend-hosting.md](https://github.com/episerver/content-js-sdk/blob/30dd0ce845bcb4e44c8e3962fb9a7216c26cf632/docs/guides/deploy-to-frontend-hosting.md).
-  - [docs/guides/display-templates.md](https://github.com/episerver/content-js-sdk/blob/30dd0ce845bcb4e44c8e3962fb9a7216c26cf632/docs/guides/display-templates.md).
+- **optimizely-sdk** — 0 skills and 39 docs at a pinned commit; default-branch; revision `b95f65cea7260c5c0f857c1e19e4f7e4084529bd`; fetched 2026-12-15.
+  - [docs/guides/agent-skills.md](https://github.com/episerver/content-js-sdk/blob/b95f65cea7260c5c0f857c1e19e4f7e4084529bd/docs/guides/agent-skills.md).
+  - [docs/guides/authentication.md](https://github.com/episerver/content-js-sdk/blob/b95f65cea7260c5c0f857c1e19e4f7e4084529bd/docs/guides/authentication.md).
+  - [docs/guides/cms-paas.md](https://github.com/episerver/content-js-sdk/blob/b95f65cea7260c5c0f857c1e19e4f7e4084529bd/docs/guides/cms-paas.md).
+  - [docs/guides/content-types.md](https://github.com/episerver/content-js-sdk/blob/b95f65cea7260c5c0f857c1e19e4f7e4084529bd/docs/guides/content-types.md).
+  - [docs/guides/contracts.md](https://github.com/episerver/content-js-sdk/blob/b95f65cea7260c5c0f857c1e19e4f7e4084529bd/docs/guides/contracts.md).
+  - [docs/guides/dam-assets.md](https://github.com/episerver/content-js-sdk/blob/b95f65cea7260c5c0f857c1e19e4f7e4084529bd/docs/guides/dam-assets.md).
+  - [docs/guides/deploy-to-frontend-hosting.md](https://github.com/episerver/content-js-sdk/blob/b95f65cea7260c5c0f857c1e19e4f7e4084529bd/docs/guides/deploy-to-frontend-hosting.md).
+  - [docs/guides/display-templates.md](https://github.com/episerver/content-js-sdk/blob/b95f65cea7260c5c0f857c1e19e4f7e4084529bd/docs/guides/display-templates.md).
 - **optimizely-cms-saas-docs** — link catalog of 281 pages; rolling-url; revision `6a05595c6fc6ffb7d0543ca469f350ba3435ad6a19fab194a5b2584c40cd20e3`; fetched 2026-12-04.
   - [Catalog source](https://docs.optimizely.com/llms.txt); search it with `lookup --domain cms/optimizely-saas`.
 - **optimizely-graph-docs** — link catalog of 194 pages; rolling-url; revision `dd143c290b60521818e01bc2af007bc91f39b8217bd37ed01a928418f1f2967d`; fetched 2026-11-24.
