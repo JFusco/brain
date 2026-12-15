@@ -55,7 +55,13 @@ test('a bind pins the confirmed selectors through remount and the first matching
     assert.equal(request.details.ticket, 'GH-5');
     return binding.promise;
   });
-  for (const patch of [{ task: undefined }, { task: 'other' }, { tree: other }]) {
+  for (const patch of [
+    { task: undefined },
+    { task: 'other' },
+    { tree: other },
+    { slug: 'different' },
+    { repository: 'org/elsewhere' },
+  ]) {
     status = unbound;
     binding = Promise.withResolvers();
     await viewer.pair();
@@ -202,3 +208,39 @@ test('a malformed withdrawal or unexpected proxy response loses only the submitt
     assert.equal(viewer.find('Access was withdrawn. Refresh to review settings.'), undefined);
   }
 });
+
+for (const task of [undefined, 'build']) {
+  test(
+    'a generation pins all Office attribution fields for ' + (task ?? 'project scope'),
+    async t => {
+      const bound = { ...limited, task, ticketRef: task && 'd'.repeat(64) };
+      let status = bound;
+      const viewer = fixture(t, request => {
+        assert.equal(request.action, 'officeStatus');
+        return { data: status };
+      });
+      await viewer.pair();
+      await open(viewer);
+      const initial = viewer.count('officeResults');
+      for (const patch of [
+        { tree: other },
+        { tree: undefined },
+        { slug: 'elsewhere' },
+        { repository: 'org/elsewhere' },
+        { slug: undefined },
+        { repository: undefined },
+        { ticketRef: 'e'.repeat(64) },
+      ]) {
+        status = { ...bound, ...patch };
+        await viewer.click('Refresh');
+        viewer.get('Retry Office settings');
+        assert.equal(viewer.find('Refresh Office results'), undefined);
+        assert.equal(viewer.count('officeResults'), initial);
+      }
+      status = { ...bound, generation: 4, repository: 'org/elsewhere', slug: 'elsewhere' };
+      await viewer.click('Refresh');
+      await viewer.click('Refresh Office results');
+      assert.ok(viewer.count('officeResults') > initial);
+    },
+  );
+}

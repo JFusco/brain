@@ -57,4 +57,20 @@ test('setup status is bound to its initiating job and operation, including ambig
       }
     }
   }
+
+  action = 'setup_activate';
+  terminal = { ...activated, discovery: 'unavailable' };
+  await viewer.pair();
+  await viewer.select('Choose a project', candidate.key);
+  await viewer.get('Review setup').parent.parent.onsubmit({ preventDefault() {} });
+  const job = viewer.get('Activate checkout').click();
+  await nextTurn();
+  t.mock.timers.tick(250);
+  await job;
+  await nextTurn();
+  viewer.get(
+    'This checkout is active. Background setup could not confirm that it is watching the folder. Check new worktrees individually until the companion reconnects.',
+  );
+  viewer.get('Continue');
+  assert.equal(viewer.find('Activate checkout'), undefined);
 });

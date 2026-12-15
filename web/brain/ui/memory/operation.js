@@ -2,6 +2,9 @@ import { element } from '../../lib/dom.js';
 import { sourceReviews } from './pending.js';
 import { button } from './panel.js';
 
+// Project Memory gives a corrected record a new ID and deletes its old ID.
+const removesSource = action => action === 'forget_outcome' || action === 'correct_outcome';
+
 // A graph request can start on a replacement view before any inspectors exist.
 export function pendingOutcomes(sources) {
   const pending = new Map();
@@ -9,7 +12,7 @@ export function pendingOutcomes(sources) {
     for (const [id, { outcome }] of sources) if (outcome.pending) pending.set(id, outcome.pending);
   function changed(id, version) {
     const write = pending.get(id);
-    return write?.committed && (write.action === 'forget_outcome' || write.version === version);
+    return write?.committed && (removesSource(write.action) || write.version === version);
   }
   return row =>
     changed(row.source, row.version) ||
@@ -73,12 +76,12 @@ export function trackOutcome(panel, edge, api, sources, alive, done, fail) {
     let refresh;
     for (const other of outcome.copies) {
       if (!other.active()) continue;
-      if (action !== 'forget_outcome' && other.version !== version) continue;
+      if (!removesSource(action) && other.version !== version) continue;
       refresh = other.done;
       other.retire();
       outcome.copies.delete(other);
     }
-    if (action === 'forget_outcome' && sources?.forget) sources.forget(id);
+    if (removesSource(action) && sources?.forget) sources.forget(id);
     else refresh?.(action);
   }
   return { action, active, mutate };

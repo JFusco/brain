@@ -4,7 +4,7 @@ import { button } from './panel.js';
 
 const steps = {
   handoff: 'Handoff acceptance',
-  recall: 'Recipient retrieval',
+  'handoff-retrieval': 'Recipient retrieval',
 };
 const captions = {
   'The Office': 'Recorded work',
@@ -119,7 +119,8 @@ export function flowMap(container, inspector, rows) {
         detail(inspector, row);
       });
       const name = steps[id] ? label + ' · ' + row.label : row.label;
-      if (steps[id]) control.setAttribute('aria-description', steps[id]);
+      const description = steps[id] ?? row.trigger;
+      if (description) control.setAttribute('aria-description', description);
       control.setAttribute('aria-label', name + ' from ' + row.from + ' to ' + row.to);
       control.className = 'pm-route';
       place(control, x, y);

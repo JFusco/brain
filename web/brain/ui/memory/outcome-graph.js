@@ -107,8 +107,7 @@ export async function relationshipView(content, options) {
     const support = (sources.support = reviewSupport(forgotten));
     sources.forget = id => {
       if (!mounted()) return;
-      forgotten.add(id);
-      support.forget(id);
+      support.retire(id);
       selection.forget(id);
       let affected = false;
       for (const [row, control] of links) {

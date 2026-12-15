@@ -8,6 +8,19 @@ import { repositoryProblems } from '../scripts/lib/branch/check/repository-rules
 import { worktreeKey } from '../scripts/lib/branch/check/memory-runtime.mjs';
 import { temporary } from './helpers.mjs';
 
+// Project Memory's nodeIdentity and pinBytes contract, using the same fixture as Brain.
+const executable = fs.realpathSync(process.execPath);
+function nodeIdentity() {
+  const s = fs.lstatSync(executable);
+  if (!s.isFile() || s.mode & 0o022 || ![0, process.getuid?.()].includes(s.uid))
+    throw Error('Review Node');
+  return JSON.stringify([executable, process.version, s.dev, s.ino, s.size, s.mtimeMs]);
+}
+function pinBytes(hash, node = nodeIdentity()) {
+  if (!/^[a-f0-9]{64}$/.test(hash)) throw Error('Invalid bundle');
+  return hash + '\n' + createHash('sha256').update(node).digest('hex') + '\n';
+}
+
 function setup(t) {
   const tmp = temporary(t),
     root = path.join(tmp, 'checkout'),
@@ -31,7 +44,20 @@ function setup(t) {
   write(path.join(bundle, 'package.json'), pkg);
   const pin = path.join(home, 'approved', tree + '.sha256');
   mkdir(path.dirname(pin));
-  write(pin, digest + '\n');
+  const stat = {
+    isFile: () => true,
+    mode: 0o755,
+    uid: process.getuid(),
+    dev: 1,
+    ino: 2,
+    size: 300,
+    mtimeMs: 456.5,
+  };
+  const { lstatSync } = fs;
+  t.mock.method(fs, 'lstatSync', (file, ...args) =>
+    file === executable ? stat : lstatSync(file, ...args),
+  );
+  write(pin, pinBytes(digest));
   const file = path.join(root, '.codex/hooks.json');
   mkdir(path.dirname(file));
   const command = [
@@ -56,7 +82,22 @@ function setup(t) {
   write(ignore, '/.codex/hooks.json\n');
   const problems = () => repositoryProblems(root, home);
   const reject = () => assert.ok(problems().includes('Brain contains a tool-discovered directory'));
-  return { root, home, git, pin, file, bytes, tree, write, problems, reject, cli, ignore, digest };
+  return {
+    root,
+    home,
+    git,
+    pin,
+    file,
+    bytes,
+    tree,
+    write,
+    problems,
+    reject,
+    cli,
+    ignore,
+    digest,
+    stat,
+  };
 }
 
 test('allow only the private, locally approved capture command for this checkout', t => {
@@ -235,13 +276,16 @@ test('Claude settings accept only exact legacy or lifecycle commands and events'
   reject();
 });
 
-test('runtime approval pins accept a lowercase digest and at most one trailing newline', t => {
+test('runtime approval requires the exact Node-bound pin for this bundle', t => {
   const { pin, digest, write, problems, reject } = setup(t);
-  for (const exact of [digest + '\n', digest]) {
-    write(pin, exact);
-    assert.deepEqual(problems(), []);
-  }
-  for (const malformed of [
+  const identity = JSON.parse(nodeIdentity());
+  const expected = pinBytes(digest);
+  const [, node] = expected.split('\n');
+  assert.equal(fs.readFileSync(pin, 'utf8'), expected);
+  assert.deepEqual(problems(), []);
+  for (const bad of [
+    digest,
+    digest + '\n',
     ' ' + digest,
     digest + ' ',
     digest + '\r\n',
@@ -249,31 +293,37 @@ test('runtime approval pins accept a lowercase digest and at most one trailing n
     digest.toUpperCase(),
     digest.slice(1),
     digest + '0',
-  ]) {
-    write(pin, malformed);
-    reject();
-  }
-});
-
-test('a two-line approval binds this bundle to the exact Node installation', t => {
-  const { pin, digest, write, problems, reject } = setup(t);
-  const executable = fs.realpathSync(process.execPath);
-  const stat = fs.lstatSync(executable);
-  const identity = [executable, process.version, stat.dev, stat.ino, stat.size, stat.mtimeMs];
-  const hash = parts => createHash('sha256').update(JSON.stringify(parts)).digest('hex');
-  const node = hash(identity);
-  write(pin, digest + '\n' + node + '\n');
-  assert.deepEqual(problems(), []);
-  for (const bad of [
     digest + '\n' + node,
     digest + node + '\n',
     digest + '\r\n' + node + '\n',
     digest + '\n' + node.toUpperCase() + '\n',
     digest + '\n' + node + '\n\n',
     '0'.repeat(64) + '\n' + node + '\n',
-    ...identity.map((value, i) => digest + '\n' + hash(identity.with(i, value + 1)) + '\n'),
+    ...identity.map((value, i) => pinBytes(digest, JSON.stringify(identity.with(i, value + 1)))),
   ]) {
     write(pin, bad);
+    assert.notEqual(fs.readFileSync(pin, 'utf8'), expected);
+    reject();
+  }
+});
+
+test('a matching pin requires a regular Node file with trusted ownership and permissions', t => {
+  const { pin, digest, stat, problems, reject } = setup(t);
+  const bytes = fs.readFileSync(pin, 'utf8');
+  const trusted = { ...stat };
+  for (const uid of [0, trusted.uid]) {
+    stat.uid = uid;
+    assert.equal(pinBytes(digest), bytes);
+    assert.deepEqual(problems(), []);
+  }
+  for (const change of [
+    { mode: 0o775 },
+    { mode: 0o757 },
+    { uid: trusted.uid + 1 },
+    { isFile: () => false },
+  ]) {
+    Object.assign(stat, trusted, change);
+    assert.throws(() => pinBytes(digest), /Review Node/);
     reject();
   }
 });

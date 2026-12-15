@@ -10,11 +10,12 @@ export const pages = [
     'Daily work',
     [
       ['capture', 0, 1, 50, 14],
-      ['reports', 0, 1, 50, 34, 'M28 14 V28 Q28 34 34 34 H66 Q72 34 72 28 V14'],
+      ['reports', 0, 1, 50, 30, 'M28 14 V24 Q28 30 34 30 H66 Q72 30 72 24 V14'],
       ['save', 1, 2, 84, 50, 'M84 14 V86'],
       ['viewer', 2, 3, 50, 86],
-      ['recall', 2, 0, 50, 56, 'M72 86 V63 Q72 56 65 56 H35 Q28 56 28 49 V14'],
+      ['recall', 2, 0, 50, 44, 'M80 86 V50 Q80 44 74 44 H28 Q22 44 22 38 V14'],
       ['handoff', 3, 2, 50, 70, 'M28 86 V76 Q28 70 34 70 H66 Q72 70 72 76 V86'],
+      ['handoff-retrieval', 2, 0, 50, 57, 'M76 86 V63 Q76 57 70 57 H22 Q16 57 16 51 V14'],
     ],
   ],
   [
@@ -53,6 +54,7 @@ export const direction = {
   viewer: '←',
   recall: '←',
   handoff: '→',
+  'handoff-retrieval': '←',
   lessons: '→',
   suggest: '↓',
   proposals: '→',

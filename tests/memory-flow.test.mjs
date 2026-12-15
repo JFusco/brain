@@ -23,32 +23,61 @@ test('every system route is a native button with direction, endpoints and effect
     memory = 'Project Memory',
     viewer = 'Brain viewer',
     office = 'The Office';
+  const triggers = {
+    recall: 'The current request matches earlier work',
+    handoff: 'You confirm a handoff to a particular session',
+    'handoff-retrieval': 'The confirmed recipient requests the continuation',
+  };
   const routes = [
-    ['capture', app, filter],
-    ['reports', app, filter],
-    ['save', filter, memory],
-    ['viewer', memory, viewer],
-    ['recall', memory, app],
-    ['handoff', viewer, memory],
-    ['lessons', memory, 'Lessons'],
-    ['suggest', 'Lessons', 'Your review'],
-    ['proposals', memory, 'Your review'],
-    ['approval', 'Your review', 'Approved notes'],
-    ['baseline', 'Approved notes', app],
-    ['office', viewer, office],
-    ['office-results', office, viewer],
-    ['git', app, 'Git'],
-    ['structure', app, 'Graphify'],
-    ['rationale', app, 'Context wiki'],
-    ['knowledge', app, 'Brain Knowledge'],
-  ].map(([id, from, to]) => ({
+    ['office', viewer, office, 'Office', '→'],
+    ['office-results', office, viewer, 'Results', '←'],
+    ['capture', app, filter, 'Observe', '→', 'Activity enabled for this app'],
+    [
+      'reports',
+      app,
+      filter,
+      'Report',
+      '→',
+      'Reporting enabled for this app and a matching session',
+    ],
+    ['save', filter, memory, 'Save', '↓', 'Only the approved checkout and app'],
+    ['recall', memory, app, 'Recall', '←', 'Reporting enabled and matching scope'],
+    ['viewer', memory, viewer, 'Inspect', '←', 'Paired with a temporary key'],
+    ['handoff', viewer, memory, 'Confirm handoff', '→', 'You confirm the exact recipient'],
+    [
+      'handoff-retrieval',
+      memory,
+      app,
+      'Retrieve handoff',
+      '←',
+      'Matching recipient session and task scope',
+    ],
+    [
+      'lessons',
+      memory,
+      'Lessons',
+      'Compare',
+      '→',
+      'A fix needs direct evidence or explicit confirmation',
+    ],
+    ['proposals', memory, 'Your review', 'Propose', '→', 'You decide whether to adopt it'],
+    ['suggest', 'Lessons', 'Your review', 'Suggest', '↓', 'Separate approval required'],
+    ['approval', 'Your review', 'Approved notes', 'Approve', '←', 'Explicit approval'],
+    ['baseline', 'Approved notes', app, 'Apply', '→', 'Baseline access for this app'],
+    ['git', app, 'Git', 'Verify', '↑', 'Local checkout'],
+    ['structure', app, 'Graphify', 'Trace', '↑', 'Independent lookup'],
+    ['rationale', app, 'Context wiki', 'Read', '↓', 'Independent lookup'],
+    ['knowledge', app, 'Brain Knowledge', 'Consult', '↓', 'Independent lookup'],
+  ].map(([id, from, to, label, arrow, approval = 'Access suspended']) => ({
     id,
     from,
     to,
-    label: id,
+    label,
+    arrow,
+    approval,
+    trigger: triggers[id],
     modes: [],
     status: 'suspended',
-    approval: 'Access suspended',
   }));
   const root = new Node('main'),
     details = new Node('section');
@@ -64,16 +93,30 @@ test('every system route is a native button with direction, endpoints and effect
       assert.ok(route, control['aria-label']);
       assert.equal(control.tag, 'button');
       assert.equal(control.type, 'button');
-      assert.match(control.textContent, /[↑↓←→]$/);
+      const short = { handoff: 'Accept', 'handoff-retrieval': 'Retrieve' }[route.id];
+      const name = short ? short + ' · ' + route.label : route.label;
+      assert.equal(control['aria-label'], name + ' from ' + route.from + ' to ' + route.to);
+      assert.equal(control.textContent, (short ?? route.label) + ' ' + route.arrow);
       control.click();
       assert.equal(control['aria-pressed'], 'true');
       const nodes = [...root.descendants()].filter(n => n.className === 'pm-flow-node');
       assert.equal(nodes.find(n => n.source).firstElementChild.textContent, route.from);
       assert.equal(nodes.find(n => n.target).firstElementChild.textContent, route.to);
       const text = [...details.descendants()].map(n => n.textContent);
-      assert.ok(text.includes('suspended') && text.includes('Access suspended'));
-      if (route.id === 'handoff') assert.ok(text.includes('Handoff acceptance'));
-      if (route.id === 'recall') assert.ok(text.includes('Recipient retrieval'));
+      assert.ok(text.includes('suspended'));
+      assert.equal(text[text.indexOf('Permission') + 1], route.approval);
+      if (route.trigger) {
+        assert.equal(tab.textContent, 'Daily work');
+        assert.equal(text[text.indexOf('When') + 1], route.trigger);
+        if (route.id === 'recall') {
+          assert.equal(control['aria-description'], route.trigger);
+          assert.ok(!text.includes('Recipient retrieval'));
+        } else {
+          const step = route.id === 'handoff' ? 'Handoff acceptance' : 'Recipient retrieval';
+          assert.equal(control['aria-description'], step);
+          assert.equal(text[text.indexOf('Step') + 1], step);
+        }
+      }
       seen.push(route.id);
     }
   }

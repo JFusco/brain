@@ -11,3 +11,5 @@ The [paired viewer](../../web/brain/ui/memory/workspace.js) lets a person review
 The [paired proxy](../../scripts/lib/tree/visual/server/memory.mjs) restricts actions and parameters. The fixture walkthrough exercises selection, filtering, motion controls, hiding results and disconnecting. Live provider delivery remains a separate check.
 
 The second review found that forgetting a supporting outcome could leave a decision open in another inspector. [Evidence subscriptions](../../web/brain/ui/memory/review-support.js) now close affected reviews and discard late responses. The graph keeps an unrelated selection by relationship ID. [Paired tests](../../tests/memory-support.test.mjs) exercise both review types, including rejected deletions and independent edits.
+
+The follow-up review found that delayed corrections could leave the previous source on the graph. [Selection tests](../../tests/memory-stale.test.mjs) now verify that the viewer removes stale labels, references and related history while keeping unrelated drafts. [Office connection tests](../../tests/memory-office.test.mjs) also reject a changed repository or checkout under the same approval.

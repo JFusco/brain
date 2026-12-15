@@ -52,6 +52,9 @@ function fixture(t) {
         );
       case 'proposal_review':
         return { data: proposalEvidence };
+      case 'outcome_history':
+        assert.equal(request.id, parent);
+        return state.history.promise;
       case 'outcome_detail':
         if (request.id === id) return state.read?.promise ?? { data: old };
         return {
@@ -170,6 +173,57 @@ test('outcome writes retire matching copies and outstanding reads after dismissa
     }
   }
 });
+
+for (const action of ['forget_outcome', 'correct_outcome'])
+  for (const rejected of [false, true])
+    test(action + ' · related history · ' + (rejected ? 'rejected' : 'saved'), async t => {
+      const viewer = fixture(t);
+      const { state, row } = viewer;
+      const surviving = { ...row, id: 'other', to: { label: 'Surviving A' } };
+      state.links = [row, surviving];
+      const data = [
+        { id, version: 2, summary: 'B submitted' },
+        { id, version: 1, summary: 'B earlier' },
+        {
+          id: 'ce31cbb0-e526-4263-83e4-7784749d602f',
+          version: 1,
+          summary: 'Earlier independent record',
+        },
+        { id: 'a74e8f79-80cc-42bf-b5f8-1fc202aa4bea', version: 2, summary: 'C' },
+      ];
+      const removed = !rejected;
+      function check(copies) {
+        assert.equal(viewer.all('Version 2 · B submitted').length, rejected ? copies : 0);
+        assert.equal(viewer.all('Version 1 · B earlier').length, removed ? 0 : copies);
+        assert.equal(viewer.all('Version 2 · C').length, copies);
+        assert.equal(viewer.all('Version 1 · Earlier independent record').length, copies);
+      }
+      await viewer.open(action);
+      state.history = Promise.withResolvers();
+      state.history.resolve({ data });
+      await viewer.click('Related history');
+      state.history = Promise.withResolvers();
+      const late = viewer.get('Related history').click();
+      const submit = await viewer.inspect();
+      submit();
+      await nextTurn();
+      assert.equal(viewer.count('outcome_history'), 2);
+      assert.equal(viewer.count(action), 1);
+      viewer.get('Version 2 · B submitted');
+      viewer.get('Version 1 · B earlier');
+      viewer.get('Version 2 · C');
+      state.graph = Promise.withResolvers();
+      state.write.resolve(rejected ? { status: 409 } : { data: results[action] });
+      await nextTurn();
+      check(1);
+      state.history.resolve({ data });
+      await late;
+      check(2);
+      state.graph.resolve({ data: { links: [surviving] } });
+      await nextTurn();
+      check(2);
+      assert.equal(viewer.get(removed ? 'Surviving A' : 'B').parent['aria-pressed'], 'true');
+    });
 
 test('forget retires rendered rows and references before refreshing the same filtered page', async t => {
   const viewer = fixture(t);
@@ -294,4 +348,46 @@ test('a rejected change keeps both the unrelated draft and the submitting inspec
   await nextTurn();
   assert.equal(viewer.find('Old related evidence'), undefined);
   assert.equal(field.value, 'Preserve this');
+});
+
+test('delayed correction retires superseded edges after selecting a different outcome', async t => {
+  const viewer = fixture(t);
+  const { state, row } = viewer;
+  const obsolete = {
+    ...row,
+    source: id,
+    version: 2,
+    from: { label: 'Prior source' },
+    to: { label: 'Old label' },
+  };
+  const other = {
+    ...row,
+    source: results.correct_outcome.id,
+    from: { label: 'New selection' },
+    to: { label: 'Task' },
+  };
+  state.links = [row, obsolete, other];
+  await viewer.open('correct_outcome');
+  const submit = await viewer.inspect();
+  const pending = submit();
+  await nextTurn();
+  const stale = viewer.get('Prior source').parent;
+  await viewer.get('New selection').parent.click();
+  state.graph = Promise.withResolvers();
+  state.write.resolve({ data: results.correct_outcome });
+  await pending;
+  await nextTurn();
+  const check = () => {
+    assert.equal(viewer.find('Prior source'), undefined);
+    assert.equal(viewer.find('Old label'), undefined);
+    assert.equal(viewer.find('B'), undefined);
+    assert.equal(viewer.get('New selection').parent['aria-pressed'], 'true');
+  };
+  check();
+  const reads = viewer.count('outcome_detail');
+  await stale.click();
+  assert.equal(viewer.count('outcome_detail'), reads);
+  state.graph.resolve({ data: { links: state.links } });
+  await nextTurn();
+  check();
 });

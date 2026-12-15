@@ -141,7 +141,12 @@ export async function officePanel(
           officeState.connecting = true;
           try {
             await api('officeBind', binding);
-            officeState.confirmed = { tree: binding.tree, task: binding.task };
+            officeState.confirmed = {
+              tree: binding.tree,
+              task: binding.task,
+              slug: binding.officeProject,
+              repository: binding.repository,
+            };
           } catch (error) {
             if (!current(submitted)) return officeState.view?.load();
             stream.replaceChildren();

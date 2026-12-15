@@ -23,8 +23,20 @@ export async function setupPanel(
   const current = node =>
     !signal?.aborted && !checkout.pending && content.firstElementChild === node;
   function activation(id, changes) {
-    const complete = () => {
+    const complete = result => {
       delete checkout.pending;
+      if (result.discovery === 'unavailable') {
+        const notice = element(
+          'p',
+          'This checkout is active. Background setup could not confirm that it is watching the folder. Check new worktrees individually until the companion reconnects.',
+        );
+        notice.setAttribute('role', 'status');
+        content.replaceChildren(
+          notice,
+          button('Continue', () => update(changes)),
+        );
+        return;
+      }
       update(changes);
     };
     const reject = error => {

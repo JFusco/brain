@@ -12,6 +12,36 @@ function line(panel, name, value) {
   panel.append(element('dt', name), cell);
   return cell;
 }
+function relatedHistory(history, support, active) {
+  const box = element('section', '');
+  const rows = element('div', '');
+  let open = true;
+  // The previous selection can still be visible while the next detail loads.
+  const register = support?.history(() => open && (active() || box.isConnected));
+  function showEmpty() {
+    if (!rows.firstElementChild) rows.append(element('p', 'No other retained updates.'));
+  }
+  for (const { id, version, summary } of history) {
+    const row = element('p', '');
+    const remove = () => {
+      row.remove();
+      showEmpty();
+    };
+    if (register && !register(id, remove)) continue;
+    row.textContent = 'Version ' + version + ' · ' + (summary ?? 'Source content expired');
+    rows.append(row);
+  }
+  showEmpty();
+  box.append(
+    element('h3', 'This conversation and task'),
+    rows,
+    button('Close history', () => {
+      open = false;
+      box.remove();
+    }),
+  );
+  return box;
+}
 export async function outcomeInspector(
   container,
   edge,
@@ -63,18 +93,7 @@ export async function outcomeInspector(
       try {
         const history = await api('outcome_history', { id, details: { version } });
         if (!active()) return;
-        const box = element('section', '');
-        box.append(element('h3', 'This conversation and task'));
-        for (const record of history)
-          box.append(
-            element(
-              'p',
-              'Version ' + record.version + ' · ' + (record.summary ?? 'Source content expired'),
-            ),
-          );
-        if (!history.length) box.append(element('p', 'No other retained updates.'));
-        box.append(button('Close history', () => box.remove()));
-        panel.append(box);
+        panel.append(relatedHistory(history, sources?.support, active));
       } catch (error) {
         if (active() || ['403', '503'].includes(error.message)) fail(error);
       }
