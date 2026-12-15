@@ -9,16 +9,32 @@ export function sourceReviews(api, id, sources) {
   if (!sources.has(id))
     sources.set(id, {
       handoff: { listeners: new Map() },
-      proposal: { decisions: new Map(), reviews: new Set() },
+      outcome: { copies: new Set() },
+      proposal: {
+        baseline: sources.baseline,
+        decisions: new Map(),
+        reviews: new Set(),
+        revision: 0,
+        settled: new Map(),
+      },
     });
   return sources.get(id);
 }
 
+const decisionKey = (version, section) => version + ':' + section;
+
 // A source shares one submission lock, but each displayed proposal owns its decision.
 export function proposalDecision(proposal, version, section) {
-  const key = version + ':' + section;
+  const key = decisionKey(version, section);
   if (!proposal.decisions.has(key))
-    proposal.decisions.set(key, { version, section, revision: 0, listeners: new Map() });
+    proposal.decisions.set(key, {
+      key,
+      version,
+      section,
+      revision: 0,
+      started: 0,
+      listeners: new Map(),
+    });
   return proposal.decisions.get(key);
 }
 
@@ -29,12 +45,10 @@ export async function outcomeDetail(api, id, version, reviewed, active) {
   const { handoff, proposal } = sourceReviews(api, id, reviewed);
   for (;;) {
     const recipient = handoff.value;
-    const decision = proposal.latest;
+    const revision = proposal.revision;
     const current = section =>
       recipient === handoff.value &&
-      (decision === proposal.latest ||
-        proposal.latest.version !== version ||
-        (section && proposal.latest.section !== section));
+      (proposal.settled.get(section ? decisionKey(version, section) : version) ?? 0) <= revision;
     try {
       const data = await read();
       if (current(data.proposal?.section) || !active()) return data;
@@ -45,19 +59,23 @@ export async function outcomeDetail(api, id, version, reviewed, active) {
 }
 
 // Keep submissions and acknowledgements across views, never the old controls.
-export function mountReviews(sources, signal) {
+export function mountReviews(sources, signal, baseline) {
+  sources.baseline = baseline;
   signal.addEventListener(
     'abort',
     () => {
-      for (const [id, { handoff, proposal }] of sources) {
+      for (const [id, { handoff, proposal, outcome }] of sources) {
+        outcome.copies.clear();
         delete handoff.preparing;
         handoff.listeners.clear();
         for (const [key, decision] of proposal.decisions) {
           decision.listeners.clear();
-          if (!decision.value && proposal.pending !== decision) proposal.decisions.delete(key);
+          if (proposal.pending !== decision) proposal.decisions.delete(key);
         }
         proposal.reviews.clear();
-        if (!handoff.pending && !handoff.value && !proposal.decisions.size) sources.delete(id);
+        proposal.settled.clear();
+        if (!outcome.pending && !handoff.pending && !handoff.value && !proposal.decisions.size)
+          sources.delete(id);
       }
     },
     { once: true },

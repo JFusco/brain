@@ -1,5 +1,6 @@
 import { projectChoices } from './setup-clients.js';
 import { setupPanel } from './setup.js';
+import { projectState, recordActions } from './mutation.js';
 import { workspace } from './workspace.js';
 import { viewRequests } from './request.js';
 import { $, element } from '../../lib/dom.js';
@@ -81,14 +82,13 @@ export function bindMemory() {
     reset();
     load();
   }
-  async function load(mutation, officeReload) {
+  async function load(officeReload) {
     reset();
     if (!pairing) return pair('', connect);
     const owner = pairing;
     controller = new AbortController();
     const { signal } = controller;
-    const { project, tree, task } = state;
-    const scope = { project, tree, task };
+    const { project } = state;
     const fetchData = viewRequests(owner, signal, error => {
       if (owner === pairing) lost(error);
     });
@@ -106,13 +106,8 @@ export function bindMemory() {
     container.append(controls, content);
     notice('Opening private workspace…');
     try {
-      if (mutation) {
-        const { action, id, details } = mutation;
-        const result = await fetchData(action, { ...scope, id, details });
-        if (action === 'disable') return update(fresh());
-        if (state.record) state.record = result.id || '';
-        state.selected = result.id || '';
-      }
+      const local = projectState(owner.projects, project);
+      const mutate = recordActions(local, state, signal, fetchData, update, fail, fresh);
       const projects = projectChoices(await fetchData('projects', { kind: 'setup-probe' }));
       const current = projects.find(p => p.key === project);
       const refresh = button('Refresh', () => !signal.aborted && !officeBusy() && load());
@@ -140,7 +135,8 @@ export function bindMemory() {
       return await workspace({
         state,
         current,
-        projects: owner.projects,
+        local,
+        mutate,
         officeReload,
         signal,
         fetchData,
@@ -189,7 +185,7 @@ export function bindMemory() {
   document.addEventListener('visibilitychange', () => {
     if (!$('memory-panel').hidden) {
       if (document.hidden) reset();
-      else load(undefined, 'visibility');
+      else load('visibility');
     }
   });
 }

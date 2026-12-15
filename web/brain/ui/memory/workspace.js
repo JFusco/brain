@@ -1,7 +1,7 @@
 import { officePanel } from './office.js';
 import { relationshipView } from './outcome-graph.js';
 import { mountReviews, sourceReviews } from './pending.js';
-import { loadBaseline } from './baseline.js';
+import { mountBaseline } from './baseline-state.js';
 import { loadActivity } from './activity.js';
 import { taskSelection } from './task.js';
 import { explore } from './explore.js';
@@ -13,7 +13,8 @@ import { timeline } from './timeline.js';
 export async function workspace({
   state,
   current,
-  projects,
+  local,
+  mutate,
   officeReload,
   signal,
   fetchData,
@@ -30,9 +31,9 @@ export async function workspace({
   const { project, tree, task, query, kind, offset } = state;
   const scope = { project, tree, task };
   const canReview = current.capabilities?.reviewed === 1;
-  if (!projects.has(project)) projects.set(project, { office: {}, reviews: new Map() });
-  const { office: officeState, reviews } = projects.get(project);
-  const reviewed = canReview && mountReviews(reviews, signal);
+  const { office: officeState, reviews, baseline, records } = local;
+  mountReviews(reviews, signal, baseline);
+  const reviewed = canReview && reviews;
   const modern = current.explorerAvailable === true;
   const showProject = !task;
   const select = next =>
@@ -51,7 +52,7 @@ export async function workspace({
   const hasOffice = current.officeAvailable === true;
   const office = showProject && hasOffice && state.view === 'office';
   if (current.baselineAvailable === true && !relationships && !office) {
-    const report = await loadBaseline(fetchData, project, state, canReview ? { load, fail } : null);
+    const report = mountBaseline(baseline, fetchData, state, signal, canReview, fail);
     if (signal.aborted) return;
     if (showProject && modern) {
       const columns = element('div', '');
@@ -68,7 +69,9 @@ export async function workspace({
   }
   const { chosen, taskPicker } = taskSelection(tasks, state, select);
   controls.insertBefore(taskPicker, refresh);
-  controls.append(disableButton(load));
+  const disable = disableButton(mutate);
+  disable.disabled = records.disabling;
+  controls.append(disable);
   if (!task && !canReview)
     controls.append(
       element(
@@ -104,12 +107,14 @@ export async function workspace({
         fail,
         officeReload,
         officeState,
-        load: (reason = 'settings') => load(undefined, reason),
+        load: (reason = 'settings') => !signal.aborted && load(reason),
       });
     if (relationships)
       return relationshipView(content, {
         map: state.view === 'map',
+        sources: reviews,
         reviewed,
+        records,
         state,
         fetchData,
         signal,
@@ -148,22 +153,26 @@ export async function workspace({
     chosen.activityAvailable === true
       ? [await loadActivity(fetchData, { ...scope, root: chosen.root }, state)]
       : [];
-  const items = await fetchData('history', {
-    ...scope,
-    query,
-    kind,
-    offset,
-    id: state.record || undefined,
-  });
-  if (reviewed) {
-    const api = (action, params) => fetchData(action, { project, ...params });
-    for (const item of items) {
-      if (item.kind !== 'checkpoint') continue;
-      const { handoff } = sourceReviews(api, item.id, reviewed);
-      if (handoff.value) item.status = 'claimed';
-      item.reviewHandoff = { id: item.id, api, fail, active: () => !signal.aborted, reviewed };
+  async function readHistory() {
+    const items = await fetchData('history', {
+      ...scope,
+      query,
+      kind,
+      offset,
+      id: state.record || undefined,
+    });
+    if (reviewed) {
+      const api = (action, params) => fetchData(action, { project, ...params });
+      for (const item of items) {
+        if (item.kind !== 'checkpoint') continue;
+        const { handoff } = sourceReviews(api, item.id, reviewed);
+        if (handoff.value) item.status = 'claimed';
+        item.reviewHandoff = { id: item.id, api, fail, active: () => !signal.aborted, reviewed };
+      }
     }
+    return items;
   }
+  const items = await readHistory();
   const line = element(
     'small',
     chosen.root.split('/').at(-1) +
@@ -181,8 +190,10 @@ export async function workspace({
       items,
       state,
       changes => update({ record: changes.selected ? state.record : '', ...changes }),
-      (action, id, details) => load({ action, id, details }),
+      (action, id, details) => mutate({ action, id, details }),
       consult,
+      records,
+      readHistory,
     ),
   );
 }

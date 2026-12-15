@@ -1,3 +1,4 @@
+import { activated, identity, proposalEvidence, setupResult } from './memory-pairing.test.mjs';
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import { Readable } from 'node:stream';
@@ -36,7 +37,7 @@ test('paired confirmations and typed details reject legacy, unexpected and uncon
       async d => {
         forwarded = true;
         assert.deepEqual(d, data);
-        return { status: 200, data: {} };
+        return { status: 200, data: { claimed: true, source: d.id } };
       },
     );
     return [result, forwarded];
@@ -123,6 +124,7 @@ test('paired single-checkout setup shows a distinct review before activation', a
     version: 'b'.repeat(64),
   };
   const target = {
+    ...identity,
     project: 'fixture',
     tree: 'a'.repeat(64),
     root: '/fixture',
@@ -134,7 +136,9 @@ test('paired single-checkout setup shows a distinct review before activation', a
     calls.push({ action, input });
     if (action === 'setup_target') return target;
     if (action === 'setup_review')
-      return conflict ? { ...review, conflicts: review.files } : pendingReview.promise;
+      return conflict
+        ? setupResult(target, input.details, { ...review, conflicts: review.files })
+        : pendingReview.promise;
     if (action === 'setup_activate') return pendingActivation.promise;
     assert.fail(action);
   };
@@ -195,7 +199,7 @@ test('paired single-checkout setup shows a distinct review before activation', a
   assert.equal(calls.at(-1).input.details.future, false);
   future.checked = true;
   assert.equal(desktopReporting.checked, true);
-  pendingReview.resolve(review);
+  pendingReview.resolve(setupResult(target, calls.at(-1).input.details, review));
   await setupReview;
   assert.deepEqual(
     calls.map(c => c.action),
@@ -221,7 +225,7 @@ test('paired single-checkout setup shows a distinct review before activation', a
     confirmed: true,
     version: review.version,
   });
-  pendingActivation.resolve({});
+  pendingActivation.resolve(activated);
   await activation;
   assert.deepEqual(selected, [{ project: 'fixture' }]);
 });
@@ -233,6 +237,7 @@ test('future coverage requires a review matching the selected interactive parent
   });
   const parent = '/fixture/interactive';
   const target = {
+    ...identity,
     root: '/fixture/checkout',
     project: 'fixture',
     interactiveParent: parent,
@@ -246,8 +251,9 @@ test('future coverage requires a review matching the selected interactive parent
   const api = async (action, { details }) => {
     if (action === 'setup_target') return target;
     calls.push({ action, details });
-    if (action === 'setup_review') return review;
-    if (action === 'setup_activate') return {};
+    if (action === 'setup_review')
+      return { ...setupResult(target, details), future: undefined, ...review };
+    if (action === 'setup_activate') return activated;
     assert.fail(action);
   };
   await setupPanel(root, 'setup-fixture', api, value => selected.push(value), assert.fail);
@@ -306,7 +312,8 @@ test('editing a proposal with a changed checkout requires a fresh review', async
   const panel = new Node('main');
   const failures = [];
   const api = async (_action, input) => ({
-    contextVersion: input.details ? 'updated' : 'original',
+    ...proposalEvidence,
+    contextVersion: (input.details ? 'd' : 'c').repeat(64),
     sources: [],
     available: true,
     final: { section: 'state', source: 'README.md', text: input.details?.text ?? 'Prior state' },
@@ -459,6 +466,7 @@ async function evidenceGraph(t, respond, fail = assert.fail, load = assert.fail)
     delete globalThis.Option;
   });
   const root = new Node('main');
+  const decisions = new Map();
   const links = ['A', 'B'].map(source => ({
     source,
     version: 1,
@@ -478,9 +486,12 @@ async function evidenceGraph(t, respond, fail = assert.fail, load = assert.fail)
           scope: { task: 'sample' },
           agent: 'claude',
           statements: { summary: 'Outcome ' + input.id },
-          proposal: { status: 'pending', section: 'state' },
+          proposal: { status: decisions.get(input.id) ?? 'pending', section: 'state' },
         };
-      return respond(action, input);
+      const result = await respond(action, input);
+      if (action === 'proposal_decide')
+        decisions.set(input.id, input.details.decision === 'approve' ? 'approved' : 'rejected');
+      return result;
     },
     fail,
     load,
@@ -502,7 +513,7 @@ test('changing outcomes or closing related evidence cancels a pending proposal a
   });
   const proposal = {
     available: true,
-    contextVersion: 'original',
+    ...proposalEvidence,
     sources: [],
     version: 'a'.repeat(64),
     final: { section: 'state', source: 'README.md', text: 'Reviewed note' },
@@ -567,6 +578,7 @@ test('setup polling expiry stays in the viewer and resumes the same review or ac
   for (const waiting of ['setup_review', 'setup_activate']) {
     const root = new Node('main');
     const target = {
+      ...identity,
       root: '/fixture',
       project: 'fixture',
       surfaces: ['claude'],
@@ -578,7 +590,7 @@ test('setup polling expiry stays in the viewer and resumes the same review or ac
       waiting === 'setup_review'
         ? '36ce8fe8-8984-459c-acba-cd3e6c4cacd7'
         : 'da3b2d0c-31c1-4c2e-96fe-27421b69f14f';
-    const review = { files: [], version: 'b'.repeat(64) };
+    let review;
     const terminal = Promise.withResolvers();
     const controller = new AbortController();
     await setupPanel(
@@ -587,12 +599,13 @@ test('setup polling expiry stays in the viewer and resumes the same review or ac
       async (action, input) => {
         calls.push(action);
         if (action === 'setup_target') return target;
+        if (action === 'setup_review') review = setupResult(target, input.details);
         if (action === waiting) return { pending: id };
         if (action === 'setup_status') {
           assert.deepEqual(input, { project: 'setup-fixture', details: { id } });
           return calls.filter(c => c === action).length === 1 ? { pending: id } : terminal.promise;
         }
-        return review;
+        return action === 'setup_activate' ? activated : review;
       },
       value => selected.push(value),
       assert.fail,
@@ -615,7 +628,7 @@ test('setup polling expiry stays in the viewer and resumes the same review or ac
     const retry = find('Refresh setup status');
     const checking = retry.click();
     await retry.click();
-    terminal.resolve(waiting === 'setup_review' ? review : {});
+    terminal.resolve(waiting === 'setup_review' ? review : activated);
     await checking;
     assert.equal(calls.filter(action => action === 'setup_status').length, 2);
     assert.equal(calls.filter(action => action === 'setup_review').length, 1);
@@ -647,7 +660,7 @@ test('disposed setup stops polling and ignores late status responses', async t =
       async action => {
         calls.push(action);
         if (action === 'setup_target') return { surfaces: ['claude'], current: { grants: [] } };
-        if (action === 'setup_review') return { pending: 'fixture' };
+        if (action === 'setup_review') return { pending: '36ce8fe8-8984-459c-acba-cd3e6c4cacd7' };
         return status.promise;
       },
       assert.fail,
@@ -682,7 +695,7 @@ test('an edited or dismissed proposal cannot confirm a superseded review', async
     const root = new Node('main');
     const pending = Promise.withResolvers();
     const initial = {
-      contextVersion: 'original',
+      ...proposalEvidence,
       available: true,
       sources: [],
       version: 'a'.repeat(64),
@@ -701,7 +714,11 @@ test('an edited or dismissed proposal cannot confirm a superseded review', async
         .all()
         .find(n => n.textContent === title)
         .click();
-    const approval = click('Approve');
+    if (change === 'approve') {
+      field.value = 'Final reviewed note';
+      field.oninput();
+    }
+    const approval = click(change === 'approve' ? 'Edit and approve' : 'Approve');
     if (change === 'edit') {
       field.value = 'New note';
       field.oninput();
@@ -712,7 +729,7 @@ test('an edited or dismissed proposal cannot confirm a superseded review', async
       ...initial,
       available: change !== 'unavailable',
       version: 'b'.repeat(64),
-      final: { ...initial.final, text: 'Final reviewed note' },
+      final: { ...initial.final, text: change === 'approve' ? 'Final reviewed note' : 'Original' },
     });
     await approval;
   }
@@ -727,7 +744,7 @@ test('an edited or dismissed proposal cannot confirm a superseded review', async
   ]);
 });
 
-test('an unpinned standalone proposal still accepts an omitted section after a conflict', async t => {
+test('a standalone proposal requires an explicit matching section after a conflict', async t => {
   globalThis.document = { createElement: tag => new Node(tag) };
   globalThis.window = { confirm: t.mock.fn(() => true) };
   t.after(() => {
@@ -737,11 +754,11 @@ test('an unpinned standalone proposal still accepts an omitted section after a c
   const root = new Node('main');
   const failures = [];
   const decide = t.mock.fn();
-  const review = { available: true, sources: [], version: 'a'.repeat(64), contextVersion: 'same' };
+  const review = proposalEvidence;
   let preview = { section: 'decisions', text: 'Different section' };
   const api = async (_action, { details }) => ({
     ...review,
-    final: details ? preview : { section: 'state', text: 'Original' },
+    final: { source: 'README.md', ...(details ? preview : { section: 'state', text: 'Original' }) },
   });
   const approve = async () => {
     await reviewProposal(root, 'fixture', api, decide, error => failures.push(error.message));
@@ -753,7 +770,12 @@ test('an unpinned standalone proposal still accepts an omitted section after a c
   await approve();
   assert.deepEqual(failures, ['409']);
   assert.equal(decide.mock.callCount(), 0);
-  preview = { text: 'Legacy note' };
+  preview = { text: 'Original' };
+  await approve();
+  assert.deepEqual(failures, ['409', '409']);
+  assert.equal(globalThis.window.confirm.mock.callCount(), 0);
+  assert.equal(decide.mock.callCount(), 0);
+  preview = { section: 'state', text: 'Original' };
   await approve();
   assert.equal(globalThis.window.confirm.mock.callCount(), 1);
   assert.deepEqual(
@@ -771,7 +793,7 @@ test('proposal decisions lock every mounted copy until one write settles', async
     failures = [];
   const initial = {
     available: true,
-    contextVersion: 'original',
+    ...proposalEvidence,
     sources: [],
     version: 'a'.repeat(64),
     final: { section: 'state', source: 'README.md', text: 'Original' },
@@ -826,7 +848,7 @@ test('proposal decisions lock every mounted copy until one write settles', async
     assert.deepEqual(decisions.splice(0), [['related', decision]]);
     assert.equal(loads, 0);
     if (decision === 'reject') pending.reject(Error('409'));
-    else pending.resolve({});
+    else pending.resolve({ reviewed: true });
     await submission;
     late.resolve(initial);
     await stale;
@@ -851,7 +873,7 @@ test('proposal submission survives changing outcomes and returning to the same s
   const pending = Promise.withResolvers();
   let writes = 0;
   const { rows, find } = await evidenceGraph(t, action => {
-    if (action === 'proposal_review') return { sources: [], final: { text: 'Original' } };
+    if (action === 'proposal_review') return proposalEvidence;
     assert.equal(action, 'proposal_decide');
     writes++;
     return pending.promise;
@@ -934,7 +956,7 @@ test('continuation locks the reviewed recipient until confirmation settles', asy
       assert.equal(cancel.disabled, false);
       assert.equal(find('Confirm continuation'), undefined);
     } else {
-      pending.resolve({});
+      pending.resolve({ claimed: true, source: 'fixture' });
       await submitted;
       assert.equal(completed, 1);
     }

@@ -1,3 +1,5 @@
+import { activated, pendingJob } from './ack.js';
+import { validReview } from './permission-contract.js';
 import { element } from '../../lib/dom.js';
 import { button } from './panel.js';
 
@@ -13,9 +15,51 @@ export function mountCheckout(checkouts, project, signal, update) {
   return checkout;
 }
 
+export async function reviewSetup(
+  content,
+  project,
+  fetchData,
+  signal,
+  target,
+  details,
+  show,
+  fail,
+) {
+  const complete = result => {
+    if (!validReview(result, target, details)) return fail(Error('409'));
+    show(result);
+  };
+  try {
+    const result = await fetchData('setup_review', { project, details });
+    if (signal?.aborted) return;
+    if (pendingJob(result))
+      return pollSetup(
+        content,
+        project,
+        fetchData,
+        signal,
+        'setup_review',
+        result.pending,
+        complete,
+        fail,
+      );
+    if (result && Object.hasOwn(result, 'pending')) return fail(Error('409'));
+    complete(result);
+  } catch (error) {
+    if (!signal?.aborted) fail(error);
+  }
+}
+
 // A status read belongs to this view, even when the activation outlives it.
-export function pollSetup(content, project, fetchData, signal, id, complete, fail) {
-  const read = () => fetchData('setup_status', { project, details: { id } });
+export function pollSetup(content, project, fetchData, signal, action, id, complete, fail) {
+  const read = async () => {
+    const result = await fetchData('setup_status', { project, details: { id } });
+    if (pendingJob(result, id)) return result;
+    if (action === 'setup_activate') {
+      if (!activated(result)) throw Error('503');
+    } else if (!result || Object.hasOwn(result, 'pending')) throw Error('409');
+    return result;
+  };
   async function poll(immediate) {
     if (signal?.aborted) return;
     try {

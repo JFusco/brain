@@ -1,19 +1,12 @@
-const writes = new Set([
-  'officeHide',
-  'officeRevoke',
-  'confirm_handoff',
-  'proposal_decide',
-  'setup_activate',
-  'setup_revoke',
-]);
+import { acknowledge, isWrite } from './ack.js';
 
 export function viewRequests(pairing, view, lost) {
-  return (action, params) => {
+  return (action, params, head) => {
     // Only a live view can submit. Once sent, a write outlives that view.
     view.throwIfAborted();
-    const write = writes.has(action);
+    const write = isWrite(action);
     const signal = write ? pairing.controller.signal : view;
-    return request(pairing.key, signal, action, params).catch(error => {
+    return request(pairing.key, signal, action, params, head).catch(error => {
       // Only an explicit rejection leaves a write safe to retry in this pairing.
       const unknown = write && ![400, 409].includes(error.status);
       if (!signal.aborted && (unknown || ['403', '503'].includes(error.message))) lost(error);
@@ -22,7 +15,7 @@ export function viewRequests(pairing, view, lost) {
   };
 }
 
-export async function request(key, signal, action, params = {}) {
+export async function request(key, signal, action, params = {}, head) {
   const response = await fetch('/api/memory', {
     method: 'POST',
     headers: { 'Content-Type': 'application/json', 'X-Memory-Key': key },
@@ -30,11 +23,10 @@ export async function request(key, signal, action, params = {}) {
     cache: 'no-store',
     signal,
   });
-  if (!response.ok)
+  if (!response.ok || (isWrite(action) && response.status !== 200))
     throw Object.assign(Error(String(response.status)), { status: response.status });
   const data = await response.json();
   signal.throwIfAborted();
-  if (action === 'setup_revoke' && data?.revoked !== true)
-    throw Error('Missing checkout withdrawal acknowledgement');
+  acknowledge(action, data, params, head);
   return data;
 }

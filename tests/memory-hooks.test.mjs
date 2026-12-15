@@ -254,3 +254,26 @@ test('runtime approval pins accept a lowercase digest and at most one trailing n
     reject();
   }
 });
+
+test('a two-line approval binds this bundle to the exact Node installation', t => {
+  const { pin, digest, write, problems, reject } = setup(t);
+  const executable = fs.realpathSync(process.execPath);
+  const stat = fs.lstatSync(executable);
+  const identity = [executable, process.version, stat.dev, stat.ino, stat.size, stat.mtimeMs];
+  const hash = parts => createHash('sha256').update(JSON.stringify(parts)).digest('hex');
+  const node = hash(identity);
+  write(pin, digest + '\n' + node + '\n');
+  assert.deepEqual(problems(), []);
+  for (const bad of [
+    digest + '\n' + node,
+    digest + node + '\n',
+    digest + '\r\n' + node + '\n',
+    digest + '\n' + node.toUpperCase() + '\n',
+    digest + '\n' + node + '\n\n',
+    '0'.repeat(64) + '\n' + node + '\n',
+    ...identity.map((value, i) => digest + '\n' + hash(identity.with(i, value + 1)) + '\n'),
+  ]) {
+    write(pin, bad);
+    reject();
+  }
+});

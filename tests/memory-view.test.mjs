@@ -9,7 +9,14 @@ import { setupReviewPanel } from '../web/brain/ui/memory/setup-clients.js';
 import { withdrawalSummary } from '../web/brain/ui/memory/withdrawal.js';
 import { skipped } from '../web/brain/ui/memory/skipped.js';
 import { bindMemory } from '../web/brain/ui/memory/switch.js';
-
+import {
+  activated,
+  identity,
+  FixtureElement,
+  pairedViewer,
+  proposalEvidence,
+  setupResult,
+} from './memory-pairing.test.mjs';
 const url = new URL('http://127.0.0.1:4174/api/memory');
 const incoming = chunks =>
   Object.assign(Readable.from(chunks, { objectMode: false }), {
@@ -100,72 +107,6 @@ test('private corrections preserve split UTF-8 within the byte limit', async t =
   await assert.rejects(memory(oversized, url, send, connect), /Request body exceeds its bound/);
   assert.equal(connect.mock.callCount(), 1);
 });
-
-class FixtureElement {
-  dataset = {};
-  value = '';
-  checked = false;
-  constructor(tag) {
-    this.tag = tag;
-    this.children = [];
-  }
-  get lastChild() {
-    return this.children.at(-1);
-  }
-  get firstElementChild() {
-    return this.children[0];
-  }
-  click() {
-    return this.onclick();
-  }
-  remove() {
-    const siblings = this.parent.children;
-    siblings.splice(siblings.indexOf(this), 1);
-  }
-  append(...nodes) {
-    for (const node of nodes) node.parent = this;
-    this.children.push(...nodes);
-  }
-  replaceChildren(...nodes) {
-    this.children = [];
-    this.append(...nodes);
-  }
-  insertBefore(node, before) {
-    node.parent = this;
-    this.children.splice(this.children.indexOf(before), 0, node);
-  }
-  after(node) {
-    node.parent = this.parent;
-    const siblings = this.parent.children;
-    siblings.splice(siblings.indexOf(this) + 1, 0, node);
-  }
-  replaceWith(node) {
-    node.parent = this.parent;
-    const siblings = this.parent.children;
-    siblings.splice(siblings.indexOf(this), 1, node);
-  }
-  *descendants() {
-    for (const child of this.children) {
-      yield child;
-      yield* child.descendants();
-    }
-  }
-  querySelector(tag) {
-    return [...this.descendants()].find(node =>
-      tag === '[aria-pressed="true"]' ? node['aria-pressed'] === 'true' : node.tag === tag,
-    );
-  }
-  setAttribute(name, value) {
-    this[name] = value;
-  }
-  removeAttribute(name) {
-    delete this[name];
-  }
-  add(option) {
-    (this.options ??= []).push(option);
-  }
-  focus() {}
-}
 
 test('skipped events show only safe reasons and reconcile older counts', t => {
   globalThis.document = { createElement: tag => new FixtureElement(tag) };
@@ -424,125 +365,6 @@ test('correction rejection retains pairing and connection failures require fresh
   assert.ok(![...panel.descendants()].some(node => node.textContent === 'Project baseline'));
 });
 
-async function abortable(signal, operation) {
-  const aborted = Promise.withResolvers();
-  const cancel = () => aborted.reject(signal.reason);
-  signal.throwIfAborted();
-  signal.addEventListener('abort', cancel, { once: true });
-  try {
-    return await Promise.race([operation, aborted.promise]);
-  } finally {
-    signal.removeEventListener('abort', cancel);
-  }
-}
-
-function pairedViewer(t, respond, browserReply) {
-  const nodes = new Map(
-    ['knowledge-tab', 'memory-tab', 'memory-panel', 'knowledge-panel', 'pm-body'].map(id => [
-      id,
-      new FixtureElement('div'),
-    ]),
-  );
-  const panel = nodes.get('pm-body');
-  const events = {};
-  const globals = {
-    document: {
-      body: { classList: { toggle() {} } },
-      getElementById: id => nodes.get(id) || [...panel.descendants()].find(node => node.id === id),
-      createElement: tag => new FixtureElement(tag),
-      createElementNS: (_ns, tag) => new FixtureElement(tag),
-      addEventListener: (type, handler) => {
-        events[type] = handler;
-      },
-    },
-    window: { addEventListener() {}, dispatchEvent() {}, confirm: () => true },
-    Option: class {
-      constructor(label, value) {
-        this.label = label;
-        this.value = value;
-      }
-    },
-  };
-  Object.assign(globalThis, globals);
-  t.after(() => {
-    for (const name of Object.keys(globals)) delete globalThis[name];
-  });
-  const calls = [],
-    browser = [],
-    failures = [];
-  t.after(() => assert.deepEqual(failures, []));
-  t.mock.method(globalThis, 'fetch', async (path, options) => {
-    assert.equal(path, url.pathname);
-    options.signal.throwIfAborted();
-    const req = incoming([Buffer.from(options.body)]);
-    req.headers['x-memory-key'] = options.headers['X-Memory-Key'];
-    const request = JSON.parse(options.body);
-    browser.push({ request, signal: options.signal });
-    const response = memory(
-      req,
-      url,
-      (status, data) => ({ status, ok: status === 200, json: async () => structuredClone(data) }),
-      async (request, key, _home, signal) => {
-        const call = { request, key, signal, settled: false };
-        calls.push(call);
-        try {
-          const { status = 200, data } = await abortable(signal, respond(request));
-          return { status, data };
-        } catch (error) {
-          // memory() maps connector errors to 503. Keep fixture assertions visible.
-          if (!signal.aborted) failures.push(error);
-          throw error;
-        } finally {
-          call.settled = true;
-        }
-      },
-    );
-    // An injected browser reply can arrive even after the pairing aborts its fetch.
-    return browserReply?.(request) ?? abortable(options.signal, response);
-  });
-  const key = 'a'.repeat(16);
-  const count = action => calls.filter(call => call.request.action === action).length;
-  const all = (value, name = 'textContent') =>
-    [...panel.descendants()].filter(node => node[name] === value);
-  const find = (text, name = 'textContent') =>
-    [...panel.descendants()].find(node => node[name] === text);
-  const get = (text, name) => {
-    const node = find(text, name);
-    assert.ok(node, 'Expected ' + text);
-    return node;
-  };
-  const pair = async (value = key) => {
-    const field = get('Temporary pairing key', 'placeholder');
-    field.value = value;
-    field.parent.onsubmit({ preventDefault() {} });
-    await nextTurn();
-  };
-  const select = async (label, value) => {
-    const picker = get(label, 'aria-label');
-    picker.value = value;
-    picker.onchange();
-    await nextTurn();
-  };
-  const click = async (label, event = {}) => {
-    await get(label).onclick(event);
-    await nextTurn();
-  };
-  const visibility = async hidden => {
-    globals.document.hidden = hidden;
-    events.visibilitychange();
-    await nextTurn();
-  };
-  bindMemory();
-  nodes.get('memory-tab').onclick();
-  const tab = async (id, key) => {
-    const node = nodes.get(id + '-tab');
-    if (key) node.onkeydown({ key, preventDefault() {} });
-    else node.click();
-    await nextTurn();
-  };
-  return { calls, browser, count, key, get, find, all, pair, select, click, visibility, tab };
-}
-
 test('checkout reviews separate app rights, scope, files and the exact repository', t => {
   pairedViewer(t, () => assert.fail('Review rendering must not submit a request'));
   const target = {
@@ -551,8 +373,19 @@ test('checkout reviews separate app rights, scope, files and the exact repositor
     interactiveParent: '/fixture/interactive',
     current: { future: true, grants: [{ surface: 'claude', events: true }] },
   };
-  const review = { files: ['client-settings'], localGitExcludes: ['local-only'] };
-  const sharing = [{ sourceTask: 'first', targetTask: 'next', targetTree: 'd'.repeat(64) }];
+  const review = setupResult(
+    { ...target, ...identity },
+    { grants: [], sharing: [] },
+    { files: ['client-settings'], localGitExcludes: ['local-only'] },
+  );
+  const sharing = [
+    {
+      sourceTree: identity.tree,
+      sourceTask: 'first',
+      targetTask: 'next',
+      targetTree: 'd'.repeat(64),
+    },
+  ];
   const grants = [
     { surface: 'claude', events: true },
     { surface: 'codex', reporting: true, baseline: true },
@@ -612,12 +445,18 @@ function checkoutFixture() {
   const candidate = { key, name: 'Set up demo', setupCandidate: true };
   const project = { key: 'example-project', name: 'Example' };
   const target = {
+    ...identity,
     root: '/fixture/checkout',
     project: project.key,
     tree: 'b'.repeat(64),
     generation: 3,
     surfaces: ['claude'],
-    current: { grants: [{ surface: 'claude', events: true }], future: true, sharing: [] },
+    current: {
+      grants: [{ surface: 'claude', events: true }],
+      future: true,
+      hasFuture: true,
+      sharing: [],
+    },
   };
   return { key, candidate, project, target };
 }
@@ -718,6 +557,10 @@ function checkoutViewer(t, respond, browserReply) {
       if (request.action === 'projects')
         return { data: { kind: 'setup-v1', projects: [], candidates: [candidate] } };
       if (request.action === 'setup_target') return { data: target };
+      if (request.action === 'setup_review') {
+        const { data, status } = respond(request);
+        return { status, data: setupResult(target, request.details, data) };
+      }
       return respond(request);
     },
     browserReply,
@@ -744,7 +587,7 @@ test('discarded activation controls cannot change or approve a replacement revie
   const viewer = checkoutViewer(t, ({ action }) => {
     if (action === 'setup_review') return { data: review };
     assert.equal(action, 'setup_activate');
-    return { data: {} };
+    return { data: activated };
   });
   await viewer.open();
   const reporting = viewer.get('Report and recall').parent.querySelector('input');
@@ -817,7 +660,8 @@ test('checkout writes survive a hidden tab and only invalidate the submitting pa
           browser.resolve({ ok: true, json: async () => JSON.parse('{') });
         else write.resolve({ status: failure });
         await submitted;
-        if (browser) write.resolve({ data: action === 'setup_revoke' ? { revoked: true } : {} });
+        if (browser)
+          write.resolve({ data: action === 'setup_revoke' ? { revoked: true } : activated });
         await nextTurn();
         assert.equal(forwarded.settled, true);
         if (rejected || replace) {
@@ -872,7 +716,7 @@ test('late checkout acknowledgements replace old permissions and invalidate outs
   assert.equal(reporting().checked, false);
   target.current.grants[0].reporting = target.current.future = true;
   target.generation = 3;
-  activation.resolve({ data: {} });
+  activation.resolve({ data: activated });
   await submitted;
   await nextTurn();
   assert.equal(reporting().checked, true);
@@ -1037,7 +881,7 @@ test('a late activation job resumes only in its checkout and pairing through pol
   assert.equal(viewer.find('Confirm checkout withdrawal'), undefined);
   await viewer.visit('setup-' + 'd'.repeat(64));
   assert.equal(reading.signal.aborted, true);
-  status.resolve({ data: {} });
+  status.resolve({ data: activated });
   await tick(500);
   assert.equal(viewer.count('setup_status'), 1);
   await viewer.click('Withdraw this checkout');
@@ -1048,7 +892,7 @@ test('a late activation job resumes only in its checkout and pairing through pol
   await tick(30001);
   const retry = viewer.get('Refresh setup status');
   viewer.target.current.grants[0].reporting = true;
-  reply = { data: {} };
+  reply = { data: activated };
   await retry.click();
   await nextTurn();
   assert.equal(viewer.get('Report and recall').parent.querySelector('input').checked, true);
@@ -1241,26 +1085,42 @@ function reviewedViewer(t, respond, browserReply) {
     tasks: [task],
     history: [checkpoint(firstId)],
     outcomes: { links },
-    proposal_review: {
-      available: true,
-      contextVersion: 'original',
-      sources: [],
-      version: 'a'.repeat(64),
-      final: { section: 'state', source: 'README.md', text: 'Reviewed note' },
-    },
+    proposal_review: proposalEvidence,
     recipients: [{ recipient, agent: 'claude', checkout: 'fixture', task: task.task }],
     handoff_review: { continuation: { next: 'Reviewed work' }, version: 'b'.repeat(64) },
     officeStatus,
     officeResults: { ...emptyOffice, state: 'limited', incidents: [officeIncident] },
   };
-  function reply(request) {
+  const decisions = new Map();
+  async function reply(request) {
     const override = respond(request, replies);
-    if (override) return override;
-    if (request.action === 'outcome_detail') return { data: outcome(request.id) };
+    const key = request.project + ':' + request.id;
+    if (override) {
+      const response = await override;
+      if (request.action === 'proposal_decide' && response.data?.reviewed === true)
+        decisions.set(key, request.details.decision === 'approve' ? 'approved' : 'rejected');
+      return response;
+    }
+    if (request.action === 'outcome_detail') {
+      const data = outcome(request.id);
+      if (decisions.has(key)) data.proposal.status = decisions.get(key);
+      return { data };
+    }
+    if (request.action === 'proposal_review' && request.details) {
+      const review = replies.proposal_review;
+      return { data: { ...review, final: { ...review.final, text: request.details.text } } };
+    }
     assert.ok(Object.hasOwn(replies, request.action), request.action);
     return { data: replies[request.action] };
   }
-  return pairedViewer(t, reply, browserReply);
+  const viewer = pairedViewer(t, reply, browserReply);
+  return {
+    ...viewer,
+    pair(key) {
+      decisions.clear();
+      return viewer.pair(key);
+    },
+  };
 }
 
 test('obsolete reviews and Office reads still invalidate a failed pairing, only while mounted', async t => {
@@ -1439,7 +1299,15 @@ test('lost browser acknowledgements invalidate only the pairing that sent the wr
         }
         assert.equal(viewer.count('officeResults'), reads);
         assert.equal(viewer.count(action), writes + 1);
-        write.resolve({ status: recoverable ? failure : 200, data: {} });
+        write.resolve({
+          status: recoverable ? failure : 200,
+          data: {
+            officeHide: { hidden: true },
+            officeRevoke: { state: 'revoked' },
+            proposal_decide: { reviewed: true },
+            confirm_handoff: { claimed: true, source: firstId },
+          }[action],
+        });
         await nextTurn();
         assert.equal(forwarded.settled, true);
         await viewer.click('Disconnect');
@@ -1542,10 +1410,14 @@ test('committed forget clears all copies before the next graph arrives and respe
       await viewer.get('B').parent.click();
       await viewer.click('Inspect related outcome');
     }
-    if (change === 'dispose') await viewer.click('Refresh');
+    if (change === 'dispose') {
+      await viewer.select('Choose a project', otherProject);
+      await viewer.click('Outcomes');
+      assert.equal(viewer.get('Choose a project', 'aria-label').value, otherProject);
+    }
     const before = viewer.calls.length;
     graph = Promise.withResolvers();
-    deletion.resolve(change === 'reject' ? { status: 409 } : { data: {} });
+    deletion.resolve(change === 'reject' ? { status: 409 } : { data: { forgotten: true } });
     await nextTurn();
     if (change === 'reject' || change === 'dispose') {
       assert.equal(viewer.calls.length, before);
@@ -1556,8 +1428,13 @@ test('committed forget clears all copies before the next graph arrives and respe
       assert.equal(viewer.all('pm-rel', 'className').length, 0);
       assert.deepEqual(
         viewer.calls.slice(before).map(c => c.request.action),
-        ['projects', 'tasks', 'outcomes'],
+        ['outcomes'],
       );
+      assert.deepEqual(viewer.calls.at(-1).request, {
+        action: 'outcomes',
+        project: officeProject.key,
+        details: {},
+      });
       graph.resolve({ data: { links: [] } });
       await nextTurn();
       viewer.get('No relationships match this view.');
@@ -1607,10 +1484,13 @@ test('a proposal stays reserved across refresh but a new pairing owns its own de
   assert.equal(viewer.get('Reject').disabled, true);
   await viewer.click('Reject');
   const before = viewer.calls.length;
-  writes[1].resolve({ data: {} });
+  writes[1].resolve({ data: { reviewed: true } });
   await approval;
   await nextTurn();
-  assert.equal(viewer.calls.length, before);
+  assert.deepEqual(
+    viewer.calls.slice(before).map(c => [c.request.action, c.request.id]),
+    [['outcome_detail', firstId]],
+  );
   assert.equal(viewer.all('approved · state').length, 1);
   assert.equal(viewer.all('Review proposal').length, 0);
   assert.deepEqual(
@@ -1629,7 +1509,7 @@ test('both proposal decisions stay exclusive through remounts and independent pr
   let decision;
   const viewer = reviewedViewer(t, ({ action, project }) => {
     if (action === 'proposal_decide')
-      return project === otherProject ? { data: {} } : decision.promise;
+      return project === otherProject ? { data: { reviewed: true } } : decision.promise;
   });
   for (const [first, opposite] of [
     ['Approve', 'Reject'],
@@ -1683,7 +1563,7 @@ test('both proposal decisions stay exclusive through remounts and independent pr
     const retry = viewer.get(opposite).click();
     await nextTurn();
     assert.deepEqual(decisions().at(-1), [officeProject.key, firstId, opposite.toLowerCase()]);
-    decision.resolve({ data: {} });
+    decision.resolve({ data: { reviewed: true } });
     await retry;
     assert.equal(viewer.all('pending · state').length, 0);
     await viewer.click('Disconnect');
@@ -1697,7 +1577,7 @@ test('a changed proposal section blocks the initial review and final approval pr
       const review = replies.proposal_review;
       return { data: { ...review, final: { ...review.final, section: 'decisions' } } };
     }
-    if (action === 'proposal_decide') return { data: {} };
+    if (action === 'proposal_decide') return { data: { reviewed: true } };
   });
   const confirm = t.mock.method(globalThis.window, 'confirm');
   for (const [stage, retry, status] of [
@@ -1741,7 +1621,7 @@ test('a conflicted proposal requires an explicit section on both recovery review
       else delete data.final.section;
       return { data };
     }
-    if (action === 'proposal_decide') return { data: {} };
+    if (action === 'proposal_decide') return { data: { reviewed: true } };
   });
   const confirm = t.mock.method(globalThis.window, 'confirm');
   await prepareWrite(viewer, 'proposal_decide');
@@ -1777,7 +1657,7 @@ test('a section conflict retires overlapping proposal reviews even after an edit
       review = replies.proposal_review;
       return response?.promise;
     }
-    if (action === 'proposal_decide') return write?.promise ?? { data: {} };
+    if (action === 'proposal_decide') return write?.promise ?? { data: { reviewed: true } };
   });
   const confirm = t.mock.method(globalThis.window, 'confirm');
   for (const stage of [
@@ -1839,6 +1719,71 @@ test('a section conflict retires overlapping proposal reviews even after an edit
   }
 });
 
+test('new proposal context retires siblings through rejection or a closed requester', async t => {
+  let delayed, write, evidence;
+  const viewer = reviewedViewer(t, ({ action }) => {
+    if (action === 'proposal_review') return delayed?.promise ?? { data: evidence };
+    if (action === 'proposal_decide') return write?.promise ?? { data: { reviewed: true } };
+  });
+  const confirm = t.mock.method(globalThis.window, 'confirm');
+  const changed = { ...proposalEvidence, contextVersion: 'e'.repeat(64), version: 'f'.repeat(64) };
+  for (const mode of ['pending', 'closed', 'both', 'same', 'older', 'departed']) {
+    evidence = proposalEvidence;
+    await viewer.pair();
+    await viewer.select('Choose a project', officeProject.key);
+    await viewer.click('Outcomes');
+    await viewer.click('Inspect related outcome');
+    await viewer.click('Inspect related outcome');
+    const [, sibling, requester] = viewer.all('Review proposal');
+    if (mode !== 'older') await sibling.click();
+    delayed = Promise.withResolvers();
+    const reading = requester.click();
+    await nextTurn();
+    const response = delayed;
+    delayed = undefined;
+    if (mode === 'older') await sibling.click();
+    if (mode === 'departed') {
+      await viewer.get('B').parent.click();
+      await viewer.click('Inspect related outcome');
+      await viewer.all('Review proposal')[1].click();
+    }
+    const approve = viewer.get('Approve');
+    const reject = viewer.get('Reject');
+    let submitting;
+    if (['pending', 'both', 'same'].includes(mode)) {
+      write = Promise.withResolvers();
+      submitting = reject.click();
+      await nextTurn();
+      assert.equal(viewer.calls.at(-1).request.action, 'proposal_decide');
+    }
+    if (['closed', 'both'].includes(mode)) await viewer.all('Close related evidence')[1].click();
+    response.resolve({ data: mode === 'same' ? evidence : changed });
+    await reading;
+    write?.resolve({ status: 409 });
+    await submitting;
+    write = undefined;
+    const before = viewer.count('proposal_decide');
+    confirm.mock.resetCalls();
+    if (['pending', 'closed', 'both'].includes(mode)) {
+      evidence = changed;
+      const reviews = viewer.count('proposal_review');
+      await approve.click();
+      await reject.click();
+      assert.equal(viewer.count('proposal_review'), reviews);
+      assert.equal(viewer.count('proposal_decide'), before);
+      assert.equal(confirm.mock.callCount(), 0);
+      assert.equal(viewer.find('Reject'), undefined);
+      await sibling.click();
+    } else assert.equal(viewer.get('Reject'), reject);
+    await viewer.click('Approve');
+    assert.equal(confirm.mock.callCount(), 1);
+    assert.equal(viewer.count('proposal_decide'), before + 1);
+    const decision = viewer.calls.findLast(c => c.request.action === 'proposal_decide');
+    assert.equal(decision.request.details.version, evidence.version);
+    await viewer.click('Disconnect');
+  }
+});
+
 test('a closed related inspector reports a section conflict to its live sibling', async t => {
   let response, review;
   const viewer = reviewedViewer(t, ({ action, id }, replies) => {
@@ -1846,7 +1791,7 @@ test('a closed related inspector reports a section conflict to its live sibling'
       review = replies.proposal_review;
       return response?.promise;
     }
-    if (action === 'proposal_decide') return { data: {} };
+    if (action === 'proposal_decide') return { data: { reviewed: true } };
   });
   const confirm = t.mock.method(globalThis.window, 'confirm');
   for (const [liveStage, closingStage] of [
@@ -1896,7 +1841,7 @@ test('a late section mismatch cannot affect a replacement inspector, view or pai
     t,
     ({ action }, replies) => {
       if (action === 'proposal_review') review = replies.proposal_review;
-      if (action === 'proposal_decide') return write?.promise ?? { data: {} };
+      if (action === 'proposal_decide') return write?.promise ?? { data: { reviewed: true } };
     },
     ({ action, details }) =>
       action === 'proposal_review' && details ? delayed?.promise : undefined,
@@ -1961,7 +1906,7 @@ test('section conflicts leave previews for independent sources, versions and sec
         return { data: { ...review, final: { ...review.final, section } } };
       }
     }
-    if (action === 'proposal_decide') return { data: {} };
+    if (action === 'proposal_decide') return { data: { reviewed: true } };
   });
   for (related of [
     { id: relatedId, version: 1, section: 'state' },
@@ -1985,15 +1930,73 @@ test('section conflicts leave previews for independent sources, versions and sec
   }
 });
 
-test('proposal decisions stay with their outcome version and section across refresh', async t => {
+test('a delayed proposal detail checks its own settlement even after another version settles', async t => {
+  const rejected = new Set();
+  let delayed;
+  const viewer = reviewedViewer(t, ({ action, id, details }, replies) => {
+    if (action === 'outcomes') {
+      const [link] = replies.outcomes.links;
+      link.to.ref.id = firstId;
+      return { data: { links: [link] } };
+    }
+    if (action === 'outcome_detail') {
+      if (delayed && details.version === 2) return delayed.promise;
+      const data = outcome(id);
+      if (rejected.has(details.version)) data.proposal.status = 'rejected';
+      return { data };
+    }
+    if (action === 'proposal_decide') return { data: { reviewed: true } };
+  });
+  for (const settleBoth of [true, false]) {
+    rejected.clear();
+    await viewer.pair();
+    await viewer.select('Choose a project', officeProject.key);
+    await viewer.click('Outcomes');
+    await viewer.click('Inspect related outcome');
+    delayed = Promise.withResolvers();
+    const read = viewer.get('Inspect related outcome').click();
+    await nextTurn();
+    const late = delayed;
+    delayed = undefined;
+    for (const version of settleBoth ? [2, 1] : [1]) {
+      await viewer.all('Review proposal')[version - 1].click();
+      rejected.add(version);
+      await viewer.click('Reject');
+    }
+    const before = viewer.calls.length;
+    late.resolve({ data: outcome(firstId) });
+    await read;
+    assert.deepEqual(
+      viewer.calls
+        .slice(before)
+        .map(({ request }) => [request.action, request.id, request.details.version]),
+      settleBoth ? [['outcome_detail', firstId, 2]] : [],
+    );
+    assert.equal(viewer.all('Review proposal').length, settleBoth ? 0 : 2);
+    assert.equal(viewer.all('pending · state').length, settleBoth ? 0 : 2);
+    rejected.delete(2);
+    await viewer.click('Inspect related outcome');
+    await viewer.all('Review proposal').at(-1).click();
+    viewer.get('Reject');
+    await viewer.click('Disconnect');
+  }
+});
+
+test('proposal decisions respect versions and sections and reopen on fresh pending evidence', async t => {
   let version, section, write;
+  const statuses = new Map();
   const viewer = reviewedViewer(t, ({ action, id }, replies) => {
     if (action === 'outcomes') {
       const [link] = replies.outcomes.links;
       return { data: { links: [{ ...link, version }] } };
     }
     if (action === 'outcome_detail')
-      return { data: { ...outcome(id), proposal: { status: 'pending', section } } };
+      return {
+        data: {
+          ...outcome(id),
+          proposal: { status: statuses.get(version + section) ?? 'pending', section },
+        },
+      };
     if (action === 'proposal_review') {
       const review = replies.proposal_review;
       return { data: { ...review, final: { ...review.final, section } } };
@@ -2010,6 +2013,7 @@ test('proposal decisions stay with their outcome version and section across refr
       [2, 'state'],
       [1, 'decisions'],
     ]) {
+      statuses.clear();
       version = 1;
       section = 'state';
       write = Promise.withResolvers();
@@ -2018,7 +2022,8 @@ test('proposal decisions stay with their outcome version and section across refr
       await nextTurn();
       assert.equal(viewer.calls.at(-1).request.action, 'proposal_decide');
       if (!late) {
-        write.resolve({ data: {} });
+        statuses.set('1state', status);
+        write.resolve({ data: { reviewed: true } });
         await submitted;
       }
       [version, section] = next;
@@ -2028,11 +2033,13 @@ test('proposal decisions stay with their outcome version and section across refr
         const count = viewer.calls.length;
         await viewer.click('Review proposal');
         assert.equal(viewer.calls.length, count);
-        write.resolve({ data: {} });
+        statuses.set('1state', status);
+        write.resolve({ data: { reviewed: true } });
         await submitted;
       }
       viewer.get('pending · ' + section);
       await viewer.click('Review proposal');
+      statuses.set(version + section, decision === 'Approve' ? 'rejected' : 'approved');
       await viewer.click(decision === 'Approve' ? 'Reject' : 'Approve');
       viewer.get((decision === 'Approve' ? 'rejected' : 'approved') + ' · ' + section);
       version = 1;
@@ -2040,6 +2047,11 @@ test('proposal decisions stay with their outcome version and section across refr
       await viewer.click('Refresh');
       viewer.get(status + ' · state');
       assert.equal(viewer.find('Review proposal'), undefined);
+      statuses.delete('1state');
+      await viewer.click('Refresh');
+      viewer.get('pending · state');
+      await viewer.click('Review proposal');
+      viewer.get('Reject');
       await viewer.click('Disconnect');
     }
   }
@@ -2088,7 +2100,10 @@ test('a closed submitter updates only matching reviews, including late details a
       assert.equal(viewer.calls.at(-1).request.action, write.action);
       await viewer.click('Close related evidence');
       const count = viewer.calls.length;
-      write.resolve({ status, data: {} });
+      write.resolve({
+        status,
+        data: proposal ? { reviewed: true } : { claimed: true, source: relatedId },
+      });
       await submitted;
       assert.equal(viewer.calls.length, count);
       const result = proposal ? 'approved · state' : recipient;
@@ -2101,7 +2116,12 @@ test('a closed submitter updates only matching reviews, including late details a
             ? { ...outcome(relatedId), statements: { summary: 'Earlier detail' } }
             : outcome(relatedId),
       });
-      preview?.resolve({ data: { sources: [], final: { text: 'Earlier pending note' } } });
+      preview?.resolve({
+        data: {
+          ...proposalEvidence,
+          final: { ...proposalEvidence.final, text: 'Earlier pending note' },
+        },
+      });
       await Promise.all([late, initial]);
       preview = undefined;
       assert.equal(viewer.all('Earlier detail').length, 0);
@@ -2119,7 +2139,7 @@ test('a closed submitter updates only matching reviews, including late details a
         await nextTurn();
         assert.deepEqual(
           viewer.calls.slice(count).map(c => [c.request.action, c.request.id]),
-          [['outcome_detail', relatedId]],
+          Array(proposal ? 2 : 1).fill(['outcome_detail', relatedId]),
         );
       } else {
         assert.ok(!retained.disabled);
@@ -2141,7 +2161,8 @@ test('a related completion preserves both editable drafts and submitted decision
   const viewer = reviewedViewer(t, ({ action, id }) => {
     if (action === 'outcome_detail' && id === relatedId) return detail?.promise;
     if (action === 'proposal_decide' && id === secondId) return independent.promise;
-    if (action === 'proposal_decide' || action === 'confirm_handoff') return { data: {} };
+    if (action === 'proposal_decide') return { data: { reviewed: true } };
+    if (action === 'confirm_handoff') return { data: { claimed: true, source: id } };
   });
   const decisions = [
     ['Approve', 'approved · state'],
@@ -2188,7 +2209,7 @@ test('a related completion preserves both editable drafts and submitted decision
       detail = undefined;
       assert.deepEqual(
         viewer.calls.slice(before).map(c => [c.request.action, c.request.id]),
-        [['outcome_detail', relatedId]],
+        Array(label === 'Confirm continuation' ? 1 : 2).fill(['outcome_detail', relatedId]),
       );
       assert.equal(viewer.get('B').parent['aria-pressed'], 'true');
       assert.equal(viewer.get('Proposed note').querySelector('textarea'), draft);
@@ -2236,7 +2257,7 @@ test('a related completion preserves both editable drafts and submitted decision
 test('a rejected continuation can be prepared again in another open inspector', async t => {
   let status = 409;
   const viewer = reviewedViewer(t, ({ action }) => {
-    if (action === 'confirm_handoff') return { status, data: {} };
+    if (action === 'confirm_handoff') return { status, data: { claimed: true, source: relatedId } };
   });
   await viewer.pair();
   await viewer.select('Choose a project', officeProject.key);
@@ -2282,7 +2303,11 @@ test('a submitted continuation updates only its current inspector', async t => {
     if (change === 'close') await viewer.click('Close related evidence');
     else if (change !== 'current') await viewer.get('B').parent.click();
     const before = viewer.calls.length;
-    confirmation.resolve(change === 'reject' ? { status: 409 } : { data: {} });
+    confirmation.resolve(
+      change === 'reject'
+        ? { status: 409 }
+        : { data: { claimed: true, source: change === 'close' ? relatedId : firstId } },
+    );
     await pending;
     await nextTurn();
     assert.equal(viewer.calls.length, before);
@@ -2368,7 +2393,7 @@ test('checkpoint and outcome share a pending offer across preparation, confirmat
 test('confirming a checkpoint updates its selected row and detail in place', async t => {
   const viewer = reviewedViewer(t, ({ action }) => {
     if (action === 'history') return { data: [checkpoint(firstId), checkpoint(secondId)] };
-    if (action === 'confirm_handoff') return { data: {} };
+    if (action === 'confirm_handoff') return { data: { claimed: true, source: secondId } };
   });
   await viewer.pair();
   await viewer.select('Choose a project', officeProject.key);
@@ -2430,7 +2455,10 @@ test('Activity reconciles checkpoint records on either side of a handoff acknowl
         assert.equal(viewer.all(ready).length, 2);
         row = viewer.get(ready).parent;
       }
-      confirmation.resolve({ status: order === 'rejected' ? 409 : 200, data: {} });
+      confirmation.resolve({
+        status: order === 'rejected' ? 409 : 200,
+        data: { claimed: true, source: firstId },
+      });
       await pending;
       if (order === 'after') {
         records.resolve({ data: { items } });
@@ -2479,7 +2507,9 @@ test('checkpoint history on either side of settlement cannot reopen a confirmed 
       await retained.click();
       assert.equal(viewer.count('recipients'), start + 1);
     }
-    confirmation.resolve(order === 'rejected' ? { status: 409 } : { data: {} });
+    confirmation.resolve(
+      order === 'rejected' ? { status: 409 } : { data: { claimed: true, source: firstId } },
+    );
     await submitted;
     if (order === 'after') await deliver();
     assert.equal(viewer.all('build · checkpoint · ready').length, order === 'rejected' ? 2 : 1);
@@ -2516,7 +2546,7 @@ test('a hidden incident stays filtered from a replay while a rejected hide can b
     if (action === 'officeResults') return { data: feed };
     assert.equal(action, 'officeHide');
     hidden.push(details.id);
-    return hidden.length === 2 ? { status: 409 } : { data: {} };
+    return hidden.length === 2 ? { status: 409 } : { data: { hidden: true } };
   });
   await viewer.pair();
   await viewer.select('Choose a project', officeProject.key);
@@ -2562,11 +2592,11 @@ test('Office-only navigation reads explicitly and hides incidents without anothe
       });
       if (deferredHide) return deferredHide.promise;
       hidden = true;
-      return { data: {} };
+      return { data: { hidden: true } };
     }
     if (request.action === 'officeRevoke') {
       binding = { state: 'not-bound', checkouts: [] };
-      return { data: {} };
+      return { data: { state: 'revoked' } };
     }
     assert.fail(request.action);
   });
@@ -2602,7 +2632,7 @@ test('Office-only navigation reads explicitly and hides incidents without anothe
   await viewer.click('Refresh Office results');
   assert.equal(count('officeResults'), 2);
   assert.equal(count('officeHide'), 2);
-  deferredHide.resolve({ data: {} });
+  deferredHide.resolve({ data: { hidden: true } });
   await oldHide;
   assert.equal(viewer.get('Refresh Office results').disabled, false);
   assert.equal(viewer.find(scanMessage), undefined);
@@ -2632,7 +2662,7 @@ test('Office blocks a concurrent refresh during hide and clears a rejected gener
   assert.ok(!viewer.get('Disconnect Office').disabled);
   await viewer.click('Refresh Office results');
   assert.equal(count('officeResults'), 1);
-  hide.resolve({ data: {} });
+  hide.resolve({ data: { hidden: true } });
   await pending;
   assert.equal(viewer.find('Scheduled work'), undefined);
   assert.equal(viewer.find('Hide incident'), undefined);
@@ -2692,7 +2722,7 @@ test('every Office refresh and reselection waits for hide, including after a fai
       await tryOfficeRefresh(viewer);
       assert.equal(viewer.get('Refresh Office results').disabled, true);
       assert.ok(!viewer.get('Disconnect Office').disabled);
-      hide.resolve({ status, data: {} });
+      hide.resolve({ status, data: { hidden: true } });
       await pending;
       await nextTurn();
       assert.equal(viewer.count('officeResults'), reads);
@@ -2782,7 +2812,7 @@ test('Office writes survive every departure without restricting another project'
       }
       const statuses = count('officeStatus');
       if (revoke && status === 200) binding = { state: 'not-bound', checkouts: [] };
-      write.resolve({ status, data: {} });
+      write.resolve({ status, data: revoke ? { state: 'revoked' } : { hidden: true } });
       await submitted;
       await nextTurn();
       assert.equal(sent.settled, true);
@@ -2846,7 +2876,7 @@ test('departed Office navigation and project pickers cannot load another workspa
         leave === 'replace' ? otherProject : undefined,
       );
     }
-    revoke.resolve({ data: {} });
+    revoke.resolve({ data: { state: 'revoked' } });
     await pending;
     if (leave === 'home') await viewer.tab('knowledge', 'End');
     if (leave === 'hidden') await viewer.visibility(false);
@@ -2863,7 +2893,7 @@ test('revoked status or results prevent a replayed Office generation from restor
   let binding, hide, feedRead;
   const viewer = reviewedViewer(t, ({ action }) => {
     if (action === 'officeStatus') return { data: binding };
-    if (action === 'officeHide') return hide?.promise ?? { data: {} };
+    if (action === 'officeHide') return hide?.promise ?? { data: { hidden: true } };
     if (action === 'officeResults') return feedRead ?? { data: feed };
   });
   const counts = () => ['officeResults', 'officeHide', 'officeRevoke'].map(viewer.count);
@@ -2914,7 +2944,7 @@ test('revoked status or results prevent a replayed Office generation from restor
     for (const button of old) assert.equal(viewer.find(button.textContent), undefined);
     const before = counts();
     if (hiding) {
-      hide.resolve({ status, data: {} });
+      hide.resolve({ status, data: { hidden: true } });
       await hiding;
       hide = undefined;
       await nextTurn();
@@ -2946,7 +2976,7 @@ test('revoked status or results prevent a replayed Office generation from restor
 test('a successful Office withdrawal remains visible when its settings recheck fails', async t => {
   let status;
   const viewer = reviewedViewer(t, ({ action }) => {
-    if (action === 'officeRevoke') return { data: {} };
+    if (action === 'officeRevoke') return { data: { state: 'revoked' } };
     if (action === 'officeStatus' && status) return { status, data: { state: 'not-bound' } };
   });
   for (const code of [409, 403, 503]) {
@@ -3022,7 +3052,7 @@ test('revocation wins over either hide settlement order and invalidates older re
     const late = statusRead;
     statusRead = undefined;
     binding = { state: 'not-bound', checkouts: [] };
-    revoke.resolve({ data: {} });
+    revoke.resolve({ data: { state: 'revoked' } });
     await disconnect;
     await nextTurn();
     assert.equal(viewer.all(withdrawal).length, 1);
@@ -3077,7 +3107,7 @@ test('a rejected hide waits for the outstanding disconnect before rechecking sta
     assert.equal(viewer.get('Refresh Office results').disabled, true);
     assert.equal(viewer.count('officeStatus'), statuses);
     if (status === 200) binding = { state: 'revoked', checkouts: [] };
-    revoke.resolve({ status, data: {} });
+    revoke.resolve({ status, data: { state: 'revoked' } });
     await disconnect;
     await nextTurn();
     assert.equal(viewer.count('officeStatus'), statuses + 1);
@@ -3098,7 +3128,7 @@ test('revoked Office settings disclose withdrawal with or without checkout choic
     if (action === 'officeResults')
       return { data: { ...emptyOffice, state: 'ok', incidents: [officeIncident] } };
     if (action === 'officeHide') return { status: 409 };
-    if (action === 'officeRevoke') return { data: {} };
+    if (action === 'officeRevoke') return { data: { state: 'revoked' } };
     assert.fail(action);
   });
   await viewer.pair();
@@ -3150,7 +3180,7 @@ test('Office and graph views work independently alongside legacy task selection'
     if (request.action === 'officeResults') return { data: emptyOffice };
     if (request.action === 'officeRevoke') {
       binding = { state: 'revoked', checkouts: [] };
-      return { data: {} };
+      return { data: { state: 'revoked' } };
     }
     if (request.action === 'outcomes') return { data: { links: [] } };
     if (request.action === 'system_map') return { data: { connections: [] } };
@@ -3319,7 +3349,7 @@ test('Office previews confirm only the latest checkout and Cancel preserves the 
     ['officeBind'],
   );
   bound = true;
-  binding.resolve({ data: {} });
+  binding.resolve({ data: { state: 'bound' } });
   await connecting;
   viewer.get('Disconnect Office');
   assert.deepEqual(

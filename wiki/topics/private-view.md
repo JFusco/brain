@@ -17,3 +17,5 @@ See [Inspect private project baselines](../journal/2026-12-13-project-baseline.m
 The [project explorer](../journal/2026-12-13-project-explorer.md) keeps baseline review and retained activity in the paired tab. The graph uses recorded relationships and has no link to the published graph.
 
 [Review private outcomes](../journal/2026-12-14-private-view-outcomes.md) explains the evidence boundary. Permission to view an Office result never makes it an agent instruction or a verified resolution.
+
+The viewer checks each review against the [supporting evidence](../../web/brain/ui/memory/review-support.js) still available in the paired view. Forgetting a source closes dependent reviews, including ones waiting for a response. A rejected request leaves the review available.

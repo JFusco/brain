@@ -1,3 +1,4 @@
+import { hasPlan, sameParent } from './permission-contract.js';
 import { permissionReview } from './permission-review.js';
 import { withdrawalSummary } from './withdrawal.js';
 import { element } from '../../lib/dom.js';
@@ -38,7 +39,8 @@ export function clientSelections(form, target) {
     };
     const current = target.current?.grants?.find(g => g.surface === surface);
     rights.selected.checked = !!current;
-    for (const key of ['events', 'baseline', 'reporting']) rights[key].checked = !!current?.[key];
+    for (const key of ['events', 'baseline', 'reporting'])
+      rights[key].checked = current?.[key] === true;
     rights.selected.onchange();
     const reporting = element('small', 'Reporting off — confirm for this checkout');
     rights.reporting.onchange = () => {
@@ -114,4 +116,43 @@ export function withdrawalButton(content, target, form, current, showForm, write
 
 export function setupReviewPanel(target, review, choices) {
   return permissionReview(target, review, choices, clientNames);
+}
+
+export function futureSelection(form, target) {
+  const include = element('input', '');
+  include.type = 'checkbox';
+  if (typeof target.interactiveParent === 'string' && target.interactiveParent.trim()) {
+    const label = element('label', '');
+    label.className = 'pm-future';
+    include.checked = sameParent(target.current);
+    label.append(
+      include,
+      element(
+        'span',
+        'Set up future interactive worktrees directly under ' + target.interactiveParent,
+      ),
+    );
+    form.append(
+      label,
+      element(
+        'p',
+        'Only use a folder reserved for interactive work. Activity starts when the companion finds a new worktree and the app trusts the hook. Reporting stays off until you approve it for that checkout.',
+      ),
+    );
+    if (hasPlan(target.current) && !include.checked)
+      form.append(
+        element(
+          'p',
+          'Saving removes automatic setup for the previous folder. Selecting this folder replaces it.',
+        ),
+      );
+  } else if (hasPlan(target.current)) {
+    form.append(
+      element(
+        'p',
+        'Saving here removes future worktree coverage. Open setup with the approved folder to keep it.',
+      ),
+    );
+  }
+  return include;
 }

@@ -26,7 +26,7 @@ const shapes = {
   correct: ['decision', 'evidence', 'question', 'next', 'failed', 'verification', 'interrupted'],
 };
 export const privateActions = [...Object.keys(shapes), ...officeActions];
-const confirmations = [
+export const confirmations = [
   'correct_outcome',
   'confirm_handoff',
   'forget_outcome',

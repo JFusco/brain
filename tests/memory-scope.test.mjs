@@ -34,6 +34,28 @@ async function invoke(input, valid, key = 'a'.repeat(16)) {
   assert.deepEqual(sent, valid ? [input] : []);
   assert.equal(status, valid ? 200 : key ? 400 : 403);
 }
+test('unexpected write or activation status never becomes a definite rejection', async () => {
+  for (const input of [
+    { action: 'officeRevoke', project, details: { generation: 1 } },
+    { action: 'disable', project },
+    {
+      action: 'approve_refresh',
+      project,
+      id: 'state',
+      details: { version: tree, confirmed: true, text: 'Note' },
+    },
+    {
+      action: 'setup_status',
+      project: 'setup-' + tree,
+      details: { id: '36ce8fe8-8984-459c-acba-cd3e6c4cacd7' },
+    },
+  ])
+    for (const status of [400, 403, 409, 503, 202, 500, 502, 504]) {
+      const expected = [400, 403, 409].includes(status) ? status : 503;
+      assert.deepEqual(await exchange(input, async () => ({ status })), [expected, {}]);
+    }
+});
+
 test('setup forwards the selected candidate, typed app choices and one opaque pending id only', async () => {
   const candidate = 'setup-' + tree;
   const grant = { surface: 'claude', events: true, reporting: false, baseline: false };
@@ -78,6 +100,8 @@ test('Office actions have closed shapes, scoped task pairs and no client-chosen 
   await send('officePreview', select, true);
   await send('officeBind', bind, true);
   await send('officeResults', read, true);
+  await send('officeResults', { generation: 1 }, true);
+  await send('officeResults', { generation: 1, task: 'build' }, false);
   await send('officeRevoke', { generation: 1 }, true);
   await send('officeHide', { generation: 1, id: tree }, true);
   await invoke({ project, action: 'officeStatus' }, false, '');

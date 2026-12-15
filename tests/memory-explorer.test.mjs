@@ -96,6 +96,7 @@ test('review confirms the edited note only and preserves the pinned section and 
       if (action === 'review')
         return {
           ...row,
+          context: 'e'.repeat(64),
           available: true,
           changed: false,
           version: input.details?.text ? 'd'.repeat(64) : version,
@@ -142,7 +143,12 @@ test('review confirms the edited note only and preserves the pinned section and 
     { section: 'decisions' },
     { available: false },
     { version: 'bad' },
+    { context: 'f'.repeat(64) },
+    { context: null },
   ]) {
+    nodes.length = 0;
+    await trigger.onclick();
+    const check = pick('input');
     check.checked = true;
     check.onchange();
     const before = calls.length;
@@ -153,6 +159,7 @@ test('review confirms the edited note only and preserves the pinned section and 
     );
     assert.equal(check.checked, false);
     assert.match(nodes.find(n => n.role === 'status').textContent, /Approval rejected/);
+    nodes.find(n => n.textContent === 'Keep withheld').onclick();
   }
   assert.equal(reloads, 1);
 });

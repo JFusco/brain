@@ -1,9 +1,11 @@
-import { proposalControl } from './proposal.js';
+import { recurrence } from './recurrence.js';
+import { correction, trackOutcome } from './operation.js';
+import { proposalControl } from './proposal-control.js';
 import { element } from '../../lib/dom.js';
 import { button } from './panel.js';
 import { continuation } from './handoff.js';
 import { outcomeDetail } from './pending.js';
-import { relatedCheckpoint } from './record.js';
+import { previewCheckpoint } from './record.js';
 function line(panel, name, value) {
   if (value === undefined || value === null) return;
   const cell = element('dd', String(value));
@@ -11,17 +13,28 @@ function line(panel, name, value) {
   return cell;
 }
 export async function outcomeInspector(
-  panel,
+  container,
   edge,
   api,
   done,
   fail,
   reviewed,
-  active = () => true,
-  mounted = active,
+  alive = () => true,
+  mounted = alive,
+  view = { target: edge.to?.ref },
 ) {
+  const { sources = reviewed } = view;
   const { source: id, version } = edge;
-  const data = await outcomeDetail(api, id, version, reviewed, active);
+  const panel = element('div', '');
+  container.replaceChildren(panel);
+  const { action, active, mutate } = trackOutcome(panel, edge, api, sources, alive, done, fail);
+  let data;
+  try {
+    data = await outcomeDetail(api, id, version, reviewed, active);
+  } catch (error) {
+    if (active() || ['403', '503'].includes(error.message)) throw error;
+    return;
+  }
   if (!active()) return;
   const info = element('dl', '');
   for (const [k, v] of Object.entries(data.statements ?? {})) line(info, k, v);
@@ -46,6 +59,7 @@ export async function outcomeInspector(
   controls.className = 'pm-controls';
   controls.append(
     button('Related history', async () => {
+      if (!active()) return;
       try {
         const history = await api('outcome_history', { id, details: { version } });
         if (!active()) return;
@@ -62,39 +76,48 @@ export async function outcomeInspector(
         box.append(button('Close history', () => box.remove()));
         panel.append(box);
       } catch (error) {
-        fail(error);
+        if (active() || ['403', '503'].includes(error.message)) fail(error);
       }
     }),
   );
   const submit = (action, details) => api(action, { id, details: { ...details, confirmed: true } });
-  const mutate = async (action, details) => {
-    if (!active()) return;
-    try {
-      await submit(action, details);
-      if (action === 'forget_outcome' || active()) done();
-    } catch (error) {
-      fail(error);
-    }
-  };
-  const target = edge.to?.ref;
-  if (target) {
+  function relate(target) {
+    const boxes = new Set();
+    const control = button('Inspect related ' + target.kind, inspect);
+    controls.append(control);
+    view.unlink = () => {
+      delete view.unlink;
+      control.remove();
+      for (const box of boxes) box.remove();
+    };
     async function inspect() {
-      if (!active()) return;
+      if (!active() || view.target !== target) return;
       const box = element('section', '');
       let open = true;
-      const current = () => open && active();
+      const current = () => open && view.target === target && alive();
       const report = error => (current() || ['403', '503'].includes(error.message)) && fail(error);
       const close = button('Close related evidence', () => {
+        if (!current()) return;
         open = false;
+        boxes.delete(box);
         box.remove();
       });
       try {
         if (target.kind === 'checkpoint') {
-          const record = await api('preview', { id: target.id, ...data.scope });
-          relatedCheckpoint(box, target, record);
+          await previewCheckpoint(box, target, data.scope, api, view.records, current);
         } else {
           const ref = { source: target.id, version: target.version };
-          await outcomeInspector(box, ref, api, done, report, reviewed, current, mounted);
+          await outcomeInspector(
+            box,
+            ref,
+            api,
+            operation => operation === 'forget_outcome' && done(operation),
+            report,
+            reviewed,
+            current,
+            mounted,
+            { sources },
+          );
         }
       } catch (error) {
         if (target.kind !== 'outcome' || error.message !== '409') return report(error);
@@ -106,45 +129,21 @@ export async function outcomeInspector(
         box.append(element('p', 'The related outcome changed.'), retry);
       }
       if (!current()) return;
+      boxes.add(box);
       box.append(close);
-      panel.append(box);
+      container.append(box);
       close.focus();
     }
-    controls.append(button('Inspect related ' + target.kind, inspect));
   }
+  view.relate = relate;
+  if (view.target) relate(view.target);
   panel.replaceChildren(element('h3', 'Outcome evidence'), info, controls);
   if (!reviewed) return;
   if (data.statements)
-    controls.append(
-      button('Correct outcome', () => {
-        const form = element('form', '');
-        for (const [name, value] of Object.entries(data.statements)) {
-          const label = element('label', name),
-            input = element('input', '');
-          input.name = name;
-          input.value = value;
-          input.maxLength = 240;
-          label.append(input);
-          form.append(label);
-        }
-        form.append(
-          element('button', 'Save reviewed correction'),
-          button('Cancel', () => form.remove()),
-        );
-        form.onsubmit = e => {
-          e.preventDefault();
-          mutate('correct_outcome', {
-            version,
-            statements: Object.fromEntries([...new FormData(form)].filter(([, v]) => v.trim())),
-          });
-        };
-        panel.append(form);
-        form.querySelector('input').focus();
-      }),
-    );
+    correction(panel, controls, data.statements, version, action, mutate, active);
   if (!data.expired && data.statements?.decision && !data.decision)
     controls.append(
-      button('Confirm decision', () => {
+      action('Confirm decision', () => {
         if (window.confirm(data.statements.decision)) mutate('confirm_decision', { version });
       }),
     );
@@ -158,41 +157,17 @@ export async function outcomeInspector(
       status.textContent = result + ' · ' + proposal.section;
     });
   if (data.lesson)
-    controls.append(
-      button('Review recurrence', async () => {
-        try {
-          const r = await api('lesson_review', { id });
-          const box = element('section', '');
-          box.append(
-            element('h3', 'Recurring failure'),
-            element('p', r.support.length + ' independent incidents'),
-            ...r.support.map(x => element('small', x.id + ' · version ' + x.version)),
-            element('p', r.solution || 'Resolution awaiting verification'),
-          );
-          box.append(element('small', 'Evidence revision ' + r.evidence.revision));
-          for (const file of r.evidence.files)
-            box.append(element('small', file.path + ' · ' + file.blob));
-          for (const [label, operation] of [
-            ['Verify resolution', 'verified'],
-            ['Dismiss', 'dismissed'],
-            ['Retire', 'retired'],
-          ]) {
-            if (operation !== 'verified' || r.canVerify)
-              box.append(
-                button(label, () => {
-                  if (window.confirm(label + ' for the displayed evidence?'))
-                    mutate('lesson_decide', { version: r.version, operation });
-                }),
-              );
-          }
-          panel.append(box);
-        } catch (error) {
-          fail(error);
-        }
-      }),
-    );
+    recurrence(panel, controls, {
+      id,
+      api,
+      active,
+      fail,
+      action,
+      mutate,
+      support: sources?.support,
+    });
   controls.append(
-    button('Forget outcome', () => {
+    action('Forget outcome', () => {
       if (window.confirm('Forget this outcome and its dependent evidence?'))
         mutate('forget_outcome', { version });
     }),

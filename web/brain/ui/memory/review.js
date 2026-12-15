@@ -1,28 +1,38 @@
 import { element } from '../../lib/dom.js';
+import { editedNote, validNote } from './review-context.js';
 import { button } from './panel.js';
 
-export function reviewButton(panel, row, title, { fetchData, project, load, fail }) {
+export function reviewButton(
+  panel,
+  row,
+  title,
+  {
+    fetchData,
+    project,
+    load,
+    fail,
+    active = () => true,
+    scope = { pending: new Set() },
+    edit,
+    close,
+  },
+) {
+  const busy = () => scope.pending.has(row.section);
+  let open;
   const trigger = button('Review', async () => {
+    if (!active(panel) || busy() || open || trigger.disabled) return;
     trigger.disabled = true;
     try {
       const data = await fetchData('review', { project, id: row.section });
-      if (
-        data.section !== row.section ||
-        typeof data.previous !== 'string' ||
-        typeof data.text !== 'string' ||
-        data.text.length > 300 ||
-        typeof data.available !== 'boolean' ||
-        typeof data.changed !== 'boolean' ||
-        !/^([a-f0-9]{64})$/.test(data.version) ||
-        data.source !== row.source ||
-        !data.previous.startsWith(row.revision) ||
-        ![data.head, data.previous].every(value => /^(?:[a-f0-9]{40}|[a-f0-9]{64})$/.test(value))
-      )
-        throw Error('409');
+      if (!active(panel) || busy()) return;
+      if (!validNote(data, row)) throw Error('409');
       const form = element('form', '');
       form.className = 'pm-review';
       const back = button('← Baseline', () => {
+        if (!active() || back.disabled || open !== form) return;
+        open = undefined;
         form.replaceWith(panel);
+        close?.();
         trigger.focus();
       });
       const status = element('p', '');
@@ -95,36 +105,33 @@ export function reviewButton(panel, row, title, { fetchData, project, load, fail
         };
         form.onsubmit = async e => {
           e.preventDefault();
-          if (submit.disabled || !check.checked || !input.value.trim()) return;
+          if (
+            open !== form ||
+            !active() ||
+            busy() ||
+            submit.disabled ||
+            !check.checked ||
+            !input.value.trim()
+          )
+            return;
+          const text = input.value.trim();
+          scope.pending.add(row.section);
           submit.disabled = true;
           cancel.disabled = true;
           back.disabled = true;
           check.disabled = true;
           input.disabled = true;
           try {
-            const final = await fetchData('review', {
-              project,
-              id: row.section,
-              details: { text: input.value.trim() },
-            });
-            if (
-              final?.available !== true ||
-              final.section !== row.section ||
-              final.source !== row.source ||
-              typeof final.version !== 'string' ||
-              !/^[a-f0-9]{64}$/.test(final.version) ||
-              final.head !== data.head ||
-              final.previous !== data.previous ||
-              final.text !== data.text
-            )
-              throw Error('409');
-            await fetchData('approve_refresh', {
-              project,
-              id: row.section,
-              details: { version: final.version, text: input.value.trim(), confirmed: true },
-            });
-            load();
+            const version = await editedNote(fetchData, project, row, data, text);
+            if (!active() || open !== form) return;
+            await fetchData(
+              'approve_refresh',
+              { project, id: row.section, details: { version, text, confirmed: true } },
+              data.head,
+            );
+            open = undefined;
           } catch (error) {
+            if (!active()) return;
             if (!['400', '409'].includes(error.message)) return fail(error);
             status.textContent =
               'Approval rejected. Check the note for sensitive or duplicate text. If the source changed, refresh and review again.';
@@ -133,6 +140,12 @@ export function reviewButton(panel, row, title, { fetchData, project, load, fail
             back.disabled = false;
             check.disabled = false;
             input.disabled = false;
+          } finally {
+            scope.pending.delete(row.section);
+            if (!active() || open !== form) {
+              if (scope.refresh) scope.refresh(row.section);
+              else if (active()) load?.();
+            }
           }
         };
         const controls = element('div', '');
@@ -146,14 +159,17 @@ export function reviewButton(panel, row, title, { fetchData, project, load, fail
             'This tracked source is missing or unavailable. Restore it or approve a replacement source from the checkout.',
           ),
         );
+      open = form;
+      edit?.(row.section);
       panel.replaceWith(form);
       back.focus();
     } catch (error) {
-      fail(error);
+      if (active(panel)) fail(error);
     } finally {
       trigger.disabled = false;
     }
   });
+  trigger.disabled = busy();
   trigger.setAttribute('aria-label', 'Review ' + title);
   return trigger;
 }

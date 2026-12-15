@@ -1,5 +1,6 @@
 import { element } from '../../lib/dom.js';
 import { button, picker } from './panel.js';
+import { officeSettings } from './office-state.js';
 import { boundOffice, busy } from './office-requests.js';
 import { withdrawal, confirmConnection, describeAccess, renderResults } from './office-results.js';
 
@@ -17,7 +18,7 @@ export async function officePanel(
 ) {
   const api = (action, details = {}) => fetchData(action, { project, details });
   // Register before the status read so a settlement can supersede that read.
-  const view = { load, busy: () => busy(officeState.binding) };
+  const view = { load, busy: () => !!officeState.connecting || busy(officeState.binding) };
   officeState.view = view;
   signal.addEventListener(
     'abort',
@@ -44,13 +45,10 @@ export async function officePanel(
   const previous = officeState.binding;
   const recheck = officeState.recheck;
   delete officeState.recheck;
-  if (status.state === 'revoked' && previous) previous.withdrawn = true;
-  if (status.state === 'bound') {
-    const { generation } = status;
-    if (!previous || generation > previous.generation)
-      officeState.binding = { generation, hidden: new Set() };
-    else if (previous.withdrawn) status = { state: 'revoked' };
-    else if (generation !== previous.generation) status = { state: 'stale-binding' };
+  status = officeSettings(officeState, status);
+  if (officeState.connecting) {
+    content.replaceChildren(element('p', 'Connecting Office…'));
+    return;
   }
   const layout = element('div', ''),
     settings = element('section', ''),
@@ -93,7 +91,9 @@ export async function officePanel(
   }
   describeAccess(settings, stream, status.state);
   if (!status.checkouts?.length) {
-    settings.append(element('p', 'Set up a checkout first.'));
+    if (status.state === 'stale-binding')
+      settings.append(button('Retry Office settings', () => !signal.aborted && load()));
+    else settings.append(element('p', 'Set up a checkout first.'));
     return;
   }
   const form = element('form', '');
@@ -116,7 +116,7 @@ export async function officePanel(
   settings.append(form, pending);
   form.onsubmit = async e => {
     e.preventDefault();
-    if (form.hidden || signal.aborted) return;
+    if (form.hidden || signal.aborted || officeState.connecting) return;
     const id = ++sequence;
     submit.disabled = true;
     pending.textContent = '';
@@ -136,17 +136,21 @@ export async function officePanel(
         scope,
         preview,
         async binding => {
-          if (!current(id)) return;
+          if (!current(id) || officeState.connecting) return;
           const submitted = ++sequence;
+          officeState.connecting = true;
           try {
             await api('officeBind', binding);
-            if (current(submitted)) load();
+            officeState.confirmed = { tree: binding.tree, task: binding.task };
           } catch (error) {
-            if (!current(submitted)) return;
+            if (!current(submitted)) return officeState.view?.load();
             stream.replaceChildren();
             form.hidden = submit.disabled = false;
-            selectionFailed(error);
+            return selectionFailed(error);
+          } finally {
+            officeState.connecting = false;
           }
+          officeState.view?.load();
         },
         () => current(id) && load(),
       );

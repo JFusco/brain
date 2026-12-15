@@ -1,4 +1,5 @@
 import { element } from '../../lib/dom.js';
+import { hasPlan } from './permission-contract.js';
 import { checkout } from './checkout.js';
 
 function impact(title, kind, points) {
@@ -17,7 +18,7 @@ export function withdrawalSummary({ root, project, current }, clientNames) {
     apps.append(element('span', clientNames[grant.surface] ?? grant.surface));
   const stops = impact('What stops', 'stops', [
     'These apps lose Project Memory access here.',
-    current.future
+    hasPlan(current)
       ? 'Automatic setup from this checkout ends. Worktrees that rely on it alone stop recording activity.'
       : 'This checkout has no automatic setup for future worktrees.',
   ]);

@@ -2,6 +2,7 @@ import { element } from '../../lib/dom.js';
 import { button } from './panel.js';
 import { continuation } from './handoff.js';
 import { onCommit } from './pending.js';
+import { recordKey } from './mutation.js';
 const labels = {
   decision: 'Decision',
   failed: 'What didn’t work',
@@ -16,6 +17,29 @@ function recordWarnings(card, item) {
     card.append(element('p', 'Source changed since this record. Verify it before acting.'));
   if (item.corrected)
     card.append(element('small', 'Corrected ' + new Date(item.corrected).toLocaleString()));
+}
+export async function previewCheckpoint(box, target, scope, api, records, current) {
+  const key = recordKey(scope, target.id);
+  const panel = element('div', '');
+  box.append(panel);
+  const retire = () => {
+    panel.replaceChildren();
+    relatedCheckpoint(panel, target);
+  };
+  if (records?.retired.has(key)) return retire();
+  let record;
+  try {
+    record = await api('preview', { id: target.id, ...scope });
+  } catch (error) {
+    if (error.message !== '409' || !records?.retired.has(key)) throw error;
+    return retire();
+  }
+  if (!current()) return;
+  if (records?.retired.has(key)) return retire();
+  relatedCheckpoint(panel, target, record);
+  if (!records) return;
+  for (const old of records.previews) if (!old.current()) records.previews.delete(old);
+  records.previews.add({ key, current, retire });
 }
 export function relatedCheckpoint(panel, target, record) {
   panel.append(element('h3', 'Related checkpoint'));
@@ -49,7 +73,7 @@ export function recordStatus(item, format, { reviewed, active } = {}) {
     });
   return status;
 }
-export function detail(item, change, consult) {
+export function detail(item, change, consult, records) {
   const card = element('article', '');
   card.className = 'pm-card';
   card.append(
@@ -67,14 +91,24 @@ export function detail(item, change, consult) {
   card.append(dl, status, element('small', 'Record ' + item.id));
   const controls = element('div', '');
   controls.className = 'pm-controls';
+  function editButton(label, click) {
+    const control = button(label, () => {
+      if (!control.disabled) return click();
+    });
+    control.disabled = !!(records?.disabling || records?.pending.has(item.id));
+    return control;
+  }
   if (item.kind === 'checkpoint') {
+    let editing;
     if (item.status !== 'claimed' && item.reviewHandoff)
       continuation(card, controls, 'Review continuation', item.reviewHandoff, () => {
         status.textContent = 'claimed · ' + item.revision;
       });
     controls.append(
-      button('Correct', () => {
+      editButton('Correct', () => {
+        if (editing) return;
         const form = element('form', '');
+        editing = form;
         for (const [key, label] of Object.entries(labels)) {
           if (key === 'summary') continue;
           const field = element('label', label);
@@ -89,6 +123,7 @@ export function detail(item, change, consult) {
         }
         form.onsubmit = e => {
           e.preventDefault();
+          if (editing !== form) return;
           change(
             'correct',
             item.id,
@@ -97,7 +132,11 @@ export function detail(item, change, consult) {
         };
         form.append(
           element('button', 'Save correction'),
-          button('Cancel', () => form.replaceWith(dl)),
+          button('Cancel', () => {
+            if (editing !== form) return;
+            editing = undefined;
+            form.replaceWith(dl);
+          }),
         );
         dl.replaceWith(form);
         form.querySelector('input').focus();
@@ -105,7 +144,7 @@ export function detail(item, change, consult) {
     );
   }
   controls.append(
-    button('Forget', () => {
+    editButton('Forget', () => {
       if (window.confirm('Permanently forget this record and its search entry?'))
         change('forget', item.id);
     }),

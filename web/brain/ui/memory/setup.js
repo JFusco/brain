@@ -1,5 +1,11 @@
-import { clientSelections, setupReviewPanel, withdrawalButton } from './setup-clients.js';
-import { mountCheckout, pollSetup } from './setup-state.js';
+import {
+  clientSelections,
+  futureSelection,
+  setupReviewPanel,
+  withdrawalButton,
+} from './setup-clients.js';
+import { activated, pendingJob } from './ack.js';
+import { mountCheckout, pollSetup, reviewSetup } from './setup-state.js';
 import { element } from '../../lib/dom.js';
 import { actionRow, button } from './panel.js';
 
@@ -25,7 +31,7 @@ export async function setupPanel(
       delete checkout.pending;
       fail(error);
     };
-    return pollSetup(content, project, fetchData, signal, id, complete, reject);
+    return pollSetup(content, project, fetchData, signal, 'setup_activate', id, complete, reject);
   }
   if (checkout.pending?.id) {
     const progress = element('p', 'Activating checkout…');
@@ -44,8 +50,10 @@ export async function setupPanel(
     checkout.pending = operation;
     try {
       const result = await fetchData(action, { project, details });
-      if (action === 'setup_activate') operation.id = result.pending;
-      else checkout.withdrawn.add(target.generation);
+      if (action === 'setup_activate') {
+        if (pendingJob(result)) operation.id = result.pending;
+        else if (!activated(result)) throw Error('503');
+      } else checkout.withdrawn.add(target.generation);
     } catch (error) {
       delete checkout.pending;
       if (signal?.aborted) return operation.reload?.();
@@ -56,17 +64,6 @@ export async function setupPanel(
     const changes = { project: target.project };
     if (operation.id) return activation(operation.id, changes);
     update(changes);
-  }
-  async function reviewSetup(details, complete) {
-    try {
-      const result = await fetchData('setup_review', { project, details });
-      if (signal?.aborted) return;
-      if (result.pending)
-        return pollSetup(content, project, fetchData, signal, result.pending, complete, fail);
-      complete(result);
-    } catch (error) {
-      if (!signal?.aborted) fail(error);
-    }
   }
   const form = element('form', '');
   form.className = 'pm-consent pm-setup';
@@ -79,34 +76,7 @@ export async function setupPanel(
     ),
   );
   const selections = clientSelections(form, target);
-  const include = element('input', '');
-  include.type = 'checkbox';
-  if (typeof target.interactiveParent === 'string' && target.interactiveParent.trim()) {
-    const label = element('label', '');
-    label.className = 'pm-future';
-    include.checked = !!target.current.future;
-    label.append(
-      include,
-      element(
-        'span',
-        'Set up future interactive worktrees directly under ' + target.interactiveParent,
-      ),
-    );
-    form.append(
-      label,
-      element(
-        'p',
-        'Only use a folder reserved for interactive work. Activity starts when the companion finds a new worktree and the app trusts the hook. Reporting stays off until you approve it for that checkout.',
-      ),
-    );
-  } else if (target.current.future) {
-    form.append(
-      element(
-        'p',
-        'Saving here removes future worktree coverage. Open setup with the approved folder to keep it.',
-      ),
-    );
-  }
+  const include = futureSelection(form, target);
   const wider = element('details', '');
   wider.append(element('summary', 'Share recall with another task'));
   const retained = (target.current?.sharing ?? []).map(row => {
@@ -157,42 +127,59 @@ export async function setupPanel(
       : [];
     sharing.unshift(...retained.filter(r => r.check.checked).map(r => r.row));
     const choices = { grants: selections(), future: include.checked, sharing };
-    return reviewSetup(choices, review => {
-      const panel = setupReviewPanel(target, review, choices);
-      const change = button('Change selection', () => {
-        if (!change.disabled && current(panel)) showForm();
-      });
-      const actions = actionRow(change);
-      panel.append(actions);
-      if (review.conflicts?.length) {
-        panel.append(
-          element(
-            'p',
-            'Setup paused. Existing files will be preserved. Move them aside or deselect the affected apps, then review again. ' +
-              review.conflicts.join(', '),
-          ),
-        );
-      } else if (choices.future ? review.future !== target.interactiveParent : !!review.future) {
-        panel.append(
-          element(
-            'p',
-            'Setup paused. Future worktree coverage does not match your selection. Review again.',
-          ),
-        );
-      } else {
-        const progress = element('p', '');
-        progress.setAttribute('role', 'status');
-        const activate = button('Activate checkout', () => {
-          if (activate.disabled || !current(panel)) return;
-          activate.disabled = change.disabled = true;
-          progress.textContent = 'Activating checkout…';
-          return write('setup_activate', { ...choices, version: review.version, confirmed: true });
+    return reviewSetup(
+      content,
+      project,
+      fetchData,
+      signal,
+      target,
+      choices,
+      review => {
+        const panel = setupReviewPanel(target, review, choices);
+        const change = button('Change selection', () => {
+          if (!change.disabled && current(panel)) showForm();
         });
-        actions.append(activate);
-        panel.append(progress);
-      }
-      content.replaceChildren(panel);
-      panel.querySelector('button').focus();
-    });
+        const actions = actionRow(change);
+        panel.append(actions);
+        if (review.conflicts.length) {
+          panel.append(
+            element(
+              'p',
+              'Setup paused. Existing files will be preserved. Move them aside or deselect the affected apps, then review again. ' +
+                review.conflicts.join(', '),
+            ),
+          );
+        } else if (
+          choices.future
+            ? review.future !== target.interactiveParent
+            : review.future !== undefined && review.future !== false
+        ) {
+          panel.append(
+            element(
+              'p',
+              'Setup paused. Future worktree coverage does not match your selection. Review again.',
+            ),
+          );
+        } else {
+          const progress = element('p', '');
+          progress.setAttribute('role', 'status');
+          const activate = button('Activate checkout', () => {
+            if (activate.disabled || !current(panel)) return;
+            activate.disabled = change.disabled = true;
+            progress.textContent = 'Activating checkout…';
+            return write('setup_activate', {
+              ...choices,
+              version: review.version,
+              confirmed: true,
+            });
+          });
+          actions.append(activate);
+          panel.append(progress);
+        }
+        content.replaceChildren(panel);
+        panel.querySelector('button').focus();
+      },
+      fail,
+    );
   };
 }

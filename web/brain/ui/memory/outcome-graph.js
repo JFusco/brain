@@ -1,7 +1,9 @@
+import { reviewSupport } from './review-support.js';
 import { flowMap } from './flow-map.js';
 import { element } from '../../lib/dom.js';
 import { button } from './panel.js';
-import { outcomeInspector } from './outcome-review.js';
+import { pendingOutcomes } from './operation.js';
+import { outcomeSelection } from './selection.js';
 
 function arrow() {
   const ns = 'http://www.w3.org/2000/svg';
@@ -19,10 +21,9 @@ function arrow() {
   }
   return svg;
 }
-export async function relationshipView(
-  content,
-  { map, state, fetchData, signal, fail, load, reviewed },
-) {
+export async function relationshipView(content, options) {
+  const { map, state, fetchData, signal, fail, reviewed } = options;
+  const sources = options.sources ?? (reviewed instanceof Map ? reviewed : new Map());
   const panel = element('section', '');
   panel.className = map ? 'pm-relations pm-system' : 'pm-relations';
   const tools = element('div', '');
@@ -60,8 +61,7 @@ export async function relationshipView(
   panel.append(tools, columns);
   content.replaceChildren(panel);
   let params = {},
-    sequence = 0,
-    selection = 0;
+    sequence = 0;
   const api = (action, args = {}) => fetchData(action, { project: state.project, ...args });
   if (!map) {
     const filter = element('details', '');
@@ -96,80 +96,93 @@ export async function relationshipView(
     filter.append(form);
     tools.after(filter);
   }
-  function inspectorBusy(busy) {
-    inspector.inert = busy;
-    if (busy) inspector.setAttribute('aria-busy', 'true');
-    else inspector.removeAttribute('aria-busy');
+  const mounted = () => !signal.aborted && content.firstElementChild === panel;
+  const selection = outcomeSelection(inspector, { ...options, api, mounted, sources });
+  const forgotten = new Set();
+  const removed = row =>
+    forgotten.has(row.source) || (row.to?.ref?.kind === 'outcome' && forgotten.has(row.to.ref.id));
+  const links = new Map();
+  let refreshPage;
+  if (!map) {
+    const support = (sources.support = reviewSupport(forgotten));
+    sources.forget = id => {
+      if (!mounted()) return;
+      forgotten.add(id);
+      support.forget(id);
+      selection.forget(id);
+      let affected = false;
+      for (const [row, control] of links) {
+        if (!removed(row)) continue;
+        links.delete(row);
+        control.remove();
+        affected = true;
+      }
+      if (affected) refreshPage?.();
+    };
+    signal.addEventListener(
+      'abort',
+      () => {
+        if (sources.support !== support) return;
+        delete sources.support;
+        delete sources.forget;
+      },
+      { once: true },
+    );
   }
-  async function read(cursor, focus = false) {
+  async function read(cursor, focus = false, preserve = false) {
     const ticket = ++sequence;
-    ++selection;
+    refreshPage = undefined;
     paging.replaceChildren();
-    if (!map) inspectorBusy(true);
+    if (!map && !preserve) selection.reset(true);
     try {
+      const changed = pendingOutcomes(sources);
       const data = await api(
         map ? 'system_map' : 'outcomes',
         map ? {} : { details: { ...params, ...(cursor ? { cursor } : {}) } },
       );
-      if (signal.aborted || ticket !== sequence) return;
-      const rows = map ? data.connections : data.links;
-      ++selection;
+      if (!mounted() || ticket !== sequence) return;
+      if (!map && data.links.some(changed)) return read(cursor, focus, preserve);
+      const rows = map ? data.connections : data.links.filter(row => !removed(row));
+      links.clear();
       list.replaceChildren();
-      inspector.replaceChildren();
-      inspectorBusy(false);
+      if (!preserve) selection.reset();
+      const keep = preserve && selection.reconcile(rows);
       if (!rows.length) {
         list.append(element('p', 'No relationships match this view.'));
+        if (cursor) paging.append(button('First page', () => page()));
         return;
       }
       if (map) return flowMap(list, inspector, rows);
+      refreshPage = () => read(cursor, false, true);
       for (const row of rows) {
-        const from = row.from.label,
-          to = row.to.label;
-        const b = button('', async () => {
-          if (signal.aborted || ticket !== sequence) return;
-          const selected = ++selection;
-          const active = () =>
-            !signal.aborted && selected === selection && content.firstElementChild === panel;
-          const selectionFailed = error => {
-            if (!signal.aborted && (active() || ['403', '503'].includes(error.message)))
-              fail(error);
-          };
+        const b = button('', () => {
+          if (!mounted() || ticket !== sequence || removed(row)) return;
           for (const other of list.children)
             other.setAttribute('aria-pressed', String(other === b));
-          inspectorBusy(true);
-          const detail = element('div', '');
-          try {
-            await outcomeInspector(detail, row, api, load, selectionFailed, reviewed, active);
-            if (active()) inspector.replaceChildren(detail);
-          } catch (error) {
-            if (active()) inspector.replaceChildren();
-            selectionFailed(error);
-          } finally {
-            if (active()) inspectorBusy(false);
-          }
+          return selection.select(row);
         });
-        b.setAttribute('aria-pressed', 'false');
+        b.setAttribute('aria-pressed', String(row === keep));
         b.className = 'pm-rel';
         b.append(
-          element('span', from),
+          element('span', row.from.label),
           arrow(),
-          element('span', to),
+          element('span', row.to.label),
           element('small', row.relation + ' · ' + row.provenance),
         );
+        links.set(row, b);
         list.append(b);
       }
       const first = list.firstElementChild;
-      first?.click();
+      if (!selection.hasSelection()) first?.click();
       if (focus) first?.focus();
       if (cursor) paging.append(button('First page', () => page()));
       if (data.cursor) paging.append(button('More relationships', () => page(data.cursor)));
     } catch (error) {
       if (ticket !== sequence || signal.aborted) return;
-      if (!cursor || !['400', '409'].includes(error.message)) return fail(error);
-      ++selection;
+      if ((!cursor && !preserve) || !['400', '409'].includes(error.message)) return fail(error);
+      links.clear();
       list.replaceChildren();
-      inspector.replaceChildren();
-      inspectorBusy(false);
+      if (!preserve) selection.reset();
       const refresh = button('Refresh first page', () => page());
       paging.append(
         element('p', 'Relationships changed. Refresh the first page with these filters.'),

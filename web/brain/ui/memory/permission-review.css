@@ -12,6 +12,9 @@
   border-radius: 0.625rem;
   background: #081522;
 }
+.pm-review-grid > section:last-child:nth-child(odd) {
+  grid-column: 1 / -1;
+}
 #memory-panel .pm-review-grid p {
   margin: 0;
   color: #b8cfdd;
@@ -58,4 +61,15 @@
   .pm-review-grid > section {
     padding: 0.75rem;
   }
+}
+
+.pm-review-grid details {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.pm-review-grid pre {
+  white-space: pre-wrap;
+  max-height: 16rem;
+  overflow: auto;
+  font-size: 0.8125rem;
 }

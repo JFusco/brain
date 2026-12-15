@@ -1,4 +1,5 @@
 import { element } from '../../lib/dom.js';
+import { hasPlan, sameParent } from './permission-contract.js';
 import { checkout } from './checkout.js';
 
 function section(title, ...content) {
@@ -20,7 +21,7 @@ function app(grant, names) {
   return row;
 }
 
-function files(label, paths = []) {
+function files(label, paths) {
   const content = element('div', '');
   content.append(element('strong', label));
   for (const path of paths.length ? paths : ['None']) content.append(element('code', path));
@@ -42,21 +43,45 @@ export function permissionReview(target, review, { grants, sharing, future }, na
         'Only approved activity carries over. Reporting, baseline delivery and sharing stay off.',
       ),
     );
+    if (hasPlan(target.current) && !sameParent(target.current))
+      scope.append(element('p', 'This replaces the existing folder for automatic setup.'));
   } else {
     scope.append(element('strong', 'This checkout only.'));
-    if (target.current?.future)
+    if (hasPlan(target.current))
       scope.append(element('p', 'This removes automatic setup for future worktrees.'));
   }
-  if (sharing.length) {
-    scope.append(element('strong', 'Shared recall'));
-    for (const pair of sharing) {
+  for (const [title, pairs] of [
+    ['Outgoing recall', sharing],
+    ['Incoming recall', review.incoming],
+  ]) {
+    if (!pairs.length) continue;
+    scope.append(element('strong', title));
+    for (const pair of pairs) {
       scope.append(
         element('p', pair.sourceTask + ' → ' + pair.targetTask),
+        element('small', 'From checkout'),
+        element('code', pair.sourceTree),
+        element('small', 'To checkout'),
         element('code', pair.targetTree),
       );
     }
-  } else scope.append(element('p', 'Recall stays in this checkout and task.'));
+  }
+  if (!sharing.length && !review.incoming.length)
+    scope.append(element('p', 'Recall stays in this checkout and task.'));
+  const runtime = section(
+    'Reviewed runtime',
+    element('strong', 'Checkout revision'),
+    element('code', review.target.revision),
+    element('strong', 'Node executable'),
+    element('code', review.node),
+  );
+  for (const file of review.generated) {
+    const preview = element('details', '');
+    preview.append(element('summary', file.path), element('pre', file.content));
+    runtime.append(preview);
+  }
   cards.append(
+    runtime,
     section(
       'Apps and permissions',
       ...grants.map(grant => app(grant, names)),

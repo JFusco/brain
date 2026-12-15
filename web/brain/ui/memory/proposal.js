@@ -1,26 +1,7 @@
+import { validProposal, sameProposal } from './proposal-context.js';
 import { element } from '../../lib/dom.js';
-import { button, reviewError } from './panel.js';
-import { commit, onCommit, proposalDecision, sourceReviews } from './pending.js';
-
-export function proposalControl(
-  panel,
-  controls,
-  { id, version, section, api, fail, active, mounted, reviewed },
-  submit,
-  show,
-) {
-  const { proposal } = sourceReviews(api, id, reviewed);
-  const result = proposalDecision(proposal, version, section);
-  const report = reviewError(panel, active, fail, result);
-  const review = button('Review proposal', () =>
-    reviewProposal(panel, id, api, submit, report, active, proposal, result, mounted),
-  );
-  controls.append(review);
-  onCommit(result, active, status => {
-    review.remove();
-    show(status);
-  });
-}
+import { button } from './panel.js';
+import { commit, proposalDecision, sourceReviews } from './pending.js';
 
 export async function reviewProposal(
   panel,
@@ -32,6 +13,7 @@ export async function reviewProposal(
   proposal = sourceReviews(api, id).proposal,
   result = proposalDecision(proposal),
   mounted = active,
+  support,
 ) {
   let open = true;
   const { revision } = result;
@@ -40,26 +22,45 @@ export async function reviewProposal(
   const ready = () => live() && !proposal.pending;
   if (!ready()) return;
   // An initial read can be the only sibling still waiting for this decision.
+  const order = ++result.started;
   const view = { result, live, fail };
   proposal.reviews.add(view);
   try {
     const r = await api('proposal_review', { id });
-    const section = result.section ?? r.final?.section;
-    const pinned = result.section !== undefined;
-    function checkSection(note) {
-      if (section === undefined || note?.section === section) return;
-      if (note?.section === undefined && (!pinned || revision === 0)) return;
-      if (!mounted() || !unsettled()) return;
+    function conflict() {
+      if (
+        !mounted() ||
+        !unsettled() ||
+        (view.context && !sameProposal(view.context, result.context))
+      )
+        return;
       // A dismissed review can still contradict a live sibling in this inspector.
       const reporter = live()
         ? view
-        : pinned && [...proposal.reviews].find(copy => copy.result === result && copy.live());
+        : result.section !== undefined &&
+          [...proposal.reviews].find(copy => copy.result === result && copy.live());
       if (!reporter) return;
       ++result.revision;
       for (const copy of proposal.reviews) if (copy.result === result) copy.close?.();
       reporter.fail(Error('409'));
     }
-    checkSection(r.final);
+    if (!validProposal(r, result.section)) return conflict();
+    if (!mounted() || !unsettled()) return;
+    if (
+      support &&
+      !support.register(
+        r.sources.map(row => row.source),
+        live,
+        () => view.close?.(),
+      )
+    )
+      return;
+    if (result.context && !sameProposal(result.context, r)) {
+      if (order < result.last) return;
+      for (const copy of proposal.reviews) if (copy.result === result) copy.close?.();
+    }
+    view.context = result.context = r;
+    result.last = Math.max(result.last ?? 0, order);
     if (!ready()) return;
     const box = element('section', '');
     box.className = 'pm-review';
@@ -70,6 +71,8 @@ export async function reviewProposal(
     label.append(field);
     box.append(
       element('h3', r.final.section),
+      element('small', 'Source checkout · ' + r.sourceTree),
+      element('small', 'Destination checkout · ' + r.targetTree),
       element('small', r.final.source + ' · ' + r.revision),
       element('p', r.reason),
       ...r.sources.map(s =>
@@ -105,7 +108,11 @@ export async function reviewProposal(
           text: review.final.text,
           decision,
         });
-        proposal.latest = result;
+        proposal.settled.set(result.key, ++proposal.revision);
+        // A conflict or a detail without a proposal has no section to compare.
+        proposal.settled.set(result.version, proposal.revision);
+        proposal.decisions.delete(result.key);
+        if (decision === 'approve') proposal.baseline?.refresh?.(review.final.section);
         commit(result, decision === 'approve' ? 'approved' : 'rejected');
       } catch (error) {
         if (active()) fail(error);
@@ -119,13 +126,20 @@ export async function reviewProposal(
       const ticket = ++sequence;
       const current = () => ticket === sequence && ready();
       try {
-        const final = await api('proposal_review', { id, details: { text: field.value } });
-        checkSection(final.final);
-        if (!current()) return;
-        if (!final.available || final.contextVersion !== r.contextVersion) throw Error('409');
+        const text = field.value;
+        const final = await api('proposal_review', { id, details: { text } });
+        if (
+          !validProposal(final, r.final.section) ||
+          !sameProposal(r, final) ||
+          !final.available ||
+          final.final.text !== text
+        )
+          return conflict();
+        if (!current() || text !== field.value) return;
         if (window.confirm('Approve this exact note?\n' + final.final.text) && current())
           await decide('approve', final);
       } catch (error) {
+        if (current() && error.message === '409') return conflict();
         if (current()) fail(error);
       }
     });

@@ -4,7 +4,18 @@ import { join } from 'node:path';
 import { request } from 'node:http';
 import { body, strict } from './request.mjs';
 
-import { privateActions, validDetails } from './memory-contract.mjs';
+import { confirmations, privateActions, validDetails } from './memory-contract.mjs';
+const mutations = new Set([
+  ...confirmations,
+  'correct',
+  'forget',
+  'disable',
+  'officeBind',
+  'officeHide',
+  'officeRevoke',
+  'setup_revoke',
+  'setup_status', // May be the only acknowledgement of a queued activation.
+]);
 const allowed = [
   ...privateActions,
   'projects',
@@ -120,6 +131,8 @@ export async function memory(req, url, send, connect = companion) {
     }
     if (input.action === 'projects') return sendProjects(result, probe, send);
     if (result.status === 200) return send(200, result.data);
+    if (mutations.has(input.action))
+      return send([400, 403, 409].includes(result.status) ? result.status : 503, {});
     return send([403, 503].includes(result.status) ? result.status : 409, {});
   } catch {
     return send(503, {});

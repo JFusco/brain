@@ -10,7 +10,7 @@ export function boundOffice(
   { status, officeState, api, signal, fail, pending, selectionFailed, officeReload },
 ) {
   const { binding, view } = officeState;
-  const { generation, hidden } = binding;
+  const { generation, hidden, tree, task } = binding;
   let sequence = 0;
   const active = () => !signal.aborted && officeState.binding === binding && !binding.withdrawn;
   const current = id => active() && id === sequence && !busy(binding);
@@ -65,7 +65,7 @@ export function boundOffice(
     try {
       const data = await api('officeResults', {
         generation,
-        ...(status.task ? { task: status.task, tree: status.tree } : {}),
+        ...(task ? { task, tree } : {}),
       });
       if (!active()) return;
       if (data.state === 'revoked') {
@@ -101,7 +101,7 @@ export function boundOffice(
     settle(rejection);
   }
 
-  const scope = status.task ? 'Task ' + status.task : 'All project incidents';
+  const scope = task ? 'Task ' + task : 'All project incidents';
   settings.append(
     element('strong', status.repository),
     element('p', status.slug + ' · ' + scope),
