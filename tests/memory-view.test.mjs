@@ -1027,6 +1027,7 @@ const officeStatus = {
   repository: 'example/repo',
   slug: 'example',
   task: 'build',
+  ticketRef: 'd'.repeat(64),
   tree: officeTrees[0].tree,
   checkouts: officeTrees,
 };
@@ -3297,7 +3298,14 @@ test('Office previews confirm only the latest checkout and Cancel preserves the 
       viewer.get(label).querySelector('input').value = value;
     return tree.parent.onsubmit({ preventDefault() {} });
   };
-  const preview = { slug: 'example', repository: 'example/repo', generation: 'f'.repeat(64) };
+  const preview = {
+    tree: officeTrees[1].tree,
+    slug: 'example',
+    repository: 'example/repo',
+    task: 'build',
+    ticketRef: officeStatus.ticketRef,
+    generation: 'f'.repeat(64),
+  };
   const failed = submit(officeTrees[0], '', '');
   assert.equal(viewer.get('Review connection').disabled, true);
   await nextTurn();
@@ -3309,7 +3317,9 @@ test('Office previews confirm only the latest checkout and Cancel preserves the 
   await nextTurn();
   previews[2].resolve({ data: preview });
   await later;
-  previews[1].resolve({ data: preview });
+  previews[1].resolve({
+    data: { ...preview, tree: officeTrees[0].tree, task: null, ticketRef: null },
+  });
   await earlier;
   viewer.get('Checkout · Second checkout · cccccc');
   viewer.get('build · GH-5');

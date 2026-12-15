@@ -20,14 +20,15 @@ export function officeSettings(state, status) {
     repository.includes('..')
   )
     return stale;
-  if (ticketRef !== undefined && (!task || !checkout(ticketRef))) return stale;
+  if (task === undefined ? ticketRef !== undefined : !checkout(ticketRef)) return stale;
   const { confirmed } = state;
   if (
     confirmed &&
     (tree !== confirmed.tree ||
       task !== confirmed.task ||
       slug !== confirmed.slug ||
-      repository !== confirmed.repository)
+      repository !== confirmed.repository ||
+      ticketRef !== confirmed.ticketRef)
   )
     return stale;
   if (!previous || generation > previous.generation) {
@@ -43,4 +44,24 @@ export function officeSettings(state, status) {
     return stale;
   delete state.confirmed;
   return status;
+}
+
+// The paired companion derives this opaque reference from the exact issue
+// and repository in the review. Do not learn the restriction from a later read.
+export function reviewedOffice(scope, preview) {
+  const ticketRef = preview.ticketRef ?? undefined;
+  if (
+    preview.tree !== scope.tree ||
+    preview.slug !== scope.officeProject ||
+    (preview.task ?? undefined) !== scope.task ||
+    (scope.ticket ? !checkout(ticketRef) : ticketRef !== undefined)
+  )
+    throw new Error('Review the Office connection again.');
+  return {
+    tree: scope.tree,
+    task: scope.task,
+    slug: scope.officeProject,
+    repository: preview.repository,
+    ticketRef,
+  };
 }

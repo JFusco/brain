@@ -12,6 +12,7 @@ const limited = {
   generation: 3,
   tree,
   task: 'build',
+  ticketRef: 'd'.repeat(64),
   repository: 'org/example',
   slug: 'example',
   checkouts,
@@ -27,7 +28,14 @@ function fixture(t, respond) {
     if (request.action === 'officeResults') return { data: { state: 'empty', incidents: [] } };
     if (request.action === 'officePreview')
       return {
-        data: { repository: limited.repository, slug: limited.slug, generation: 'f'.repeat(64) },
+        data: {
+          tree,
+          task: limited.task,
+          ticketRef: limited.ticketRef,
+          repository: limited.repository,
+          slug: limited.slug,
+          generation: 'f'.repeat(64),
+        },
       };
     return respond(request);
   });
@@ -58,6 +66,9 @@ test('a bind pins the confirmed selectors through remount and the first matching
   for (const patch of [
     { task: undefined },
     { task: 'other' },
+    { ticketRef: undefined },
+    { ticketRef: null },
+    { ticketRef: 'e'.repeat(64) },
     { tree: other },
     { slug: 'different' },
     { repository: 'org/elsewhere' },
@@ -88,7 +99,7 @@ test('a bind pins the confirmed selectors through remount and the first matching
     viewer.get('Checkout · Checkout · ' + tree);
     await viewer.click('Refresh Office results');
     assert.deepEqual(viewer.calls.at(-1).request.details, { generation: 3, tree, task: 'build' });
-    status = { ...limited, generation: 4, task: undefined };
+    status = { ...limited, generation: 4, task: undefined, ticketRef: undefined };
     await viewer.click('Refresh');
     viewer.get('example · All project incidents');
     assert.deepEqual(viewer.calls.at(-1).request.details, { generation: 4 });
@@ -126,7 +137,7 @@ test('a restricted generation retains both selectors and cannot become a project
   status = limited;
   await viewer.click('Refresh');
   assert.deepEqual(reads(), [selectors, selectors, selectors]);
-  status = { ...limited, generation: 4, task: undefined };
+  status = { ...limited, generation: 4, task: undefined, ticketRef: undefined };
   await viewer.click('Refresh');
   viewer.get('example · All project incidents');
   await viewer.click('Refresh Office results');

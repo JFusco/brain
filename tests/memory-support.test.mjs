@@ -43,7 +43,8 @@ for (const kind of ['proposal', 'lesson'])
               data: {
                 scope: { task: 'work' },
                 agent: 'codex',
-                lesson: true,
+                lesson: false,
+                canReviewLesson: true,
                 proposal: { status: 'pending', section: 'state' },
               },
             };

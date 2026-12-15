@@ -1,6 +1,6 @@
 import { element } from '../../lib/dom.js';
 import { button, picker } from './panel.js';
-import { officeSettings } from './office-state.js';
+import { officeSettings, reviewedOffice } from './office-state.js';
 import { boundOffice, busy } from './office-requests.js';
 import { withdrawal, confirmConnection, describeAccess, renderResults } from './office-results.js';
 
@@ -130,6 +130,7 @@ export async function officePanel(
     try {
       const preview = await api('officePreview', scope);
       if (!current(id)) return;
+      const reviewed = reviewedOffice(scope, preview);
       confirmConnection(
         stream,
         status.checkouts,
@@ -141,12 +142,7 @@ export async function officePanel(
           officeState.connecting = true;
           try {
             await api('officeBind', binding);
-            officeState.confirmed = {
-              tree: binding.tree,
-              task: binding.task,
-              slug: binding.officeProject,
-              repository: binding.repository,
-            };
+            officeState.confirmed = reviewed;
           } catch (error) {
             if (!current(submitted)) return officeState.view?.load();
             stream.replaceChildren();

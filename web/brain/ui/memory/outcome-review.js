@@ -175,7 +175,7 @@ export async function outcomeInspector(
     proposalControl(panel, controls, review, submit, result => {
       status.textContent = result + ' · ' + proposal.section;
     });
-  if (data.lesson)
+  if (data.canReviewLesson ?? data.lesson)
     recurrence(panel, controls, {
       id,
       api,
