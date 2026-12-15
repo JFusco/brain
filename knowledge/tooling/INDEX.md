@@ -63,15 +63,15 @@ Route build configuration, test runners, component workshops, linting, package m
   - [Catalog source](https://pnpm.io/sitemap.xml); search it with `lookup --domain tooling`.
 - **turborepo-docs** — link catalog of 111 pages; rolling-url; revision `55a7c2078c10f17e10d2f8adedd776f11f2de07ed6068dfe6e2f0d197b8eb71f`; fetched 2026-11-17.
   - [Catalog source](https://turborepo.dev/llms.txt); search it with `lookup --domain tooling`.
-- **chrome-devtools-skills** — 8 skills and 11 docs at a pinned commit; default-branch; revision `111def7863257b7a41e67f84f6a59dbb005f639a`; fetched 2026-12-14.
-  - [a11y-debugging](https://github.com/ChromeDevTools/chrome-devtools-mcp/blob/111def7863257b7a41e67f84f6a59dbb005f639a/skills/a11y-debugging/SKILL.md) — reference only.
-  - [chrome-devtools](https://github.com/ChromeDevTools/chrome-devtools-mcp/blob/111def7863257b7a41e67f84f6a59dbb005f639a/skills/chrome-devtools/SKILL.md) — reference only.
-  - [chrome-devtools-cli](https://github.com/ChromeDevTools/chrome-devtools-mcp/blob/111def7863257b7a41e67f84f6a59dbb005f639a/skills/chrome-devtools-cli/SKILL.md) — reference only.
-  - [cookie-debugging](https://github.com/ChromeDevTools/chrome-devtools-mcp/blob/111def7863257b7a41e67f84f6a59dbb005f639a/skills/cookie-debugging/SKILL.md) — reference only.
-  - [debug-optimize-lcp](https://github.com/ChromeDevTools/chrome-devtools-mcp/blob/111def7863257b7a41e67f84f6a59dbb005f639a/skills/debug-optimize-lcp/SKILL.md) — reference only.
-  - [inspect-in-devtools](https://github.com/ChromeDevTools/chrome-devtools-mcp/blob/111def7863257b7a41e67f84f6a59dbb005f639a/skills/inspect-in-devtools/SKILL.md) — reference only.
-  - [memory-leak-debugging](https://github.com/ChromeDevTools/chrome-devtools-mcp/blob/111def7863257b7a41e67f84f6a59dbb005f639a/skills/memory-leak-debugging/SKILL.md) — reference only.
-  - [troubleshooting](https://github.com/ChromeDevTools/chrome-devtools-mcp/blob/111def7863257b7a41e67f84f6a59dbb005f639a/skills/troubleshooting/SKILL.md) — reference only.
+- **chrome-devtools-skills** — 8 skills and 11 docs at a pinned commit; default-branch; revision `57eb74e3c917bbd9965a556230a962f35d92e49a`; fetched 2026-12-15.
+  - [a11y-debugging](https://github.com/ChromeDevTools/chrome-devtools-mcp/blob/57eb74e3c917bbd9965a556230a962f35d92e49a/skills/a11y-debugging/SKILL.md) — reference only.
+  - [chrome-devtools](https://github.com/ChromeDevTools/chrome-devtools-mcp/blob/57eb74e3c917bbd9965a556230a962f35d92e49a/skills/chrome-devtools/SKILL.md) — reference only.
+  - [chrome-devtools-cli](https://github.com/ChromeDevTools/chrome-devtools-mcp/blob/57eb74e3c917bbd9965a556230a962f35d92e49a/skills/chrome-devtools-cli/SKILL.md) — reference only.
+  - [cookie-debugging](https://github.com/ChromeDevTools/chrome-devtools-mcp/blob/57eb74e3c917bbd9965a556230a962f35d92e49a/skills/cookie-debugging/SKILL.md) — reference only.
+  - [debug-optimize-lcp](https://github.com/ChromeDevTools/chrome-devtools-mcp/blob/57eb74e3c917bbd9965a556230a962f35d92e49a/skills/debug-optimize-lcp/SKILL.md) — reference only.
+  - [inspect-in-devtools](https://github.com/ChromeDevTools/chrome-devtools-mcp/blob/57eb74e3c917bbd9965a556230a962f35d92e49a/skills/inspect-in-devtools/SKILL.md) — reference only.
+  - [memory-leak-debugging](https://github.com/ChromeDevTools/chrome-devtools-mcp/blob/57eb74e3c917bbd9965a556230a962f35d92e49a/skills/memory-leak-debugging/SKILL.md) — reference only.
+  - [troubleshooting](https://github.com/ChromeDevTools/chrome-devtools-mcp/blob/57eb74e3c917bbd9965a556230a962f35d92e49a/skills/troubleshooting/SKILL.md) — reference only.
 - **agent-browser-skills** — 12 skills and 15 docs at a pinned commit; default-branch; revision `d0f06133e8e30f699c6ac7d435e4dd04c899beea`; fetched 2026-12-14.
   - [agent-browser](https://github.com/vercel-labs/agent-browser/blob/d0f06133e8e30f699c6ac7d435e4dd04c899beea/skills/agent-browser/SKILL.md) — reference only.
   - [agentcore](https://github.com/vercel-labs/agent-browser/blob/d0f06133e8e30f699c6ac7d435e4dd04c899beea/skill-data/agentcore/SKILL.md) — reference only.

@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "source": "typescript-docs",
-  "revision": "976aad95ddf048018db9ea74183652480b19af8c5fa898f41a0620db83f5b30b",
+  "revision": "933b7d265d68f3423bbc145684ff250837ec3f6300332ad6d3e79f177e9e2154",
   "origin": "https://www.typescriptlang.org/sitemap-index.xml",
   "skills": [],
   "docs": [],
@@ -145,6 +145,16 @@
       "title": "handbook / configuring watch.html",
       "url": "https://www.typescriptlang.org/docs/handbook/configuring-watch.html",
       "fetchUrl": "https://www.typescriptlang.org/docs/handbook/configuring-watch.html"
+    },
+    {
+      "title": "content mappers / implementation.html",
+      "url": "https://www.typescriptlang.org/docs/handbook/content-mappers/implementation.html",
+      "fetchUrl": "https://www.typescriptlang.org/docs/handbook/content-mappers/implementation.html"
+    },
+    {
+      "title": "content mappers / introduction.html",
+      "url": "https://www.typescriptlang.org/docs/handbook/content-mappers/introduction.html",
+      "fetchUrl": "https://www.typescriptlang.org/docs/handbook/content-mappers/introduction.html"
     },
     {
       "title": "declaration files / by example.html",

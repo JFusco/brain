@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "source": "vercel-docs",
-  "revision": "86eaf19d6c1c884b30296f01c1bc4d7aebe8e7e75ecca4cdc16713088ec38fd7",
+  "revision": "5e89e7ba683aa71908e513f86236a5a96b5689df26dddc8f869b0096318c0476",
   "origin": "https://vercel.com/docs/sitemap.md",
   "skills": [],
   "docs": [],
@@ -2632,6 +2632,11 @@
       "fetchUrl": "https://vercel.com/docs/ai-gateway/security-and-compliance.md"
     },
     {
+      "title": "AI Gateway Audited Zero Data Retention \\(ZDR\\)",
+      "url": "https://vercel.com/docs/ai-gateway/security-and-compliance/audited-zdr",
+      "fetchUrl": "https://vercel.com/docs/ai-gateway/security-and-compliance/audited-zdr.md"
+    },
+    {
       "title": "AI Gateway Disallow Prompt Training",
       "url": "https://vercel.com/docs/ai-gateway/security-and-compliance/disallow-prompt-training",
       "fetchUrl": "https://vercel.com/docs/ai-gateway/security-and-compliance/disallow-prompt-training.md"
@@ -3010,6 +3015,11 @@
       "title": "Chat SDK with Vercel Daemons",
       "url": "https://vercel.com/docs/chat-sdk/integrations/daemons",
       "fetchUrl": "https://vercel.com/docs/chat-sdk/integrations/daemons.md"
+    },
+    {
+      "title": "Trace Chat SDK Replies with Vercel Observability",
+      "url": "https://vercel.com/docs/chat-sdk/integrations/observability",
+      "fetchUrl": "https://vercel.com/docs/chat-sdk/integrations/observability.md"
     },
     {
       "title": "Chat SDK with Vercel Passport",
@@ -5227,9 +5237,24 @@
       "fetchUrl": "https://vercel.com/docs/mcp.md"
     },
     {
-      "title": "Deploy MCP servers to Vercel",
-      "url": "https://vercel.com/docs/mcp/deploy-mcp-servers-to-vercel",
-      "fetchUrl": "https://vercel.com/docs/mcp/deploy-mcp-servers-to-vercel.md"
+      "title": "Build an MCP Server on Vercel",
+      "url": "https://vercel.com/docs/mcp/build",
+      "fetchUrl": "https://vercel.com/docs/mcp/build.md"
+    },
+    {
+      "title": "Build an MCP Server with Hono",
+      "url": "https://vercel.com/docs/mcp/build/hono",
+      "fetchUrl": "https://vercel.com/docs/mcp/build/hono.md"
+    },
+    {
+      "title": "Build an MCP Server with Next.js",
+      "url": "https://vercel.com/docs/mcp/build/nextjs",
+      "fetchUrl": "https://vercel.com/docs/mcp/build/nextjs.md"
+    },
+    {
+      "title": "Build an MCP Server with Nuxt MCP Toolkit",
+      "url": "https://vercel.com/docs/mcp/build/nuxt",
+      "fetchUrl": "https://vercel.com/docs/mcp/build/nuxt.md"
     },
     {
       "title": "MCP Integrations",
@@ -5955,26 +5980,6 @@
       "title": "Query",
       "url": "https://vercel.com/docs/query",
       "fetchUrl": "https://vercel.com/docs/query.md"
-    },
-    {
-      "title": "Monitoring",
-      "url": "https://vercel.com/docs/query/monitoring",
-      "fetchUrl": "https://vercel.com/docs/query/monitoring.md"
-    },
-    {
-      "title": "Limits and Pricing for Monitoring",
-      "url": "https://vercel.com/docs/query/monitoring/limits-and-pricing",
-      "fetchUrl": "https://vercel.com/docs/query/monitoring/limits-and-pricing.md"
-    },
-    {
-      "title": "Monitoring Reference",
-      "url": "https://vercel.com/docs/query/monitoring/monitoring-reference",
-      "fetchUrl": "https://vercel.com/docs/query/monitoring/monitoring-reference.md"
-    },
-    {
-      "title": "Monitoring Quickstart",
-      "url": "https://vercel.com/docs/query/monitoring/quickstart",
-      "fetchUrl": "https://vercel.com/docs/query/monitoring/quickstart.md"
     },
     {
       "title": "Query Reference",
@@ -9462,7 +9467,7 @@
       "fetchUrl": "https://vercel.com/docs/vercel-firewall/egress-firewall.md"
     },
     {
-      "title": "Using the REST API with the Firewall",
+      "title": "Configure Vercel Firewall with the REST API or Terraform",
       "url": "https://vercel.com/docs/vercel-firewall/firewall-api",
       "fetchUrl": "https://vercel.com/docs/vercel-firewall/firewall-api.md"
     },
