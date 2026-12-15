@@ -446,3 +446,7 @@ a claim. Preserve the gap instead of treating it as a neutral assessment.
 ## December 14 asset capability limits
 
 The [asset capability journal](../journal/2026-12-14-asset-capability-limits.md) records the distinction between illustrated and supported metadata fields, and conflicting published folder counts. A documented conflict stays due for review; it is not resolved by choosing a number or advancing a hash. Existing proposals retain their limits, and independent content review plus native merged-byte verification continue to gate publication.
+
+## December 15 local event and timing contracts
+
+The [timing and event journal](../journal/2026-12-15-local-event-and-timing-contracts.md) separates response loss from latency, hook completion from delivery, exported shape from cross-field validity, and validation from privacy projection. Procedures remain proposed and historical experiments stay private. CLI settings were revalidated against current primary references; unrelated stale signals remain visible. Fresh independent review and successful native completion still precede capture acceptance.
