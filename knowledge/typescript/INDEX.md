@@ -9,6 +9,7 @@ aliases: ["typescript", "ts"]
 
 <!-- brain:curated:start -->
 - [Make TypeScript feature ownership visible in paths](feature-layout-and-import-ownership.md)
+- [Test cross-field rules after exporting a schema](exported-schema-parity.md)
 <!-- brain:curated:end -->
 
 <!-- brain:official:start -->

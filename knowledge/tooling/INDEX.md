@@ -26,6 +26,7 @@ Route build configuration, test runners, component workshops, linting, package m
 - [Choose Claude models and effort by task](claude-model-selection.md)
 - [Choose OpenAI models and reasoning by task](openai-model-selection.md)
 - [Choose first-party dependency update automation](first-party-dependency-updates.md)
+- [Choose prompt hooks by their delivery deadline](prompt-hook-delivery.md)
 - [Coordinate agent concurrency with durable ownership](agent-workflow-concurrency.md)
 - [Define a structured Opus 5.5 judgment contract](opus-structured-judgment.md)
 - [Discover and capture hidden UI states with guards](guarded-ui-state-capture.md)
@@ -41,6 +42,7 @@ Route build configuration, test runners, component workshops, linting, package m
 - [Separate file moves from refactors and check merges](rename-preserving-file-moves.md)
 - [Separate review transport and context capacity failures](review-capacity-recovery.md)
 - [Tune CI caches without weakening required gates](ci-cache-and-gate-contracts.md)
+- [Validate external events before projecting summaries](external-event-validation.md)
 - [Verify Storybook browser gates and capture evidence](storybook-browser-gates.md)
 <!-- brain:curated:end -->
 
