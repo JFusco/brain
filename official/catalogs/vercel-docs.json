@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "source": "vercel-docs",
-  "revision": "5e89e7ba683aa71908e513f86236a5a96b5689df26dddc8f869b0096318c0476",
+  "revision": "7f905f3d7810111a2840032c46eb47fb85da4665431f008f4712699b7d3d634e",
   "origin": "https://vercel.com/docs/sitemap.md",
   "skills": [],
   "docs": [],
@@ -280,6 +280,11 @@
       "title": "AI Gateway",
       "url": "https://vercel.com/docs/agent-resources/vercel-mcp/tools/ai-gateway",
       "fetchUrl": "https://vercel.com/docs/agent-resources/vercel-mcp/tools/ai-gateway.md"
+    },
+    {
+      "title": "delete_ai_gateway_virtual_model",
+      "url": "https://vercel.com/docs/agent-resources/vercel-mcp/tools/ai-gateway/delete_ai_gateway_virtual_model",
+      "fetchUrl": "https://vercel.com/docs/agent-resources/vercel-mcp/tools/ai-gateway/delete_ai_gateway_virtual_model.md"
     },
     {
       "title": "generate_ai_gateway_decision",
@@ -1667,6 +1672,11 @@
       "fetchUrl": "https://vercel.com/docs/agent-resources/vercel-mcp/tools/web-analytics/count_pageviews.md"
     },
     {
+      "title": "enable_web_analytics",
+      "url": "https://vercel.com/docs/agent-resources/vercel-mcp/tools/web-analytics/enable_web_analytics",
+      "fetchUrl": "https://vercel.com/docs/agent-resources/vercel-mcp/tools/web-analytics/enable_web_analytics.md"
+    },
+    {
       "title": "get_web_analytics",
       "url": "https://vercel.com/docs/agent-resources/vercel-mcp/tools/web-analytics/get_web_analytics",
       "fetchUrl": "https://vercel.com/docs/agent-resources/vercel-mcp/tools/web-analytics/get_web_analytics.md"
@@ -2055,6 +2065,41 @@
       "title": "Stripe Usage-Based Billing with AI Gateway",
       "url": "https://vercel.com/docs/ai-gateway/ecosystem/stripe-billing",
       "fetchUrl": "https://vercel.com/docs/ai-gateway/ecosystem/stripe-billing.md"
+    },
+    {
+      "title": "AI Gateway Examples",
+      "url": "https://vercel.com/docs/ai-gateway/examples",
+      "fetchUrl": "https://vercel.com/docs/ai-gateway/examples.md"
+    },
+    {
+      "title": "Check Ad Copy Against a Landing Page",
+      "url": "https://vercel.com/docs/ai-gateway/examples/check-ad-copy",
+      "fetchUrl": "https://vercel.com/docs/ai-gateway/examples/check-ad-copy.md"
+    },
+    {
+      "title": "Find Timestamped Quotes in an Interview",
+      "url": "https://vercel.com/docs/ai-gateway/examples/find-interview-quotes",
+      "fetchUrl": "https://vercel.com/docs/ai-gateway/examples/find-interview-quotes.md"
+    },
+    {
+      "title": "Extract Invoice Data into a CSV",
+      "url": "https://vercel.com/docs/ai-gateway/examples/invoice-to-csv",
+      "fetchUrl": "https://vercel.com/docs/ai-gateway/examples/invoice-to-csv.md"
+    },
+    {
+      "title": "Draft Release Notes from Linear Issues",
+      "url": "https://vercel.com/docs/ai-gateway/examples/linear-release-notes",
+      "fetchUrl": "https://vercel.com/docs/ai-gateway/examples/linear-release-notes.md"
+    },
+    {
+      "title": "Add Semantic Search to a Next.js Help Center",
+      "url": "https://vercel.com/docs/ai-gateway/examples/semantic-search-nextjs",
+      "fetchUrl": "https://vercel.com/docs/ai-gateway/examples/semantic-search-nextjs.md"
+    },
+    {
+      "title": "Turn a Slack Thread into a Bug Report",
+      "url": "https://vercel.com/docs/ai-gateway/examples/slack-bug-reports",
+      "fetchUrl": "https://vercel.com/docs/ai-gateway/examples/slack-bug-reports.md"
     },
     {
       "title": "AI Gateway FAQ",
@@ -2697,6 +2742,41 @@
       "fetchUrl": "https://vercel.com/docs/ai-gateway/token-pass/coding-agents.md"
     },
     {
+      "title": "Vercel Token Pass Examples",
+      "url": "https://vercel.com/docs/ai-gateway/token-pass/examples",
+      "fetchUrl": "https://vercel.com/docs/ai-gateway/token-pass/examples.md"
+    },
+    {
+      "title": "Write a Regression Test with Claude Code",
+      "url": "https://vercel.com/docs/ai-gateway/token-pass/examples/claude-code-regression-test",
+      "fetchUrl": "https://vercel.com/docs/ai-gateway/token-pass/examples/claude-code-regression-test.md"
+    },
+    {
+      "title": "Summarize a Slack Thread for a Support Handoff",
+      "url": "https://vercel.com/docs/ai-gateway/token-pass/examples/slack-support-handoff",
+      "fetchUrl": "https://vercel.com/docs/ai-gateway/token-pass/examples/slack-support-handoff.md"
+    },
+    {
+      "title": "Group Open-Ended Survey Responses by Theme",
+      "url": "https://vercel.com/docs/ai-gateway/token-pass/examples/survey-response-analysis",
+      "fetchUrl": "https://vercel.com/docs/ai-gateway/token-pass/examples/survey-response-analysis.md"
+    },
+    {
+      "title": "Translate Checkout Messages in Next.js",
+      "url": "https://vercel.com/docs/ai-gateway/token-pass/examples/translate-nextjs-checkout",
+      "fetchUrl": "https://vercel.com/docs/ai-gateway/token-pass/examples/translate-nextjs-checkout.md"
+    },
+    {
+      "title": "Update an Outdated Blog Post with AI",
+      "url": "https://vercel.com/docs/ai-gateway/token-pass/examples/update-blog-post",
+      "fetchUrl": "https://vercel.com/docs/ai-gateway/token-pass/examples/update-blog-post.md"
+    },
+    {
+      "title": "Turn a Webinar into a Follow-Up Email Campaign",
+      "url": "https://vercel.com/docs/ai-gateway/token-pass/examples/webinar-follow-up",
+      "fetchUrl": "https://vercel.com/docs/ai-gateway/token-pass/examples/webinar-follow-up.md"
+    },
+    {
       "title": "Getting Started with Token Pass",
       "url": "https://vercel.com/docs/ai-gateway/token-pass/getting-started",
       "fetchUrl": "https://vercel.com/docs/ai-gateway/token-pass/getting-started.md"
@@ -2965,6 +3045,41 @@
       "title": "Using eve with Chat SDK",
       "url": "https://vercel.com/docs/chat-sdk/eve",
       "fetchUrl": "https://vercel.com/docs/chat-sdk/eve.md"
+    },
+    {
+      "title": "Chat SDK Examples",
+      "url": "https://vercel.com/docs/chat-sdk/examples",
+      "fetchUrl": "https://vercel.com/docs/chat-sdk/examples.md"
+    },
+    {
+      "title": "Answer Discord Questions From Your Docs",
+      "url": "https://vercel.com/docs/chat-sdk/examples/discord-docs-bot",
+      "fetchUrl": "https://vercel.com/docs/chat-sdk/examples/discord-docs-bot.md"
+    },
+    {
+      "title": "Draft Release Notes From a Linear Issue",
+      "url": "https://vercel.com/docs/chat-sdk/examples/linear-release-notes",
+      "fetchUrl": "https://vercel.com/docs/chat-sdk/examples/linear-release-notes.md"
+    },
+    {
+      "title": "Save Approved Slack Assets to Vercel Blob",
+      "url": "https://vercel.com/docs/chat-sdk/examples/slack-asset-archive",
+      "fetchUrl": "https://vercel.com/docs/chat-sdk/examples/slack-asset-archive.md"
+    },
+    {
+      "title": "Turn a Slack Thread into a GitHub Issue",
+      "url": "https://vercel.com/docs/chat-sdk/examples/slack-github-issues",
+      "fetchUrl": "https://vercel.com/docs/chat-sdk/examples/slack-github-issues.md"
+    },
+    {
+      "title": "Build Campaign Tracking Links in Slack",
+      "url": "https://vercel.com/docs/chat-sdk/examples/slack-utm-links",
+      "fetchUrl": "https://vercel.com/docs/chat-sdk/examples/slack-utm-links.md"
+    },
+    {
+      "title": "Automate Weekday Standups in Microsoft Teams",
+      "url": "https://vercel.com/docs/chat-sdk/examples/teams-standup-bot",
+      "fetchUrl": "https://vercel.com/docs/chat-sdk/examples/teams-standup-bot.md"
     },
     {
       "title": "Chat SDK Frameworks",
@@ -4462,47 +4577,52 @@
       "fetchUrl": "https://vercel.com/docs/frameworks/backend/dramatiq.md"
     },
     {
-      "title": "Elysia on Vercel",
+      "title": "Deploy an Elysia App on Vercel",
       "url": "https://vercel.com/docs/frameworks/backend/elysia",
       "fetchUrl": "https://vercel.com/docs/frameworks/backend/elysia.md"
     },
     {
-      "title": "Express on Vercel",
+      "title": "Deploy an Express App on Vercel",
       "url": "https://vercel.com/docs/frameworks/backend/express",
       "fetchUrl": "https://vercel.com/docs/frameworks/backend/express.md"
     },
     {
-      "title": "Deploy a FastAPI app on Vercel",
+      "title": "Deploy a FastAPI App on Vercel",
       "url": "https://vercel.com/docs/frameworks/backend/fastapi",
       "fetchUrl": "https://vercel.com/docs/frameworks/backend/fastapi.md"
     },
     {
-      "title": "Fastify on Vercel",
+      "title": "Deploy a Fastify App on Vercel",
       "url": "https://vercel.com/docs/frameworks/backend/fastify",
       "fetchUrl": "https://vercel.com/docs/frameworks/backend/fastify.md"
     },
     {
-      "title": "Deploy a Flask app on Vercel",
+      "title": "Deploy a Flask App on Vercel",
       "url": "https://vercel.com/docs/frameworks/backend/flask",
       "fetchUrl": "https://vercel.com/docs/frameworks/backend/flask.md"
     },
     {
-      "title": "Hono on Vercel",
+      "title": "Deploy an H3 App on Vercel",
+      "url": "https://vercel.com/docs/frameworks/backend/h3",
+      "fetchUrl": "https://vercel.com/docs/frameworks/backend/h3.md"
+    },
+    {
+      "title": "Deploy a Hono App on Vercel",
       "url": "https://vercel.com/docs/frameworks/backend/hono",
       "fetchUrl": "https://vercel.com/docs/frameworks/backend/hono.md"
     },
     {
-      "title": "Koa on Vercel",
+      "title": "Deploy a Koa App on Vercel",
       "url": "https://vercel.com/docs/frameworks/backend/koa",
       "fetchUrl": "https://vercel.com/docs/frameworks/backend/koa.md"
     },
     {
-      "title": "NestJS on Vercel",
+      "title": "Deploy a NestJS App on Vercel",
       "url": "https://vercel.com/docs/frameworks/backend/nestjs",
       "fetchUrl": "https://vercel.com/docs/frameworks/backend/nestjs.md"
     },
     {
-      "title": "Nitro on Vercel",
+      "title": "Deploy a Nitro App on Vercel",
       "url": "https://vercel.com/docs/frameworks/backend/nitro",
       "fetchUrl": "https://vercel.com/docs/frameworks/backend/nitro.md"
     },
@@ -4717,7 +4837,7 @@
       "fetchUrl": "https://vercel.com/docs/functions/runtimes/wasm.md"
     },
     {
-      "title": "Streaming",
+      "title": "Streaming Responses from Vercel Functions",
       "url": "https://vercel.com/docs/functions/streaming-functions",
       "fetchUrl": "https://vercel.com/docs/functions/streaming-functions.md"
     },
@@ -5237,9 +5357,69 @@
       "fetchUrl": "https://vercel.com/docs/mcp.md"
     },
     {
+      "title": "Connect an Agent to an MCP Server",
+      "url": "https://vercel.com/docs/mcp/agents",
+      "fetchUrl": "https://vercel.com/docs/mcp/agents.md"
+    },
+    {
+      "title": "AI SDK with MCP",
+      "url": "https://vercel.com/docs/mcp/agents/ai-sdk",
+      "fetchUrl": "https://vercel.com/docs/mcp/agents/ai-sdk.md"
+    },
+    {
+      "title": "Chat SDK with MCP",
+      "url": "https://vercel.com/docs/mcp/agents/chat-sdk",
+      "fetchUrl": "https://vercel.com/docs/mcp/agents/chat-sdk.md"
+    },
+    {
+      "title": "eve with MCP",
+      "url": "https://vercel.com/docs/mcp/agents/eve",
+      "fetchUrl": "https://vercel.com/docs/mcp/agents/eve.md"
+    },
+    {
+      "title": "Flue with MCP",
+      "url": "https://vercel.com/docs/mcp/agents/flue",
+      "fetchUrl": "https://vercel.com/docs/mcp/agents/flue.md"
+    },
+    {
+      "title": "Mastra with MCP",
+      "url": "https://vercel.com/docs/mcp/agents/mastra",
+      "fetchUrl": "https://vercel.com/docs/mcp/agents/mastra.md"
+    },
+    {
+      "title": "TanStack AI with MCP",
+      "url": "https://vercel.com/docs/mcp/agents/tanstack-ai",
+      "fetchUrl": "https://vercel.com/docs/mcp/agents/tanstack-ai.md"
+    },
+    {
+      "title": "MCP Apps",
+      "url": "https://vercel.com/docs/mcp/apps",
+      "fetchUrl": "https://vercel.com/docs/mcp/apps.md"
+    },
+    {
       "title": "Build an MCP Server on Vercel",
       "url": "https://vercel.com/docs/mcp/build",
       "fetchUrl": "https://vercel.com/docs/mcp/build.md"
+    },
+    {
+      "title": "Build an MCP Server with Astro",
+      "url": "https://vercel.com/docs/mcp/build/astro",
+      "fetchUrl": "https://vercel.com/docs/mcp/build/astro.md"
+    },
+    {
+      "title": "Build an MCP Server with Express",
+      "url": "https://vercel.com/docs/mcp/build/express",
+      "fetchUrl": "https://vercel.com/docs/mcp/build/express.md"
+    },
+    {
+      "title": "Build an MCP Server with FastAPI and FastMCP",
+      "url": "https://vercel.com/docs/mcp/build/fastapi",
+      "fetchUrl": "https://vercel.com/docs/mcp/build/fastapi.md"
+    },
+    {
+      "title": "Build a Standalone MCP Server with FastMCP",
+      "url": "https://vercel.com/docs/mcp/build/fastmcp",
+      "fetchUrl": "https://vercel.com/docs/mcp/build/fastmcp.md"
     },
     {
       "title": "Build an MCP Server with Hono",
@@ -5252,29 +5432,34 @@
       "fetchUrl": "https://vercel.com/docs/mcp/build/nextjs.md"
     },
     {
+      "title": "Build an MCP Server with Nitro",
+      "url": "https://vercel.com/docs/mcp/build/nitro",
+      "fetchUrl": "https://vercel.com/docs/mcp/build/nitro.md"
+    },
+    {
       "title": "Build an MCP Server with Nuxt MCP Toolkit",
       "url": "https://vercel.com/docs/mcp/build/nuxt",
       "fetchUrl": "https://vercel.com/docs/mcp/build/nuxt.md"
     },
     {
-      "title": "MCP Integrations",
-      "url": "https://vercel.com/docs/mcp/integrations",
-      "fetchUrl": "https://vercel.com/docs/mcp/integrations.md"
+      "title": "Build an MCP Server with SvelteKit",
+      "url": "https://vercel.com/docs/mcp/build/sveltekit",
+      "fetchUrl": "https://vercel.com/docs/mcp/build/sveltekit.md"
     },
     {
-      "title": "AI SDK with MCP",
-      "url": "https://vercel.com/docs/mcp/integrations/ai-sdk",
-      "fetchUrl": "https://vercel.com/docs/mcp/integrations/ai-sdk.md"
+      "title": "Build an MCP Server with TanStack Start",
+      "url": "https://vercel.com/docs/mcp/build/tanstack-start",
+      "fetchUrl": "https://vercel.com/docs/mcp/build/tanstack-start.md"
     },
     {
-      "title": "eve with MCP",
-      "url": "https://vercel.com/docs/mcp/integrations/eve",
-      "fetchUrl": "https://vercel.com/docs/mcp/integrations/eve.md"
+      "title": "Build an MCP Server with Vercel Functions",
+      "url": "https://vercel.com/docs/mcp/build/vercel-functions",
+      "fetchUrl": "https://vercel.com/docs/mcp/build/vercel-functions.md"
     },
     {
-      "title": "TanStack AI with MCP",
-      "url": "https://vercel.com/docs/mcp/integrations/tanstack-ai",
-      "fetchUrl": "https://vercel.com/docs/mcp/integrations/tanstack-ai.md"
+      "title": "WebMCP",
+      "url": "https://vercel.com/docs/mcp/webmcp",
+      "fetchUrl": "https://vercel.com/docs/mcp/webmcp.md"
     },
     {
       "title": "Microfrontends",

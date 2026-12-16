@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "source": "nextjs-index",
-  "revision": "b9f72805eee31b8fb8b32dcc61dd1068e27c3b81bcd3738423615dec6fb26697",
+  "revision": "de9ccb61810d1511d36febf643e042d4b754cf29fd19071b1399a646cb59751e",
   "origin": "https://nextjs.org/docs/llms.txt",
   "skills": [],
   "docs": [],
@@ -330,6 +330,11 @@
       "title": "Vite",
       "url": "https://nextjs.org/docs/app/guides/migrating/from-vite",
       "fetchUrl": "https://nextjs.org/docs/app/guides/migrating/from-vite"
+    },
+    {
+      "title": "Turbopack",
+      "url": "https://nextjs.org/docs/app/guides/migrating/turbopack",
+      "fetchUrl": "https://nextjs.org/docs/app/guides/migrating/turbopack"
     },
     {
       "title": "Migrating to Cache Components",
