@@ -30,6 +30,7 @@ Route build configuration, test runners, component workshops, linting, package m
 - [Coordinate agent concurrency with durable ownership](agent-workflow-concurrency.md)
 - [Define a structured Opus 5.5 judgment contract](opus-structured-judgment.md)
 - [Discover and capture hidden UI states with guards](guarded-ui-state-capture.md)
+- [Distinguish submitted and distributed macOS artifacts](macos-release-artifact-evidence.md)
 - [Keep CMS rendering contracts and generator choices distinct](cms-rendering-contract-provenance.md)
 - [Keep a Graphify code map scoped and reproducible](graphify-code-map.md)
 - [Keep workflow accounting separate from sampled traces](workflow-accounting-evidence.md)
@@ -40,10 +41,12 @@ Route build configuration, test runners, component workshops, linting, package m
 - [Prune tests by the behavior they protect](behavior-focused-test-pruning.md)
 - [Separate connector identity from navigation changes](connector-and-navigation-troubleshooting.md)
 - [Separate file moves from refactors and check merges](rename-preserving-file-moves.md)
+- [Separate hook event identity, relationships and input origin](hook-event-attribution.md)
 - [Separate review transport and context capacity failures](review-capacity-recovery.md)
 - [Tune CI caches without weakening required gates](ci-cache-and-gate-contracts.md)
 - [Validate external events before projecting summaries](external-event-validation.md)
 - [Verify Storybook browser gates and capture evidence](storybook-browser-gates.md)
+- [Verify desktop tool destinations and process access](desktop-process-destinations.md)
 <!-- brain:curated:end -->
 
 <!-- brain:official:start -->

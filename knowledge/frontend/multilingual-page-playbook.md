@@ -5,10 +5,10 @@ format: "playbook"
 aliases: ["language declaration", "locale", "multilingual playbook"]
 evidence_date: "2026-10-21"
 applicability: "HTML pages backed by a CMS; confirm the selected locale, content language and product-specific routing separately"
-provenance: "w3c-internationalization@425522bbf10fc262bbd5382aa0cad63f55c5ad56aecf2c92034bc618b5329f65; mdn-web-docs@7fe88bb4d579b6c9d95b3e3fd270b355ffed1e3fde631f4d63f2050c334283b7; official pages read for this proposed workflow; no target application run"
+provenance: "w3c-internationalization@425522bbf10fc262bbd5382aa0cad63f55c5ad56aecf2c92034bc618b5329f65; mdn-web-docs@0e39ea96b8850ae2af593c530418fba864f9b6270a767f18e98c485d409a6a8d; official pages read for this proposed workflow; no target application run"
 status: "current"
 versions: []
-reviewed_at: "2026-10-29"
+reviewed_at: "2026-12-16"
 ---
 
 # Prepare a multilingual CMS page
@@ -34,4 +34,4 @@ Use this when preparing a localized page or reviewing a shared layout for multip
 
 The [W3C language-declaration guide](https://www.w3.org/International/questions/qa-html-language-declarations) and [MDN lang reference](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Global_attributes/lang) support the declaration rules. [W3C Quick Tips](https://www.w3.org/International/quicktips/index) distinguishes encoding, local forms, navigation and text direction. The sequence above is proposed practice, not a reproduced localization workflow. It does not establish CMS locale configuration, translation completeness, accessibility conformance or search-engine behavior.
 
-**Revalidated October 29, 2026:** The current MDN lang reference and W3C declaration/Quick Tips pages still support document and passage language, distinguish HTML/XML attributes and audience headers, and separate local formatting, navigation and text direction. The proposed CMS preparation sequence is retained. No translations, CMS locale configuration or consuming page were tested.
+**Revalidated December 16, 2026:** The current MDN lang reference and W3C declaration/Quick Tips pages still support document and passage language, distinguish HTML/XML attributes and audience headers, and separate local formatting, navigation and text direction. MDN specifies a single BCP 47 language tag; empty or invalid values do not identify a known language. Verify the rendered declaration rather than assuming that a CMS locale selection supplies it. The proposed CMS preparation sequence is retained. No translations, CMS locale configuration or consuming page were tested.

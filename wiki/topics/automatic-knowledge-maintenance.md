@@ -450,3 +450,7 @@ The [asset capability journal](../journal/2026-12-14-asset-capability-limits.md)
 ## December 15 local event and timing contracts
 
 The [timing and event journal](../journal/2026-12-15-local-event-and-timing-contracts.md) separates response loss from latency, hook completion from delivery, exported shape from cross-field validity, and validation from privacy projection. Procedures remain proposed and historical experiments stay private. CLI settings were revalidated against current primary references; unrelated stale signals remain visible. Fresh independent review and successful native completion still precede capture acceptance.
+
+## December 16 desktop and event guidance
+
+The [desktop and event journal](../journal/2026-12-16-desktop-and-event-guidance.md) separates reachable controls, process access, artifact identity and input attribution from application acceptance. Existing validation and SQLite notes gain focused extensions; two frontend playbooks are revalidated. Proposed procedures retain their limits, unchanged dated advice retains its review signals, and independent review plus native merged-byte verification remain required.
