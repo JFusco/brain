@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "source": "contentstack-docs",
-  "revision": "1daac4daf3aa29fc28ca5a346c92ac9984a511488698b231671eadc0c10ab0f5",
+  "revision": "d2ecf3664d17d256788337098bf5e076031067b7ae191519d69e3dcb8a49326d",
   "origin": "https://www.contentstack.com/sitemap.xml",
   "skills": [],
   "docs": [],
@@ -120,6 +120,11 @@
       "title": "administration / choosing a region",
       "url": "https://www.contentstack.com/docs/administration/choosing-a-region",
       "fetchUrl": "https://www.contentstack.com/docs/administration/choosing-a-region.md"
+    },
+    {
+      "title": "administration / clone custom roles",
+      "url": "https://www.contentstack.com/docs/administration/clone-custom-roles",
+      "fetchUrl": "https://www.contentstack.com/docs/administration/clone-custom-roles.md"
     },
     {
       "title": "administration / configure multiple identity providers",
@@ -9082,6 +9087,11 @@
       "fetchUrl": "https://www.contentstack.com/docs/headless-cms/asset-limitations.md"
     },
     {
+      "title": "headless cms / asset scanning in cli",
+      "url": "https://www.contentstack.com/docs/headless-cms/asset-scanning-in-cli",
+      "fetchUrl": "https://www.contentstack.com/docs/headless-cms/asset-scanning-in-cli.md"
+    },
+    {
       "title": "asset scanning in cli / v1",
       "url": "https://www.contentstack.com/docs/headless-cms/asset-scanning-in-cli/v1",
       "fetchUrl": "https://www.contentstack.com/docs/headless-cms/asset-scanning-in-cli/v1.md"
@@ -14457,6 +14467,11 @@
       "fetchUrl": "https://www.contentstack.com/docs/personalize/add-event-to-ab-test-experience.md"
     },
     {
+      "title": "personalize / archive experience",
+      "url": "https://www.contentstack.com/docs/personalize/archive-experience",
+      "fetchUrl": "https://www.contentstack.com/docs/personalize/archive-experience.md"
+    },
+    {
       "title": "personalize / create ab test experience",
       "url": "https://www.contentstack.com/docs/personalize/create-ab-test-experience",
       "fetchUrl": "https://www.contentstack.com/docs/personalize/create-ab-test-experience.md"
@@ -14670,6 +14685,11 @@
       "title": "personalize / user permissions",
       "url": "https://www.contentstack.com/docs/personalize/user-permissions",
       "fetchUrl": "https://www.contentstack.com/docs/personalize/user-permissions.md"
+    },
+    {
+      "title": "personalize / view archived experiences",
+      "url": "https://www.contentstack.com/docs/personalize/view-archived-experiences",
+      "fetchUrl": "https://www.contentstack.com/docs/personalize/view-archived-experiences.md"
     },
     {
       "title": "docs / solution center",

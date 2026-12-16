@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "source": "supabase-docs",
-  "revision": "91e87bd125241553ba91d948e61759d6a137f06169029e08b64d682a933454a0",
+  "revision": "fdf59469184fe4800da45bb90e5edf644ff6b8c608535c29e7d93e5b8809f52c",
   "origin": "https://supabase.com/docs/sitemap.xml",
   "skills": [],
   "docs": [],
@@ -400,6 +400,11 @@
       "title": "social sign in / auth bitbucket",
       "url": "https://supabase.com/docs/guides/auth/social-sign-in/auth-bitbucket",
       "fetchUrl": "https://supabase.com/docs/guides/auth/social-sign-in/auth-bitbucket.md"
+    },
+    {
+      "title": "social sign in / auth claude",
+      "url": "https://supabase.com/docs/guides/auth/social-sign-in/auth-claude",
+      "fetchUrl": "https://supabase.com/docs/guides/auth/social-sign-in/auth-claude.md"
     },
     {
       "title": "social sign in / auth discord",
