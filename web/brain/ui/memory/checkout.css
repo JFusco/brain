@@ -1,0 +1,61 @@
+#memory-panel .pm-checkout-review :is(h2, h3, ul) {
+  margin: 0;
+}
+.pm-checkout-id,
+.pm-impact {
+  border: 1px solid #2b465a;
+  border-radius: 0.625rem;
+  padding: 1rem;
+  background: #081522;
+  min-width: 0;
+}
+.pm-checkout-id {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.6rem 1rem;
+}
+.pm-checkout-id > div {
+  flex: 1 1 16rem;
+}
+.pm-checkout-id strong {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-size: 1rem;
+}
+.pm-checkout-id strong::before {
+  content: '';
+  width: 1.125rem;
+  height: 0.875rem;
+  flex: none;
+  background: #8fbcd9;
+  clip-path: polygon(0 0, 41% 0, 55% 18%, 100% 18%, 100% 100%, 0 100%);
+}
+.pm-checkout-id code {
+  display: block;
+  color: #adcadb;
+  font:
+    0.8125rem/1.55 ui-monospace,
+    monospace;
+  margin-top: 0.25rem;
+  overflow-wrap: anywhere;
+}
+.pm-checkout-id summary {
+  cursor: pointer;
+  color: #a3d6ed;
+  padding-block: 0.25rem;
+}
+.pm-checkout-id details[open] {
+  width: 100%;
+}
+
+@media (max-width: 720px) {
+  .pm-consent.pm-checkout-review {
+    gap: 0.75rem;
+    padding: 0.75rem;
+  }
+  .pm-checkout-id {
+    padding: 0.75rem;
+  }
+}

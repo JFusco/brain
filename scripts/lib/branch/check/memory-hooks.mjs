@@ -2,7 +2,8 @@ import fs from 'node:fs';
 import path from 'node:path';
 import os from 'node:os';
 import { execFileSync } from 'node:child_process';
-import { approvedCli, privateEntry, worktreeKey } from './memory-runtime.mjs';
+import { matchesSettings } from './memory-settings.mjs';
+import { approvedRuntime, privateEntry, worktreeKey } from './memory-runtime.mjs';
 
 const files = new Map([
   ['.codex', 'hooks.json'],
@@ -17,27 +18,6 @@ const location = path.join(
   'Application Support',
   'Project Memory Runtime',
 );
-
-function expected(client, cli, tree, startup = false) {
-  const command = [
-    process.execPath,
-    '--disable-warning=ExperimentalWarning',
-    cli,
-    'auto-hook',
-    tree,
-    client,
-  ]
-    .map(arg => "'" + arg.replaceAll("'", "'\\''") + "'")
-    .join(' ');
-  const cursor = client === 'cursor';
-  const events = cursor
-    ? ['beforeSubmitPrompt', 'postToolUse', 'stop']
-    : ['UserPromptSubmit', 'PostToolUse', 'Stop'];
-  if (cursor && startup) events.push('sessionStart');
-  const entry = cursor ? { command } : { hooks: [{ type: 'command', command }] };
-  const hooks = Object.fromEntries(events.map(event => [event, [entry]]));
-  return JSON.stringify(cursor ? { version: 1, hooks } : { hooks }, null, 2) + '\n';
-}
 
 function verifyTerminal(file, cli, tree, git) {
   git('check-ignore', '--quiet', '--', '.grok/config.toml');
@@ -65,7 +45,7 @@ export function approvedMemoryHooks(root, directories, home = location) {
       }).trimEnd();
     if (git('rev-parse', '--show-toplevel') !== fs.realpathSync(root)) return false;
     const tree = worktreeKey(git('rev-parse', '--absolute-git-dir'));
-    const cli = approvedCli(home, tree);
+    const { cli, destination } = approvedRuntime(home, tree);
     for (const name of directories) {
       const rel = files.get(name);
       if (!rel || git('ls-files', '-z', '--', name)) return false;
@@ -87,9 +67,7 @@ export function approvedMemoryHooks(root, directories, home = location) {
       }
       privateEntry(file);
       const bytes = fs.readFileSync(file);
-      if (name === '.cursor' && bytes.equals(Buffer.from(expected('cursor', cli, tree, true))))
-        continue;
-      if (!bytes.equals(Buffer.from(expected(name.slice(1), cli, tree)))) return false;
+      if (!matchesSettings(bytes, name.slice(1), cli, tree, destination)) return false;
     }
     return true;
   } catch {

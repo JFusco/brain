@@ -1,8 +1,9 @@
 import { element } from '../../lib/dom.js';
 import { button } from './panel.js';
+import { recordStatus } from './record.js';
 
 const kinds = { prompt: 'Prompt topics', tool: 'Tool', stop: 'Turn end', checkpoint: 'Checkpoint' };
-export function projectList({ items, more }, offset, selection, change, open) {
+export function projectList({ items, more }, offset, selection, change, open, review) {
   const list = element('div', '');
   list.className = 'pm-records';
   const header = element('div', '');
@@ -25,7 +26,11 @@ export function projectList({ items, more }, offset, selection, change, open) {
         new Date(item.created).toLocaleString() + ' · ' + item.agent + ' · ' + kinds[item.kind],
       ),
       element('strong', item.details.next || item.details.summary),
-      element('small', item.worktree + ' / ' + item.task + ' · ' + item.status + ' ↗'),
+      recordStatus(
+        item,
+        status => item.worktree + ' / ' + item.task + ' · ' + status + ' ↗',
+        review,
+      ),
     );
     list.append(row);
   }

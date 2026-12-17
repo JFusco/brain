@@ -4,6 +4,8 @@ import { connections } from './connections.js';
 import { flow } from './flow.js';
 
 const titles = ['Worktrees', 'Tasks & chats', 'Agents'];
+const recordCount = count => count + (count === 1 ? ' record' : ' records');
+
 export function graph(links, state, view, fetchData, fail) {
   const { columns, paths } = connections(links);
   const group = element('div', '');
@@ -11,7 +13,10 @@ export function graph(links, state, view, fetchData, fail) {
   const labels = element('div', '');
   labels.className = 'pm-headings';
   const nodes = new Map();
-  const detail = element('div', '');
+  group.className = 'pm-relationships';
+  const field = element('div', '');
+  field.className = 'pm-flow pm-activity-map';
+  const detail = element('section', '');
   detail.className = 'pm-inspector';
   detail.setAttribute('aria-live', 'polite');
   const initial =
@@ -25,6 +30,7 @@ export function graph(links, state, view, fetchData, fail) {
   pause.className = 'pm-pause';
   function motion() {
     map.className = 'pm-network' + (state.paused ? ' pm-paused' : '');
+    pause.setAttribute('aria-pressed', String(state.paused));
     pause.textContent = state.paused ? 'Resume motion' : 'Pause motion';
   }
   motion();
@@ -36,7 +42,7 @@ export function graph(links, state, view, fetchData, fail) {
       const pick = button('', () => select(node));
       pick.setAttribute(
         'aria-label',
-        titles[i] + ' · ' + node.label + ' · ' + node.caption + ' · ' + node.count + ' records',
+        titles[i] + ' · ' + node.label + ' · ' + node.caption + ' · ' + recordCount(node.count),
       );
       pick.append(element('strong', node.label), element('small', node.caption));
       nodes.set(node, pick);
@@ -44,26 +50,30 @@ export function graph(links, state, view, fetchData, fail) {
     }
     map.append(rail);
   }
-  group.append(labels, map, detail);
+  field.append(labels, map);
+  group.append(field, detail);
   const lines = flow(map, nodes, paths, initial);
   async function select(node) {
     const current = ++sequence;
     state.node = JSON.stringify(node.filter);
     for (const [n, b] of nodes) b.setAttribute('aria-pressed', String(n === node));
     lines.select(node);
-    const title = element('div', '');
-    title.className = 'pm-line';
-    title.append(
-      element(
-        'strong',
-        node.label + ' · ' + node.count + (node.count === 1 ? ' record' : ' records'),
-      ),
+    const title = element('h3', node.label);
+    const kind = node.filter.task ? node.caption : node.filter.tree ? 'Worktree' : 'Agent';
+    const content = element('p', 'Reading latest record…');
+    detail.replaceChildren(
+      element('small', kind + ' · ' + recordCount(node.count)),
+      title,
+      content,
       button('View records →', () => view(node, 0)),
     );
-    const content = element('p', 'Reading latest record…');
-    detail.replaceChildren(title, content);
-    if (node.filter.task)
-      detail.append(element('small', node.filter.task + ' · ' + node.filter.tree.slice(0, 6)));
+    if (node.filter.tree)
+      detail.append(
+        element(
+          'small',
+          [node.filter.task, node.filter.tree.slice(0, 6)].filter(Boolean).join(' · '),
+        ),
+      );
     try {
       const { items } = await fetchData('records', {
         project: state.project,

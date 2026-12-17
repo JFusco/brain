@@ -1,0 +1,202 @@
+#memory-panel .pm-relationships .pm-inspector {
+  margin: 0;
+  align-content: start;
+}
+#memory-panel .pm-relationships .pm-inspector h3 {
+  font: 600 1.125rem/1.4 system-ui;
+  letter-spacing: normal;
+  margin: 0;
+  color: #edf9ff;
+}
+.pm-system .pm-relationships {
+  align-items: stretch;
+}
+.pm-system .pm-relationships > div {
+  grid-area: 1 / 2;
+  display: grid;
+  grid-template-rows: 1fr auto;
+}
+.pm-system .pm-relationships .pm-inspector {
+  grid-area: 1 / 1;
+  position: static;
+  max-height: none;
+  overflow: visible;
+}
+.pm-flow {
+  border: 1px solid #364f62;
+  border-radius: 0.75rem;
+  background: #091a28;
+  display: grid;
+  grid-template-rows: auto 1fr;
+  overflow: hidden;
+}
+.pm-flow-switch {
+  display: flex;
+  gap: 0.35rem;
+  padding: 0.75rem;
+  border-bottom: 1px solid #243e50;
+}
+.pm-flow-field {
+  position: relative;
+  min-height: 420px;
+  background:
+    radial-gradient(#29405187 0.9px, transparent 1px) center / 16px 16px,
+    radial-gradient(ellipse at center, #0d2536, #071420);
+}
+.pm-flow-field svg {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  inset: 0;
+  fill: none;
+}
+.pm-flow-field path {
+  stroke: #46778a;
+  stroke-width: 1.7;
+  stroke-linecap: round;
+}
+.pm-flow-field .active path {
+  stroke: #78e6c3;
+  stroke-width: 2;
+}
+.pm-flow-field .trail,
+.pm-flow-field .spark {
+  stroke: #85cfe6;
+  stroke-dasharray: 8 92;
+  stroke-width: 2.7;
+}
+.pm-flow-field .spark {
+  stroke: #dafbff;
+  stroke-width: 4;
+  stroke-dasharray: 0.6 99.4;
+  filter: drop-shadow(0 0 0.6px #6bffff);
+}
+.pm-flow-field .active .spark {
+  stroke: white;
+  stroke-width: 6;
+}
+.pm-flow-node,
+#memory-panel .pm-route {
+  position: absolute;
+  transform: translate(-50%, -50%);
+}
+.pm-flow-node {
+  width: 33%;
+  max-width: 178px;
+  text-align: center;
+  border-radius: 0.75rem;
+  background: #10283a;
+  border: 1px solid #486579;
+  padding: 0.9rem 0.3rem;
+  line-height: 1.3;
+  color: #ebf8ff;
+}
+#memory-panel .pm-flow-node small {
+  margin: 0.35rem 0 0;
+  display: block;
+  color: #b2cbd9;
+  font: 0.8125rem/1.3 system-ui;
+}
+.pm-flow-node:is(.source, .target) {
+  border-color: #61bfa7;
+  background: #113239;
+}
+#memory-panel .pm-route,
+#memory-panel .pm-flow-switch button {
+  padding: 0.4rem 0.7rem;
+  font: 500 0.8125rem/1.4 system-ui;
+  color: #cfe7fa;
+  background: #0a2031;
+  white-space: nowrap;
+}
+#memory-panel .pm-route {
+  border-radius: 2rem;
+  z-index: 1;
+}
+#memory-panel .pm-flow-switch button {
+  background: transparent;
+}
+#memory-panel .pm-flow-switch button[aria-pressed='true'] {
+  color: #b8ffeb;
+  border-color: #6ad7bc;
+}
+#memory-panel .pm-flow .pm-route[aria-pressed='true'],
+#memory-panel .pm-flow .pm-route:hover,
+#memory-panel .pm-flow-switch button[aria-pressed='false']:hover {
+  color: #b8ffeb;
+  border-color: #6ad7bc;
+  background: #11403e;
+}
+.pm-flow-status {
+  color: #8be9cb;
+  font: 0.8125rem/1.4 system-ui;
+  text-transform: capitalize;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .pm-flow-field :is(.spark, .trail) {
+    animation: pm-flow 4.8s linear infinite;
+    animation-delay: var(--offset);
+  }
+  .pm-flow-field .active :is(.spark, .trail) {
+    animation-duration: 2.9s;
+    animation-delay: 0s;
+  }
+  .pm-flow-node.target {
+    animation: pm-arrive 2.9s ease-out infinite;
+  }
+  .pm-system[data-paused='true'] .pm-flow-field * {
+    animation-play-state: paused;
+  }
+}
+@keyframes pm-flow {
+  from {
+    stroke-dashoffset: 8;
+  }
+  to {
+    stroke-dashoffset: -92;
+  }
+}
+@keyframes pm-arrive {
+  0%,
+  69%,
+  100% {
+    box-shadow: 0 0 0 0 #57ffc000;
+  }
+  83% {
+    box-shadow: 0 0 18px 3px #57ffc038;
+  }
+}
+@media (max-width: 850px) {
+  .pm-system .pm-relationships > div {
+    grid-area: 1 / 1;
+  }
+  .pm-system .pm-relationships .pm-inspector {
+    grid-area: 2 / 1;
+  }
+}
+@media (max-width: 600px) {
+  .pm-flow-switch {
+    padding: 0.625rem 0.5rem;
+    flex-wrap: wrap;
+  }
+  .pm-flow-node {
+    font-size: 0.8125rem;
+    padding: 0.5rem 0.25rem;
+  }
+  #memory-panel .pm-flow-node small {
+    font-size: 0.6875rem;
+  }
+  #memory-panel .pm-flow button {
+    font-size: 0.75rem;
+    padding: 0.4rem;
+  }
+}
+
+.pm-office-boundary {
+  position: absolute;
+  top: 35%;
+  left: 10%;
+  width: 80%;
+  text-align: center;
+  color: #b5d1e2;
+}

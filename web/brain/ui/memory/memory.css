@@ -1,3 +1,4 @@
+@import './motion.css';
 #views {
   display: flex;
   gap: 2px;
@@ -15,14 +16,19 @@
   border: none;
   padding: 7px 11px;
 }
+#views button[aria-selected='false']:hover {
+  background: #16334960;
+}
 #views [aria-selected='true'],
 #views button:hover {
-  background: #163349;
   color: #b8edff;
 }
-.in-memory #scene,
-.in-memory main,
-.in-memory footer,
+.in-memory #scene {
+  pointer-events: none;
+}
+.in-memory:not(.pm-sliding) #scene,
+.in-memory:not(.pm-sliding) main,
+.in-memory:not(.pm-sliding) footer,
 .in-memory #inventory,
 .in-memory #pending-summary,
 .in-memory .connection {

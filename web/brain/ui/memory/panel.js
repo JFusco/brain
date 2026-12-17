@@ -1,9 +1,16 @@
 import { $, element } from '../../lib/dom.js';
+import { onCommit } from './pending.js';
 export function button(label, click) {
   const b = element('button', label);
   b.type = 'button';
   b.onclick = click;
   return b;
+}
+export function actionRow(...buttons) {
+  const row = element('div', '');
+  row.className = 'pm-action-row';
+  row.append(...buttons);
+  return row;
 }
 export function picker(label, items, value, change) {
   const select = element('select', '');
@@ -45,6 +52,20 @@ export function notice(message) {
   const text = element('p', message);
   text.setAttribute('role', 'status');
   $('pm-content').replaceChildren(text);
+}
+
+export function reviewError(panel, active, fail, operation) {
+  let message;
+  return error => {
+    if (!active() || operation.value) return;
+    if (!['400', '409'].includes(error.message)) return fail(error);
+    if (!message) {
+      message = element('p', 'The record changed or the request was rejected. Review it again.');
+      message.setAttribute('role', 'status');
+      panel.append(message);
+      onCommit(operation, active, () => message.remove());
+    }
+  };
 }
 
 export function disableButton(load) {

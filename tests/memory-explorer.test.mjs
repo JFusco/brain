@@ -63,7 +63,15 @@ test('review confirms the edited note only and preserves the pinned section and 
   const nodes = [];
   globalThis.document = {
     createElement(tag) {
-      const node = { tag, append() {}, setAttribute() {}, focus() {}, replaceWith() {} };
+      const node = {
+        tag,
+        append() {},
+        setAttribute(name, value) {
+          this[name] = value;
+        },
+        focus() {},
+        replaceWith() {},
+      };
       nodes.push(node);
       return node;
     },
@@ -76,6 +84,7 @@ test('review confirms the edited note only and preserves the pinned section and 
   const version = 'a'.repeat(64);
   const panel = { replaceWith() {} };
   let reloads = 0;
+  let finalPatch = {};
   const trigger = reviewButton(panel, row, 'Current state', {
     project: 'sample',
     load() {
@@ -87,12 +96,14 @@ test('review confirms the edited note only and preserves the pinned section and 
       if (action === 'review')
         return {
           ...row,
+          context: 'e'.repeat(64),
           available: true,
           changed: false,
-          version,
+          version: input.details?.text ? 'd'.repeat(64) : version,
           previous: 'b'.repeat(40),
           head: 'c'.repeat(40),
           text: 'Old fact',
+          ...(input.details?.text ? finalPatch : {}),
         };
     },
   });
@@ -114,8 +125,41 @@ test('review confirms the edited note only and preserves the pinned section and 
   check.onchange();
   await send();
   assert.deepEqual(calls[1], [
-    'refresh',
-    { project: 'sample', id: 'state', details: { version, text: 'Reviewed', confirmed: true } },
+    'review',
+    { project: 'sample', id: 'state', details: { text: 'Reviewed' } },
   ]);
+  assert.deepEqual(calls[2], [
+    'approve_refresh',
+    {
+      project: 'sample',
+      id: 'state',
+      details: { version: 'd'.repeat(64), text: 'Reviewed', confirmed: true },
+    },
+  ]);
+  assert.equal(reloads, 1);
+
+  for (finalPatch of [
+    { source: 'OTHER.md' },
+    { section: 'decisions' },
+    { available: false },
+    { version: 'bad' },
+    { context: 'f'.repeat(64) },
+    { context: null },
+  ]) {
+    nodes.length = 0;
+    await trigger.onclick();
+    const check = pick('input');
+    check.checked = true;
+    check.onchange();
+    const before = calls.length;
+    await send();
+    assert.deepEqual(
+      calls.slice(before).map(([action]) => action),
+      ['review'],
+    );
+    assert.equal(check.checked, false);
+    assert.match(nodes.find(n => n.role === 'status').textContent, /Approval rejected/);
+    nodes.find(n => n.textContent === 'Keep withheld').onclick();
+  }
   assert.equal(reloads, 1);
 });

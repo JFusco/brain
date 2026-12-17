@@ -1,3 +1,4 @@
+@import './relations.css';
 .pm-network,
 .pm-headings {
   display: grid;
@@ -157,12 +158,6 @@
   }
   .pm-network:not(.pm-paused) button[aria-pressed='true'] {
     animation: pm-breathe 3.6s ease-in-out infinite;
-  }
-  .pm-rail button {
-    transition:
-      background 0.22s,
-      border-color 0.22s,
-      box-shadow 0.22s;
   }
 }
 @media (prefers-reduced-motion: reduce) {

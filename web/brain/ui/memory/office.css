@@ -1,0 +1,76 @@
+.pm-office {
+  display: grid;
+  grid-template-columns: minmax(0, 38fr) minmax(0, 62fr);
+  align-items: start;
+  gap: 1rem;
+  margin-top: 1rem;
+}
+#memory-panel .pm-office :is(section, h2, h3, p) {
+  margin: 0;
+}
+.pm-office :is(form, label, li, .pm-office-entry) {
+  display: grid;
+  gap: 0.6rem;
+}
+.pm-office :is(form, input, select, code, .pm-office-entry) {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.pm-office-entry {
+  padding-block: 1rem;
+  border-top: 1px solid #28475b;
+}
+.pm-office-entry ol {
+  display: grid;
+  gap: 0.75rem;
+  padding-inline-start: 0.75rem;
+  border-left: 2px solid #60c7b7;
+  margin: 0;
+}
+@media (max-width: 850px) {
+  .pm-office {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+#memory-panel .pm-office-entry h3 {
+  font: 600 1rem/1.4 system-ui;
+  letter-spacing: normal;
+}
+#memory-panel .pm-setup :is(h2, p, fieldset, small) {
+  margin: 0;
+}
+.pm-setup fieldset {
+  border: 1px solid #395a70;
+  border-radius: 0.6rem;
+  padding: 0.6rem 0.85rem 0.85rem;
+  min-width: 0;
+  background: #081726;
+}
+.pm-setup legend {
+  font-weight: 600;
+  color: #c9ecff;
+  padding: 0 0.35rem;
+}
+.pm-setup input[type='checkbox'] {
+  accent-color: #82dfc4;
+  width: 1rem;
+  height: 1rem;
+  flex: none;
+}
+.pm-setup label:has(:disabled) {
+  color: #9ab3c4;
+}
+.pm-setup .pm-future {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  overflow-wrap: anywhere;
+}
+@media (max-width: 600px) {
+  .pm-setup fieldset {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  }
+  .pm-setup label {
+    font-size: 0.8125rem;
+  }
+}

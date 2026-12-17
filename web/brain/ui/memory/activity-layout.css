@@ -1,0 +1,18 @@
+.pm-overview .pm-motion-bar {
+  margin-block-end: 1rem;
+}
+.pm-system .pm-relationships > .pm-activity-map {
+  grid-template-rows: auto 1fr;
+}
+.pm-activity-map .pm-headings {
+  padding: 0.875rem 0.75rem;
+  border-bottom: 1px solid #243e50;
+}
+.pm-activity-map .pm-network {
+  min-height: 18rem;
+  margin-inline: 0.75rem;
+}
+.pm-overview .pm-inspector button {
+  justify-self: start;
+  padding: 0.5rem 0;
+}

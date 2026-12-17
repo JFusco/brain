@@ -1,14 +1,14 @@
+@import './folder-coverage.css';
+@import './activity-layout.css';
+@import './revisions.css';
 .pm-explore {
   display: grid;
-  grid-template-columns: minmax(0, 41fr) minmax(0, 59fr);
+  grid-template-columns: minmax(0, 1fr);
   align-items: start;
   gap: 16px;
 }
 .pm-explore .pm-baseline {
   margin: 0;
-}
-.pm-explore .pm-baseline ul {
-  grid-template-columns: minmax(0, 1fr);
 }
 .pm-baseline summary {
   flex-wrap: wrap;
@@ -32,7 +32,6 @@
 .pm-baseline li button:hover {
   background: #473622;
 }
-.pm-overview,
 .pm-review {
   border: 1px solid #28475b;
   background: #091a28;
@@ -47,11 +46,11 @@
   flex-wrap: wrap;
   gap: 8px;
 }
-#memory-panel :is(.pm-overview, .pm-review) h2 {
+#memory-panel .pm-review h2 {
   font-size: 16px;
   margin: 0;
 }
-#memory-panel .pm-overview small {
+#memory-panel .pm-overview > :not(.pm-motion-bar) small {
   font: 12px/1.5 system-ui;
   margin: 4px 0 0;
 }
@@ -75,9 +74,11 @@
   padding: 7px 12px;
   color: #a5bdcc;
 }
+.pm-modes button[aria-pressed='false']:hover {
+  background: #15364b60;
+}
 .pm-modes button[aria-pressed='true'],
 .pm-modes button:hover {
-  background: #15364b;
   color: #a2dfff;
 }
 .pm-figures {
@@ -104,15 +105,11 @@
   margin: 10px 0;
 }
 .pm-inspector button,
-.pm-review > button,
-.pm-pause {
+.pm-review > button {
   color: #85d6ff;
   background: transparent;
   border-color: transparent;
   padding: 5px 6px;
-}
-.pm-pause {
-  margin-left: auto;
 }
 #memory-panel .pm-inspector p {
   color: #a3e8d3;
@@ -182,9 +179,7 @@
 @media (prefers-reduced-motion: no-preference) {
   .pm-inspector p,
   .pm-review,
-  .pm-records,
-  .pm-explore .pm-baseline,
-  .pm-overview {
+  .pm-explore .pm-baseline {
     animation: pm-enter 0.32s ease-out;
   }
   .pm-skipped summary::after {
@@ -205,14 +200,6 @@
     opacity: 1;
   }
 }
-@media (max-width: 960px) {
-  .pm-explore {
-    grid-template-columns: minmax(0, 1fr);
-  }
-  .pm-explore .pm-baseline ul {
-    grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
-  }
-}
 @media (max-width: 530px) {
   .pm-figures {
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -221,7 +208,6 @@
     border: none;
     padding: 0;
   }
-  .pm-overview,
   .pm-review {
     padding: 12px;
   }
