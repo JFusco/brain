@@ -1,0 +1,35 @@
+.pm-check-result {
+  --check-color: #ffcf8c;
+  margin-block: 0.875rem;
+  border-inline-start: 3px solid var(--check-color);
+  border-radius: 0.375rem;
+  padding: 0.8rem 0.95rem;
+  background: #122737;
+}
+.pm-check-result[data-result='passed'] {
+  --check-color: #8beaca;
+}
+.pm-check-result[data-result='failed'] {
+  --check-color: #ffa99f;
+}
+.pm-check-result > div {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.25rem 0.625rem;
+  flex-wrap: wrap;
+  font-size: 0.8125rem;
+  color: #bad3e6;
+}
+.pm-check-result strong {
+  color: var(--check-color);
+}
+#memory-panel .pm-check-result p {
+  color: #e2f3ff;
+  margin: 0.4rem 0 0;
+}
+#memory-panel .pm-check-result small {
+  font: 0.8125rem/1.45 system-ui;
+  color: #b0c7da;
+  margin: 0.375rem 0 0;
+}

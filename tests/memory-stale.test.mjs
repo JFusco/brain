@@ -391,3 +391,42 @@ test('delayed correction retires superseded edges after selecting a different ou
   await nextTurn();
   check();
 });
+
+test('confirming a related decision refreshes the graph and displays its new evidence', async t => {
+  const viewer = fixture(t);
+  await viewer.open('confirm_decision');
+  const confirm = await viewer.inspect();
+  const before = viewer.count('outcomes');
+  confirm();
+  viewer.state.links = [{ ...viewer.row, to: { label: 'Confirmed decision' } }];
+  viewer.state.write.resolve({ data: results.confirm_decision });
+  await nextTurn();
+  await nextTurn();
+  assert.equal(viewer.count('outcomes'), before + 1);
+  viewer.get('Confirmed decision');
+});
+
+for (const close of [true, false])
+  test(
+    'a related decision refreshes the graph without losing the draft, close inspector = ' + close,
+    async t => {
+      const viewer = fixture(t);
+      await viewer.open('confirm_decision');
+      await viewer.click('Review proposal');
+      const draft = viewer.get('Proposed note').querySelector('textarea');
+      draft.value = 'Preserve my changes';
+      draft.oninput();
+      const confirm = await viewer.inspect();
+      const before = viewer.count('outcomes');
+      confirm();
+      if (close) await viewer.click('Close related evidence');
+      viewer.state.links = [{ ...viewer.row, to: { ...viewer.row.to, label: 'Decision saved' } }];
+      viewer.state.write.resolve({ data: results.confirm_decision });
+      await nextTurn();
+      await nextTurn();
+      assert.equal(viewer.count('outcomes'), before + 1);
+      viewer.get('Decision saved');
+      assert.equal(viewer.get('Proposed note').querySelector('textarea'), draft);
+      assert.equal(draft.value, 'Preserve my changes');
+    },
+  );

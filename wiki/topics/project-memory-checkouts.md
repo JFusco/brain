@@ -1,0 +1,9 @@
+# Checkout evidence in Project Memory
+
+Brain shows a checkout's recent observed revisions separately from task and outcome graphs. Only a validated adjacent revision change earns a connector. A first reading or a reading after a gap is a baseline. An empty, unsupported, stale, paused or unavailable source must never imply a verified clean result. Distinguish checkout and revision labels even when their short identifiers collide.
+
+Knowledge remains available without pairing. The view switch disables the underlying graph during entry. Switching back aborts the private request, makes its panel inert, then clears the outgoing content on completion. Hiding the page clears it immediately. The moving selection follows the size of the active button. Reduced motion retains selection, focus and spacing without animation.
+
+The local viewer owns history and outcomes. A separate client status surface cannot supply evidence for an outcome.
+
+Graph and Timeline share the same checkout permissions. During a refresh, hide the previous reading until the latest request confirms access. A late reply cannot replace a newer result. Keep report selection and inspector actions tied to the same response.

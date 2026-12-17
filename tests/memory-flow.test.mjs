@@ -41,6 +41,8 @@ test('every system route is a native button with direction, endpoints and effect
       'Reporting enabled for this app and a matching session',
     ],
     ['save', filter, memory, 'Save', '↓', 'Only the approved checkout and app'],
+    ['check-review', memory, 'OpenAI', 'Check note', '→', 'Session opt-in'],
+    ['check-verdict', 'OpenAI', memory, 'Return result', '←', 'Human confirmation'],
     ['recall', memory, app, 'Recall', '←', 'Reporting enabled and matching scope'],
     ['viewer', memory, viewer, 'Inspect', '←', 'Paired with a temporary key'],
     ['handoff', viewer, memory, 'Confirm handoff', '→', 'You confirm the exact recipient'],

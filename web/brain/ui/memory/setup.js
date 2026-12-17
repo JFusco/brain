@@ -5,6 +5,7 @@ import {
   withdrawalButton,
 } from './setup-clients.js';
 import { activated, pendingJob } from './ack.js';
+import { folderCoverage } from './folder-coverage.js';
 import { mountCheckout, pollSetup, reviewSetup } from './setup-state.js';
 import { element } from '../../lib/dom.js';
 import { actionRow, button } from './panel.js';
@@ -82,6 +83,7 @@ export async function setupPanel(
   form.append(
     element('h2', 'Set up this checkout'),
     element('p', target.root),
+    ...folderCoverage(project, target),
     element(
       'p',
       'Choose the apps you use. Filtered observations last 30 days. Routine reports last 90 days. Confirmed decisions, verified lessons and explicit handoffs are retained until corrected, retired or forgotten.',

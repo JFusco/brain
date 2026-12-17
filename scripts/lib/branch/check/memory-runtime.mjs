@@ -49,7 +49,7 @@ function bundleHash(root) {
   return hash.digest('hex');
 }
 
-export function approvedCli(home, tree) {
+function readApproval(home, tree) {
   if (fs.realpathSync(home) !== home) throw Error('Unexpected runtime path');
   privateEntry(home, true);
   const approvals = path.join(home, 'approved');
@@ -57,17 +57,27 @@ export function approvedCli(home, tree) {
   const pin = path.join(approvals, tree + '.sha256');
   privateEntry(pin);
   const bytes = fs.readFileSync(pin, 'utf8');
-  const bound = /^([0-9a-f]{64})\n([0-9a-f]{64})\n$/.exec(bytes);
-  if (!bound) throw Error('Invalid runtime approval');
+  const lines = bytes.split('\n');
+  if (lines.pop() !== '') throw Error('Invalid runtime approval');
+  const bound = lines.length === 5 && lines[0] === 'v2';
+  if (bound) lines.shift();
+  if ((!bound && lines.length !== 2) || !lines.every(line => /^[0-9a-f]{64}$/.test(line)))
+    throw Error('Invalid runtime approval');
+  const [digest, node, argument, directory] = lines;
   const executable = fs.realpathSync(process.execPath);
   const stat = fs.lstatSync(executable);
   if (!stat.isFile() || stat.mode & 0o022 || ![0, process.getuid?.()].includes(stat.uid))
     throw Error('Review Node');
   const identity = [executable, process.version, stat.dev, stat.ino, stat.size, stat.mtimeMs];
   const hash = createHash('sha256').update(JSON.stringify(identity)).digest('hex');
-  if (hash !== bound[2]) throw Error('Node differs from approval');
-  const digest = bound[1];
+  if (hash !== node) throw Error('Node differs from approval');
+  return { bytes, digest, destination: bound ? { argument, directory } : undefined };
+}
+
+export function approvedRuntime(home, tree) {
+  const { bytes, digest, destination } = readApproval(home, tree);
   const root = path.join(home, digest.slice(0, 20));
   if (bundleHash(root) !== digest) throw Error('Runtime differs from approval');
-  return path.join(root, 'server', 'cli.ts');
+  if (readApproval(home, tree).bytes !== bytes) throw Error('Runtime approval changed');
+  return { cli: path.join(root, 'server', 'cli.ts'), destination };
 }

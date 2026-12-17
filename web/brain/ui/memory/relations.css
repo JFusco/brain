@@ -1,4 +1,6 @@
 @import './checkout.css';
+@import './check-result.css';
+@import './report-tree.css';
 @import './permission-review.css';
 @import './withdrawal.css';
 @import './office.css';
@@ -38,6 +40,10 @@
 .pm-rel-list {
   display: grid;
   gap: 0.4rem;
+}
+.pm-relationships + .pm-line:not(:empty),
+.pm-relationships > div > .pm-rel-list + div:not(:empty) {
+  margin-block-start: 1rem;
 }
 #memory-panel .pm-rel {
   display: grid;
@@ -118,19 +124,10 @@
   .pm-relations[data-paused='false'] .pm-current-line {
     animation: pm-direction 4s linear infinite;
   }
-  .pm-inspector:not(:empty) {
-    animation: pm-open 0.18s ease-out;
-  }
 }
 @keyframes pm-direction {
   to {
     stroke-dashoffset: -64;
-  }
-}
-@keyframes pm-open {
-  from {
-    opacity: 0.5;
-    transform: translateY(3px);
   }
 }
 @media (forced-colors: active) {

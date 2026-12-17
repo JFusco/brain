@@ -1,0 +1,63 @@
+import assert from 'node:assert/strict';
+import test from 'node:test';
+import { FixtureElement } from './memory-pairing.test.mjs';
+import { graph } from '../web/brain/ui/memory/graph.js';
+
+class Node extends FixtureElement {
+  classList = { add() {} };
+  style = {};
+  getBoundingClientRect() {
+    return { left: 0, right: 20, top: 0, height: 10 };
+  }
+  cloneNode() {
+    return new Node(this.tag);
+  }
+}
+
+test('Activity keeps the graph before its live details and opens records for the latest selection', async t => {
+  globalThis.document = {
+    createElement: tag => new Node(tag),
+    createElementNS: (_, tag) => new Node(tag),
+  };
+  globalThis.ResizeObserver = class {
+    observe() {}
+    disconnect() {}
+  };
+  t.after(() => {
+    delete globalThis.document;
+    delete globalThis.ResizeObserver;
+  });
+  const link = {
+    tree: 'abcdef',
+    worktree: 'demo',
+    task: 'Check layout',
+    agent: 'codex',
+    records: 1,
+    treeTotal: 1,
+    agentTotal: 2,
+  };
+  const pending = [];
+  const fetchData = () => new Promise(resolve => pending.push(resolve));
+  let opened;
+  const view = node => (opened = node.filter);
+  const { group, dispose } = graph([link], {}, view, fetchData, assert.fail);
+  t.after(dispose);
+  const [field, details] = group.children;
+  assert.equal(group.className, 'pm-relationships');
+  assert.equal(field.querySelector('button').querySelector('strong').textContent, link.worktree);
+  assert.equal(details['aria-live'], 'polite');
+  assert.equal(details.querySelector('h3').textContent, link.task);
+  const agent = [...field.descendants()].find(n => n['aria-label']?.startsWith('Agents'));
+  const change = agent.click();
+  const response = summary => ({
+    items: [{ kind: 'prompt', details: { summary }, created: 0, agent: 'codex' }],
+  });
+  pending[1](response('Latest selection'));
+  await change;
+  pending[0](response('Earlier selection'));
+  await Promise.resolve();
+  assert.equal(details.querySelector('h3').textContent, link.agent);
+  assert.equal(details.querySelector('p').textContent, 'Prompt topics · Latest selection');
+  details.querySelector('button').click();
+  assert.deepEqual(opened, { agent: link.agent });
+});

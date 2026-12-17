@@ -1,8 +1,12 @@
+import { highlight } from './selection-motion.js';
 import { element } from '../../lib/dom.js';
 import { button } from './panel.js';
 import { graph } from './graph.js';
+import { missingChat } from './folder-coverage.js';
+import { showFolderCounts } from './folder-counts.js';
 import { projectList } from './project-list.js';
 import { skipped } from './skipped.js';
+import { refreshRevisions, showRevisions } from './revisions.js';
 
 function figures(totals) {
   const stats = element('div', '');
@@ -20,20 +24,26 @@ function figures(totals) {
   return stats;
 }
 
-export async function explore(content, { state, fetchData, signal, fail, open, reviewed }) {
+export async function explore(
+  content,
+  { state, fetchData, signal, fail, open, reviewed, reviewFolder, revisions },
+) {
   const { project } = state;
   const header = element('div', '');
-  header.className = 'pm-line';
+  header.className = 'pm-line pm-motion-bar';
   const toolbar = element('div', '');
   toolbar.className = 'pm-modes';
   const canvas = element('div', '');
+  canvas.className = 'pm-system';
   const title = element('div', '');
   const summary = element('small', '');
   const panel = element('section', '');
   panel.className = 'pm-overview';
   let active,
+    lastExplorer,
     sequence = 0;
   function dispose() {
+    active?.pause.remove();
     active?.dispose();
     active = null;
   }
@@ -44,13 +54,20 @@ export async function explore(content, { state, fetchData, signal, fail, open, r
   function mode(isGraph) {
     showGraph.setAttribute('aria-pressed', String(isGraph));
     showList.setAttribute('aria-pressed', String(!isGraph));
+    highlight(toolbar);
   }
   toolbar.append(showGraph, showList);
   title.append(element('h2', 'Project activity'), summary);
-  header.append(title, toolbar);
+  const actions = element('div', '');
+  actions.className = 'pm-line';
+  actions.append(toolbar);
+  header.append(title, actions);
   const stats = element('div', '');
   const diagnostics = element('div', '');
-  panel.append(header, stats, canvas, diagnostics);
+  const coverage = missingChat();
+  const folders = element('div', '');
+  const checks = element('div', '');
+  panel.append(checks, header, canvas, stats, folders, coverage, diagnostics);
   content.replaceChildren(panel);
   async function view(selection, offset) {
     const current = ++sequence;
@@ -68,14 +85,25 @@ export async function explore(content, { state, fetchData, signal, fail, open, r
   }
   async function show(offset = 0) {
     const current = ++sequence;
+    lastExplorer = current;
     mode(true);
+    if (revisions) refreshRevisions(checks);
     try {
       const data = await fetchData('explorer', { project, offset });
-      if (current !== sequence || signal.aborted) return;
+      // The project header is shared. Timeline replaces only the graph canvas.
+      if (signal.aborted || current !== lastExplorer) return;
+      showRevisions(checks, data.revisionChecks, revisions, data.totals.total === 0);
+      if (current !== sequence) return;
       dispose();
       state.page = offset;
       showList.disabled = false;
-      summary.textContent = 'All worktrees · ' + data.totals.total + ' retained records';
+      const total = data.totals.total;
+      summary.textContent =
+        'All worktrees · ' +
+        total +
+        (total === 1 ? ' retained task record' : ' retained task records');
+      if (!stats.firstElementChild) coverage.open = data.totals.total === 0;
+      showFolderCounts(folders, data.codexFolders, reviewFolder);
       stats.replaceChildren(figures(data.totals));
       diagnostics.replaceChildren(
         skipped(data, state, true),
@@ -93,17 +121,19 @@ export async function explore(content, { state, fetchData, signal, fail, open, r
         canvas.replaceChildren(
           element(
             'p',
-            'No retained records on this page. Select a task to see its capture diagnostics.',
+            'No task records on this page. Agent activity and handoff checkpoints appear here when saved.',
           ),
           footer,
         );
         return;
       }
       active = graph(data.links, state, view, fetchData, fail);
-      footer.append(active.pause);
+      actions.append(active.pause);
       canvas.replaceChildren(active.group, footer);
     } catch (error) {
+      if (signal.aborted || current !== lastExplorer) return;
       if (current === sequence) fail(error);
+      else showRevisions(checks, null, revisions);
     }
   }
   await show(state.page);

@@ -6,7 +6,7 @@ const sameTarget = (a, b) => a?.kind === b?.kind && a?.id === b?.id && a?.versio
 // The previous inspector remains visible but inert while a selection is opening.
 export function outcomeSelection(
   inspector,
-  { api, mounted, signal, fail, load, reviewed, sources, records },
+  { api, mounted, signal, fail, load, reviewed, sources, records, refreshGraph },
 ) {
   let selected, visible;
   function busy(value) {
@@ -40,7 +40,9 @@ export function outcomeSelection(
     const detail = element('div', '');
     try {
       const settled = () => {
-        if (active() && !detail.querySelector('textarea') && !detail.querySelector('form')) load();
+        if (!active()) return;
+        if (detail.querySelector('textarea') || detail.querySelector('form')) refreshGraph();
+        else load();
       };
       await outcomeInspector(detail, row, api, settled, report, reviewed, active, active, view);
       if (active()) {

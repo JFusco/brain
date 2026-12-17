@@ -1,0 +1,114 @@
+/* Keep the navigation stationary above the moving panel. During exit the
+   private view is already inert, hidden to assistive technology and aborted. */
+.pm-sliding header {
+  z-index: 8;
+}
+.pm-sliding #memory-panel {
+  display: block;
+  z-index: 7;
+}
+.pm-sliding #memory-panel[hidden] {
+  pointer-events: none;
+}
+:is(#views, .pm-modes, .pm-flow-switch) > button {
+  position: relative;
+}
+:is(#views, .pm-modes, .pm-flow-switch) {
+  isolation: isolate;
+}
+.pm-glide {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: #15364b;
+  transform-origin: top left;
+  pointer-events: none;
+  z-index: -1;
+}
+.pm-flow-switch .pm-glide {
+  background: #11403e;
+}
+@media (forced-colors: active) {
+  .pm-glide {
+    border-bottom: 3px solid Highlight;
+  }
+}
+/* Keep the header fixed. Move the fixed Knowledge layers together rather
+   than transforming their containing block and shifting the dock. */
+@media (prefers-reduced-motion: no-preference) {
+  .in-memory:not(.pm-sliding) :is(#scene, #knowledge-panel > *, footer) {
+    translate: min(6vw, 80px) 0;
+    opacity: 0.72;
+  }
+  .pm-sliding :is(#scene, #knowledge-panel > *, footer) {
+    transition:
+      translate 290ms cubic-bezier(0.24, 0.76, 0.28, 1),
+      opacity 290ms cubic-bezier(0.24, 0.76, 0.28, 1);
+  }
+}
+@keyframes pm-reveal {
+  from {
+    opacity: 0;
+    translate: 0 7px;
+  }
+  to {
+    opacity: 1;
+    translate: none;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  button,
+  select,
+  input,
+  summary,
+  a {
+    transition:
+      color 150ms ease,
+      background-color 160ms ease,
+      border-color 160ms ease,
+      box-shadow 160ms ease,
+      opacity 140ms ease,
+      outline-offset 140ms ease,
+      filter 130ms ease;
+  }
+  button:enabled:hover {
+    filter: brightness(1.12);
+  }
+  button:enabled:active {
+    filter: brightness(0.93);
+  }
+  :is(#views, .pm-modes, .pm-flow-switch) > button:enabled {
+    filter: none;
+  }
+  header {
+    transition: background-color 240ms ease;
+  }
+  .pm-revisions,
+  .pm-motion-bar,
+  .pm-relationships > :not(.pm-inspector),
+  .pm-inspector:not(:empty),
+  .pm-figures,
+  .pm-records,
+  .pm-report-tree,
+  .pm-rel-list > button:nth-child(-n + 5),
+  .pm-pair,
+  .pm-office {
+    animation: pm-reveal 260ms cubic-bezier(0.18, 0.84, 0.24, 1) backwards;
+  }
+  .pm-motion-bar,
+  .pm-rel-list > :nth-child(2) {
+    animation-delay: 35ms;
+  }
+  .pm-relationships > :not(.pm-inspector),
+  .pm-rel-list > :nth-child(3) {
+    animation-delay: 65ms;
+  }
+  .pm-inspector:not(:empty),
+  .pm-rel-list > :nth-child(4) {
+    animation-delay: 95ms;
+  }
+  .pm-figures,
+  .pm-rel-list > :nth-child(5) {
+    animation-delay: 120ms;
+  }
+}

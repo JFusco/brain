@@ -1,3 +1,4 @@
+import { highlight } from './selection-motion.js';
 import { element } from '../../lib/dom.js';
 import { corners, pages, direction } from './flow-routes.js';
 import { button } from './panel.js';
@@ -10,7 +11,8 @@ const captions = {
   'The Office': 'Recorded work',
   'Coding app': 'Your session',
   'Privacy checks': 'Filter locally',
-  'Project Memory': 'Private on this Mac',
+  'Project Memory': 'Stored on this Mac',
+  OpenAI: 'SOL 6.2 medium',
   'Brain viewer': 'Review evidence',
   'Your review': 'Decide what stays',
   Lessons: 'Repeated failures',
@@ -66,6 +68,7 @@ export function flowMap(container, inspector, rows) {
   container.replaceChildren(nav, field);
   function draw(page, tab) {
     for (const item of nav.children) item.setAttribute('aria-pressed', String(item === tab));
+    highlight(nav);
     const svg = vector('svg', {
       viewBox: '0 0 100 100',
       preserveAspectRatio: 'none',
@@ -131,6 +134,7 @@ export function flowMap(container, inspector, rows) {
     else inspector.replaceChildren(element('p', 'No connections are available for this view.'));
   }
   for (const [name, page] of pages) {
+    if (name === 'Check reviews' && !page.some(([id]) => rows.some(row => row.id === id))) continue;
     const tab = button(name, () => draw(page, tab));
     nav.append(tab);
   }

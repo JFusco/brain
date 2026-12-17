@@ -56,7 +56,7 @@
   }
 }
 @media (prefers-reduced-motion: reduce) {
-  .pm-motion-bar button {
+  .pm-motion-bar > button {
     display: none;
   }
 }

@@ -1,3 +1,5 @@
+import { highlight } from './selection-motion.js';
+import { panelMotion } from './panel-motion.js';
 import { projectChoices } from './setup-clients.js';
 import { setupPanel } from './setup.js';
 import { projectState, recordActions } from './mutation.js';
@@ -34,11 +36,12 @@ export function bindMemory() {
     controller?.abort();
     $('pm-body').replaceChildren();
   }
-  function show(privateView) {
+  const slide = panelMotion($('memory-panel'), reset);
+  highlight($('views'));
+  function show(privateView, immediate = false) {
     if (privateView && officeBusy()) return;
-    reset();
-    document.body.classList.toggle('in-memory', privateView);
-    $('memory-panel').hidden = !privateView;
+    controller?.abort();
+    slide.show(privateView, immediate);
     $('knowledge-panel').inert = privateView;
     $('knowledge-panel').setAttribute('aria-hidden', String(privateView));
     tabs.forEach((tab, index) => {
@@ -46,6 +49,7 @@ export function bindMemory() {
       tab.setAttribute('aria-selected', String(active));
       tab.tabIndex = active ? 0 : -1;
     });
+    highlight($('views'));
     if (privateView) load();
     else window.dispatchEvent(new Event('resize'));
   }
@@ -134,6 +138,7 @@ export function bindMemory() {
         return await setupPanel(content, project, fetchData, update, fail, signal, owner.checkouts);
       return await workspace({
         state,
+        setupKey: projects.find(p => p.setupCandidate === true)?.key,
         current,
         local,
         mutate,
@@ -180,12 +185,12 @@ export function bindMemory() {
   });
   window.addEventListener('pagehide', () => {
     unpair();
-    show(false);
+    show(false, true);
   });
   document.addEventListener('visibilitychange', () => {
-    if (!$('memory-panel').hidden) {
-      if (document.hidden) reset();
-      else load('visibility');
-    }
+    if (document.hidden) {
+      slide.stop();
+      reset();
+    } else if (!$('memory-panel').hidden) load('visibility');
   });
 }

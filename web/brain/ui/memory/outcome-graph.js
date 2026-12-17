@@ -1,26 +1,12 @@
+import { outcomeDisplay } from './outcome-display.js';
 import { reviewSupport } from './review-support.js';
 import { flowMap } from './flow-map.js';
 import { element } from '../../lib/dom.js';
 import { button } from './panel.js';
 import { pendingOutcomes } from './operation.js';
 import { outcomeSelection } from './selection.js';
+import { readRevisions } from './revisions.js';
 
-function arrow() {
-  const ns = 'http://www.w3.org/2000/svg';
-  const svg = document.createElementNS(ns, 'svg');
-  svg.setAttribute('viewBox', '0 0 64 20');
-  svg.setAttribute('aria-hidden', 'true');
-  for (const [d, cls] of [
-    ['M1 10 H58 M52 4 L59 10 L52 16', 'pm-direction'],
-    ['M1 10 H58', 'pm-current-line'],
-  ]) {
-    const path = document.createElementNS(ns, 'path');
-    path.setAttribute('d', d);
-    path.setAttribute('class', cls);
-    svg.append(path);
-  }
-  return svg;
-}
 export async function relationshipView(content, options) {
   const { map, state, fetchData, signal, fail, reviewed } = options;
   const sources = options.sources ?? (reviewed instanceof Map ? reviewed : new Map());
@@ -33,7 +19,9 @@ export async function relationshipView(content, options) {
     element('h2', map ? 'How information moves' : 'Outcome evidence'),
     element(
       'small',
-      'Select an arrow for details. Motion is illustrative and does not indicate live activity.',
+      map
+        ? 'Select an arrow for details. Motion is illustrative and does not indicate live activity.'
+        : 'Choose a connection to see its evidence. For a timeline, open Related history.',
     ),
   );
   const pause = button('', () => {
@@ -46,7 +34,11 @@ export async function relationshipView(content, options) {
     pause.setAttribute('aria-pressed', String(state.paused));
   }
   motion();
-  tools.append(status, pause);
+  const actions = element('div', '');
+  actions.className = 'pm-line';
+  pause.className = 'pm-pause';
+  actions.append(pause);
+  tools.append(status, actions);
   const inspector = element('section', '');
   inspector.className = 'pm-inspector';
   inspector.setAttribute('aria-live', 'polite');
@@ -58,7 +50,8 @@ export async function relationshipView(content, options) {
   const stream = element('div', '');
   stream.append(list, paging);
   columns.append(inspector, stream);
-  panel.append(tools, columns);
+  const checks = element('div', '');
+  panel.append(checks, tools, columns);
   content.replaceChildren(panel);
   let params = {},
     sequence = 0;
@@ -97,14 +90,27 @@ export async function relationshipView(content, options) {
     tools.after(filter);
   }
   const mounted = () => !signal.aborted && content.firstElementChild === panel;
-  const selection = outcomeSelection(inspector, { ...options, api, mounted, sources });
+  let refreshPage, redraw;
+  const selection = outcomeSelection(inspector, {
+    ...options,
+    api,
+    mounted,
+    sources,
+    refreshGraph: () => refreshPage?.(),
+  });
   const forgotten = new Set();
   const removed = row =>
     forgotten.has(row.source) || (row.to?.ref?.kind === 'outcome' && forgotten.has(row.to.ref.id));
   const links = new Map();
-  let refreshPage;
+  function clearLinks() {
+    links.clear();
+    // Leave the persistent pause button mounted so an arriving page cannot blur it.
+    if (actions.firstElementChild !== pause) actions.firstElementChild?.remove();
+    list.replaceChildren();
+  }
   if (!map) {
     const support = (sources.support = reviewSupport(forgotten));
+    sources.refreshGraph = () => refreshPage?.();
     sources.forget = id => {
       if (!mounted()) return;
       support.retire(id);
@@ -116,7 +122,10 @@ export async function relationshipView(content, options) {
         control.remove();
         affected = true;
       }
-      if (affected) refreshPage?.();
+      if (affected) {
+        redraw?.();
+        refreshPage?.();
+      }
     };
     signal.addEventListener(
       'abort',
@@ -124,13 +133,14 @@ export async function relationshipView(content, options) {
         if (sources.support !== support) return;
         delete sources.support;
         delete sources.forget;
+        delete sources.refreshGraph;
       },
       { once: true },
     );
   }
   async function read(cursor, focus = false, preserve = false) {
     const ticket = ++sequence;
-    refreshPage = undefined;
+    if (!preserve) refreshPage = undefined;
     paging.replaceChildren();
     if (!map && !preserve) selection.reset(true);
     try {
@@ -142,8 +152,7 @@ export async function relationshipView(content, options) {
       if (!mounted() || ticket !== sequence) return;
       if (!map && data.links.some(changed)) return read(cursor, focus, preserve);
       const rows = map ? data.connections : data.links.filter(row => !removed(row));
-      links.clear();
-      list.replaceChildren();
+      clearLinks();
       if (!preserve) selection.reset();
       const keep = preserve && selection.reconcile(rows);
       if (!rows.length) {
@@ -153,25 +162,13 @@ export async function relationshipView(content, options) {
       }
       if (map) return flowMap(list, inspector, rows);
       refreshPage = () => read(cursor, false, true);
-      for (const row of rows) {
-        const b = button('', () => {
-          if (!mounted() || ticket !== sequence || removed(row)) return;
-          for (const other of list.children)
-            other.setAttribute('aria-pressed', String(other === b));
-          return selection.select(row);
-        });
-        b.setAttribute('aria-pressed', String(row === keep));
-        b.className = 'pm-rel';
-        b.append(
-          element('span', row.from.label),
-          arrow(),
-          element('span', row.to.label),
-          element('small', row.relation + ' · ' + row.provenance),
-        );
-        links.set(row, b);
-        list.append(b);
-      }
-      const first = list.firstElementChild;
+      redraw = outcomeDisplay({ list, actions }, rows, links, state, keep, signal, row => {
+        if (!mounted() || ticket !== sequence || !links.has(row) || removed(row)) return;
+        for (const [entry, other] of links)
+          other.setAttribute('aria-pressed', String(entry === row));
+        return selection.select(row);
+      });
+      const first = list.querySelector('button.pm-report-node') ?? links.values().next().value;
       if (!selection.hasSelection()) first?.click();
       if (focus) first?.focus();
       if (cursor) paging.append(button('First page', () => page()));
@@ -179,8 +176,7 @@ export async function relationshipView(content, options) {
     } catch (error) {
       if (ticket !== sequence || signal.aborted) return;
       if ((!cursor && !preserve) || !['400', '409'].includes(error.message)) return fail(error);
-      links.clear();
-      list.replaceChildren();
+      clearLinks();
       if (!preserve) selection.reset();
       const refresh = button('Refresh first page', () => page());
       paging.append(
@@ -193,5 +189,5 @@ export async function relationshipView(content, options) {
       if (!signal.aborted && ticket === sequence) return read(nextCursor, true);
     }
   }
-  await read();
+  await Promise.all([read(), readRevisions(checks, options)]);
 }

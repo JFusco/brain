@@ -29,6 +29,13 @@ export const pages = [
     ],
   ],
   [
+    'Check reviews',
+    [
+      ['check-review', 0, 1, 50, 36, 'M28 14 V30 Q28 36 34 36 H66 Q72 36 72 30 V14'],
+      ['check-verdict', 1, 0, 50, 68, 'M79 14 V62 Q79 68 73 68 H27 Q21 68 21 62 V14'],
+    ],
+  ],
+  [
     'Office',
     [
       ['office', 0, 1, 50, 14],
@@ -46,6 +53,8 @@ export const pages = [
   ],
 ];
 export const direction = {
+  'check-review': '→',
+  'check-verdict': '←',
   office: '→',
   'office-results': '←',
   capture: '→',

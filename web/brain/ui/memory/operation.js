@@ -82,7 +82,8 @@ export function trackOutcome(panel, edge, api, sources, alive, done, fail) {
       outcome.copies.delete(other);
     }
     if (removesSource(action) && sources?.forget) sources.forget(id);
-    else refresh?.(action);
+    else if (refresh) refresh(action);
+    else sources?.refreshGraph?.();
   }
   return { action, active, mutate };
 }

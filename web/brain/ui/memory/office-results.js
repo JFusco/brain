@@ -34,7 +34,10 @@ function incident(row, hide) {
     header,
     element(
       'small',
-      new Date(row.at).toLocaleString() + ' · ' + row.members.length + ' recorded events',
+      new Date(row.at).toLocaleString() +
+        ' · ' +
+        row.members.length +
+        (row.members.length === 1 ? ' recorded event' : ' recorded events'),
     ),
   );
   if (row.head) card.append(element('p', 'Incident revision · ' + row.head.slice(0, 10)));
@@ -82,12 +85,26 @@ export function renderResults(panel, data, hide) {
   panel.replaceChildren();
   if (messages[data.state]) panel.append(element('p', messages[data.state]));
   if (!data.coverage) return;
+  panel.append(
+    element(
+      'p',
+      'Checks and review findings appear only for Office incidents. Jobs where every step passed can still have failed checks or open findings.',
+    ),
+    element(
+      'p',
+      'This Office report lacks run and attempt IDs. A reported pass cannot verify the current checkout.',
+    ),
+  );
+  if (data.coverage.github === 'partial')
+    panel.append(
+      element('p', 'Some hosted checks are missing or could not be matched to an incident.'),
+    );
   if (data.coverage.limited && data.state !== 'limited')
     panel.append(element('p', messages.limited));
   panel.append(
     element(
       'small',
-      'Hosted checks · ' +
+      'Check data · ' +
         data.coverage.github +
         ' · read ' +
         new Date(data.generatedAt).toLocaleString(),

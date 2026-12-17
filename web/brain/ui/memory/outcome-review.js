@@ -1,4 +1,5 @@
 import { recurrence } from './recurrence.js';
+import { checkResult } from './check-result.js';
 import { correction, trackOutcome } from './operation.js';
 import { proposalControl } from './proposal-control.js';
 import { element } from '../../lib/dom.js';
@@ -67,7 +68,9 @@ export async function outcomeInspector(
   }
   if (!active()) return;
   const info = element('dl', '');
-  for (const [k, v] of Object.entries(data.statements ?? {})) line(info, k, v);
+  const result = checkResult(data);
+  for (const [k, v] of Object.entries(data.statements ?? {}))
+    if (k !== 'verification' || !result.className) line(info, k, v);
   line(info, 'Source', id + ' · version ' + version);
   line(info, 'Reported by', data.agent + ' · ' + data.scope.task);
   line(info, 'Source check', data.freshness);
@@ -126,17 +129,9 @@ export async function outcomeInspector(
           await previewCheckpoint(box, target, data.scope, api, view.records, current);
         } else {
           const ref = { source: target.id, version: target.version };
-          await outcomeInspector(
-            box,
-            ref,
-            api,
-            operation => operation === 'forget_outcome' && done(operation),
-            report,
-            reviewed,
-            current,
-            mounted,
-            { sources },
-          );
+          await outcomeInspector(box, ref, api, done, report, reviewed, current, mounted, {
+            sources,
+          });
         }
       } catch (error) {
         if (target.kind !== 'outcome' || error.message !== '409') return report(error);
@@ -156,7 +151,7 @@ export async function outcomeInspector(
   }
   view.relate = relate;
   if (view.target) relate(view.target);
-  panel.replaceChildren(element('h3', 'Outcome evidence'), info, controls);
+  panel.replaceChildren(element('h3', 'Outcome evidence'), result, info, controls);
   if (!reviewed) return;
   if (data.statements)
     correction(panel, controls, data.statements, version, action, mutate, active);
@@ -177,6 +172,7 @@ export async function outcomeInspector(
     });
   if (data.canReviewLesson ?? data.lesson)
     recurrence(panel, controls, {
+      result,
       id,
       api,
       active,

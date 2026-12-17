@@ -1,6 +1,11 @@
 import { element } from '../../lib/dom.js';
+import { checkResult } from './check-result.js';
 
-export function recurrence(panel, controls, { id, api, active, fail, action, mutate, support }) {
+export function recurrence(
+  panel,
+  controls,
+  { id, api, active, fail, action, mutate, support, result },
+) {
   controls.append(
     action('Review recurrence', async () => {
       try {
@@ -21,6 +26,11 @@ export function recurrence(panel, controls, { id, api, active, fail, action, mut
           )
         )
           return;
+        if (r.check || r.reviewResult) {
+          const latest = checkResult(r);
+          result.replaceWith(latest);
+          result = latest;
+        }
         box.append(
           element('h3', 'Recurring failure'),
           element('p', r.support.length + ' independent incidents'),

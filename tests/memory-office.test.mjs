@@ -18,14 +18,14 @@ const limited = {
   checkouts,
 };
 const unbound = { state: 'not-bound', checkouts };
-function fixture(t, respond) {
+function fixture(t, respond, results = { state: 'empty', incidents: [] }) {
   return pairedViewer(t, request => {
     if (request.action === 'projects')
       return {
         data: [project, other].map(key => ({ key, name: 'Example', officeAvailable: true })),
       };
     if (request.action === 'tasks') return { data: [] };
-    if (request.action === 'officeResults') return { data: { state: 'empty', incidents: [] } };
+    if (request.action === 'officeResults') return { data: results };
     if (request.action === 'officePreview')
       return {
         data: {
@@ -255,3 +255,28 @@ for (const task of [undefined, 'build']) {
     },
   );
 }
+
+test('Office distinguishes incident history from overall check health', async t => {
+  const results = {
+    state: 'empty',
+    generatedAt: '2026-12-14T00:00:00Z',
+    coverage: { github: 'fresh' },
+    incidents: [],
+  };
+  const viewer = fixture(t, () => ({ data: limited }), results);
+  await viewer.pair();
+  await open(viewer);
+  assert.ok(
+    viewer.get(
+      'Checks and review findings appear only for Office incidents. Jobs where every step passed can still have failed checks or open findings.',
+    ),
+  );
+  viewer.get(
+    'This Office report lacks run and attempt IDs. A reported pass cannot verify the current checkout.',
+  );
+  const warning = 'Some hosted checks are missing or could not be matched to an incident.';
+  assert.equal(viewer.find(warning), undefined);
+  results.coverage.github = 'partial';
+  await viewer.click('Refresh Office results');
+  assert.ok(viewer.get(warning));
+});

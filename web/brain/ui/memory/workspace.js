@@ -1,3 +1,4 @@
+import { viewButtons } from './view-buttons.js';
 import { officePanel } from './office.js';
 import { relationshipView } from './outcome-graph.js';
 import { mountReviews, sourceReviews } from './pending.js';
@@ -12,6 +13,7 @@ import { timeline } from './timeline.js';
 
 export async function workspace({
   state,
+  setupKey,
   current,
   local,
   mutate,
@@ -35,7 +37,6 @@ export async function workspace({
   mountReviews(reviews, signal, baseline);
   const reviewed = canReview && reviews;
   const modern = current.explorerAvailable === true;
-  const showProject = !task;
   const select = next =>
     update({
       ...fresh(),
@@ -48,17 +49,25 @@ export async function workspace({
   const hasOutcomes = current.capabilities?.outcomes === 1;
   const hasMap = current.capabilities?.systemMap === 1;
   const relationships =
-    showProject && ((state.view === 'map' && hasMap) || (state.view === 'outcomes' && hasOutcomes));
+    !task && ((state.view === 'map' && hasMap) || (state.view === 'outcomes' && hasOutcomes));
   const hasOffice = current.officeAvailable === true;
-  const office = showProject && hasOffice && state.view === 'office';
+  const overview = {
+    state,
+    signal,
+    fetchData,
+    fail,
+    reviewed,
+    revisions: current.capabilities?.revisions === 1,
+  };
+  const office = !task && hasOffice && state.view === 'office';
   if (current.baselineAvailable === true && !relationships && !office) {
     const report = mountBaseline(baseline, fetchData, state, signal, canReview, fail);
     if (signal.aborted) return;
-    if (showProject && modern) {
+    if (!task && modern) {
       const columns = element('div', '');
       columns.className = 'pm-explore';
       content.replaceWith(columns);
-      columns.append(report, content);
+      columns.append(content, report);
     } else container.insertBefore(report, content);
   }
   const tasks = modern ? [] : await fetchData('tasks', { project });
@@ -79,26 +88,13 @@ export async function workspace({
         'Upgrade the paired runtime to review continuations, decisions and baseline changes.',
       ),
     );
-  if (showProject && (hasOutcomes || hasMap || hasOffice)) {
-    const nav = element('nav', '');
-    nav.className = 'pm-modes';
-    nav.setAttribute('aria-label', 'Project Memory views');
-    for (const [id, title] of [
-      ['activity', 'Activity'],
-      ['outcomes', 'Outcomes'],
-      ['map', 'How it works'],
-      ...(hasOffice ? [['office', 'Office results']] : []),
-    ]) {
-      if ((id === 'outcomes' && !hasOutcomes) || (id === 'map' && !hasMap)) continue;
-      const b = button(title, () => update({ view: id, focusView: true }));
-      b.setAttribute('aria-pressed', String((state.view ?? 'activity') === id));
-      nav.append(b);
-    }
-    container.insertBefore(nav, controls.nextSibling);
-    if (state.focusView) {
-      state.focusView = false;
-      nav.querySelector('[aria-pressed="true"]')?.focus();
-    }
+  if (!task && (hasOutcomes || hasMap || hasOffice)) {
+    viewButtons(container, controls, state, update, {
+      activity: true,
+      outcomes: hasOutcomes,
+      map: hasMap,
+      office: hasOffice,
+    });
     if (office)
       return officePanel(content, {
         project,
@@ -113,22 +109,15 @@ export async function workspace({
       return relationshipView(content, {
         map: state.view === 'map',
         sources: reviews,
-        reviewed,
+        ...overview,
         records,
-        state,
-        fetchData,
-        signal,
-        fail,
         load: () => !signal.aborted && load(),
       });
   }
-  if (showProject && modern)
+  if (!task && modern)
     return explore(content, {
-      state,
-      reviewed,
-      fetchData,
-      fail,
-      signal,
+      ...overview,
+      reviewFolder: setupKey ? () => select({ project: setupKey }) : undefined,
       open: item => {
         const row = tasks.find(t => t.tree === item.tree && t.task === item.task);
         if (!row) return load();
