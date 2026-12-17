@@ -1,4 +1,5 @@
-import { $, element } from '../lib/dom.js';
+import { button } from '../lib/controls.js';
+import { $ } from '../lib/dom.js';
 import { api } from '../model/api.js';
 
 const LABELS = {
@@ -13,19 +14,19 @@ const LABELS = {
 export async function renderFeedback(node, snapshot, isCurrent) {
   const buttons = [];
   const show = result => {
-    for (const button of buttons)
-      button.setAttribute('aria-pressed', String(button.dataset.value === result.value));
+    for (const control of buttons)
+      control.setAttribute('aria-pressed', String(control.dataset.value === result.value));
     $('feedback-status').textContent = result.value
       ? 'Saved locally: ' + LABELS[result.value]
       : 'No response for this note version.';
   };
   for (const [value, label] of Object.entries(LABELS)) {
-    const button = element('button', label);
-    button.type = 'button';
-    button.dataset.value = value;
-    button.setAttribute('aria-pressed', 'false');
-    button.disabled = true;
-    button.onclick = async () => {
+    const control = button(label);
+
+    control.dataset.value = value;
+    control.setAttribute('aria-pressed', 'false');
+    control.disabled = true;
+    control.onclick = async () => {
       buttons.forEach(b => (b.disabled = true));
       try {
         const result = await api('/api/feedback', { node: node.id, snapshot, value });
@@ -37,7 +38,7 @@ export async function renderFeedback(node, snapshot, isCurrent) {
         buttons.forEach(b => (b.disabled = false));
       }
     };
-    buttons.push(button);
+    buttons.push(control);
   }
   if (!isCurrent()) return;
   $('feedback-buttons').replaceChildren(...buttons);

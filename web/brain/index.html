@@ -9,7 +9,12 @@
     <div id="scene" aria-hidden="true"></div>
     <header>
       <a class="brand" href="/">BRAIN</a>
-      <div id="views" role="tablist" aria-label="Brain view">
+      <div
+        id="views"
+        class="segments pointer-events-auto text-caption max-[760px]:order-5 max-[760px]:basis-full max-[760px]:[&>button]:flex-1"
+        role="tablist"
+        aria-label="Brain view"
+      >
         <button role="tab" id="knowledge-tab" aria-controls="knowledge-panel" aria-selected="true">
           Knowledge
         </button>
@@ -24,7 +29,9 @@
         </button>
       </div>
       <div id="inventory" aria-label="Indexed knowledge"></div>
-      <button id="pending-summary" aria-expanded="false">Pending teachings</button>
+      <button id="pending-summary" aria-controls="intake-panel" aria-expanded="false">
+        Pending teachings
+      </button>
       <div class="connection">
         <canvas id="heartbeat" aria-hidden="true"></canvas>
         <span id="heartbeat-queue" hidden></span>
@@ -36,7 +43,8 @@
       <div id="pm-body"></div>
     </section>
     <main id="knowledge-panel" role="tabpanel" aria-labelledby="knowledge-tab">
-      <aside id="intake-panel" hidden aria-label="Pending teachings">
+      <aside class="overlay side-panel" id="intake-panel" hidden aria-label="Pending teachings">
+        <button class="overlay-close" type="button" aria-label="Close pending teachings">×</button>
         <h2>Pending teachings</h2>
         <p>
           Violet clusters group captured lessons by domain while they await curation. They are not
@@ -53,8 +61,10 @@
       <div id="focus-caption" hidden>
         <strong id="focus-title"></strong><span id="focus-count"></span>
       </div>
-      <aside id="details" hidden>
-        <button id="close" aria-label="Close knowledge details">×</button>
+      <aside class="overlay side-panel" id="details" hidden>
+        <button class="overlay-close" type="button" id="close" aria-label="Close knowledge details">
+          ×
+        </button>
         <p class="eyebrow" id="detail-kind"></p>
         <h2 id="detail-title"></h2>
         <p id="detail-health"></p>
@@ -64,7 +74,7 @@
           <h3>When to use this</h3>
           <p id="detail-applicability"></p>
           <div id="detail-branches"></div>
-          <div id="compare-controls"></div>
+          <div class="action-row compact" id="compare-controls"></div>
           <div id="comparison" aria-live="polite"></div>
         </section>
         <section id="feedback" hidden aria-label="Your usefulness feedback">
@@ -73,7 +83,7 @@
             One local response for this note version. It does not change ranking or verify the
             advice.
           </p>
-          <div id="feedback-buttons"></div>
+          <div class="action-row compact" id="feedback-buttons"></div>
           <p id="feedback-status" role="status"></p>
         </section>
         <article id="note" aria-label="Knowledge content"></article>
@@ -82,13 +92,28 @@
         <h3>Suggested next reading</h3>
         <ul id="next-reading"></ul>
       </aside>
-      <aside id="briefing-panel" hidden aria-label="Task evidence briefing">
-        <button id="close-briefing" aria-label="Close briefing">×</button>
+      <aside
+        class="overlay side-panel"
+        id="briefing-panel"
+        hidden
+        aria-label="Task evidence briefing"
+      >
+        <button class="overlay-close" type="button" id="close-briefing" aria-label="Close briefing">
+          ×
+        </button>
         <h2>Task evidence briefing</h2>
-        <div id="briefing-content"></div>
+        <div id="briefing-content" data-stagger></div>
       </aside>
       <div class="telemetry">
         <nav class="knowledge-links" aria-label="Local knowledge tools">
+          <button
+            type="button"
+            id="activity-summary"
+            aria-expanded="false"
+            aria-controls="activity-details"
+          >
+            Activity details
+          </button>
           <a
             href="obsidian://open?vault=knowledge&amp;file=Knowledge%20health.md"
             title="Open Knowledge health in the local Obsidian reader"
@@ -102,24 +127,28 @@
             >Graphify <span aria-hidden="true">↗</span></a
           >
         </nav>
-        <details>
-          <summary>Activity details <span>↗</span></summary>
-          <section class="dashboard-lists" aria-label="Activity details">
-            <div>
-              <h3>Domain coverage</h3>
-              <div id="coverage"></div>
-            </div>
-            <div>
-              <h3>Recent activity</h3>
-              <ul id="activity"></ul>
-            </div>
-            <div>
-              <h3>Frequently used</h3>
-              <ol id="popular"></ol>
-            </div>
-            <p id="history">Counts represent recorded activity.</p>
-          </section>
-        </details>
+        <section
+          id="activity-details"
+          class="overlay dashboard-lists"
+          data-edge="left"
+          aria-label="Activity details"
+          hidden
+        >
+          <button class="overlay-close" type="button" aria-label="Close activity details">×</button>
+          <div>
+            <h3>Domain coverage</h3>
+            <div id="coverage"></div>
+          </div>
+          <div>
+            <h3>Recent activity</h3>
+            <ul id="activity"></ul>
+          </div>
+          <div>
+            <h3>Frequently used</h3>
+            <ol id="popular"></ol>
+          </div>
+          <p id="history">Counts represent recorded activity.</p>
+        </section>
       </div>
       <div class="legend">
         <span>Knowledge</span><span>Flowing lines · relationships</span
@@ -142,7 +171,7 @@
         <section class="search-panel" aria-label="Search knowledge">
           <form id="search">
             <label class="sr-only" for="query">Find a lesson or reference</label>
-            <div class="search-row">
+            <div class="search-row flex gap-row">
               <input id="query" placeholder="Search knowledge…" required maxlength="2000" /><button
                 type="submit"
                 id="submit"
@@ -151,7 +180,7 @@
                 Search ↗
               </button>
             </div>
-            <div class="filters">
+            <div class="filters mt-row flex gap-row">
               <select id="domain" aria-label="Knowledge domain">
                 <option value="">All domains</option></select
               ><input
@@ -161,12 +190,20 @@
               />
             </div>
           </form>
-          <div class="guidance-actions">
+          <div class="guidance-actions mt-row flex gap-row">
             <button id="make-brief" type="button">Prepare task brief</button
             ><button id="show-playbooks" type="button">Browse playbooks</button>
           </div>
           <p id="status" role="status">Loading committed knowledge…</p>
-          <ol id="results" aria-label="Ranked evidence"></ol>
+          <section class="overlay" id="results-panel" aria-labelledby="results-title" hidden>
+            <div class="results-heading flex items-center justify-between">
+              <h2 id="results-title">Search results</h2>
+              <button class="overlay-close" type="button" aria-label="Close search results">
+                ×
+              </button>
+            </div>
+            <ol id="results" data-stagger aria-label="Ranked evidence"></ol>
+          </section>
         </section>
       </div>
     </main>

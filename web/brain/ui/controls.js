@@ -1,25 +1,16 @@
 import { $ } from '../lib/dom.js';
 import { reduced, state } from '../model/state.js';
 import { color } from '../scene/colors.js';
-import { overview } from '../scene/focus.js';
-import { motion, rebuild } from '../scene/network.js';
+import { motion } from '../scene/animate.js';
 import { choose } from './details.js';
+import { selectDomain } from './domains.js';
 import { metrics } from './metrics.js';
 
 export function bindControls() {
-  $('pending-summary').onclick = () => {
-    $('intake-panel').hidden = !$('intake-panel').hidden;
-    $('pending-summary').setAttribute('aria-expanded', String(!$('intake-panel').hidden));
-  };
-  $('domain').onchange = () => {
-    if (state.focusGraph) overview();
-    state.focusedDomain = $('domain').value;
-    rebuild();
-  };
+  $('domain').onchange = () => selectDomain($('domain').value);
   $('period').onchange = metrics;
   $('heat').onchange = () => state.network?.nodeColor(color);
-  $('close').onclick = overview;
-  $('overview').onclick = overview;
+  $('overview').onclick = () => selectDomain('', true);
   reduced.onchange = () => {
     motion();
     state.network?.linkDirectionalParticles(reduced.matches ? 0 : state.focusGraph ? 3 : 1);

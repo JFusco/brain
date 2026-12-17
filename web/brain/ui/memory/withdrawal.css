@@ -54,7 +54,7 @@
   color: #ffe0b6;
   padding: 0.15rem 0.55rem;
   border-radius: 0.375rem;
-  font-size: 0.8125rem;
+  font-size: var(--text-control);
 }
 @media (max-width: 720px) {
   .pm-impacts {

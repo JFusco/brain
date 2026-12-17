@@ -1,5 +1,5 @@
 import { element } from '../../lib/dom.js';
-import { button } from './panel.js';
+import { button } from '../../lib/controls.js';
 import { connections } from './connections.js';
 import { flow } from './flow.js';
 

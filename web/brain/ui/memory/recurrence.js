@@ -1,3 +1,4 @@
+import { confirmAction } from '../confirm.js';
 import { element } from '../../lib/dom.js';
 import { checkResult } from './check-result.js';
 
@@ -48,12 +49,10 @@ export function recurrence(
           if (operation !== 'verified' || r.canVerify)
             box.append(
               action(label, () => {
-                if (
-                  current() &&
-                  window.confirm(label + ' for the displayed evidence?') &&
-                  current()
-                )
-                  mutate('lesson_decide', { version: r.version, operation });
+                if (!current()) return;
+                return confirmAction(label, label + ' for the displayed evidence?', () => {
+                  if (current()) mutate('lesson_decide', { version: r.version, operation });
+                });
               }),
             );
         }

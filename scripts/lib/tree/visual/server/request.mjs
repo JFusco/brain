@@ -30,7 +30,7 @@ export const isLocalRequest = (headers, port, origin) =>
   (!headers.origin || headers.origin === origin) &&
   !['cross-site', 'same-site'].includes(headers['sec-fetch-site']);
 
-const ASSET = /^(?:index\.html|assets\/[a-zA-Z0-9_.-]+\.(?:js|css|svg))$/;
+const ASSET = /^(?:(?:index|styleguide)\.html|assets\/[a-zA-Z0-9_.-]+\.(?:js|css|svg))$/;
 // The built asset a GET path may serve, or null.
 export function assetFile(pathname) {
   const file = pathname === '/' ? 'index.html' : decodeURIComponent(pathname.slice(1));

@@ -1,23 +1,26 @@
+import { button } from '../lib/controls.js';
 import { $, element } from '../lib/dom.js';
 import { loadGraph } from '../live/graph.js';
 import { api } from '../model/api.js';
 import { navigate } from '../model/navigation.js';
 import { adoptSession } from '../model/session.js';
 import { state } from '../model/state.js';
-import { overview } from '../scene/focus.js';
+import { requestOverlay, showResults } from './overlays.js';
 import { rebuild } from '../scene/network.js';
 import { searchVisual } from '../scene/search-visual.js';
 import { metrics } from './metrics.js';
 
 function renderResults(result) {
-  $('results').replaceChildren(
-    ...result.results.map(item => {
+  const until = state.searchUntil;
+  showResults(
+    'Search results',
+    'query',
+    result.results.map(item => {
       const li = element('li', ''),
-        button = element('button', item.title);
-      button.onclick = () => navigate(item.id);
+        control = button(item.title, () => navigate(item.id));
       const disconnected = result.connections.find(c => c.target === item.id && !c.path);
       li.append(
-        button,
+        control,
         element(
           'small',
           `${item.kind} · compatibility ${item.compatibility.status}${disconnected ? ' · no graph connection' : ''}`,
@@ -25,6 +28,9 @@ function renderResults(result) {
       );
       return li;
     }),
+    () => {
+      if (state.searchStage === 'found' && state.searchUntil === until) searchVisual('idle');
+    },
   );
   $('status').textContent = result.results.length
     ? `${result.results.length} ranked sources. Purple paths explain connections.${result.metricsRecorded ? '' : ' Metrics unavailable.'}`
@@ -34,17 +40,23 @@ function renderResults(result) {
 // Routes a query against the committed snapshot and lights up the evidence paths.
 async function search(event) {
   event.preventDefault();
-  if (state.focusGraph) overview();
+  const read = requestOverlay(() => {
+    if (state.searchStage === 'searching') searchVisual('idle');
+    $('status').textContent = 'Search canceled.';
+  });
   searchVisual('searching', { domain: $('domain').value || null });
   $('submit').disabled = true;
   $('status').textContent = 'Finding relevant evidence…';
   try {
     const started = Date.now(),
-      result = await api('/api/route', {
-        query: $('query').value,
-        domain: $('domain').value || undefined,
-        versions: $('versions').value || undefined,
-      });
+      result = await read(
+        api('/api/route', {
+          query: $('query').value,
+          domain: $('domain').value || undefined,
+          versions: $('versions').value || undefined,
+        }),
+      );
+    if (!result) return;
     if (result.snapshot !== state.graph.snapshot) {
       await loadGraph();
       searchVisual('idle');

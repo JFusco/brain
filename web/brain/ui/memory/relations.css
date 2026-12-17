@@ -17,26 +17,6 @@
 #memory-panel .pm-office form > button {
   justify-self: start;
 }
-.pm-action-row {
-  display: flex;
-  align-items: stretch;
-  gap: 0.625rem;
-  min-width: 0;
-  max-width: 100%;
-  justify-self: start;
-}
-#memory-panel .pm-action-row > button {
-  flex: 0 1 auto;
-  min-width: 0;
-  min-height: 44px;
-  text-wrap: balance;
-}
-@media (max-width: 480px) {
-  #memory-panel .pm-action-row > button {
-    font-size: 0.8125rem;
-    padding-inline: 0.625rem;
-  }
-}
 .pm-rel-list {
   display: grid;
   gap: 0.4rem;
@@ -55,7 +35,7 @@
   padding: 0.65rem 0.85rem;
   color: #deeff7;
   background: #0c1b28;
-  border: 1px solid #375266;
+  border: 1px solid var(--color-edge);
   border-radius: 0.6rem;
   overflow-wrap: anywhere;
 }
@@ -71,7 +51,7 @@
 }
 .pm-rel small {
   grid-column: 1/-1;
-  color: #adcadb;
+  color: var(--color-muted);
 }
 #memory-panel .pm-rel[aria-pressed='true'] {
   border-color: #8bdfc8;
@@ -80,8 +60,8 @@
 .pm-inspector:not(:empty),
 .pm-consent {
   padding: 1rem;
-  border: 1px solid #375266;
-  border-radius: 0.75rem;
+  border: 1px solid var(--color-edge);
+  border-radius: var(--radius-panel);
   background: #0c1b28;
 }
 .pm-inspector dl {
@@ -119,16 +99,6 @@
 .pm-consent :focus-visible {
   outline: 2px solid #b9f4e2;
   outline-offset: 3px;
-}
-@media (prefers-reduced-motion: no-preference) {
-  .pm-relations[data-paused='false'] .pm-current-line {
-    animation: pm-direction 4s linear infinite;
-  }
-}
-@keyframes pm-direction {
-  to {
-    stroke-dashoffset: -64;
-  }
 }
 @media (forced-colors: active) {
   #memory-panel :focus-visible {

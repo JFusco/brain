@@ -1,6 +1,6 @@
-import { highlight } from './selection-motion.js';
+import { segments, pressSegment } from '../segments.js';
 import { element } from '../../lib/dom.js';
-import { button } from './panel.js';
+import { button } from '../../lib/controls.js';
 import { graph } from './graph.js';
 import { missingChat } from './folder-coverage.js';
 import { showFolderCounts } from './folder-counts.js';
@@ -31,8 +31,7 @@ export async function explore(
   const { project } = state;
   const header = element('div', '');
   header.className = 'pm-line pm-motion-bar';
-  const toolbar = element('div', '');
-  toolbar.className = 'pm-modes';
+  const toolbar = segments('Project activity display');
   const canvas = element('div', '');
   canvas.className = 'pm-system';
   const title = element('div', '');
@@ -52,9 +51,7 @@ export async function explore(
   const showList = button('Timeline', () => view(null, 0));
   showList.disabled = true;
   function mode(isGraph) {
-    showGraph.setAttribute('aria-pressed', String(isGraph));
-    showList.setAttribute('aria-pressed', String(!isGraph));
-    highlight(toolbar);
+    pressSegment(toolbar, isGraph ? showGraph : showList);
   }
   toolbar.append(showGraph, showList);
   title.append(element('h2', 'Project activity'), summary);

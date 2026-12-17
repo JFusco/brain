@@ -1,9 +1,11 @@
+import { button } from '../lib/controls.js';
 import { $, element } from '../lib/dom.js';
 import { api } from '../model/api.js';
 import { state } from '../model/state.js';
+import { dismissOverlay } from './overlays.js';
 import { renderComparison } from './comparison.js';
 import { renderFeedback } from './feedback.js';
-import { bindGuidanceActions, cancelActions } from './guidance-actions.js';
+import { bindGuidanceActions } from './guidance-actions.js';
 import { nodeLink, noteMarkdown, scope } from './guidance-render.js';
 
 // The details panel's guidance: applicability, explained connections, pinned comparison and
@@ -16,11 +18,8 @@ export function createGuidance() {
     generation === ticket && selected === id && state.graph.snapshot === snapshot;
 
   function renderCompareControls(node, ticket, snapshot) {
-    const pin = element(
-      'button',
-      pinned?.id === node.id ? 'Unpin comparison' : 'Compare this star',
-    );
-    pin.type = 'button';
+    const pin = button(pinned?.id === node.id ? 'Unpin comparison' : 'Compare this star');
+
     pin.setAttribute('aria-pressed', String(pinned?.id === node.id));
     pin.onclick = () => {
       pinned = pinned?.id === node.id ? null : { id: node.id, title: node.title, snapshot };
@@ -28,8 +27,8 @@ export function createGuidance() {
     };
     $('compare-controls').append(pin);
     if (!pinned || pinned.id === node.id || pinned.snapshot !== snapshot) return;
-    const compare = element('button', 'Compare with ' + pinned.title);
-    compare.type = 'button';
+    const compare = button('Compare with ' + pinned.title);
+
     compare.onclick = async () => {
       compare.disabled = true;
       try {
@@ -104,10 +103,9 @@ export function createGuidance() {
 
   function reset() {
     generation++;
-    cancelActions();
     selected = null;
     pinned = null;
-    $('briefing-panel').hidden = true;
+    dismissOverlay();
   }
 
   bindGuidanceActions();

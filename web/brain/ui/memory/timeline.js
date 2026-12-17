@@ -1,5 +1,5 @@
 import { element } from '../../lib/dom.js';
-import { button, picker } from './panel.js';
+import { button, picker, submitButton } from '../../lib/controls.js';
 import { detail, recordStatus } from './record.js';
 import { recordKey } from './mutation.js';
 
@@ -28,7 +28,7 @@ export function timeline(items, state, update, change, consult, records, readHis
     e.preventDefault();
     update({ query: query.value.trim(), offset: 0 });
   };
-  form.append(query, filter, element('button', 'Search'));
+  form.append(query, filter, submitButton('Search'));
   section.append(form);
   const layout = element('div', '');
   layout.className = 'pm-layout';

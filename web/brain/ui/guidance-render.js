@@ -1,4 +1,4 @@
-import { $, element } from '../lib/dom.js';
+import { button } from '../lib/controls.js';
 import { renderMarkdown } from '../lib/markdown.js';
 import { navigate } from '../model/navigation.js';
 import { state } from '../model/state.js';
@@ -17,11 +17,5 @@ export function noteMarkdown(body, node) {
 
 // A button that closes the briefing and opens the node.
 export function nodeLink(node) {
-  const button = element('button', node.title);
-  button.type = 'button';
-  button.onclick = () => {
-    $('briefing-panel').hidden = true;
-    navigate(node.id);
-  };
-  return button;
+  return button(node.title, () => navigate(node.id));
 }

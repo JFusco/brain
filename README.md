@@ -48,6 +48,8 @@ The viewer shows your knowledge as a galaxy of stars. You can:
 
 The viewer shows what is committed on your local `main` branch. New notes appear once they are merged and you pull `main`. To use a different port, build once with `pnpm start`, then run `pnpm brain visual serve --port 4175`.
 
+Open [the viewer style guide](http://127.0.0.1:4174/styleguide.html) on the same local server to try shared controls, disclosure motion and dialog dismissal without pairing a project. Select **Replay** to compare the interaction timings. The [Tailwind entry point](web/brain/style.css) imports separate [color, typography, spacing and shape tokens](web/brain/tokens/). [Motion tokens](web/brain/tokens/motion.js) supply durations and easing to both CSS and Motion.
+
 ## Use Brain from your projects
 
 Brain ships two opt-in skills:

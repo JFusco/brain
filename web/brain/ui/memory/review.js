@@ -1,6 +1,6 @@
 import { element } from '../../lib/dom.js';
 import { editedNote, validNote } from './review-context.js';
-import { button } from './panel.js';
+import { button, submitButton } from '../../lib/controls.js';
 
 export function reviewButton(
   panel,
@@ -93,7 +93,8 @@ export function reviewButton(
             'I reviewed the committed source and this note is safe for connected agents.',
           ),
         );
-        const submit = element('button', 'Approve section');
+        const submit = submitButton('Approve section');
+        submit.className = 'primary';
         submit.disabled = true;
         const cancel = button('Keep withheld', back.onclick);
         input.oninput = () => {

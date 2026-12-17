@@ -1,5 +1,9 @@
+import { cubicBezier } from 'motion';
+import { ease } from '../tokens/motion.js';
 import * as THREE from 'three';
 import { captureDuration } from '../lib/activity.js';
+
+const converge = cubicBezier(...ease);
 
 // Untargeted captures converge on the galaxy rim; targeted ones condense at their domain sector.
 const SPREAD = { start: 265, end: 146, step: 4, depth: 100, cloud: 1, ring: 158 },
@@ -95,7 +99,7 @@ export function createCaptureNebula(texture, scene) {
         : Math.sin(Math.PI * Math.min(1, progress * 2)) * 0.5 + Math.sin(Math.PI * progress) * 0.5;
       for (let i = 0; i < positions.length / 3; i++) {
         const travel = reduced ? 1 : Math.min(1, Math.max(0, (time - (i % 12) * 65) / 2400)),
-          ease = 1 - Math.pow(1 - travel, 3);
+          ease = converge(travel);
         const angle = i * 2.399 + (1 - ease) * 1.7,
           radius = shape.start + (shape.end + (i % 7) * shape.step - shape.start) * ease;
         positions[i * 3] = Math.cos(angle) * radius;

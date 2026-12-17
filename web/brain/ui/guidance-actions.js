@@ -2,31 +2,27 @@ import { $, element } from '../lib/dom.js';
 import { api } from '../model/api.js';
 import { adoptSession } from '../model/session.js';
 import { state } from '../model/state.js';
-import { overview } from '../scene/focus.js';
+import { openOverlay, requestOverlay, showResults } from './overlays.js';
 import { nodeLink, noteMarkdown, scope } from './guidance-render.js';
 import { metrics } from './metrics.js';
 
-// Only the latest playbook or brief request may render; a snapshot refresh cancels both.
-let generation = 0;
-
-export function cancelActions() {
-  generation++;
-}
-
 async function showPlaybooks() {
-  const ticket = ++generation;
+  const read = requestOverlay();
   $('show-playbooks').disabled = true;
   try {
-    const result = await api('/api/playbooks', {
-      domain: $('domain').value || undefined,
-      versions: $('versions').value || undefined,
-    });
-    if (ticket !== generation) return;
+    const result = await read(
+      api('/api/playbooks', {
+        domain: $('domain').value || undefined,
+        versions: $('versions').value || undefined,
+      }),
+    );
+    if (!result) return;
     if (result.snapshot !== state.graph.snapshot)
       throw new Error('Knowledge changed; refresh before browsing playbooks');
-    overview();
-    $('results').replaceChildren(
-      ...result.playbooks.map(n => {
+    showResults(
+      'Playbooks',
+      'show-playbooks',
+      result.playbooks.map(n => {
         const li = element('li', '');
         li.append(nodeLink(n), element('small', scope(n.applicability)));
         return li;
@@ -78,22 +74,24 @@ function renderBrief(result) {
 
 async function makeBrief() {
   if (!$('query').reportValidity()) return;
-  const ticket = ++generation;
+  const read = requestOverlay();
   $('make-brief').disabled = true;
   try {
     const started = Date.now(),
-      result = await api('/api/brief', {
-        query: $('query').value,
-        domain: $('domain').value || undefined,
-        versions: $('versions').value || undefined,
-      });
-    if (ticket !== generation) return;
+      result = await read(
+        api('/api/brief', {
+          query: $('query').value,
+          domain: $('domain').value || undefined,
+          versions: $('versions').value || undefined,
+        }),
+      );
+    if (!result) return;
     if (result.snapshot !== state.graph.snapshot)
       throw new Error('Knowledge changed; refresh before preparing a briefing');
     adoptSession(result.session, started);
     metrics();
-    $('briefing-panel').hidden = false;
     renderBrief(result);
+    openOverlay('briefing-panel', 'make-brief');
   } catch (error) {
     $('status').textContent = error.message;
   } finally {
@@ -102,9 +100,6 @@ async function makeBrief() {
 }
 
 export function bindGuidanceActions() {
-  $('close-briefing').onclick = () => {
-    $('briefing-panel').hidden = true;
-  };
   $('show-playbooks').onclick = showPlaybooks;
   $('make-brief').onclick = makeBrief;
 }

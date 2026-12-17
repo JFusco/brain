@@ -6,7 +6,7 @@
 }
 .pm-activity-map .pm-headings {
   padding: 0.875rem 0.75rem;
-  border-bottom: 1px solid #243e50;
+  border-bottom: 1px solid var(--color-line);
 }
 .pm-activity-map .pm-network {
   min-height: 18rem;

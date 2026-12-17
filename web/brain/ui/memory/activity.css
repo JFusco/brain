@@ -4,8 +4,8 @@
   flex-wrap: wrap;
   align-items: center;
   gap: 8px 14px;
-  font-size: 13px;
-  color: #b3cfe0;
+  font-size: var(--text-control);
+  color: var(--color-muted);
 }
 .pm-activity select {
   max-width: 100%;
@@ -22,25 +22,25 @@
 .pm-activity caption {
   text-align: left;
   margin: 0 0 8px;
-  font-size: 14px;
-  font-weight: 550;
+  font-size: var(--text-body);
+  font-weight: var(--font-weight-label);
   color: #a6ecd9;
 }
 .pm-activity table {
   border-collapse: collapse;
   width: 100%;
-  font-size: 13px;
+  font-size: var(--text-control);
   font-variant-numeric: tabular-nums;
 }
 .pm-activity :is(th, td),
 .pm-count {
   padding: 7px 0;
   font-weight: 400;
-  border-top: 1px solid #213c4e;
+  border-top: 1px solid var(--color-line);
   text-align: right;
 }
 .pm-activity th {
-  color: #b3cfe0;
+  color: var(--color-muted);
 }
 .pm-activity th:first-child {
   text-align: left;
@@ -51,11 +51,11 @@
 .pm-count {
   display: flex;
   justify-content: space-between;
-  gap: 8px;
+  gap: var(--spacing-row);
 }
 .pm-count span {
   font: inherit;
-  font-size: 13px;
+  font-size: var(--text-control);
   color: inherit;
 }
 .pm-count b,
@@ -65,7 +65,7 @@
 }
 @media (max-width: 480px) {
   .pm-activity :is(td, th, select) {
-    font-size: 12px;
+    font-size: var(--text-caption);
   }
   .pm-activity summary span {
     font-size: 11px;

@@ -1,4 +1,5 @@
-import { button, reviewError } from './panel.js';
+import { button } from '../../lib/controls.js';
+import { reviewError } from './panel.js';
 import { onCommit, proposalDecision, sourceReviews } from './pending.js';
 import { reviewProposal } from './proposal.js';
 

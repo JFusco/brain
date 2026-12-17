@@ -1,5 +1,6 @@
 import { element } from '../../lib/dom.js';
-import { button, picker, reviewError } from './panel.js';
+import { button, picker } from '../../lib/controls.js';
+import { reviewError } from './panel.js';
 import { commit, onCommit, sourceReviews } from './pending.js';
 
 export function continuation(

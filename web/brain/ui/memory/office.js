@@ -1,5 +1,5 @@
 import { element } from '../../lib/dom.js';
-import { button, picker } from './panel.js';
+import { button, picker, submitButton } from '../../lib/controls.js';
 import { officeSettings, reviewedOffice } from './office-state.js';
 import { boundOffice, busy } from './office-requests.js';
 import { withdrawal, confirmConnection, describeAccess, renderResults } from './office-results.js';
@@ -111,7 +111,7 @@ export async function officePanel(
   details.append(element('summary', 'Limit to a task and its GitHub issue'));
   const task = input(details, 'Task'),
     ticket = input(details, 'Issue key (GH-123)');
-  const submit = element('button', 'Review connection');
+  const submit = submitButton('Review connection');
   form.append(details, submit);
   settings.append(form, pending);
   form.onsubmit = async e => {

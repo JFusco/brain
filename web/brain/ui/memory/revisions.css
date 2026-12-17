@@ -1,10 +1,10 @@
 .pm-revisions {
   color: #b5ccdc;
-  border: 1px solid #28475b;
-  border-radius: 0.75rem;
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-panel);
   background: #081928;
   margin-block-start: 1rem;
-  font: 0.875rem/1.5 system-ui;
+  font: var(--text-body)/1.5 var(--font-sans);
 }
 .pm-relations .pm-revisions {
   margin-bottom: -1rem;
@@ -18,36 +18,17 @@ div.pm-revisions,
   align-items: center;
   padding: 0.875rem 1rem;
 }
-.pm-revisions summary {
-  list-style: none;
-  cursor: pointer;
-}
-.pm-revisions summary::-webkit-details-marker {
-  display: none;
-}
 .pm-revisions summary:hover {
   background: #102c3d;
   border-radius: inherit;
-}
-.pm-revisions summary::after {
-  content: '';
-  margin: 0 0.25rem 0 auto;
-  width: 0.5rem;
-  height: 0.5rem;
-  border-right: 2px solid #86d8f8;
-  border-bottom: 2px solid #86d8f8;
-  transform: rotate(45deg);
-}
-.pm-revisions[open] summary::after {
-  transform: rotate(225deg);
 }
 .pm-revisions strong {
   font-size: 0.9375rem;
   color: #d8effa;
 }
 .pm-revisions b {
-  font-size: 0.8125rem;
-  font-weight: 550;
+  font-size: var(--text-control);
+  font-weight: var(--font-weight-label);
   color: #b9d8e8;
   background: #1d394c;
   padding: 0.125rem 0.5rem;
@@ -59,7 +40,7 @@ div.pm-revisions,
 }
 .pm-revisions b:is([data-state='stale'], [data-state='unavailable']),
 .pm-revisions li[data-kind='gap'] span {
-  color: #ffda9a;
+  color: var(--color-warning);
 }
 .pm-revisions b:is([data-state='stale'], [data-state='unavailable']) {
   background: #342a1d;
@@ -88,7 +69,7 @@ div.pm-revisions,
 .pm-revisions .pm-last-check,
 .pm-revisions time {
   color: #a7bfd0;
-  font-size: 0.8125rem;
+  font-size: var(--text-control);
 }
 .pm-revisions code {
   color: #a6e7fc;

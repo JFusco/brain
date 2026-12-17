@@ -5,7 +5,7 @@
   display: grid;
   grid-template-columns: minmax(0, 1fr);
   align-items: start;
-  gap: 16px;
+  gap: var(--spacing-inset);
 }
 .pm-explore .pm-baseline {
   margin: 0;
@@ -20,11 +20,11 @@
   display: flex;
   align-items: center;
   flex-wrap: wrap;
-  gap: 6px;
+  gap: var(--spacing-tight);
 }
 .pm-baseline li button {
   margin-left: auto;
-  color: #ffd590;
+  color: var(--color-warning);
   background: #2a261f;
   border-color: #725332;
   padding: 6px 12px;
@@ -33,75 +33,51 @@
   background: #473622;
 }
 .pm-review {
-  border: 1px solid #28475b;
-  background: #091a28;
-  border-radius: 12px;
+  border: 1px solid var(--color-line);
+  background: var(--color-surface);
+  border-radius: var(--radius-panel);
   padding: 17px;
   min-width: 0;
 }
 .pm-line {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  flex-wrap: wrap;
-  gap: 8px;
+  @apply flex flex-wrap items-center justify-between gap-row;
 }
 #memory-panel .pm-review h2 {
   font-size: 16px;
   margin: 0;
 }
 #memory-panel .pm-overview > :not(.pm-motion-bar) small {
-  font: 12px/1.5 system-ui;
+  font: 12px/1.5 var(--font-sans);
   margin: 4px 0 0;
 }
 #memory-panel .pm-overview p {
-  font-size: 13px;
+  font-size: var(--text-control);
   margin: 7px 0 0;
 }
 .pm-overview button {
-  font-size: 13px;
-}
-.pm-modes {
-  padding: 3px;
-  border-radius: 9px;
-  background: #040e18;
-  border: 1px solid #244254;
-}
-.pm-modes button {
-  background: transparent;
-  border: none;
-  border-radius: 6px;
-  padding: 7px 12px;
-  color: #a5bdcc;
-}
-.pm-modes button[aria-pressed='false']:hover {
-  background: #15364b60;
-}
-.pm-modes button[aria-pressed='true'],
-.pm-modes button:hover {
-  color: #a2dfff;
+  font-size: var(--text-control);
 }
 .pm-figures {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 10px;
-  border-block: 1px solid #214154;
+  border-block: 1px solid var(--color-line);
   padding: 14px 0;
   margin: 17px 0;
 }
 .pm-figures strong {
-  font: 500 21px/1.15 system-ui;
+  font: 500 21px/1.15 var(--font-sans);
   font-variant-numeric: tabular-nums;
 }
 .pm-figures div + div {
-  border-left: 1px solid #214154;
+  border-left: 1px solid var(--color-line);
   padding-left: 10px;
 }
 .pm-inspector,
 .pm-evidence {
   padding: 13px;
   background: #040f1a;
-  border-radius: 9px;
+  border-radius: var(--radius-group);
   margin: 10px 0;
 }
 .pm-inspector button,
@@ -119,7 +95,7 @@
   text-align: left;
   width: 100%;
   margin: 8px 0;
-  padding: 12px;
+  padding: var(--spacing-control);
 }
 .pm-records strong {
   display: block;
@@ -127,15 +103,15 @@
   font-weight: 500;
 }
 .pm-review h3 {
-  font-size: 13px;
+  font-size: var(--text-control);
   color: #89e9cc;
   margin: 14px 0 0;
 }
 .pm-review > strong {
   display: block;
   margin-top: 10px;
-  font-size: 13px;
-  color: #ffd590;
+  font-size: var(--text-control);
+  color: var(--color-warning);
 }
 .pm-review label {
   display: block;
@@ -144,61 +120,19 @@
 .pm-review .pm-confirm {
   display: flex;
   align-items: flex-start;
-  gap: 6px;
-  font-size: 13px;
+  gap: var(--spacing-tight);
+  font-size: var(--text-control);
 }
 .pm-review textarea {
   font: inherit;
   color: inherit;
   width: 100%;
   padding: 10px;
-  background: #040e18;
+  background: var(--color-well);
   border: 1px solid #3a586e;
   border-radius: 7px;
   resize: vertical;
   margin-top: 5px;
-}
-.pm-review .pm-controls button:first-child {
-  background: #a2eed1;
-  color: #05251c;
-}
-.pm-review button:disabled {
-  opacity: 0.55;
-  cursor: default;
-}
-@keyframes pm-enter {
-  from {
-    opacity: 0;
-    transform: translateY(6px);
-  }
-  to {
-    opacity: 1;
-    transform: none;
-  }
-}
-@media (prefers-reduced-motion: no-preference) {
-  .pm-inspector p,
-  .pm-review,
-  .pm-explore .pm-baseline {
-    animation: pm-enter 0.32s ease-out;
-  }
-  .pm-skipped summary::after {
-    transition: transform 0.36s ease;
-  }
-  .pm-skipped::details-content {
-    interpolate-size: allow-keywords;
-    height: 0;
-    overflow: clip;
-    opacity: 0;
-    transition:
-      height 0.42s cubic-bezier(0.22, 0.8, 0.25, 1),
-      opacity 0.28s ease,
-      content-visibility 0.42s allow-discrete;
-  }
-  .pm-skipped[open]::details-content {
-    height: auto;
-    opacity: 1;
-  }
 }
 @media (max-width: 530px) {
   .pm-figures {
@@ -209,7 +143,7 @@
     padding: 0;
   }
   .pm-review {
-    padding: 12px;
+    padding: var(--spacing-control);
   }
   .pm-baseline summary span {
     order: 3;

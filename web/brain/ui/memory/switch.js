@@ -1,4 +1,4 @@
-import { highlight } from './selection-motion.js';
+import { highlight } from '../segments.js';
 import { panelMotion } from './panel-motion.js';
 import { projectChoices } from './setup-clients.js';
 import { setupPanel } from './setup.js';
@@ -6,7 +6,8 @@ import { projectState, recordActions } from './mutation.js';
 import { workspace } from './workspace.js';
 import { viewRequests } from './request.js';
 import { $, element } from '../../lib/dom.js';
-import { button, picker, pair, notice } from './panel.js';
+import { button, picker } from '../../lib/controls.js';
+import { pair, notice } from './panel.js';
 const fresh = () => ({
   project: '',
   tree: '',
@@ -26,7 +27,7 @@ const fresh = () => ({
   activityOpen: false,
   activityDay: '',
 });
-export function bindMemory() {
+export function bindMemory(onSwitch) {
   const tabs = [$('knowledge-tab'), $('memory-tab')];
   let pairing,
     state = fresh(),
@@ -43,6 +44,7 @@ export function bindMemory() {
     controller?.abort();
     slide.show(privateView, immediate);
     $('knowledge-panel').inert = privateView;
+    onSwitch?.();
     $('knowledge-panel').setAttribute('aria-hidden', String(privateView));
     tabs.forEach((tab, index) => {
       const active = index === Number(privateView);

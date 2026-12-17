@@ -1,26 +1,7 @@
+import { button, submitButton } from '../../lib/controls.js';
+import { confirmAction } from '../confirm.js';
 import { $, element } from '../../lib/dom.js';
 import { onCommit } from './pending.js';
-export function button(label, click) {
-  const b = element('button', label);
-  b.type = 'button';
-  b.onclick = click;
-  return b;
-}
-export function actionRow(...buttons) {
-  const row = element('div', '');
-  row.className = 'pm-action-row';
-  row.append(...buttons);
-  return row;
-}
-export function picker(label, items, value, change) {
-  const select = element('select', '');
-  select.setAttribute('aria-label', label);
-  select.add(new Option(label, ''));
-  for (const [key, name] of items) select.add(new Option(name, key));
-  select.value = value || '';
-  select.onchange = () => change(select.value);
-  return select;
-}
 export function pair(message, submit) {
   const form = element('form', '');
   form.className = 'pm-pair';
@@ -30,6 +11,8 @@ export function pair(message, submit) {
   input.placeholder = 'Temporary pairing key';
   input.setAttribute('aria-label', input.placeholder);
   input.required = true;
+  const connect = submitButton('Connect');
+  connect.className = 'primary';
   form.append(
     element('h1', 'Connect Project Memory'),
     element(
@@ -38,7 +21,7 @@ export function pair(message, submit) {
         'Run the companion with “pnpm run memory viewer” in Project Memory. Enter the key printed in that terminal.',
     ),
     input,
-    element('button', 'Connect'),
+    connect,
     element('small', 'The key stays in this tab. Knowledge works while disconnected.'),
   );
   form.onsubmit = e => {
@@ -69,12 +52,13 @@ export function reviewError(panel, active, fail, operation) {
 }
 
 export function disableButton(load) {
-  return button('Disable project', () => {
-    if (
-      window.confirm(
-        'Disable this project and revoke its sessions? Existing records stay on this Mac.',
-      )
-    )
-      load({ action: 'disable' });
-  });
+  return button('Disable project', () =>
+    confirmAction(
+      'Disable project',
+      'Disable this project and revoke its sessions? Existing records stay on this Mac.',
+      () => {
+        load({ action: 'disable' });
+      },
+    ),
+  );
 }

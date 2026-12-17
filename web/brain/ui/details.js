@@ -1,10 +1,12 @@
+import { button } from '../lib/controls.js';
 import { $, element } from '../lib/dom.js';
 import { usageText } from '../lib/knowledge.js';
 import { renderMarkdown } from '../lib/markdown.js';
 import { api } from '../model/api.js';
 import { currentSession, dropSession } from '../model/session.js';
 import { state } from '../model/state.js';
-import { focusNode } from '../scene/focus.js';
+import { openOverlay } from './overlays.js';
+import { focusNode, overview } from '../scene/focus.js';
 
 function healthText(n) {
   const currentness =
@@ -31,9 +33,7 @@ function renderLinks(n) {
     $('detail-links').append(a);
   }
   if (n.kind === 'source') {
-    const button = element('button', 'Show up to 80 connected stars');
-    button.onclick = () => focusNode(n.id, 80);
-    $('detail-links').append(button);
+    $('detail-links').append(button('Show up to 80 connected stars', () => focusNode(n.id, 80)));
   }
 }
 
@@ -44,9 +44,8 @@ function renderRelationships(id) {
     ...rel.map(e => {
       const other = graph.nodes.find(x => x.id === (e.source === id ? e.target : e.source));
       const li = element('li', ''),
-        button = element('button', other?.title || 'reference');
-      button.onclick = () => choose(other.id);
-      li.append(element('span', e.relation + ': '), button);
+        control = button(other?.title || 'reference', () => choose(other.id));
+      li.append(element('span', e.relation + ': '), control);
       return li;
     }),
   );
@@ -85,7 +84,7 @@ export async function choose(id) {
   if (!n) return;
   state.selected = id;
   focusNode(id);
-  $('details').hidden = false;
+  openOverlay('details', 'query', overview);
   $('detail-kind').textContent =
     n.format === 'playbook' ? 'Proposed playbook' : n.kind.replaceAll('-', ' ');
   $('detail-title').textContent = n.title;
