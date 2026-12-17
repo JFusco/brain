@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "source": "nextjs-index",
-  "revision": "da25cfdcba7378414dedb3bfd258d0208ae7489ef1c9bdc9f75678a358bb32c3",
+  "revision": "de9ccb61810d1511d36febf643e042d4b754cf29fd19071b1399a646cb59751e",
   "origin": "https://nextjs.org/docs/llms.txt",
   "skills": [],
   "docs": [],
@@ -115,6 +115,16 @@
       "title": "AI Coding Agents",
       "url": "https://nextjs.org/docs/app/guides/ai-agents",
       "fetchUrl": "https://nextjs.org/docs/app/guides/ai-agents"
+    },
+    {
+      "title": "React introspection",
+      "url": "https://nextjs.org/docs/app/guides/ai-agents/react-introspection",
+      "fetchUrl": "https://nextjs.org/docs/app/guides/ai-agents/react-introspection"
+    },
+    {
+      "title": "AI Models",
+      "url": "https://nextjs.org/docs/app/guides/ai-models",
+      "fetchUrl": "https://nextjs.org/docs/app/guides/ai-models"
     },
     {
       "title": "Analytics",
@@ -320,6 +330,11 @@
       "title": "Vite",
       "url": "https://nextjs.org/docs/app/guides/migrating/from-vite",
       "fetchUrl": "https://nextjs.org/docs/app/guides/migrating/from-vite"
+    },
+    {
+      "title": "Turbopack",
+      "url": "https://nextjs.org/docs/app/guides/migrating/turbopack",
+      "fetchUrl": "https://nextjs.org/docs/app/guides/migrating/turbopack"
     },
     {
       "title": "Migrating to Cache Components",
@@ -1182,6 +1197,11 @@
       "fetchUrl": "https://nextjs.org/docs/app/api-reference/config/next-config-js/instrumentationClientInject"
     },
     {
+      "title": "instrumentationInject",
+      "url": "https://nextjs.org/docs/app/api-reference/config/next-config-js/instrumentationInject",
+      "fetchUrl": "https://nextjs.org/docs/app/api-reference/config/next-config-js/instrumentationInject"
+    },
+    {
       "title": "logging",
       "url": "https://nextjs.org/docs/app/api-reference/config/next-config-js/logging",
       "fetchUrl": "https://nextjs.org/docs/app/api-reference/config/next-config-js/logging"
@@ -1515,6 +1535,11 @@
       "title": "Supporting Immutable Static Assets",
       "url": "https://nextjs.org/docs/app/api-reference/adapters/immutable-static-assets",
       "fetchUrl": "https://nextjs.org/docs/app/api-reference/adapters/immutable-static-assets"
+    },
+    {
+      "title": "Supported Providers",
+      "url": "https://nextjs.org/docs/app/api-reference/adapters/supported-providers",
+      "fetchUrl": "https://nextjs.org/docs/app/api-reference/adapters/supported-providers"
     },
     {
       "title": "Edge Runtime",

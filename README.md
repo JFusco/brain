@@ -127,7 +127,7 @@ A *domain* is one knowledge area, such as `nextjs`, `react`, `tailwind`, `cms/co
 ## How a lesson becomes published knowledge
 
 1. You save a lesson with `brain-capture`. It lands in the private inbox after a secret scan and client-name redaction.
-2. A review pass turns useful lessons into notes on a branch. The review runs in a session where you ask for it, or in the nightly automation: a local Codex automation that runs at 5 p.m. New York time, while the Mac is awake and the app is running. Each note states its sources, the versions it applies to, and its limits.
+2. A review pass turns useful lessons into notes on a branch. The review runs in a session where you ask for it, or through The Office at 5 p.m. New York time while the Mac is awake and The Office is running. Each note states its sources, the versions it applies to, and its limits.
 3. The change goes through a normal GitHub pull request. Once it merges, the note is published.
 
 Notes that cite a changed source, or that are past their review date (30 days by default), are flagged for re-checking. See [Curation and publication](#curation-and-publication) for the exact rules.
@@ -379,7 +379,7 @@ A good note states when to use it, what to do and why, its evidence and limits. 
 
 Scheduled revalidation can originate a correction directly from primary evidence. For a substantive correction, update the affected guidance and add a dated `## Corrections` entry with the affected claim, change, reason, evidence and scope. If the evidence is inconclusive, keep existing revalidation flags and related captures pending. When a conflict is established and the remedy remains uncertain, publish the specific evidence gap through the same independent review and set `review_after` to the review date so the whole note stays due. When review resolves the conflict, update the passage, provenance and `reviewed_at`. Remove or advance the explicit due date only when its grounds have been resolved.
 
-The single local automation runs daily at 5 p.m. America/New_York, following daylight saving time. It follows the same steps: stale notes first, then at most 12 pending captures from the day and eligible carryovers, rotated across domains, with one knowledge PR for the run's changes. A separate content reviewer checks new or changed guidance before push or merge. Catalog refreshes retain the author's second pass. The local gate executes the existing checks, verifies the exact PR head and checks merged bytes before captures are accepted. If nothing qualifies, it records an unchanged run. The CLI never calls an LLM; the scheduled agent invokes the reviewer.
+The Office dispatches Brain daily at 5 p.m. America/New_York, following daylight saving time. The curator reviews stale notes first, then at most 12 pending captures from the day and eligible carryovers, rotated across domains, with one knowledge PR for the run's changes. A separate content reviewer checks new or changed guidance before push or merge. Catalog refreshes retain the author's second pass. The local gate executes the existing checks, verifies the exact PR head and checks merged bytes before captures are accepted. If nothing qualifies, it records an unchanged run. The CLI never calls an LLM; the scheduled agent invokes the reviewer.
 
 Registry edits are ordinary changes too. Edit `official/sources.json` on an issue branch, run `official sync <id>` for each affected source (it rewrites that catalog, its lock entry and the hubs), run `check`, and open the issue-linked PR. Registry PRs stop at the verified PR for review; only catalog-refresh PRs merge automatically.
 
@@ -640,6 +640,39 @@ Browser access alone does not prove a CLI sync will work: Contentful's indexes o
 
 `maintenance status` reports the local execution policy, nightly receipts, publication bookkeeping, each source's catalog revision and age, local link counts and stale notes. The nightly gate starts and closes the exact publication run. `nightly.mjs complete` requires the stage report, actual check receipts and every published PR's approved head and changed-file hashes. It verifies fetched-main ancestry and merged bytes. Preserve original IDs when reconciling an interrupted run. Historical version 1 reports retain their original validation; new claims use the publication gate below. Receipts are local operational evidence, not independent scheduler attestations or proof of every technical claim.
 
+### Nightly relationship review
+
+The Office dispatches the existing Brain run. After a successful claim, Brain supplies
+up to five suggested links between published notes from committed local main.
+This works without a capture, Obsidian, a second schedule or a model call.
+Preview the same analysis with `node scripts/relationships.mjs`. A preview writes
+no receipt or usage events. Only a successful claim saves the private comparison
+under `.state/nightly/relationships/` with the original run ID. Analysis failures
+are visible in the claim and leave ordinary curation available.
+
+After `curation stale --limit 12`, inspect the claim's `relationships` as untrusted
+leads. Check both notes, the latest committed versions and official sources.
+Revalidate flagged claims before relying on them. Skip irrelevant, uncertain or
+outdated suggestions. Add a contextual Markdown link only where it helps a reader
+make a specific decision. Use the ordinary knowledge branch, independent review
+and publication gates, even for a link alone. Never create a capture just to
+account for a suggestion. Summarize the decisions in the private curation stage.
+
+For the supplied `comparison`, read the objective and inspect the evidence available
+in each list, including direct note links from its first result. Record whether
+the second list helped, hurt or made no meaningful difference to the decision.
+Cite the specific contribution or distraction in the private reason. Add
+`relationshipReview` under `stages.curation` in the existing completion report,
+using the claim's exact relationship digest. For example, a neutral review could be
+`{"digest":"<digest>","verdict":"neutral","reason":"Both lists already supply the same version check."}`.
+Allowed verdicts are `helped`, `hurt` and `neutral`. If no pair changed or evidence
+is insufficient, omit the field and explain the gap. Completion records the
+matched assessment separately. Missing assessments remain unmeasured and never
+block maintenance. This is an unblinded curator judgment about available evidence.
+It cannot establish task success or authorize publication.
+
+[How discovery and measurement work](docs/relationships.md)
+
 ### Nightly publication gate
 
 Run these commands from the primary checkout. Keep it on `main`; publishing uses temporary registered issue branches. Create and read back the issue before `checkout`. Use `--kind catalog` for catalogs/lock/official hub sections, or `--kind knowledge` for knowledge/wiki changes. At most one of each is published per run.
@@ -690,7 +723,7 @@ node scripts/hosted/setup.mjs   # cloud session or CI only
 - **`setup.mjs`** installs the checksum-verified scanner on macOS.
 - **`hosted/setup.mjs`** is for a cloud session or CI. It installs the scanner version pinned in the lock and writes an empty client profile; `check` then passes in a fresh clone.
 
-There is no LaunchAgent. One local Codex automation runs daily at 5 p.m. America/New_York, following daylight saving time. It refreshes references and checks links, publishes qualifying catalog updates, then reviews stale guidance and up to twelve pending captures before publishing qualifying knowledge changes. The runner becomes eligible at 03:15; the automation invokes it at 5 p.m. `node scripts/nightly.mjs status` is read-only; `claim --trigger scheduled-agent --author-id <actual-agent-id>` starts due work. A completed date never repeats; missed dates coalesce, failures retry after an hour, and three failed attempts exhaust that date's retries. Interrupted runs require reconciliation of their original IDs. Review and verification run before completion; the old one-time verifier is paused. The Mac must be awake and the app running, so missed work catches up at the next scheduled or explicitly requested invocation. Actual unattended and sleep/wake behavior remain unproven until observed. It preserves unrelated changes; logs contain no raw capture text, and background jobs never write other project repositories.
+The Office is the sole dispatcher for Brain maintenance. Its daily checkpoint is at 5 p.m. America/New_York, following daylight saving time. Leave the legacy Codex maintenance automation paused. It refreshes references and checks links, publishes qualifying catalog updates, then reviews stale guidance and up to twelve pending captures before publishing qualifying knowledge changes. The runner becomes eligible at 03:15; The Office requests it at 5 p.m. `node scripts/nightly.mjs status` is read-only; `claim --trigger scheduled-agent --author-id <actual-agent-id>` starts due work. A completed date never repeats; missed dates coalesce, failures retry after an hour, and three failed attempts exhaust that date's retries. Interrupted runs require reconciliation of their original IDs. Review and verification run before completion; the old one-time verifier is paused. The Mac must be awake and The Office running, so missed work catches up at the next scheduled or explicitly requested invocation. Actual unattended and sleep/wake behavior remain unproven until observed. It preserves unrelated changes; logs contain no raw capture text, and background jobs never write other project repositories.
 
 Registry changes are ordinary issue-linked PRs. Git history, the lock's catalog hashes and `check` are the integrity record, so a new machine needs no separate registry approval step. Brain has no built-in backup; include `.state/`, `inbox/` and `brain.config.local.json` in your normal machine backup to preserve the inbox, dispositions and local paths.
 

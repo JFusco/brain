@@ -1,3 +1,4 @@
+import { advisory } from '../../branch/relationships/report.mjs';
 import crypto from 'node:crypto';
 import { readJSON } from '../../leaf/json.mjs';
 import { at } from '../../leaf/paths.mjs';
@@ -55,6 +56,7 @@ export async function claim(state, slotDate, flags) {
   } catch (error) {
     attempt.uiPatterns = { ok: false, error: error.message };
   }
+  attempt.relationships = advisory(attempt);
   saveLedger(state, attempt);
   return { claimed: true, ...attempt };
 }

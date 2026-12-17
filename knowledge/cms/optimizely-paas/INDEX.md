@@ -14,6 +14,6 @@ No curated notes yet.
 <!-- brain:official:start -->
 ## Official sources
 
-- **optimizely-cms13-docs** — link catalog of 511 pages; rolling-url; revision `b2acf46e538fd216c5ff4b89b24a626609f6d7729a5152459adf23e4e26393af`; fetched 2026-12-04.
+- **optimizely-cms13-docs** — link catalog of 512 pages; rolling-url; revision `b456b8040b96d277fe84e60df6edfec2c31ea1d055d6aa5d3d7f82e74b67528e`; fetched 2026-12-15.
   - [Catalog source](https://docs.optimizely.com/llms.txt); search it with `lookup --domain cms/optimizely-paas`.
 <!-- brain:official:end -->

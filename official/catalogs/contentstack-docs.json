@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "source": "contentstack-docs",
-  "revision": "5b745ba812d9b1b7e442865692e4dcaf586cd15805d24ffb1535b95c4b84f1c3",
+  "revision": "d2ecf3664d17d256788337098bf5e076031067b7ae191519d69e3dcb8a49326d",
   "origin": "https://www.contentstack.com/sitemap.xml",
   "skills": [],
   "docs": [],
@@ -120,6 +120,11 @@
       "title": "administration / choosing a region",
       "url": "https://www.contentstack.com/docs/administration/choosing-a-region",
       "fetchUrl": "https://www.contentstack.com/docs/administration/choosing-a-region.md"
+    },
+    {
+      "title": "administration / clone custom roles",
+      "url": "https://www.contentstack.com/docs/administration/clone-custom-roles",
+      "fetchUrl": "https://www.contentstack.com/docs/administration/clone-custom-roles.md"
     },
     {
       "title": "administration / configure multiple identity providers",
@@ -985,6 +990,11 @@
       "title": "agent os / salesforce commerce cloud",
       "url": "https://www.contentstack.com/docs/agent-os/salesforce-commerce-cloud",
       "fetchUrl": "https://www.contentstack.com/docs/agent-os/salesforce-commerce-cloud.md"
+    },
+    {
+      "title": "agent os / sap engagement cloud",
+      "url": "https://www.contentstack.com/docs/agent-os/sap-engagement-cloud",
+      "fetchUrl": "https://www.contentstack.com/docs/agent-os/sap-engagement-cloud.md"
     },
     {
       "title": "agent os / scheduler",
@@ -3245,6 +3255,11 @@
       "title": "auths / versium apikey",
       "url": "https://www.contentstack.com/docs/developers/apis/lytics-api/auths/versium-apikey",
       "fetchUrl": "https://www.contentstack.com/docs/developers/apis/lytics-api/auths/versium-apikey.md"
+    },
+    {
+      "title": "auths / webhook linked auth",
+      "url": "https://www.contentstack.com/docs/developers/apis/lytics-api/auths/webhook-linked-auth",
+      "fetchUrl": "https://www.contentstack.com/docs/developers/apis/lytics-api/auths/webhook-linked-auth.md"
     },
     {
       "title": "auths / webhook no auth",
@@ -9072,6 +9087,11 @@
       "fetchUrl": "https://www.contentstack.com/docs/headless-cms/asset-limitations.md"
     },
     {
+      "title": "headless cms / asset scanning in cli",
+      "url": "https://www.contentstack.com/docs/headless-cms/asset-scanning-in-cli",
+      "fetchUrl": "https://www.contentstack.com/docs/headless-cms/asset-scanning-in-cli.md"
+    },
+    {
       "title": "asset scanning in cli / v1",
       "url": "https://www.contentstack.com/docs/headless-cms/asset-scanning-in-cli/v1",
       "fetchUrl": "https://www.contentstack.com/docs/headless-cms/asset-scanning-in-cli/v1.md"
@@ -12217,6 +12237,11 @@
       "fetchUrl": "https://www.contentstack.com/docs/launch/auto-populate-environment-variables-from-a-linked-stack.md"
     },
     {
+      "title": "launch / block deployments with leaked secrets",
+      "url": "https://www.contentstack.com/docs/launch/block-deployments-with-leaked-secrets",
+      "fetchUrl": "https://www.contentstack.com/docs/launch/block-deployments-with-leaked-secrets.md"
+    },
+    {
       "title": "launch / blocking ai crawlers",
       "url": "https://www.contentstack.com/docs/launch/blocking-ai-crawlers",
       "fetchUrl": "https://www.contentstack.com/docs/launch/blocking-ai-crawlers.md"
@@ -12540,6 +12565,11 @@
       "title": "launch / revalidate cdn cache",
       "url": "https://www.contentstack.com/docs/launch/revalidate-cdn-cache",
       "fetchUrl": "https://www.contentstack.com/docs/launch/revalidate-cdn-cache.md"
+    },
+    {
+      "title": "launch / secrets scanning",
+      "url": "https://www.contentstack.com/docs/launch/secrets-scanning",
+      "fetchUrl": "https://www.contentstack.com/docs/launch/secrets-scanning.md"
     },
     {
       "title": "launch / server configuration",
@@ -14437,6 +14467,11 @@
       "fetchUrl": "https://www.contentstack.com/docs/personalize/add-event-to-ab-test-experience.md"
     },
     {
+      "title": "personalize / archive experience",
+      "url": "https://www.contentstack.com/docs/personalize/archive-experience",
+      "fetchUrl": "https://www.contentstack.com/docs/personalize/archive-experience.md"
+    },
+    {
       "title": "personalize / create ab test experience",
       "url": "https://www.contentstack.com/docs/personalize/create-ab-test-experience",
       "fetchUrl": "https://www.contentstack.com/docs/personalize/create-ab-test-experience.md"
@@ -14650,6 +14685,11 @@
       "title": "personalize / user permissions",
       "url": "https://www.contentstack.com/docs/personalize/user-permissions",
       "fetchUrl": "https://www.contentstack.com/docs/personalize/user-permissions.md"
+    },
+    {
+      "title": "personalize / view archived experiences",
+      "url": "https://www.contentstack.com/docs/personalize/view-archived-experiences",
+      "fetchUrl": "https://www.contentstack.com/docs/personalize/view-archived-experiences.md"
     },
     {
       "title": "docs / solution center",

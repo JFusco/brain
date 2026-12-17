@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "source": "optimizely-cms13-docs",
-  "revision": "b2acf46e538fd216c5ff4b89b24a626609f6d7729a5152459adf23e4e26393af",
+  "revision": "b456b8040b96d277fe84e60df6edfec2c31ea1d055d6aa5d3d7f82e74b67528e",
   "origin": "https://docs.optimizely.com/llms.txt",
   "skills": [],
   "docs": [],
@@ -1777,11 +1777,6 @@
       "fetchUrl": "https://docs.optimizely.com/cms-13/docs/javascript-sdk-for-headless-optimizely-forms.md"
     },
     {
-      "title": "JavaScript SDK documentation",
-      "url": "https://docs.optimizely.com/cms-13/docs/javascript-sdk.md",
-      "fetchUrl": "https://docs.optimizely.com/cms-13/docs/javascript-sdk.md"
-    },
-    {
       "title": "JsonString property",
       "url": "https://docs.optimizely.com/cms-13/docs/jsonstring-property.md",
       "fetchUrl": "https://docs.optimizely.com/cms-13/docs/jsonstring-property.md"
@@ -2050,6 +2045,16 @@
       "title": "Organize content types and properties",
       "url": "https://docs.optimizely.com/cms-13/docs/organize-content-types-and-properties.md",
       "fetchUrl": "https://docs.optimizely.com/cms-13/docs/organize-content-types-and-properties.md"
+    },
+    {
+      "title": "Overview for administrators",
+      "url": "https://docs.optimizely.com/cms-13/docs/overview-administrators.md",
+      "fetchUrl": "https://docs.optimizely.com/cms-13/docs/overview-administrators.md"
+    },
+    {
+      "title": "Overview for content managers",
+      "url": "https://docs.optimizely.com/cms-13/docs/overview-content-managers.md",
+      "fetchUrl": "https://docs.optimizely.com/cms-13/docs/overview-content-managers.md"
     },
     {
       "title": "Overview of Graph C# SDK",

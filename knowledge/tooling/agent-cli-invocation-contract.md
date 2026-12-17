@@ -4,9 +4,9 @@ format: "playbook"
 domain: "tooling"
 aliases: ["CLI model and effort", "agent harness argv", "schema-bound CLI judgment"]
 evidence_date: "2026-10-29"
-reviewed_at: "2026-10-29"
+reviewed_at: "2026-12-15"
 applicability: "Harnesses invoking Codex exec or Claude Code print mode; confirm installed CLI flags and model-supported effort levels"
-provenance: "openai-agent-docs@cee2f0d46de2ef567418e2145606d882f1f321e0396afedf8471b7e7200e319d; anthropic-agent-docs@6b03d984c6d9b39eea32a4854af96b6d26babd30d8940af6fd16901d2b8eafa1; official CLI/settings pages read 2026-10-29"
+provenance: "openai-agent-docs@0a639d5c6b0cbfbc645e4187b47ade83fb045ac3ae0fc46a5698d552c468e92b; anthropic-agent-docs@b52356bd9980b54b13b051938a151c08c5d647738c86af5509dc6bfa9453edab; rolling official CLI/settings pages re-read 2026-12-15; no invocation experiment"
 status: "current"
 versions: []
 ---
@@ -30,3 +30,5 @@ Use when a harness needs a repeatable model judgment across machines. Choose the
 ## Evidence and limits
 
 The linked Claude Code and ChatGPT Learn CLI/settings pages are rolling references outside the API-index revision signals; reopen them before applying flags. No CLI judgment, image-read path, configuration-precedence experiment or schema integration was executed. A CLI image flag does not establish the API's effective image detail, and absence of a flag in one help listing does not establish every supported image route. See [vision input limits](vision-input-contract.md) and the separate [Opus API contract](opus-structured-judgment.md).
+
+**Revalidated December 15, 2026:** The linked references still document explicit model/effort settings, command-line configuration precedence, image input and schema output. The Claude CLI reference explicitly treats JSON Schema `format` as an annotation without client-side validation. Proposed: exercise required format checks in the application's own validator, alongside the [schema parity procedure](../typescript/exported-schema-parity.md). This recheck establishes documented invocation behavior, not a successful installed-client integration.

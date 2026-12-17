@@ -2,10 +2,10 @@
   "schemaVersion": 2,
   "sources": {
     "sitecore-content-sdk": {
-      "revision": "f454d2a319a9a097bac33fa2ed8950aba176ddf2",
-      "fetchedAt": "2026-12-11T22:16:29.359Z",
+      "revision": "48594dde781a9a37743a1152660aea789c9dd4c2",
+      "fetchedAt": "2026-12-16T22:09:27.822Z",
       "track": "default-branch",
-      "catalogSha256": "9572c8937e68a170e8d27452d105baecec69ec5a5dbbb66037e6f3c79187fc4d"
+      "catalogSha256": "bb17897944bce2e7d5ace184221b86037bf5d6631d17c45206274defbb057316"
     },
     "contentstack-kickstart": {
       "revision": "805542b9726640e38d4fe5f9dc787ad46309662e",
@@ -20,28 +20,28 @@
       "catalogSha256": "3b973039216033c15e7dcc72f19bda6d23ecc3f12adcc1dcf11345f9b1369942"
     },
     "vercel-plugin": {
-      "revision": "1129d3bd15f2bbcb5a0596c58b0e75cc7e8d03e7",
-      "fetchedAt": "2026-12-11T22:16:35.119Z",
+      "revision": "795cefe50d009c9a466529f7c64ff79643d3c163",
+      "fetchedAt": "2026-12-15T22:05:34.794Z",
       "track": "default-branch",
-      "catalogSha256": "49a5c31bf088116a9eea5011c081aacf9ec9cf3125299474a44de6c31bb43589"
+      "catalogSha256": "28e9e04d944c53e7a3f9bfb827c450a88618978983c037110d8f8953fc310a60"
     },
     "contentful-skills": {
-      "revision": "e619cf71f047fa95796d299985797052b209f162",
-      "fetchedAt": "2026-12-13T22:07:12.482Z",
+      "revision": "d81b1287700d46c4c2c24aa5c165476d2c53b5ac",
+      "fetchedAt": "2026-12-15T22:05:37.859Z",
       "track": "default-branch",
-      "catalogSha256": "b678e8058818d55c211edb1a454f417ac6b95d4507d5b206cab3f82680286489"
+      "catalogSha256": "a83e7745576f191d2a29585dc52654698128d6e8fd9f10b176e2d46040a8c9ee"
     },
     "optimizely-sdk": {
-      "revision": "30dd0ce845bcb4e44c8e3962fb9a7216c26cf632",
-      "fetchedAt": "2026-12-11T22:16:40.729Z",
+      "revision": "b95f65cea7260c5c0f857c1e19e4f7e4084529bd",
+      "fetchedAt": "2026-12-15T22:05:41.951Z",
       "track": "default-branch",
-      "catalogSha256": "f54c0c7a516cad7f93e49041a7f01acf86eba10ef574539620cc32d96099de3d"
+      "catalogSha256": "ffdf7646f3ed9469d3d48e9760fac66ed1a689646ab097ea4861cdc5cfc96020"
     },
     "nextjs-index": {
-      "revision": "da25cfdcba7378414dedb3bfd258d0208ae7489ef1c9bdc9f75678a358bb32c3",
-      "fetchedAt": "2026-12-08T22:07:12.865Z",
+      "revision": "de9ccb61810d1511d36febf643e042d4b754cf29fd19071b1399a646cb59751e",
+      "fetchedAt": "2026-12-16T22:09:51.011Z",
       "track": "rolling-url",
-      "catalogSha256": "7468f925eaf7b7c6887dcca6193398ece63dcc998598b0ac219e248a6b112d84"
+      "catalogSha256": "492c6d52b14929fa56ec00f00e707b2c6de19533660a88c9f6c3bd2c636453a0"
     },
     "react-index": {
       "revision": "f11f98b97a8058eb49961acbe5ea184220de3e923819806e755d37f87d922175",
@@ -50,16 +50,16 @@
       "catalogSha256": "a03215f816e8ed573114594350555ac0c8c41d8e8aabe4282e355d5cf44a7c74"
     },
     "vercel-docs": {
-      "revision": "233f2d2b188972a3e0f0920d5966cac3e7452551eb36bb96a751427c1158be44",
-      "fetchedAt": "2026-12-13T22:07:18.955Z",
+      "revision": "7f905f3d7810111a2840032c46eb47fb85da4665431f008f4712699b7d3d634e",
+      "fetchedAt": "2026-12-16T22:09:58.855Z",
       "track": "rolling-url",
-      "catalogSha256": "dbcdbf86259be401552da34f7f7c53818c53633fa3d122b9f9ab9aeec3602625"
+      "catalogSha256": "d7b57b7719d76ff744bfad010e8ff3b0c4a2cfc6163b69658bbd69e40e0bea2a"
     },
     "contentstack-docs": {
-      "revision": "5b745ba812d9b1b7e442865692e4dcaf586cd15805d24ffb1535b95c4b84f1c3",
-      "fetchedAt": "2026-12-11T22:16:49.547Z",
+      "revision": "d2ecf3664d17d256788337098bf5e076031067b7ae191519d69e3dcb8a49326d",
+      "fetchedAt": "2026-12-16T22:10:03.869Z",
       "track": "rolling-url",
-      "catalogSha256": "de16814231d7ad13230d2e13ffcec42960aa475578663486000e3460f17f51f6"
+      "catalogSha256": "c75c80bb27f909cdd1f0d1b4f898fbd6e683358d02afe91560701dedfafbfc3c"
     },
     "react-docs": {
       "revision": "3d9862bce9612a3aefb110d6e1f623e907e8bce2",
@@ -86,10 +86,10 @@
       "catalogSha256": "558ad4a228886e61e0e172d5064a450167cda4bfa11ddf5540ed159aebf31131"
     },
     "typescript-docs": {
-      "revision": "976aad95ddf048018db9ea74183652480b19af8c5fa898f41a0620db83f5b30b",
-      "fetchedAt": "2026-10-18T22:23:12.320Z",
+      "revision": "933b7d265d68f3423bbc145684ff250837ec3f6300332ad6d3e79f177e9e2154",
+      "fetchedAt": "2026-12-15T22:06:07.339Z",
       "track": "rolling-url",
-      "catalogSha256": "21e41fa6da98aad4e7a3c9535b2383e134ec55303136b6eb041f6c73166c2f7b"
+      "catalogSha256": "1d44b769b34831cf780c7de578c089bdcdcb77d95f136e4f6ef97d29dd21f73f"
     },
     "w3c-accessibility": {
       "revision": "c2c7fa790e32156b38b445e98c5dbe7b96dccda9030b876ca7100d2c0874d6c8",
@@ -98,16 +98,16 @@
       "catalogSha256": "7c6810d11428134b36c1c2061d45e9e5cf7f1c5951c39889d28bd6470de0c2cf"
     },
     "optimizely-cms13-docs": {
-      "revision": "b2acf46e538fd216c5ff4b89b24a626609f6d7729a5152459adf23e4e26393af",
-      "fetchedAt": "2026-12-04T22:20:32.064Z",
+      "revision": "b456b8040b96d277fe84e60df6edfec2c31ea1d055d6aa5d3d7f82e74b67528e",
+      "fetchedAt": "2026-12-15T22:06:12.669Z",
       "track": "rolling-url",
-      "catalogSha256": "f39ebafd4766d80dbb0940a67a5494afbce98ecab56b4b629ecc2f14fd0304b2"
+      "catalogSha256": "501a4e84dc274c365425470c8008355f5eac89ac354051d258d7f51a907fb981"
     },
     "sitecoreai-docs": {
-      "revision": "ae176a187de103bb91679f22742327a98ba6d744ec237a3545c02d0808e57158",
-      "fetchedAt": "2026-12-09T22:04:10.212Z",
+      "revision": "89dd7e6d16a5292cc7669cad46a302bac56894cc898355657cc311706555f2ee",
+      "fetchedAt": "2026-12-16T22:10:19.110Z",
       "track": "rolling-url",
-      "catalogSha256": "bb9a77445c16a8908662574b5acb724d36f733cae2061ddcf6c4e9de271b4e60"
+      "catalogSha256": "27c18f0dd1725313c0bbb23296307776f51277ffcf352d8828c79356f3b795ea"
     },
     "content-hub-docs": {
       "revision": "28867461c096a8e17ccaf244fce983ce0722db6be5f67fea9a7b3f4189168d8d",
@@ -134,16 +134,16 @@
       "catalogSha256": "cd654d5076449d292e6f6e581db6be5be8e3c09c8d0195baec6d79507e363f46"
     },
     "wordpress-agent-skills": {
-      "revision": "2410a9f553542c213f1605db8e02e70acae8e43a",
-      "fetchedAt": "2026-12-04T22:20:41.315Z",
+      "revision": "e6d9f2b65f9d18c991c697423268418bf73cd498",
+      "fetchedAt": "2026-12-14T22:21:29.417Z",
       "track": "default-branch",
-      "catalogSha256": "0a815cecea19ec759fad325e886c39d1e3361dc10ce8096c55cf46533f46a5a9"
+      "catalogSha256": "8a2a936f364f16b86d6a2002bf82139d157b7f3b3d5655bb86e8459b5e9daffa"
     },
     "webflow-docs": {
-      "revision": "070f3e116d5a2bb260fb297e8550cf913558314681254e4e2fb672cfa6a35bf5",
-      "fetchedAt": "2026-12-04T22:20:42.120Z",
+      "revision": "e5dc908e53c87fe78356e15762470e0d2d5d1b6f21935bfb7889b52e18d87545",
+      "fetchedAt": "2026-12-15T22:06:32.473Z",
       "track": "rolling-url",
-      "catalogSha256": "8062d48160d229176ca0c926ef2d6340ebb03ac468d4d6fff412fa9900cb2174"
+      "catalogSha256": "db79747cfa5d52e9106488306490284bc208c655e53c920e0f08bb6a26aa73dd"
     },
     "webflow-university-resources": {
       "revision": "4a1a739c088dd682318c1747a830c2f84102a2e44e43c40c0a825748d5a5f992",
@@ -200,10 +200,10 @@
       "catalogSha256": "454897787813334dee8773f0620386bbfa1f13ba1a698f2b2301af8697d81a32"
     },
     "web-features-baseline": {
-      "revision": "8342facf9a23d4cb4d1dbad96181cd36bff93fee",
-      "fetchedAt": "2026-12-11T22:17:48.613Z",
+      "revision": "855ac02a1776afb9885e687a78fcce3b6caa953d",
+      "fetchedAt": "2026-12-16T22:11:04.950Z",
       "track": "default-branch",
-      "catalogSha256": "203b3cec673a9dd1ef9c1f9779e428519424220052c41afd5eaea0b63e170b26"
+      "catalogSha256": "ede5e1c842a12c294e36924b7ef4dab4885d154634a1ac85cf91e0117027e862"
     },
     "vite-docs": {
       "revision": "3775d0f7cb461ad88a27fa13ae51dbc82d130d09febbe7e9796894b5ce1152ef",
@@ -296,16 +296,16 @@
       "catalogSha256": "335aa5dedc1c553d3b68bcead3f1f71964959334a8b6a2b0ab58b0a8db0bad1e"
     },
     "chrome-devtools-skills": {
-      "revision": "09ccf1c00bcbe3fa8d4d89fd1313c6cca69bc0e9",
-      "fetchedAt": "2026-12-11T22:18:17.451Z",
+      "revision": "57eb74e3c917bbd9965a556230a962f35d92e49a",
+      "fetchedAt": "2026-12-15T22:07:27.928Z",
       "track": "default-branch",
-      "catalogSha256": "6888f9a5cdd82f1d074cec002d0e2a2c347e959c66136c695bfeda95c6ff04da"
+      "catalogSha256": "16707d65308d9db855388cb427cc2c123929487c88942c98bd83f0a8dd705b45"
     },
     "agent-browser-skills": {
-      "revision": "8e9f220d597179f9176e1b0c99f569fd2ef40f8e",
-      "fetchedAt": "2026-12-13T22:08:16.616Z",
+      "revision": "d6336111ab1d60fc0db0dad31ab05731f973c47e",
+      "fetchedAt": "2026-12-16T22:11:46.272Z",
       "track": "default-branch",
-      "catalogSha256": "e21d7aa378d12b772e471d8deac994bd606295d2f7cc73b5d8073aec16a50c55"
+      "catalogSha256": "528381690b50ffb3e74c3f59e755605e036e6611b9c7e3700cb1a3745e1d9fcd"
     },
     "agent-skills-docs": {
       "revision": "c559c83aa7aab907d45f60db66e0656c40ad908ea412d9bb9647b2bda197e798",
@@ -344,10 +344,10 @@
       "catalogSha256": "a0408617bbe6bead6b8f9943f135c92980b118842db7db25d03358521ced3c70"
     },
     "supabase-docs": {
-      "revision": "91e87bd125241553ba91d948e61759d6a137f06169029e08b64d682a933454a0",
-      "fetchedAt": "2026-12-09T22:05:03.727Z",
+      "revision": "fdf59469184fe4800da45bb90e5edf644ff6b8c608535c29e7d93e5b8809f52c",
+      "fetchedAt": "2026-12-16T22:11:58.527Z",
       "track": "rolling-url",
-      "catalogSha256": "6bf00ed0273f1dacd83b48295ddcf44ba7e931504d583fca4a6d5a826f30d8b6"
+      "catalogSha256": "fbad7744ce3ec7980948dd538ce26b48a3439871bcd2b0cb218ade1127bfc2f1"
     },
     "supabase-agent-skills": {
       "revision": "c9be0e931b7930f7d02126d04774d904c381e7d7",
@@ -374,10 +374,10 @@
       "catalogSha256": "d23f4e36f3c0e4e47f9100c3358c2960c050ad99df9470eb98aae6e6f2f1ea83"
     },
     "webflow-skills": {
-      "revision": "b330d73b575d44b30093b466f2290ab2a3cab084",
-      "fetchedAt": "2026-12-11T22:18:45.626Z",
+      "revision": "7d2137f41f1302ee78a8d2f29ca90da770a70201",
+      "fetchedAt": "2026-12-14T22:22:53.078Z",
       "track": "default-branch",
-      "catalogSha256": "c34371d228149e4254cf5f02b28685f64101a82c5abf3e9c548bac93caba9d11"
+      "catalogSha256": "0cc3af7439c212ccfd9daeab4c2be6eb1188bd3316397b3764a62917f39c6b78"
     }
   },
   "toolchain": {

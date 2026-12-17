@@ -434,3 +434,23 @@ The [hydration scope journal](../journal/2026-12-11-hydration-storage-scope.md) 
 ## December 13 asset folder revalidation
 
 The [asset folder journal](../journal/2026-12-13-asset-folder-revalidation.md) records support-reviewed folder limits, local-folder copy boundaries and AEM version-specific guidance. Existing proposals remain distinct from documented mechanisms. Other stale signals remain visible; no pending captures were selected. Independent review and native verification continue to gate publication acceptance.
+
+## Reviewing relationships
+
+The [nightly comparison](../journal/2026-12-14-relationship-review.md) proposes
+connections between published notes without touching the inbox. Only a reviewed
+knowledge change adds a real link. Private analysis can fail without invalidating
+a claim. Preserve the gap instead of treating it as a neutral assessment.
+
+
+## December 14 asset capability limits
+
+The [asset capability journal](../journal/2026-12-14-asset-capability-limits.md) records the distinction between illustrated and supported metadata fields, and conflicting published folder counts. A documented conflict stays due for review; it is not resolved by choosing a number or advancing a hash. Existing proposals retain their limits, and independent content review plus native merged-byte verification continue to gate publication.
+
+## December 15 local event and timing contracts
+
+The [timing and event journal](../journal/2026-12-15-local-event-and-timing-contracts.md) separates response loss from latency, hook completion from delivery, exported shape from cross-field validity, and validation from privacy projection. Procedures remain proposed and historical experiments stay private. CLI settings were revalidated against current primary references; unrelated stale signals remain visible. Fresh independent review and successful native completion still precede capture acceptance.
+
+## December 16 desktop and event guidance
+
+The [desktop and event journal](../journal/2026-12-16-desktop-and-event-guidance.md) separates reachable controls, process access, artifact identity and input attribution from application acceptance. Existing validation and SQLite notes gain focused extensions; two frontend playbooks are revalidated. Proposed procedures retain their limits, unchanged dated advice retains its review signals, and independent review plus native merged-byte verification remain required.

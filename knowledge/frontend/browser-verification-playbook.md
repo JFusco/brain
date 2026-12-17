@@ -5,10 +5,10 @@ format: "playbook"
 aliases: ["Playwright", "locators", "browser verification playbook"]
 evidence_date: "2026-10-21"
 applicability: "Consuming projects that authorize browser verification; confirm installed Playwright/browser versions and project-specific acceptance requirements"
-provenance: "playwright-docs@2b872424e6169ff0fd683c0180343963f96230188d530e2b5be4706daaa9829c; mdn-web-docs@7fe88bb4d579b6c9d95b3e3fd270b355ffed1e3fde631f4d63f2050c334283b7; official pages read for this proposed workflow; no target application run"
+provenance: "playwright-docs@2b872424e6169ff0fd683c0180343963f96230188d530e2b5be4706daaa9829c; mdn-web-docs@0e39ea96b8850ae2af593c530418fba864f9b6270a767f18e98c485d409a6a8d; official pages read for this proposed workflow; no target application run"
 status: "current"
 versions: []
-reviewed_at: "2026-10-29"
+reviewed_at: "2026-12-16"
 ---
 
 # Prepare a focused browser verification
@@ -34,4 +34,4 @@ Use this when an application task calls for a focused browser check. Follow the 
 
 The official [Playwright best practices](https://playwright.dev/docs/best-practices) and [locator documentation](https://playwright.dev/docs/locators) support the locator, isolation and assertion guidance. MDN supports the browser-availability boundary. This is a proposed preparation sequence, without a new browser test suite or target-application run. Rolling documentation does not prove compatibility with installed runner versions.
 
-**Revalidated October 29, 2026:** MDN still limits Baseline to browser support. The current Playwright pages still distinguish role/text locators from explicit test-ID contracts, isolate independent tests and use waiting/retrying assertions to establish the expected outcome. The proposed preparation sequence is retained; no target browser workflow or installed-runner compatibility was exercised.
+**Revalidated December 16, 2026:** MDN still limits Baseline to browser support. The current Playwright pages still distinguish role/text locators from explicit test-ID contracts, isolate independent tests and use waiting/retrying assertions to establish the expected outcome. Test-ID locators remain an explicit testing contract rather than an accessibility assertion. The proposed preparation sequence is retained; no target browser workflow or installed-runner compatibility was exercised.

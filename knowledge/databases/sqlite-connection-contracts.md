@@ -6,7 +6,7 @@ aliases: ["SQLite synchronous FULL", "node sqlite defaults", "BEGIN IMMEDIATE", 
 evidence_date: "2026-11-06"
 reviewed_at: "2026-11-06"
 applicability: "SQLite WAL services and binding changes; Node API details checked against 24.14.0, not every Node build"
-provenance: "sqlite-docs@5e088b54752be53171f0b74a47b65d630245b14643436b96b97a1d7f840703cb; nodejs-24-docs@ff36dfdb2741f2c837d57f053c8439266912fb7e2bf91afc9b4a36d23352ec42; SQLite official pages, Node 24.14.0 API source and better-sqlite3 performance guide read 2026-11-06; practices proposed"
+provenance: "sqlite-docs@5e088b54752be53171f0b74a47b65d630245b14643436b96b97a1d7f840703cb; nodejs-24-docs@ff36dfdb2741f2c837d57f053c8439266912fb7e2bf91afc9b4a36d23352ec42; SQLite official pages, Node 24.14.0 API source and better-sqlite3 performance guide read 2026-11-06; practices proposed; diagnostic transaction boundary checked against SQLite transactions and Node 24.14.0 isTransaction documentation on 2026-12-16"
 status: "current"
 versions: []
 ---
@@ -25,6 +25,14 @@ Use when a local service records intent before a remote mutation, keeps connecti
 4. **Documented:** [deferred read-to-write upgrades can fail](https://sqlite.org/lang_transaction.html); WAL has a specific [BUSY_SNAPSHOT case](https://sqlite.org/rescode.html#busy_snapshot). A [busy handler may be skipped to avoid deadlock](https://sqlite.org/c3ref/busy_handler.html). **Proposed:** for known write transactions, consider short `BEGIN IMMEDIATE` units, with provider/network calls outside. IMMEDIATE can still return BUSY; provide bounded error handling. For synchronous wrappers, reject returned promises and preserve rollback handling rather than allowing asynchronous work to outlive the transaction.
 5. **Documented:** [SQLite recommends `PRAGMA optimize=0x10002` on opening long-lived connections](https://sqlite.org/pragma.html#pragma_optimize), then `PRAGMA optimize` periodically and after schema changes such as CREATE INDEX. **Proposed:** consider a graceful-close pass where appropriate; measure planner benefit for the workload.
 
+## Keep diagnostic reads from reserving the writer
+
+**Documented, checked December 16, 2026:** [BEGIN IMMEDIATE](https://sqlite.org/lang_transaction.html) starts a write transaction immediately, even if the caller then only reads. SQLite permits one writer at a time. The Node [24.14.0 `isTransaction` property](https://nodejs.org/download/release/v24.14.0/docs/api/sqlite.html#databaseistransaction) reports whether that connection is currently in a transaction; it does not establish whether an earlier operation committed.
+
+**Proposed practice:** trace the wrapper around a status query before using it to observe a live event. Keep diagnostic reads outside the critical interval, or use a read-only snapshot where authorization, expiry and consistency allow. Test with two connections and actual contention. Timing overlap alone is insufficient to attribute missing data to a lock.
+
+Distinguish a refused reservation before work begins from a later error after effects may have started. For an operation still valid after a delay, bound reservation attempts and revalidate authority, destination and event order before proceeding. Do not replay an entire operation merely because an error is named BUSY; reconcile any potentially completed effects first. This is a proposed retry boundary, not a universal recovery algorithm.
+
 ## Evidence and limits
 
-No power-loss, cross-process contention, binding comparison or planner benchmark was performed. Query the effective settings on the deployed SQLite build. Keep the [consistent backup/replay procedure](sqlite-backup-for-replay.md) separate from connection tuning.
+The December 16 addition verifies the diagnostic transaction boundary only; it does not refresh the earlier dated binding and tuning claims. No power-loss, cross-process contention, binding comparison or planner benchmark was performed. Query the effective settings on the deployed SQLite build. Keep the [consistent backup/replay procedure](sqlite-backup-for-replay.md) separate from connection tuning.

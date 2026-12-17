@@ -87,24 +87,40 @@
         <h2>Task evidence briefing</h2>
         <div id="briefing-content"></div>
       </aside>
-      <details class="telemetry">
-        <summary>Activity details <span>↗</span></summary>
-        <section class="dashboard-lists" aria-label="Activity details">
-          <div>
-            <h3>Domain coverage</h3>
-            <div id="coverage"></div>
-          </div>
-          <div>
-            <h3>Recent activity</h3>
-            <ul id="activity"></ul>
-          </div>
-          <div>
-            <h3>Frequently used</h3>
-            <ol id="popular"></ol>
-          </div>
-          <p id="history">Counts represent recorded activity.</p>
-        </section>
-      </details>
+      <div class="telemetry">
+        <nav class="knowledge-links" aria-label="Local knowledge tools">
+          <a
+            href="obsidian://open?vault=knowledge&amp;file=Knowledge%20health.md"
+            title="Open Knowledge health in the local Obsidian reader"
+            >Obsidian <span aria-hidden="true">↗</span></a
+          >
+          <a
+            href="http://127.0.0.1:4387/maps/brain"
+            rel="noopener noreferrer"
+            target="_blank"
+            title="Open the local Brain code map in a new tab"
+            >Graphify <span aria-hidden="true">↗</span></a
+          >
+        </nav>
+        <details>
+          <summary>Activity details <span>↗</span></summary>
+          <section class="dashboard-lists" aria-label="Activity details">
+            <div>
+              <h3>Domain coverage</h3>
+              <div id="coverage"></div>
+            </div>
+            <div>
+              <h3>Recent activity</h3>
+              <ul id="activity"></ul>
+            </div>
+            <div>
+              <h3>Frequently used</h3>
+              <ol id="popular"></ol>
+            </div>
+            <p id="history">Counts represent recorded activity.</p>
+          </section>
+        </details>
+      </div>
       <div class="legend">
         <span>Knowledge</span><span>Flowing lines · relationships</span
         ><span class="amber">Needs attention</span><span class="pending">Pending teachings</span

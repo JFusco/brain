@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "source": "vercel-docs",
-  "revision": "233f2d2b188972a3e0f0920d5966cac3e7452551eb36bb96a751427c1158be44",
+  "revision": "7f905f3d7810111a2840032c46eb47fb85da4665431f008f4712699b7d3d634e",
   "origin": "https://vercel.com/docs/sitemap.md",
   "skills": [],
   "docs": [],
@@ -280,6 +280,11 @@
       "title": "AI Gateway",
       "url": "https://vercel.com/docs/agent-resources/vercel-mcp/tools/ai-gateway",
       "fetchUrl": "https://vercel.com/docs/agent-resources/vercel-mcp/tools/ai-gateway.md"
+    },
+    {
+      "title": "delete_ai_gateway_virtual_model",
+      "url": "https://vercel.com/docs/agent-resources/vercel-mcp/tools/ai-gateway/delete_ai_gateway_virtual_model",
+      "fetchUrl": "https://vercel.com/docs/agent-resources/vercel-mcp/tools/ai-gateway/delete_ai_gateway_virtual_model.md"
     },
     {
       "title": "generate_ai_gateway_decision",
@@ -1667,6 +1672,11 @@
       "fetchUrl": "https://vercel.com/docs/agent-resources/vercel-mcp/tools/web-analytics/count_pageviews.md"
     },
     {
+      "title": "enable_web_analytics",
+      "url": "https://vercel.com/docs/agent-resources/vercel-mcp/tools/web-analytics/enable_web_analytics",
+      "fetchUrl": "https://vercel.com/docs/agent-resources/vercel-mcp/tools/web-analytics/enable_web_analytics.md"
+    },
+    {
       "title": "get_web_analytics",
       "url": "https://vercel.com/docs/agent-resources/vercel-mcp/tools/web-analytics/get_web_analytics",
       "fetchUrl": "https://vercel.com/docs/agent-resources/vercel-mcp/tools/web-analytics/get_web_analytics.md"
@@ -2055,6 +2065,41 @@
       "title": "Stripe Usage-Based Billing with AI Gateway",
       "url": "https://vercel.com/docs/ai-gateway/ecosystem/stripe-billing",
       "fetchUrl": "https://vercel.com/docs/ai-gateway/ecosystem/stripe-billing.md"
+    },
+    {
+      "title": "AI Gateway Examples",
+      "url": "https://vercel.com/docs/ai-gateway/examples",
+      "fetchUrl": "https://vercel.com/docs/ai-gateway/examples.md"
+    },
+    {
+      "title": "Check Ad Copy Against a Landing Page",
+      "url": "https://vercel.com/docs/ai-gateway/examples/check-ad-copy",
+      "fetchUrl": "https://vercel.com/docs/ai-gateway/examples/check-ad-copy.md"
+    },
+    {
+      "title": "Find Timestamped Quotes in an Interview",
+      "url": "https://vercel.com/docs/ai-gateway/examples/find-interview-quotes",
+      "fetchUrl": "https://vercel.com/docs/ai-gateway/examples/find-interview-quotes.md"
+    },
+    {
+      "title": "Extract Invoice Data into a CSV",
+      "url": "https://vercel.com/docs/ai-gateway/examples/invoice-to-csv",
+      "fetchUrl": "https://vercel.com/docs/ai-gateway/examples/invoice-to-csv.md"
+    },
+    {
+      "title": "Draft Release Notes from Linear Issues",
+      "url": "https://vercel.com/docs/ai-gateway/examples/linear-release-notes",
+      "fetchUrl": "https://vercel.com/docs/ai-gateway/examples/linear-release-notes.md"
+    },
+    {
+      "title": "Add Semantic Search to a Next.js Help Center",
+      "url": "https://vercel.com/docs/ai-gateway/examples/semantic-search-nextjs",
+      "fetchUrl": "https://vercel.com/docs/ai-gateway/examples/semantic-search-nextjs.md"
+    },
+    {
+      "title": "Turn a Slack Thread into a Bug Report",
+      "url": "https://vercel.com/docs/ai-gateway/examples/slack-bug-reports",
+      "fetchUrl": "https://vercel.com/docs/ai-gateway/examples/slack-bug-reports.md"
     },
     {
       "title": "AI Gateway FAQ",
@@ -2632,6 +2677,11 @@
       "fetchUrl": "https://vercel.com/docs/ai-gateway/security-and-compliance.md"
     },
     {
+      "title": "AI Gateway Audited Zero Data Retention \\(ZDR\\)",
+      "url": "https://vercel.com/docs/ai-gateway/security-and-compliance/audited-zdr",
+      "fetchUrl": "https://vercel.com/docs/ai-gateway/security-and-compliance/audited-zdr.md"
+    },
+    {
       "title": "AI Gateway Disallow Prompt Training",
       "url": "https://vercel.com/docs/ai-gateway/security-and-compliance/disallow-prompt-training",
       "fetchUrl": "https://vercel.com/docs/ai-gateway/security-and-compliance/disallow-prompt-training.md"
@@ -2690,6 +2740,41 @@
       "title": "Using Token Pass with Coding and Personal Agents",
       "url": "https://vercel.com/docs/ai-gateway/token-pass/coding-agents",
       "fetchUrl": "https://vercel.com/docs/ai-gateway/token-pass/coding-agents.md"
+    },
+    {
+      "title": "Vercel Token Pass Examples",
+      "url": "https://vercel.com/docs/ai-gateway/token-pass/examples",
+      "fetchUrl": "https://vercel.com/docs/ai-gateway/token-pass/examples.md"
+    },
+    {
+      "title": "Write a Regression Test with Claude Code",
+      "url": "https://vercel.com/docs/ai-gateway/token-pass/examples/claude-code-regression-test",
+      "fetchUrl": "https://vercel.com/docs/ai-gateway/token-pass/examples/claude-code-regression-test.md"
+    },
+    {
+      "title": "Summarize a Slack Thread for a Support Handoff",
+      "url": "https://vercel.com/docs/ai-gateway/token-pass/examples/slack-support-handoff",
+      "fetchUrl": "https://vercel.com/docs/ai-gateway/token-pass/examples/slack-support-handoff.md"
+    },
+    {
+      "title": "Group Open-Ended Survey Responses by Theme",
+      "url": "https://vercel.com/docs/ai-gateway/token-pass/examples/survey-response-analysis",
+      "fetchUrl": "https://vercel.com/docs/ai-gateway/token-pass/examples/survey-response-analysis.md"
+    },
+    {
+      "title": "Translate Checkout Messages in Next.js",
+      "url": "https://vercel.com/docs/ai-gateway/token-pass/examples/translate-nextjs-checkout",
+      "fetchUrl": "https://vercel.com/docs/ai-gateway/token-pass/examples/translate-nextjs-checkout.md"
+    },
+    {
+      "title": "Update an Outdated Blog Post with AI",
+      "url": "https://vercel.com/docs/ai-gateway/token-pass/examples/update-blog-post",
+      "fetchUrl": "https://vercel.com/docs/ai-gateway/token-pass/examples/update-blog-post.md"
+    },
+    {
+      "title": "Turn a Webinar into a Follow-Up Email Campaign",
+      "url": "https://vercel.com/docs/ai-gateway/token-pass/examples/webinar-follow-up",
+      "fetchUrl": "https://vercel.com/docs/ai-gateway/token-pass/examples/webinar-follow-up.md"
     },
     {
       "title": "Getting Started with Token Pass",
@@ -2962,6 +3047,41 @@
       "fetchUrl": "https://vercel.com/docs/chat-sdk/eve.md"
     },
     {
+      "title": "Chat SDK Examples",
+      "url": "https://vercel.com/docs/chat-sdk/examples",
+      "fetchUrl": "https://vercel.com/docs/chat-sdk/examples.md"
+    },
+    {
+      "title": "Answer Discord Questions From Your Docs",
+      "url": "https://vercel.com/docs/chat-sdk/examples/discord-docs-bot",
+      "fetchUrl": "https://vercel.com/docs/chat-sdk/examples/discord-docs-bot.md"
+    },
+    {
+      "title": "Draft Release Notes From a Linear Issue",
+      "url": "https://vercel.com/docs/chat-sdk/examples/linear-release-notes",
+      "fetchUrl": "https://vercel.com/docs/chat-sdk/examples/linear-release-notes.md"
+    },
+    {
+      "title": "Save Approved Slack Assets to Vercel Blob",
+      "url": "https://vercel.com/docs/chat-sdk/examples/slack-asset-archive",
+      "fetchUrl": "https://vercel.com/docs/chat-sdk/examples/slack-asset-archive.md"
+    },
+    {
+      "title": "Turn a Slack Thread into a GitHub Issue",
+      "url": "https://vercel.com/docs/chat-sdk/examples/slack-github-issues",
+      "fetchUrl": "https://vercel.com/docs/chat-sdk/examples/slack-github-issues.md"
+    },
+    {
+      "title": "Build Campaign Tracking Links in Slack",
+      "url": "https://vercel.com/docs/chat-sdk/examples/slack-utm-links",
+      "fetchUrl": "https://vercel.com/docs/chat-sdk/examples/slack-utm-links.md"
+    },
+    {
+      "title": "Automate Weekday Standups in Microsoft Teams",
+      "url": "https://vercel.com/docs/chat-sdk/examples/teams-standup-bot",
+      "fetchUrl": "https://vercel.com/docs/chat-sdk/examples/teams-standup-bot.md"
+    },
+    {
       "title": "Chat SDK Frameworks",
       "url": "https://vercel.com/docs/chat-sdk/frameworks",
       "fetchUrl": "https://vercel.com/docs/chat-sdk/frameworks.md"
@@ -3010,6 +3130,11 @@
       "title": "Chat SDK with Vercel Daemons",
       "url": "https://vercel.com/docs/chat-sdk/integrations/daemons",
       "fetchUrl": "https://vercel.com/docs/chat-sdk/integrations/daemons.md"
+    },
+    {
+      "title": "Trace Chat SDK Replies with Vercel Observability",
+      "url": "https://vercel.com/docs/chat-sdk/integrations/observability",
+      "fetchUrl": "https://vercel.com/docs/chat-sdk/integrations/observability.md"
     },
     {
       "title": "Chat SDK with Vercel Passport",
@@ -3390,6 +3515,16 @@
       "title": "vercel networking",
       "url": "https://vercel.com/docs/cli/networking",
       "fetchUrl": "https://vercel.com/docs/cli/networking.md"
+    },
+    {
+      "title": "Authenticate Vercel CLI from CI/CD with OIDC",
+      "url": "https://vercel.com/docs/cli/oidc",
+      "fetchUrl": "https://vercel.com/docs/cli/oidc.md"
+    },
+    {
+      "title": "vercel oidc-policies",
+      "url": "https://vercel.com/docs/cli/oidc-policies",
+      "fetchUrl": "https://vercel.com/docs/cli/oidc-policies.md"
     },
     {
       "title": "vercel open",
@@ -3907,6 +4042,11 @@
       "fetchUrl": "https://vercel.com/docs/deployments/claim-deployments.md"
     },
     {
+      "title": "Custom Domain Suffix",
+      "url": "https://vercel.com/docs/deployments/custom-domain-suffix",
+      "fetchUrl": "https://vercel.com/docs/deployments/custom-domain-suffix.md"
+    },
+    {
       "title": "Deploying to Vercel Without Logging In",
       "url": "https://vercel.com/docs/deployments/deploy-without-logging-in",
       "fetchUrl": "https://vercel.com/docs/deployments/deploy-without-logging-in.md"
@@ -3940,11 +4080,6 @@
       "title": "Inspecting your Open Graph metadata",
       "url": "https://vercel.com/docs/deployments/og-preview",
       "fetchUrl": "https://vercel.com/docs/deployments/og-preview.md"
-    },
-    {
-      "title": "Preview Deployment Suffix",
-      "url": "https://vercel.com/docs/deployments/preview-deployment-suffix",
-      "fetchUrl": "https://vercel.com/docs/deployments/preview-deployment-suffix.md"
     },
     {
       "title": "Promoting a preview deployment to production",
@@ -4442,47 +4577,52 @@
       "fetchUrl": "https://vercel.com/docs/frameworks/backend/dramatiq.md"
     },
     {
-      "title": "Elysia on Vercel",
+      "title": "Deploy an Elysia App on Vercel",
       "url": "https://vercel.com/docs/frameworks/backend/elysia",
       "fetchUrl": "https://vercel.com/docs/frameworks/backend/elysia.md"
     },
     {
-      "title": "Express on Vercel",
+      "title": "Deploy an Express App on Vercel",
       "url": "https://vercel.com/docs/frameworks/backend/express",
       "fetchUrl": "https://vercel.com/docs/frameworks/backend/express.md"
     },
     {
-      "title": "Deploy a FastAPI app on Vercel",
+      "title": "Deploy a FastAPI App on Vercel",
       "url": "https://vercel.com/docs/frameworks/backend/fastapi",
       "fetchUrl": "https://vercel.com/docs/frameworks/backend/fastapi.md"
     },
     {
-      "title": "Fastify on Vercel",
+      "title": "Deploy a Fastify App on Vercel",
       "url": "https://vercel.com/docs/frameworks/backend/fastify",
       "fetchUrl": "https://vercel.com/docs/frameworks/backend/fastify.md"
     },
     {
-      "title": "Deploy a Flask app on Vercel",
+      "title": "Deploy a Flask App on Vercel",
       "url": "https://vercel.com/docs/frameworks/backend/flask",
       "fetchUrl": "https://vercel.com/docs/frameworks/backend/flask.md"
     },
     {
-      "title": "Hono on Vercel",
+      "title": "Deploy an H3 App on Vercel",
+      "url": "https://vercel.com/docs/frameworks/backend/h3",
+      "fetchUrl": "https://vercel.com/docs/frameworks/backend/h3.md"
+    },
+    {
+      "title": "Deploy a Hono App on Vercel",
       "url": "https://vercel.com/docs/frameworks/backend/hono",
       "fetchUrl": "https://vercel.com/docs/frameworks/backend/hono.md"
     },
     {
-      "title": "Koa on Vercel",
+      "title": "Deploy a Koa App on Vercel",
       "url": "https://vercel.com/docs/frameworks/backend/koa",
       "fetchUrl": "https://vercel.com/docs/frameworks/backend/koa.md"
     },
     {
-      "title": "NestJS on Vercel",
+      "title": "Deploy a NestJS App on Vercel",
       "url": "https://vercel.com/docs/frameworks/backend/nestjs",
       "fetchUrl": "https://vercel.com/docs/frameworks/backend/nestjs.md"
     },
     {
-      "title": "Nitro on Vercel",
+      "title": "Deploy a Nitro App on Vercel",
       "url": "https://vercel.com/docs/frameworks/backend/nitro",
       "fetchUrl": "https://vercel.com/docs/frameworks/backend/nitro.md"
     },
@@ -4697,7 +4837,7 @@
       "fetchUrl": "https://vercel.com/docs/functions/runtimes/wasm.md"
     },
     {
-      "title": "Streaming",
+      "title": "Streaming Responses from Vercel Functions",
       "url": "https://vercel.com/docs/functions/streaming-functions",
       "fetchUrl": "https://vercel.com/docs/functions/streaming-functions.md"
     },
@@ -5217,29 +5357,109 @@
       "fetchUrl": "https://vercel.com/docs/mcp.md"
     },
     {
-      "title": "Deploy MCP servers to Vercel",
-      "url": "https://vercel.com/docs/mcp/deploy-mcp-servers-to-vercel",
-      "fetchUrl": "https://vercel.com/docs/mcp/deploy-mcp-servers-to-vercel.md"
-    },
-    {
-      "title": "MCP Integrations",
-      "url": "https://vercel.com/docs/mcp/integrations",
-      "fetchUrl": "https://vercel.com/docs/mcp/integrations.md"
+      "title": "Connect an Agent to an MCP Server",
+      "url": "https://vercel.com/docs/mcp/agents",
+      "fetchUrl": "https://vercel.com/docs/mcp/agents.md"
     },
     {
       "title": "AI SDK with MCP",
-      "url": "https://vercel.com/docs/mcp/integrations/ai-sdk",
-      "fetchUrl": "https://vercel.com/docs/mcp/integrations/ai-sdk.md"
+      "url": "https://vercel.com/docs/mcp/agents/ai-sdk",
+      "fetchUrl": "https://vercel.com/docs/mcp/agents/ai-sdk.md"
+    },
+    {
+      "title": "Chat SDK with MCP",
+      "url": "https://vercel.com/docs/mcp/agents/chat-sdk",
+      "fetchUrl": "https://vercel.com/docs/mcp/agents/chat-sdk.md"
     },
     {
       "title": "eve with MCP",
-      "url": "https://vercel.com/docs/mcp/integrations/eve",
-      "fetchUrl": "https://vercel.com/docs/mcp/integrations/eve.md"
+      "url": "https://vercel.com/docs/mcp/agents/eve",
+      "fetchUrl": "https://vercel.com/docs/mcp/agents/eve.md"
+    },
+    {
+      "title": "Flue with MCP",
+      "url": "https://vercel.com/docs/mcp/agents/flue",
+      "fetchUrl": "https://vercel.com/docs/mcp/agents/flue.md"
+    },
+    {
+      "title": "Mastra with MCP",
+      "url": "https://vercel.com/docs/mcp/agents/mastra",
+      "fetchUrl": "https://vercel.com/docs/mcp/agents/mastra.md"
     },
     {
       "title": "TanStack AI with MCP",
-      "url": "https://vercel.com/docs/mcp/integrations/tanstack-ai",
-      "fetchUrl": "https://vercel.com/docs/mcp/integrations/tanstack-ai.md"
+      "url": "https://vercel.com/docs/mcp/agents/tanstack-ai",
+      "fetchUrl": "https://vercel.com/docs/mcp/agents/tanstack-ai.md"
+    },
+    {
+      "title": "MCP Apps",
+      "url": "https://vercel.com/docs/mcp/apps",
+      "fetchUrl": "https://vercel.com/docs/mcp/apps.md"
+    },
+    {
+      "title": "Build an MCP Server on Vercel",
+      "url": "https://vercel.com/docs/mcp/build",
+      "fetchUrl": "https://vercel.com/docs/mcp/build.md"
+    },
+    {
+      "title": "Build an MCP Server with Astro",
+      "url": "https://vercel.com/docs/mcp/build/astro",
+      "fetchUrl": "https://vercel.com/docs/mcp/build/astro.md"
+    },
+    {
+      "title": "Build an MCP Server with Express",
+      "url": "https://vercel.com/docs/mcp/build/express",
+      "fetchUrl": "https://vercel.com/docs/mcp/build/express.md"
+    },
+    {
+      "title": "Build an MCP Server with FastAPI and FastMCP",
+      "url": "https://vercel.com/docs/mcp/build/fastapi",
+      "fetchUrl": "https://vercel.com/docs/mcp/build/fastapi.md"
+    },
+    {
+      "title": "Build a Standalone MCP Server with FastMCP",
+      "url": "https://vercel.com/docs/mcp/build/fastmcp",
+      "fetchUrl": "https://vercel.com/docs/mcp/build/fastmcp.md"
+    },
+    {
+      "title": "Build an MCP Server with Hono",
+      "url": "https://vercel.com/docs/mcp/build/hono",
+      "fetchUrl": "https://vercel.com/docs/mcp/build/hono.md"
+    },
+    {
+      "title": "Build an MCP Server with Next.js",
+      "url": "https://vercel.com/docs/mcp/build/nextjs",
+      "fetchUrl": "https://vercel.com/docs/mcp/build/nextjs.md"
+    },
+    {
+      "title": "Build an MCP Server with Nitro",
+      "url": "https://vercel.com/docs/mcp/build/nitro",
+      "fetchUrl": "https://vercel.com/docs/mcp/build/nitro.md"
+    },
+    {
+      "title": "Build an MCP Server with Nuxt MCP Toolkit",
+      "url": "https://vercel.com/docs/mcp/build/nuxt",
+      "fetchUrl": "https://vercel.com/docs/mcp/build/nuxt.md"
+    },
+    {
+      "title": "Build an MCP Server with SvelteKit",
+      "url": "https://vercel.com/docs/mcp/build/sveltekit",
+      "fetchUrl": "https://vercel.com/docs/mcp/build/sveltekit.md"
+    },
+    {
+      "title": "Build an MCP Server with TanStack Start",
+      "url": "https://vercel.com/docs/mcp/build/tanstack-start",
+      "fetchUrl": "https://vercel.com/docs/mcp/build/tanstack-start.md"
+    },
+    {
+      "title": "Build an MCP Server with Vercel Functions",
+      "url": "https://vercel.com/docs/mcp/build/vercel-functions",
+      "fetchUrl": "https://vercel.com/docs/mcp/build/vercel-functions.md"
+    },
+    {
+      "title": "WebMCP",
+      "url": "https://vercel.com/docs/mcp/webmcp",
+      "fetchUrl": "https://vercel.com/docs/mcp/webmcp.md"
     },
     {
       "title": "Microfrontends",
@@ -5945,26 +6165,6 @@
       "title": "Query",
       "url": "https://vercel.com/docs/query",
       "fetchUrl": "https://vercel.com/docs/query.md"
-    },
-    {
-      "title": "Monitoring",
-      "url": "https://vercel.com/docs/query/monitoring",
-      "fetchUrl": "https://vercel.com/docs/query/monitoring.md"
-    },
-    {
-      "title": "Limits and Pricing for Monitoring",
-      "url": "https://vercel.com/docs/query/monitoring/limits-and-pricing",
-      "fetchUrl": "https://vercel.com/docs/query/monitoring/limits-and-pricing.md"
-    },
-    {
-      "title": "Monitoring Reference",
-      "url": "https://vercel.com/docs/query/monitoring/monitoring-reference",
-      "fetchUrl": "https://vercel.com/docs/query/monitoring/monitoring-reference.md"
-    },
-    {
-      "title": "Monitoring Quickstart",
-      "url": "https://vercel.com/docs/query/monitoring/quickstart",
-      "fetchUrl": "https://vercel.com/docs/query/monitoring/quickstart.md"
     },
     {
       "title": "Query Reference",
@@ -7422,6 +7622,11 @@
       "fetchUrl": "https://vercel.com/docs/rest-api/networking/create-a-secure-compute-network.md"
     },
     {
+      "title": "Create a Secure Compute network PrivateLink endpoint",
+      "url": "https://vercel.com/docs/rest-api/networking/create-a-secure-compute-network-privatelink-endpoint",
+      "fetchUrl": "https://vercel.com/docs/rest-api/networking/create-a-secure-compute-network-privatelink-endpoint.md"
+    },
+    {
       "title": "Delete a PrivateLink endpoint",
       "url": "https://vercel.com/docs/rest-api/networking/delete-a-privatelink-endpoint",
       "fetchUrl": "https://vercel.com/docs/rest-api/networking/delete-a-privatelink-endpoint.md"
@@ -7432,9 +7637,19 @@
       "fetchUrl": "https://vercel.com/docs/rest-api/networking/delete-a-secure-compute-network.md"
     },
     {
+      "title": "Delete a Secure Compute network PrivateLink endpoint",
+      "url": "https://vercel.com/docs/rest-api/networking/delete-a-secure-compute-network-privatelink-endpoint",
+      "fetchUrl": "https://vercel.com/docs/rest-api/networking/delete-a-secure-compute-network-privatelink-endpoint.md"
+    },
+    {
       "title": "List PrivateLink endpoints",
       "url": "https://vercel.com/docs/rest-api/networking/list-privatelink-endpoints",
       "fetchUrl": "https://vercel.com/docs/rest-api/networking/list-privatelink-endpoints.md"
+    },
+    {
+      "title": "List Secure Compute network PrivateLink endpoints",
+      "url": "https://vercel.com/docs/rest-api/networking/list-secure-compute-network-privatelink-endpoints",
+      "fetchUrl": "https://vercel.com/docs/rest-api/networking/list-secure-compute-network-privatelink-endpoints.md"
     },
     {
       "title": "List Secure Compute networks",
@@ -7452,6 +7667,11 @@
       "fetchUrl": "https://vercel.com/docs/rest-api/networking/read-a-secure-compute-network.md"
     },
     {
+      "title": "Read a Secure Compute network PrivateLink endpoint",
+      "url": "https://vercel.com/docs/rest-api/networking/read-a-secure-compute-network-privatelink-endpoint",
+      "fetchUrl": "https://vercel.com/docs/rest-api/networking/read-a-secure-compute-network-privatelink-endpoint.md"
+    },
+    {
       "title": "Update a PrivateLink endpoint",
       "url": "https://vercel.com/docs/rest-api/networking/update-a-privatelink-endpoint",
       "fetchUrl": "https://vercel.com/docs/rest-api/networking/update-a-privatelink-endpoint.md"
@@ -7460,6 +7680,11 @@
       "title": "Update a Secure Compute network",
       "url": "https://vercel.com/docs/rest-api/networking/update-a-secure-compute-network",
       "fetchUrl": "https://vercel.com/docs/rest-api/networking/update-a-secure-compute-network.md"
+    },
+    {
+      "title": "Update a Secure Compute network PrivateLink endpoint",
+      "url": "https://vercel.com/docs/rest-api/networking/update-a-secure-compute-network-privatelink-endpoint",
+      "fetchUrl": "https://vercel.com/docs/rest-api/networking/update-a-secure-compute-network-privatelink-endpoint.md"
     },
     {
       "title": "Lists disabled Observability Plus projects",
@@ -7822,6 +8047,16 @@
       "fetchUrl": "https://vercel.com/docs/rest-api/rolling-release/get-the-active-rolling-release-information-for-a-project.md"
     },
     {
+      "title": "Get the rolling release for a project",
+      "url": "https://vercel.com/docs/rest-api/rolling-release/get-the-rolling-release-for-a-project",
+      "fetchUrl": "https://vercel.com/docs/rest-api/rolling-release/get-the-rolling-release-for-a-project.md"
+    },
+    {
+      "title": "List the health checks of a rolling release stage",
+      "url": "https://vercel.com/docs/rest-api/rolling-release/list-the-health-checks-of-a-rolling-release-stage",
+      "fetchUrl": "https://vercel.com/docs/rest-api/rolling-release/list-the-health-checks-of-a-rolling-release-stage.md"
+    },
+    {
       "title": "Start a rolling release for the project",
       "url": "https://vercel.com/docs/rest-api/rolling-release/start-a-rolling-release-for-the-project",
       "fetchUrl": "https://vercel.com/docs/rest-api/rolling-release/start-a-rolling-release-for-the-project.md"
@@ -7982,9 +8217,49 @@
       "fetchUrl": "https://vercel.com/docs/rest-api/sdk.md"
     },
     {
+      "title": "Activate Team Firewall Configuration",
+      "url": "https://vercel.com/docs/rest-api/security/activate-team-firewall-configuration",
+      "fetchUrl": "https://vercel.com/docs/rest-api/security/activate-team-firewall-configuration.md"
+    },
+    {
+      "title": "Approve Page Integrity Inventory Item",
+      "url": "https://vercel.com/docs/rest-api/security/approve-page-integrity-inventory-item",
+      "fetchUrl": "https://vercel.com/docs/rest-api/security/approve-page-integrity-inventory-item.md"
+    },
+    {
+      "title": "Batch Approve Page Integrity Inventory Items",
+      "url": "https://vercel.com/docs/rest-api/security/batch-approve-page-integrity-inventory-items",
+      "fetchUrl": "https://vercel.com/docs/rest-api/security/batch-approve-page-integrity-inventory-items.md"
+    },
+    {
+      "title": "Batch Delete Page Integrity Inventory Items",
+      "url": "https://vercel.com/docs/rest-api/security/batch-delete-page-integrity-inventory-items",
+      "fetchUrl": "https://vercel.com/docs/rest-api/security/batch-delete-page-integrity-inventory-items.md"
+    },
+    {
+      "title": "Batch Reject Page Integrity Inventory Items",
+      "url": "https://vercel.com/docs/rest-api/security/batch-reject-page-integrity-inventory-items",
+      "fetchUrl": "https://vercel.com/docs/rest-api/security/batch-reject-page-integrity-inventory-items.md"
+    },
+    {
+      "title": "Clear Page Integrity Inventory",
+      "url": "https://vercel.com/docs/rest-api/security/clear-page-integrity-inventory",
+      "fetchUrl": "https://vercel.com/docs/rest-api/security/clear-page-integrity-inventory.md"
+    },
+    {
       "title": "Create System Bypass Rule",
       "url": "https://vercel.com/docs/rest-api/security/create-system-bypass-rule",
       "fetchUrl": "https://vercel.com/docs/rest-api/security/create-system-bypass-rule.md"
+    },
+    {
+      "title": "Delete Page Integrity Resource",
+      "url": "https://vercel.com/docs/rest-api/security/delete-page-integrity-resource",
+      "fetchUrl": "https://vercel.com/docs/rest-api/security/delete-page-integrity-resource.md"
+    },
+    {
+      "title": "Delete Team Firewall Configuration Version",
+      "url": "https://vercel.com/docs/rest-api/security/delete-team-firewall-configuration-version",
+      "fetchUrl": "https://vercel.com/docs/rest-api/security/delete-team-firewall-configuration-version.md"
     },
     {
       "title": "Generate a firewall rule from natural language",
@@ -7992,9 +8267,39 @@
       "fetchUrl": "https://vercel.com/docs/rest-api/security/generate-a-firewall-rule-from-natural-language.md"
     },
     {
+      "title": "List Page Integrity Inventory Items",
+      "url": "https://vercel.com/docs/rest-api/security/list-page-integrity-inventory-items",
+      "fetchUrl": "https://vercel.com/docs/rest-api/security/list-page-integrity-inventory-items.md"
+    },
+    {
+      "title": "List Suggested Connect-Src Patterns",
+      "url": "https://vercel.com/docs/rest-api/security/list-suggested-connect-src-patterns",
+      "fetchUrl": "https://vercel.com/docs/rest-api/security/list-suggested-connect-src-patterns.md"
+    },
+    {
+      "title": "List Suggested Script Approval Patterns",
+      "url": "https://vercel.com/docs/rest-api/security/list-suggested-script-approval-patterns",
+      "fetchUrl": "https://vercel.com/docs/rest-api/security/list-suggested-script-approval-patterns.md"
+    },
+    {
+      "title": "Modify Team Firewall Draft Configuration",
+      "url": "https://vercel.com/docs/rest-api/security/modify-team-firewall-draft-configuration",
+      "fetchUrl": "https://vercel.com/docs/rest-api/security/modify-team-firewall-draft-configuration.md"
+    },
+    {
+      "title": "Preview Page Integrity Enforced CSP",
+      "url": "https://vercel.com/docs/rest-api/security/preview-page-integrity-enforced-csp",
+      "fetchUrl": "https://vercel.com/docs/rest-api/security/preview-page-integrity-enforced-csp.md"
+    },
+    {
       "title": "Put Firewall Configuration",
       "url": "https://vercel.com/docs/rest-api/security/put-firewall-configuration",
       "fetchUrl": "https://vercel.com/docs/rest-api/security/put-firewall-configuration.md"
+    },
+    {
+      "title": "Put Team Firewall Configuration",
+      "url": "https://vercel.com/docs/rest-api/security/put-team-firewall-configuration",
+      "fetchUrl": "https://vercel.com/docs/rest-api/security/put-team-firewall-configuration.md"
     },
     {
       "title": "Read active attack data",
@@ -8017,9 +8322,34 @@
       "fetchUrl": "https://vercel.com/docs/rest-api/security/read-firewall-configuration.md"
     },
     {
+      "title": "Read Page Integrity Config",
+      "url": "https://vercel.com/docs/rest-api/security/read-page-integrity-config",
+      "fetchUrl": "https://vercel.com/docs/rest-api/security/read-page-integrity-config.md"
+    },
+    {
+      "title": "Read Project Firewall Configurations for a Team",
+      "url": "https://vercel.com/docs/rest-api/security/read-project-firewall-configurations-for-a-team",
+      "fetchUrl": "https://vercel.com/docs/rest-api/security/read-project-firewall-configurations-for-a-team.md"
+    },
+    {
       "title": "Read System Bypass",
       "url": "https://vercel.com/docs/rest-api/security/read-system-bypass",
       "fetchUrl": "https://vercel.com/docs/rest-api/security/read-system-bypass.md"
+    },
+    {
+      "title": "Read Team Firewall Configuration",
+      "url": "https://vercel.com/docs/rest-api/security/read-team-firewall-configuration",
+      "fetchUrl": "https://vercel.com/docs/rest-api/security/read-team-firewall-configuration.md"
+    },
+    {
+      "title": "Read Team Firewall Configuration Version",
+      "url": "https://vercel.com/docs/rest-api/security/read-team-firewall-configuration-version",
+      "fetchUrl": "https://vercel.com/docs/rest-api/security/read-team-firewall-configuration-version.md"
+    },
+    {
+      "title": "Reject Page Integrity Inventory Item",
+      "url": "https://vercel.com/docs/rest-api/security/reject-page-integrity-inventory-item",
+      "fetchUrl": "https://vercel.com/docs/rest-api/security/reject-page-integrity-inventory-item.md"
     },
     {
       "title": "Remove System Bypass Rule",
@@ -8050,6 +8380,16 @@
       "title": "Update Firewall Configuration",
       "url": "https://vercel.com/docs/rest-api/security/update-firewall-configuration",
       "fetchUrl": "https://vercel.com/docs/rest-api/security/update-firewall-configuration.md"
+    },
+    {
+      "title": "Update Page Integrity Config",
+      "url": "https://vercel.com/docs/rest-api/security/update-page-integrity-config",
+      "fetchUrl": "https://vercel.com/docs/rest-api/security/update-page-integrity-config.md"
+    },
+    {
+      "title": "Update Team Firewall Configuration",
+      "url": "https://vercel.com/docs/rest-api/security/update-team-firewall-configuration",
+      "fetchUrl": "https://vercel.com/docs/rest-api/security/update-team-firewall-configuration.md"
     },
     {
       "title": "Create a Blob store",
@@ -9312,7 +9652,7 @@
       "fetchUrl": "https://vercel.com/docs/vercel-firewall/egress-firewall.md"
     },
     {
-      "title": "Using the REST API with the Firewall",
+      "title": "Configure Vercel Firewall with the REST API or Terraform",
       "url": "https://vercel.com/docs/vercel-firewall/firewall-api",
       "fetchUrl": "https://vercel.com/docs/vercel-firewall/firewall-api.md"
     },

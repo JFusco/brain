@@ -28,6 +28,7 @@ Route browser loading, rendering, Core Web Vitals, profiling, budgets, caching a
 - [Attribute batch time before optimizing local history scans](batch-time-and-history-indexes.md)
 - [Choose image loading by visibility](image-loading-playbook.md)
 - [Measure CMS rendering cost before changing delivery](cms-rendering-cost.md)
+- [Measure missing responses alongside command latency](local-command-deadlines.md)
 <!-- brain:curated:end -->
 
 <!-- brain:official:start -->

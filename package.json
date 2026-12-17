@@ -1,14 +1,14 @@
 {
   "name": "personal-brain",
-  "packageManager": "pnpm@12.27.0",
+  "packageManager": "pnpm@12.28.0",
   "private": true,
   "type": "module",
   "engines": {
     "node": ">=24.14.0"
   },
   "dependencies": {
-    "cms-field-vocabulary": "1.12.8",
-    "ui-design-brain": "1.18.11"
+    "cms-field-vocabulary": "1.15.5",
+    "ui-design-brain": "1.18.13"
   },
   "scripts": {
     "start": "pnpm --dir web/brain install --frozen-lockfile --prefer-offline && pnpm run viewer:build && node scripts/brain.mjs visual serve",

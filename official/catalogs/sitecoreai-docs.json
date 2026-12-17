@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "source": "sitecoreai-docs",
-  "revision": "ae176a187de103bb91679f22742327a98ba6d744ec237a3545c02d0808e57158",
+  "revision": "89dd7e6d16a5292cc7669cad46a302bac56894cc898355657cc311706555f2ee",
   "origin": "https://doc.sitecore.com/sai/en/developers/sitecoreai/sitemap.xml",
   "skills": [],
   "docs": [],
@@ -445,46 +445,6 @@
       "title": "content modeling and presentation / sitecoreai for developers.html",
       "url": "https://doc.sitecore.com/sai/en/developers/sitecoreai/content-modeling-and-presentation/sitecoreai-for-developers.html",
       "fetchUrl": "https://doc.sitecore.com/sai/en/developers/sitecoreai/content-modeling-and-presentation/sitecoreai-for-developers.html"
-    },
-    {
-      "title": "sitecoreai for developers / best practices.html",
-      "url": "https://doc.sitecore.com/sai/en/developers/sitecoreai/content-modeling-and-presentation/sitecoreai-for-developers/best-practices.html",
-      "fetchUrl": "https://doc.sitecore.com/sai/en/developers/sitecoreai/content-modeling-and-presentation/sitecoreai-for-developers/best-practices.html"
-    },
-    {
-      "title": "best practices / recommendations  enhancing sxa performance.html",
-      "url": "https://doc.sitecore.com/sai/en/developers/sitecoreai/content-modeling-and-presentation/sitecoreai-for-developers/best-practices/recommendations--enhancing-sxa-performance.html",
-      "fetchUrl": "https://doc.sitecore.com/sai/en/developers/sitecoreai/content-modeling-and-presentation/sitecoreai-for-developers/best-practices/recommendations--enhancing-sxa-performance.html"
-    },
-    {
-      "title": "best practices / recommendations  extending sxa.html",
-      "url": "https://doc.sitecore.com/sai/en/developers/sitecoreai/content-modeling-and-presentation/sitecoreai-for-developers/best-practices/recommendations--extending-sxa.html",
-      "fetchUrl": "https://doc.sitecore.com/sai/en/developers/sitecoreai/content-modeling-and-presentation/sitecoreai-for-developers/best-practices/recommendations--extending-sxa.html"
-    },
-    {
-      "title": "best practices / recommendations  sharing content.html",
-      "url": "https://doc.sitecore.com/sai/en/developers/sitecoreai/content-modeling-and-presentation/sitecoreai-for-developers/best-practices/recommendations--sharing-content.html",
-      "fetchUrl": "https://doc.sitecore.com/sai/en/developers/sitecoreai/content-modeling-and-presentation/sitecoreai-for-developers/best-practices/recommendations--sharing-content.html"
-    },
-    {
-      "title": "best practices / recommendations  structuring pages.html",
-      "url": "https://doc.sitecore.com/sai/en/developers/sitecoreai/content-modeling-and-presentation/sitecoreai-for-developers/best-practices/recommendations--structuring-pages.html",
-      "fetchUrl": "https://doc.sitecore.com/sai/en/developers/sitecoreai/content-modeling-and-presentation/sitecoreai-for-developers/best-practices/recommendations--structuring-pages.html"
-    },
-    {
-      "title": "best practices / recommendations  using renderings.html",
-      "url": "https://doc.sitecore.com/sai/en/developers/sitecoreai/content-modeling-and-presentation/sitecoreai-for-developers/best-practices/recommendations--using-renderings.html",
-      "fetchUrl": "https://doc.sitecore.com/sai/en/developers/sitecoreai/content-modeling-and-presentation/sitecoreai-for-developers/best-practices/recommendations--using-renderings.html"
-    },
-    {
-      "title": "best practices / recommendations  working with data sources and media.html",
-      "url": "https://doc.sitecore.com/sai/en/developers/sitecoreai/content-modeling-and-presentation/sitecoreai-for-developers/best-practices/recommendations--working-with-data-sources-and-media.html",
-      "fetchUrl": "https://doc.sitecore.com/sai/en/developers/sitecoreai/content-modeling-and-presentation/sitecoreai-for-developers/best-practices/recommendations--working-with-data-sources-and-media.html"
-    },
-    {
-      "title": "best practices / recommendations structuring content for performance.html",
-      "url": "https://doc.sitecore.com/sai/en/developers/sitecoreai/content-modeling-and-presentation/sitecoreai-for-developers/best-practices/recommendations-structuring-content-for-performance.html",
-      "fetchUrl": "https://doc.sitecore.com/sai/en/developers/sitecoreai/content-modeling-and-presentation/sitecoreai-for-developers/best-practices/recommendations-structuring-content-for-performance.html"
     },
     {
       "title": "sitecoreai for developers / content editor items.html",
@@ -1080,6 +1040,11 @@
       "title": "development / rebuild search indexes.html",
       "url": "https://doc.sitecore.com/sai/en/developers/sitecoreai/development/rebuild-search-indexes.html",
       "fetchUrl": "https://doc.sitecore.com/sai/en/developers/sitecoreai/development/rebuild-search-indexes.html"
+    },
+    {
+      "title": "development / scheduled tasks.html",
+      "url": "https://doc.sitecore.com/sai/en/developers/sitecoreai/development/scheduled-tasks.html",
+      "fetchUrl": "https://doc.sitecore.com/sai/en/developers/sitecoreai/development/scheduled-tasks.html"
     },
     {
       "title": "development / serialization in sitecore.html",
