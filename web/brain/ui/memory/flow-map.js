@@ -1,7 +1,7 @@
-import { highlight } from './selection-motion.js';
+import { segments, pressSegment } from '../segments.js';
 import { element } from '../../lib/dom.js';
 import { corners, pages, direction } from './flow-routes.js';
-import { button } from './panel.js';
+import { button } from '../../lib/controls.js';
 
 const steps = {
   handoff: 'Handoff acceptance',
@@ -58,17 +58,16 @@ function detail(panel, row) {
   panel.replaceChildren(status, title, dl);
 }
 export function flowMap(container, inspector, rows) {
-  const nav = element('div', ''),
+  const nav = segments('Information route categories'),
     field = element('div', '');
-  nav.className = 'pm-flow-switch';
+  nav.className += ' pm-flow-switch';
   field.className = 'pm-flow-field';
   field.setAttribute('role', 'group');
   field.setAttribute('aria-label', 'Information routes');
   container.className = 'pm-flow';
   container.replaceChildren(nav, field);
   function draw(page, tab) {
-    for (const item of nav.children) item.setAttribute('aria-pressed', String(item === tab));
-    highlight(nav);
+    pressSegment(nav, tab);
     const svg = vector('svg', {
       viewBox: '0 0 100 100',
       preserveAspectRatio: 'none',
@@ -107,7 +106,7 @@ export function flowMap(container, inspector, rows) {
           vector('path', { d, class: cls, pathLength: 100, 'vector-effect': 'non-scaling-stroke' }),
         );
       }
-      group.style.setProperty('--offset', -choices.length * 0.73 + 's');
+      group.dataset.delay = String(-choices.length * 0.63);
       svg.append(group);
       const label = steps[id] ? (id === 'handoff' ? 'Accept' : 'Retrieve') : row.label;
       const control = button(label + ' ' + direction[id], () => {

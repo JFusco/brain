@@ -8,7 +8,7 @@ import { activated, pendingJob } from './ack.js';
 import { folderCoverage } from './folder-coverage.js';
 import { mountCheckout, pollSetup, reviewSetup } from './setup-state.js';
 import { element } from '../../lib/dom.js';
-import { actionRow, button } from './panel.js';
+import { actionRow, button, submitButton } from '../../lib/controls.js';
 
 export async function setupPanel(
   content,
@@ -119,7 +119,7 @@ export async function setupPanel(
       'Recall defaults to this checkout and task. A sharing pair grants informational recall within the repository. Disabling revokes every checkout. Older runtimes become inactive after upgrade.',
     ),
   );
-  const submit = element('button', 'Review setup');
+  const submit = submitButton('Review setup');
   const showForm = () => {
     submit.disabled = !!checkout.pending;
     if (withdraw) withdraw.disabled = submit.disabled;

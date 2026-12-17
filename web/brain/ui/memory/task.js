@@ -1,4 +1,4 @@
-import { picker } from './panel.js';
+import { picker } from '../../lib/controls.js';
 
 export function taskSelection(tasks, state, change) {
   const chosen = tasks.find(

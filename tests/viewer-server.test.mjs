@@ -17,6 +17,7 @@ test('the viewer accepts only loopback same-origin requests', () => {
 
 test('only allowlisted built assets are served', () => {
   assert.equal(assetFile('/'), 'index.html');
+  assert.equal(assetFile('/styleguide.html'), 'styleguide.html');
   assert.equal(assetFile('/assets/index-abc_1.js'), 'assets/index-abc_1.js');
   assert.equal(assetFile('/assets/style.css'), 'assets/style.css');
   for (const path of [
@@ -26,6 +27,7 @@ test('only allowlisted built assets are served', () => {
     '/assets/a/b.js',
     '/assets/x.map',
     '/index.html.bak',
+    '/preview.html',
   ])
     assert.equal(assetFile(path), null, path);
 });

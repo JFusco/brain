@@ -1,5 +1,5 @@
 import { element } from '../../lib/dom.js';
-import { button } from './panel.js';
+import { button } from '../../lib/controls.js';
 import { recordStatus } from './record.js';
 
 const kinds = { prompt: 'Prompt topics', tool: 'Tool', stop: 'Turn end', checkpoint: 'Checkpoint' };

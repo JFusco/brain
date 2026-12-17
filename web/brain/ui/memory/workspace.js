@@ -7,7 +7,8 @@ import { loadActivity } from './activity.js';
 import { taskSelection } from './task.js';
 import { explore } from './explore.js';
 import { element } from '../../lib/dom.js';
-import { button, notice, disableButton } from './panel.js';
+import { button } from '../../lib/controls.js';
+import { notice, disableButton } from './panel.js';
 import { skipped } from './skipped.js';
 import { timeline } from './timeline.js';
 

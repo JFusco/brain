@@ -5,7 +5,7 @@ import { resetSession } from '../model/session.js';
 import { state } from '../model/state.js';
 import { overview } from '../scene/focus.js';
 import { rebuild } from '../scene/network.js';
-import { coverage } from '../ui/metrics.js';
+import { coverage } from '../ui/domains.js';
 
 function renderInventory(graph) {
   const notes = graph.nodes.filter(n => n.kind === 'curated-note').length,
@@ -38,6 +38,7 @@ export async function loadGraph() {
   const prior = state.known;
   state.known = new Set(next.nodes.map(n => n.id));
   state.graph = next;
+  if (!next.domains.includes(state.focusedDomain)) state.focusedDomain = '';
   state.lastGraph = next.snapshot;
   resetSession();
   overview();

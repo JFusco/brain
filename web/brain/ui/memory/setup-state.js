@@ -1,7 +1,7 @@
 import { activated, pendingJob } from './ack.js';
 import { validReview } from './permission-contract.js';
 import { element } from '../../lib/dom.js';
-import { button } from './panel.js';
+import { button } from '../../lib/controls.js';
 
 export function mountCheckout(checkouts, project, signal, update) {
   if (!checkouts.has(project)) checkouts.set(project, { withdrawn: new Set() });

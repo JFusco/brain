@@ -1,13 +1,13 @@
+import { cancelFrame, frame } from 'motion';
 import { $ } from '../lib/dom.js';
 import { hash } from '../lib/hash.js';
-import { metricDisplays, nodeObjects, reduced, starLabels, state } from '../model/state.js';
+import { nodeObjects, reduced, starLabels, state } from '../model/state.js';
 import { color, connectionColor, connectionWidth, scanLevel } from './colors.js';
 import { orbitPosition } from './galaxy.js';
-import { placed } from './network.js';
 import { drawHeartbeat } from '../ui/heartbeat.js';
 import { searchVisual } from './search-visual.js';
 
-let lastFrame = 0;
+const origin = { x: 0, y: 0, z: 0 };
 
 // Orbits the decorative dust and lights around their moving system centers.
 function orbitGalaxy(galaxy, t) {
@@ -17,7 +17,7 @@ function orbitGalaxy(galaxy, t) {
   const centers = galaxy.userData.systems.map(system => orbitPosition(system, t));
   for (let i = 0; i < positions.count; i++) {
     const particle = particles[i],
-      center = particle.cluster < 0 ? { x: 0, y: 0, z: 0 } : centers[particle.cluster],
+      center = particle.cluster < 0 ? origin : centers[particle.cluster],
       angle = particle.angle + t * particle.speed;
     positions.setXYZ(
       i,
@@ -40,32 +40,32 @@ function pulseCorona(corona) {
   corona.material.opacity = (1 - progress) * (state.searchStage === 'found' ? 0.65 : 0.3);
 }
 
-// Eases each dashboard counter toward its latest total.
-function tweenMetrics(delta) {
-  for (const display of metricDisplays.values())
-    if (display.value !== display.target) {
-      display.value = reduced.matches
-        ? display.target
-        : display.value + (display.target - display.value) * Math.min(1, delta / 160);
-      if (Math.abs(display.target - display.value) < 0.05) display.value = display.target;
-      display.number.textContent = Math.round(display.value).toLocaleString();
-    }
+// Do not render the galaxy behind Project Memory. Resume the same camera and
+// visual clock when Knowledge is visible again.
+export function motion() {
+  const { network } = state;
+  if (!network) return;
+  if (document.hidden || $('knowledge-panel').inert) {
+    cancelFrame(animate);
+    network.pauseAnimation();
+  } else {
+    network.resumeAnimation();
+    frame.update(animate, true);
+  }
 }
 
-export function animate(timestamp) {
-  const delta = lastFrame ? Math.min(timestamp - lastFrame, 50) : 0;
-  lastFrame = timestamp;
+// Motion supplies a bounded frame delta for the entire Three.js scene.
+function animate({ delta }) {
   const { network, galaxy, intakeLayer, focusGraph } = state;
   if (network && !document.hidden) {
     if (!reduced.matches) {
       state.visualTime += delta;
       const t = state.visualTime / 1000;
-      if (galaxy) orbitGalaxy(galaxy, t);
+      if (galaxy?.visible) orbitGalaxy(galaxy, t);
       for (const n of network.graphData().nodes) {
-        const p = placed(n),
-          phase = hash(n.id);
-        n.x = p.x + (n.id === focusGraph?.id ? 0 : Math.sin(t * 0.3 + phase) * 1.1);
-        n.y = p.y + (n.id === focusGraph?.id ? 0 : Math.cos(t * 0.24 + phase) * 1.1);
+        const phase = hash(n.id);
+        n.x = n.fx + (n.id === focusGraph?.id ? 0 : Math.sin(t * 0.3 + phase) * 1.1);
+        n.y = n.fy + (n.id === focusGraph?.id ? 0 : Math.cos(t * 0.24 + phase) * 1.1);
       }
     }
     if (state.searchStage !== 'idle' && Date.now() > state.searchUntil) searchVisual('idle');
@@ -97,11 +97,8 @@ export function animate(timestamp) {
       const label = starLabels.get(node.id);
       if (label) {
         const point = network.graph2ScreenCoords(node.x, node.y, node.z);
-        label.style.left = point.x + 'px';
-        label.style.top = point.y + 13 + 'px';
+        label.style.translate = `${point.x}px ${point.y + 13}px`;
       }
     }
-    tweenMetrics(delta);
   }
-  requestAnimationFrame(animate);
 }

@@ -1,6 +1,6 @@
 import { element } from '../../lib/dom.js';
 import { sourceReviews } from './pending.js';
-import { button } from './panel.js';
+import { button, submitButton } from '../../lib/controls.js';
 
 // Project Memory gives a corrected record a new ID and deletes its old ID.
 const removesSource = action => action === 'forget_outcome' || action === 'correct_outcome';
@@ -103,7 +103,7 @@ export function correction(panel, controls, statements, version, action, mutate,
         form.append(label);
       }
       form.append(
-        element('button', 'Save reviewed correction'),
+        submitButton('Save reviewed correction'),
         button('Cancel', () => {
           open = false;
           form.remove();

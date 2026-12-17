@@ -1,6 +1,7 @@
+import { confirmAction } from '../confirm.js';
 import { validProposal, sameProposal } from './proposal-context.js';
 import { element } from '../../lib/dom.js';
-import { button } from './panel.js';
+import { button } from '../../lib/controls.js';
 import { commit, proposalDecision, sourceReviews } from './pending.js';
 
 export async function reviewProposal(
@@ -136,8 +137,9 @@ export async function reviewProposal(
         )
           return conflict();
         if (!current() || text !== field.value) return;
-        if (window.confirm('Approve this exact note?\n' + final.final.text) && current())
-          await decide('approve', final);
+        await confirmAction('Approve note', 'Approve this exact note?\n' + final.final.text, () => {
+          if (current() && text === field.value) return decide('approve', final);
+        });
       } catch (error) {
         if (current() && error.message === '409') return conflict();
         if (current()) fail(error);

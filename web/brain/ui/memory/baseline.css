@@ -1,12 +1,9 @@
-.pm-baseline summary::after {
-  flex-shrink: 0;
-}
 .pm-baseline summary span {
   text-align: center;
   flex-shrink: 0;
   color: #91edca;
   background: #103831;
-  font-size: 12px;
+  font-size: var(--text-caption);
 }
 .pm-baseline li {
   display: block;
@@ -15,8 +12,8 @@
 }
 .pm-baseline em {
   margin-left: 12px;
-  color: #ffd590;
-  font-size: 12px;
+  color: var(--color-warning);
+  font-size: var(--text-caption);
   font-style: normal;
 }
 #memory-panel .pm-baseline li p {

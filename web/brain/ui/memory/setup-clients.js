@@ -2,7 +2,7 @@ import { hasPlan, sameParent } from './permission-contract.js';
 import { permissionReview } from './permission-review.js';
 import { withdrawalSummary } from './withdrawal.js';
 import { element } from '../../lib/dom.js';
-import { actionRow, button } from './panel.js';
+import { actionRow, button } from '../../lib/controls.js';
 
 const clientNames = {
   codex: 'Codex CLI',

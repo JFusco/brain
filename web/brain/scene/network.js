@@ -1,7 +1,9 @@
+import { button } from '../lib/controls.js';
 import ForceGraph3D from '3d-force-graph';
 import * as THREE from 'three';
 import { $, element } from '../lib/dom.js';
 import { displayPosition, isVisible } from '../lib/layout.js';
+import { cancelMotion, staggerIn } from '../model/motion.js';
 import { navigate } from '../model/navigation.js';
 import { nodeObjects, reduced, starLabels, state } from '../model/state.js';
 import { color, connectionColor, connectionWidth, energized } from './colors.js';
@@ -34,27 +36,19 @@ export function rebuild() {
   if (focusGraph)
     for (const id of focusGraph.neighbors) {
       const node = graph.nodes.find(n => n.id === id),
-        button = element('button', node.title);
-      button.className = 'star-label';
-      button.onclick = () => navigate(id);
-      button.title = node.title;
-      starLabels.set(id, button);
-      $('star-labels').append(button);
+        control = button(node.title, () => navigate(id));
+      control.className = 'star-label';
+      control.title = node.title;
+      starLabels.set(id, control);
+      $('star-labels').append(control);
     }
+  if (focusGraph) staggerIn(starLabels.values(), true);
 }
 
 export function resizeScene() {
   if (!state.network) return;
   const r = $('scene').getBoundingClientRect();
   state.network.width(r.width).height(r.height);
-}
-
-export function motion() {
-  const { network } = state;
-  if (!network) return;
-  network.controls().autoRotate = false;
-  if (document.hidden) network.pauseAnimation();
-  else network.resumeAnimation();
 }
 
 export function createNetwork(texture) {
@@ -105,6 +99,7 @@ export function createNetwork(texture) {
     .d3VelocityDecay(0.9)
     .cooldownTicks(1);
   network.cameraPosition({ x: 0, y: 0, z: 420 });
+  network.controls().addEventListener('start', () => cancelMotion(network));
   network.controls().enableDamping = true;
   network.controls().dampingFactor = 0.08;
   return network;

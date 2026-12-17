@@ -20,10 +20,10 @@ const RULES = [
   [/^scripts\/lib\/branch\//, 'branch'],
   [/^scripts\/lib\/tree\//, 'tree'],
   [/^scripts\/(hosted\/|quality\/)?[^/]+\.(mjs|cjs)$/, 'root'],
-  [/^web\/brain\/lib\//, 'leaf'],
+  [/^web\/brain\/(lib|tokens)\//, 'leaf'],
   [/^web\/brain\/model\//, 'branch'],
   [/^web\/brain\/(scene|ui|live)\//, 'tree'],
-  [/^web\/brain\/main\.js$/, 'root'],
+  [/^web\/brain\/(main|styleguide|vite\.config)\.js$/, 'root'],
 ];
 
 export function layerOf(file) {

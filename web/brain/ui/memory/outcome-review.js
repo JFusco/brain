@@ -1,9 +1,10 @@
+import { confirmAction } from '../confirm.js';
 import { recurrence } from './recurrence.js';
 import { checkResult } from './check-result.js';
 import { correction, trackOutcome } from './operation.js';
 import { proposalControl } from './proposal-control.js';
 import { element } from '../../lib/dom.js';
-import { button } from './panel.js';
+import { button } from '../../lib/controls.js';
 import { continuation } from './handoff.js';
 import { outcomeDetail } from './pending.js';
 import { previewCheckpoint } from './record.js';
@@ -158,7 +159,9 @@ export async function outcomeInspector(
   if (!data.expired && data.statements?.decision && !data.decision)
     controls.append(
       action('Confirm decision', () => {
-        if (window.confirm(data.statements.decision)) mutate('confirm_decision', { version });
+        confirmAction('Confirm decision', data.statements.decision, () => {
+          mutate('confirm_decision', { version });
+        });
       }),
     );
   const review = { id, version, section: proposal?.section, api, fail, active, mounted, reviewed };
@@ -183,8 +186,9 @@ export async function outcomeInspector(
     });
   controls.append(
     action('Forget outcome', () => {
-      if (window.confirm('Forget this outcome and its dependent evidence?'))
+      confirmAction('Forget outcome', 'Forget this outcome and its dependent evidence?', () => {
         mutate('forget_outcome', { version });
+      });
     }),
   );
 }

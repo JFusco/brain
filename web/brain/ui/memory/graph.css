@@ -27,7 +27,7 @@
   flex-direction: column;
   align-items: center;
   justify-content: space-around;
-  gap: 16px;
+  gap: var(--spacing-inset);
   --node: #91ebc9;
 }
 .pm-rail:first-child {
@@ -42,8 +42,8 @@
   min-width: min(78%, 98px);
   max-width: 78%;
   padding: 9px 6px;
-  border-radius: 9px;
-  font-size: 13px;
+  border-radius: var(--radius-group);
+  font-size: var(--text-control);
   background: #091b29;
   overflow-wrap: anywhere;
 }
@@ -77,7 +77,7 @@
   box-shadow: 0 0 0 3px color-mix(in srgb, var(--node) 10%, transparent);
 }
 #memory-panel .pm-rail small {
-  font: 11px/1.4 system-ui;
+  font: 11px/1.4 var(--font-sans);
   margin: 3px 0 0;
 }
 .pm-wires {
@@ -112,54 +112,6 @@
   stroke-dasharray: 24 110;
   stroke-width: 3;
 }
-@keyframes pm-current {
-  0% {
-    stroke-dashoffset: 0;
-    opacity: 0;
-  }
-  14%,
-  84% {
-    opacity: 1;
-  }
-  100% {
-    stroke-dashoffset: -100;
-    opacity: 0;
-  }
-}
-@keyframes pm-highlight {
-  0% {
-    stroke-dashoffset: 24;
-    opacity: 0;
-  }
-  20%,
-  76% {
-    opacity: 1;
-  }
-  100% {
-    stroke-dashoffset: -100;
-    opacity: 0;
-  }
-}
-@keyframes pm-breathe {
-  0%,
-  100% {
-    box-shadow: 0 0 0 3px color-mix(in srgb, var(--node) 9%, transparent);
-  }
-  50% {
-    box-shadow: 0 0 14px 2px color-mix(in srgb, var(--node) 22%, transparent);
-  }
-}
-@media (prefers-reduced-motion: no-preference) {
-  .pm-network:not(.pm-paused) .pm-stream {
-    animation: pm-current 2.8s linear infinite;
-  }
-  .pm-network:not(.pm-paused) .pm-flash {
-    animation: pm-highlight 0.55s ease-out;
-  }
-  .pm-network:not(.pm-paused) button[aria-pressed='true'] {
-    animation: pm-breathe 3.6s ease-in-out infinite;
-  }
-}
 @media (prefers-reduced-motion: reduce) {
   .pm-pause {
     display: none;
@@ -171,7 +123,7 @@
     letter-spacing: 0;
   }
   .pm-rail button {
-    font-size: 12px;
+    font-size: var(--text-caption);
     max-width: 90%;
     padding: 9px 3px;
     min-height: 44px;

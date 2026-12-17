@@ -1,41 +1,30 @@
+import { slide } from '../surface-motion.js';
+import { cancelMotion } from '../../model/motion.js';
+
 // Slide only the private panel. The public scene keeps its position underneath.
 export function panelMotion(panel, clear) {
-  let current;
+  let moving = false;
   function stop() {
-    current?.cancel();
-    current = undefined;
+    cancelMotion(panel);
+    moving = false;
     document.body.classList.toggle('pm-sliding', false);
   }
   function show(open, immediate = false) {
-    const moving = !!current;
+    const changed = open === panel.hidden || moving;
     const from = moving ? getComputedStyle(panel).transform : open ? 'translateX(-100%)' : 'none';
     stop();
-    const changed = open === panel.hidden || moving;
     panel.hidden = !open;
     panel.inert = !open;
     panel.setAttribute('aria-hidden', String(!open));
     document.body.classList.toggle('in-memory', open);
-    if (
-      !changed ||
-      immediate ||
-      !panel.animate ||
-      document.hidden ||
-      window.matchMedia('(prefers-reduced-motion: reduce)').matches
-    ) {
-      if (!open) clear();
-      return;
-    }
-    document.body.classList.toggle('pm-sliding', true);
-    const motion = panel.animate(
-      [{ transform: from }, { transform: open ? 'none' : 'translateX(-100%)' }],
-      { duration: open ? 360 : 290, easing: 'cubic-bezier(0.18, 0.9, 0.21, 1)', fill: 'both' },
-    );
-    current = motion;
-    motion.onfinish = () => {
-      if (current !== motion) return;
+    function finish() {
       stop();
       if (!open) clear();
-    };
+    }
+    if (!changed || immediate) return finish();
+    moving = true;
+    document.body.classList.toggle('pm-sliding', true);
+    slide(panel, open, 'left', finish, from);
   }
   return { show, stop };
 }

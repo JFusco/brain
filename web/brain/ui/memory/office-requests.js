@@ -1,5 +1,6 @@
+import { confirmAction } from '../confirm.js';
 import { element } from '../../lib/dom.js';
-import { actionRow, button } from './panel.js';
+import { actionRow, button } from '../../lib/controls.js';
 import { checkoutLabel, renderResults } from './office-results.js';
 
 export const busy = binding => !!(binding?.hiding || binding?.revoking);
@@ -35,9 +36,16 @@ export function boundOffice(
   function showResults(data, id) {
     const incidents = data.incidents?.filter(row => !hidden.has(row.incidentId));
     const state = data.state === 'ok' && !incidents?.length ? 'empty' : data.state;
-    renderResults(stream, { ...data, state, incidents }, async incident => {
+    renderResults(stream, { ...data, state, incidents }, incident => {
       if (!current(id) || hidden.has(incident)) return;
-      if (!window.confirm('Hide this incident and linked retries for 90 days?')) return;
+      return confirmAction(
+        'Hide incident',
+        'Hide this incident and linked retries for 90 days?',
+        () => hide(incident),
+      );
+    });
+    async function hide(incident) {
+      if (!current(id) || hidden.has(incident)) return;
       const hiding = ++sequence;
       binding.hiding = true;
       view.sync();
@@ -54,7 +62,7 @@ export function boundOffice(
       if (binding.withdrawn) return;
       settle();
       if (current(hiding)) showResults(data, hiding);
-    });
+    }
   }
 
   async function results() {
@@ -82,8 +90,12 @@ export function boundOffice(
   }
 
   async function disconnect() {
-    if (!active() || binding.revoking || !window.confirm('Stop reading this Office project?'))
-      return;
+    if (!active() || binding.revoking) return;
+    return confirmAction('Disconnect Office', 'Stop reading this Office project?', revokeBinding);
+  }
+
+  async function revokeBinding() {
+    if (!active() || binding.revoking) return;
     ++sequence;
     binding.revoking = true;
     view.sync();

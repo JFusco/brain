@@ -3,7 +3,7 @@
 }
 .pm-checkout-id,
 .pm-impact {
-  border: 1px solid #2b465a;
+  border: 1px solid var(--color-line);
   border-radius: 0.625rem;
   padding: 1rem;
   background: #081522;
@@ -34,10 +34,8 @@
 }
 .pm-checkout-id code {
   display: block;
-  color: #adcadb;
-  font:
-    0.8125rem/1.55 ui-monospace,
-    monospace;
+  color: var(--color-muted);
+  font: var(--text-control)/1.55 var(--font-mono);
   margin-top: 0.25rem;
   overflow-wrap: anywhere;
 }

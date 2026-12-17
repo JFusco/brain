@@ -1,5 +1,6 @@
+import { confirmAction } from '../confirm.js';
 import { element } from '../../lib/dom.js';
-import { button } from './panel.js';
+import { button, submitButton } from '../../lib/controls.js';
 import { continuation } from './handoff.js';
 import { onCommit } from './pending.js';
 import { recordKey } from './mutation.js';
@@ -131,7 +132,7 @@ export function detail(item, change, consult, records) {
           );
         };
         form.append(
-          element('button', 'Save correction'),
+          submitButton('Save correction'),
           button('Cancel', () => {
             if (editing !== form) return;
             editing = undefined;
@@ -145,8 +146,9 @@ export function detail(item, change, consult, records) {
   }
   controls.append(
     editButton('Forget', () => {
-      if (window.confirm('Permanently forget this record and its search entry?'))
+      confirmAction('Forget record', 'Permanently forget this record and its search entry?', () => {
         change('forget', item.id);
+      });
     }),
     button('Consult Brain', consult),
   );

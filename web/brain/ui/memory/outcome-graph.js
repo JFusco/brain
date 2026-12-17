@@ -2,7 +2,7 @@ import { outcomeDisplay } from './outcome-display.js';
 import { reviewSupport } from './review-support.js';
 import { flowMap } from './flow-map.js';
 import { element } from '../../lib/dom.js';
-import { button } from './panel.js';
+import { button, submitButton } from '../../lib/controls.js';
 import { pendingOutcomes } from './operation.js';
 import { outcomeSelection } from './selection.js';
 import { readRevisions } from './revisions.js';
@@ -80,7 +80,7 @@ export async function relationshipView(content, options) {
       wrapper.append(input);
       form.append(wrapper);
     }
-    form.append(element('button', 'Apply filters'));
+    form.append(submitButton('Apply filters'));
     form.onsubmit = e => {
       e.preventDefault();
       params = Object.fromEntries([...new FormData(form)].filter(([, v]) => v));

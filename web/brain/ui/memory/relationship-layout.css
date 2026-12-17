@@ -1,17 +1,17 @@
 .pm-motion-bar {
   margin-block-start: 1rem;
-  border: 1px solid #28475b;
-  background: #091a28;
-  border-radius: 0.75rem;
+  border: 1px solid var(--color-line);
+  background: var(--color-surface);
+  border-radius: var(--radius-panel);
   padding: 1rem;
 }
 #memory-panel .pm-motion-bar h2 {
   margin: 0 0 0.25rem;
-  font-size: 1.125rem;
+  font-size: var(--text-heading);
 }
 #memory-panel .pm-motion-bar small {
-  color: #adc4d5;
-  font: 0.875rem/1.5 system-ui;
+  color: var(--color-muted);
+  font: var(--text-body)/1.5 var(--font-sans);
 }
 .pm-relationships {
   display: grid;

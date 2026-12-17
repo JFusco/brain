@@ -18,7 +18,7 @@
 }
 .pm-office-entry {
   padding-block: 1rem;
-  border-top: 1px solid #28475b;
+  border-top: 1px solid var(--color-line);
 }
 .pm-office-entry ol {
   display: grid;
@@ -33,7 +33,7 @@
   }
 }
 #memory-panel .pm-office-entry h3 {
-  font: 600 1rem/1.4 system-ui;
+  font: 600 1rem/1.4 var(--font-sans);
   letter-spacing: normal;
 }
 #memory-panel .pm-setup :is(h2, p, fieldset, small) {
@@ -71,6 +71,6 @@
     grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
   }
   .pm-setup label {
-    font-size: 0.8125rem;
+    font-size: var(--text-control);
   }
 }

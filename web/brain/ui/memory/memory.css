@@ -1,28 +1,4 @@
 @import './motion.css';
-#views {
-  display: flex;
-  gap: 2px;
-  padding: 3px;
-  border: 1px solid #234155;
-  background: #061320eb;
-  border-radius: 9px;
-  pointer-events: auto;
-}
-#views button {
-  font-size: 12px;
-  white-space: nowrap;
-  background: transparent;
-  color: #90abbf;
-  border: none;
-  padding: 7px 11px;
-}
-#views button[aria-selected='false']:hover {
-  background: #16334960;
-}
-#views [aria-selected='true'],
-#views button:hover {
-  color: #b8edff;
-}
 .in-memory #scene {
   pointer-events: none;
 }
@@ -44,35 +20,31 @@
   background: radial-gradient(ellipse at 75% 0%, #0b1f2d, #030812 70%);
   padding: 16px max(5vw, calc((100% - 1120px) / 2)) 60px;
   overflow: auto;
-  font-size: 14px;
+  font-size: var(--text-body);
   line-height: 1.5;
   overflow-wrap: anywhere;
 }
 #memory-panel h1 {
-  font-size: 24px;
-  font-weight: 550;
+  font-size: var(--text-title);
+  font-weight: var(--font-weight-label);
   margin: 0;
 }
 #memory-panel h2 {
-  font-size: 18px;
+  font-size: var(--text-heading);
   font-weight: 530;
 }
 #memory-panel small,
 #memory-panel p {
-  color: #9fb6c7;
+  color: var(--color-muted);
   display: block;
   margin: 10px 0;
 }
 #memory-panel small {
-  font:
-    12px/1.6 ui-monospace,
-    monospace;
+  font: 12px/1.6 var(--font-mono);
 }
 #memory-panel .pm-eyebrow {
-  font:
-    11px ui-monospace,
-    monospace;
-  letter-spacing: 2px;
+  font: 11px var(--font-mono);
+  letter-spacing: var(--tracking-label);
   color: #79e3c1;
   text-transform: uppercase;
 }
@@ -88,16 +60,12 @@
 .pm-pair,
 .pm-card,
 .pm-map {
-  border: 1px solid #204051;
-  border-radius: 14px;
-  background: #081421e8;
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-panel);
+  background: var(--color-surface);
 }
 .pm-controls {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  flex-wrap: wrap;
-  margin: 18px 0;
+  @apply flex flex-wrap items-center gap-row my-4.5;
 }
 .pm-controls select,
 .pm-controls input {
@@ -110,7 +78,7 @@
 .pm-layout {
   display: grid;
   grid-template-columns: minmax(260px, 2fr) minmax(0, 3fr);
-  gap: 24px;
+  gap: var(--spacing-section);
   align-items: start;
 }
 .pm-card {
@@ -122,7 +90,7 @@
   margin: 20px 0;
 }
 .pm-card dt {
-  font-size: 12px;
+  font-size: var(--text-caption);
   color: #84cef5;
   margin-top: 16px;
 }
@@ -138,12 +106,6 @@
 .pm-card input {
   margin: 4px 0 10px;
 }
-.pm-card button:first-child,
-.pm-pair button {
-  background: #9deaca;
-  color: #06231c;
-  font-weight: 600;
-}
 .pm-list > button {
   display: block;
   width: 100%;
@@ -151,20 +113,20 @@
   padding: 12px 15px;
   margin-bottom: 7px;
   background: #081623;
-  border-radius: 9px;
+  border-radius: var(--radius-group);
 }
 #memory-panel .pm-list small {
   margin: 3px 0;
 }
 .pm-list strong {
-  font-weight: 550;
+  font-weight: var(--font-weight-label);
 }
 .pm-list > button[aria-pressed='true'] {
   border-color: #6ab7d6;
   background: #0e293a;
 }
 .pm-map {
-  padding: 16px;
+  padding: var(--spacing-inset);
 }
 .pm-map div {
   display: flex;
@@ -200,7 +162,7 @@
 }
 @media (max-width: 1100px) {
   header {
-    gap: 12px;
+    gap: var(--spacing-control);
   }
   #inventory {
     display: none;
@@ -209,13 +171,6 @@
 @media (max-width: 760px) {
   header {
     flex-wrap: wrap;
-  }
-  #views {
-    order: 5;
-    flex-basis: 100%;
-  }
-  #views button {
-    flex: 1;
   }
   #memory-panel {
     top: 110px;
@@ -234,7 +189,7 @@
   }
   .pm-card {
     position: static;
-    padding: 16px;
+    padding: var(--spacing-inset);
   }
   .pm-pair {
     margin-top: 5vh;
@@ -247,7 +202,7 @@
     width: 100%;
   }
   .pm-controls button {
-    font-size: 13px;
+    font-size: var(--text-control);
   }
 }
 @media (max-width: 760px) {
@@ -281,6 +236,6 @@
   }
   #search-state,
   #capture-state {
-    top: 145px;
+    top: 156px;
   }
 }

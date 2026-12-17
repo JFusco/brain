@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Brain — Interface style guide</title>
+  </head>
+  <body>
+    <main class="pointer-events-auto mx-auto max-w-6xl px-inset py-8 text-body sm:p-10">
+      <div class="flex items-center justify-between gap-inset">
+        <strong class="text-body tracking-[0.4em]">BRAIN</strong>
+        <nav
+          class="flex flex-wrap justify-end gap-control text-caption sm:gap-section"
+          aria-label="Style guide"
+        >
+          <a href="#controls">Controls</a>
+          <a href="#motion">Motion</a>
+          <a href="#colors">Colors</a>
+          <a href="#type">Type &amp; space</a>
+        </nav>
+      </div>
+      <h1 class="mt-10 mb-row text-4xl font-medium tracking-tight sm:text-5xl">
+        Interface style guide
+      </h1>
+      <p class="mt-0 mb-8 text-base text-muted">
+        Shared components and tokens for Knowledge and Project Memory.
+      </p>
+      <div class="grid gap-inset lg:grid-cols-2">
+        <section class="guide-panel" id="controls">
+          <div class="guide-label">01 &nbsp; Components</div>
+          <h2 class="guide-heading">Controls</h2>
+          <div id="example-group" class="mb-section"></div>
+          <div class="mb-inset flex flex-wrap gap-row" id="fields">
+            <label class="sr-only" for="sample">Example query</label>
+            <input
+              class="min-w-0 flex-1"
+              id="sample"
+              type="search"
+              placeholder="Search knowledge…"
+            />
+          </div>
+          <div id="examples" class="flex flex-wrap items-center gap-row"></div>
+          <p
+            class="mt-inset mb-0 text-caption leading-relaxed text-muted"
+            id="response"
+            role="status"
+          >
+            Try a control or press Tab to see keyboard focus.
+          </p>
+          <details
+            class="mt-inset rounded-group border border-solid border-line bg-surface p-control"
+          >
+            <summary>Expandable section</summary>
+            <p class="mb-0 text-control leading-relaxed text-muted">
+              The chevron rotates as the section expands. Select it again to reverse the motion.
+            </p>
+            <p class="mb-0 text-control text-accent" id="stagger"></p>
+          </details>
+        </section>
+        <section class="guide-panel" id="motion">
+          <div class="flex items-start justify-between gap-row">
+            <div>
+              <div class="guide-label">02 &nbsp; Motion</div>
+              <h2 class="guide-heading">Interaction timing</h2>
+            </div>
+            <button type="button" id="replay">Replay</button>
+          </div>
+          <div class="grid gap-control" id="tracks"></div>
+          <p class="mt-inset mb-0 font-mono text-caption text-muted" id="curve"></p>
+        </section>
+        <section class="guide-panel lg:col-span-2" id="colors">
+          <div class="guide-label">03 &nbsp; Colors</div>
+          <h2 class="guide-heading">Interface palette</h2>
+          <div
+            class="grid grid-cols-2 gap-control sm:grid-cols-4 lg:grid-cols-6"
+            id="swatches"
+          ></div>
+        </section>
+        <section class="guide-panel" id="type">
+          <div class="guide-label">04 &nbsp; Typography</div>
+          <h2 class="guide-heading">Type scale</h2>
+          <div class="grid gap-inset" id="types"></div>
+        </section>
+        <section class="guide-panel">
+          <div class="guide-label">05 &nbsp; Layout</div>
+          <h2 class="guide-heading">Spacing and corners</h2>
+          <div class="grid gap-control" id="space"></div>
+          <div class="mt-section flex gap-control" id="radii"></div>
+        </section>
+      </div>
+    </main>
+    <script type="module" src="./styleguide.js"></script>
+  </body>
+</html>

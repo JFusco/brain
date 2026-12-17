@@ -1,5 +1,7 @@
 // The viewer's shared mutable state. Modules read and update it; nothing here renders.
-export const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+export const reduced = globalThis.matchMedia?.('(prefers-reduced-motion: reduce)') ?? {
+  matches: true,
+};
 
 export const state = {
   graph: null,

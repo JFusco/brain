@@ -31,7 +31,7 @@ export function flow(map, nodes, paths, initial) {
         for (const name of ['pm-stream', 'pm-flash']) {
           const light = path.cloneNode(false);
           light.setAttribute('class', name);
-          light.style.animationDelay = delay + 'ms';
+          light.dataset.delay = String(delay / 1000);
           parts.push(light);
         }
       }

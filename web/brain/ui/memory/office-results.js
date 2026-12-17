@@ -1,5 +1,5 @@
 import { element } from '../../lib/dom.js';
-import { actionRow, button } from './panel.js';
+import { actionRow, button } from '../../lib/controls.js';
 
 export const withdrawal = 'Access was withdrawn. Refresh to review settings.';
 const messages = {
