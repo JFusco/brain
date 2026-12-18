@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "source": "wordpress-docs",
-  "revision": "7d4e897264c24f8c42a7cd0a35251cc29f302550701938c45001551195c24fe2",
+  "revision": "6dc9ca2dec88dc9324e9d530fc7e42f9c75f9b383c6d0dcb307e6cec598785ff",
   "origin": "https://developer.wordpress.org/sitemap.xml",
   "skills": [],
   "docs": [],
@@ -4050,6 +4050,11 @@
       "title": "wordpress org / plugin developer faq",
       "url": "https://developer.wordpress.org/plugins/wordpress-org/plugin-developer-faq/",
       "fetchUrl": "https://developer.wordpress.org/plugins/wordpress-org/plugin-developer-faq/"
+    },
+    {
+      "title": "wordpress org / plugin security",
+      "url": "https://developer.wordpress.org/plugins/wordpress-org/plugin-security/",
+      "fetchUrl": "https://developer.wordpress.org/plugins/wordpress-org/plugin-security/"
     },
     {
       "title": "wordpress org / previews and blueprints",

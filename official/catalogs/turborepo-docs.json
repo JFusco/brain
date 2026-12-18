@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "source": "turborepo-docs",
-  "revision": "55a7c2078c10f17e10d2f8adedd776f11f2de07ed6068dfe6e2f0d197b8eb71f",
+  "revision": "215869e727bc10d9bb5c799675733ead3d54817af8e41d4d60dfbde8e2dbef89",
   "origin": "https://turborepo.dev/llms.txt",
   "skills": [],
   "docs": [],
@@ -25,6 +25,11 @@
       "title": "Internal Packages",
       "url": "https://turborepo.dev/docs/core-concepts/internal-packages",
       "fetchUrl": "https://turborepo.dev/docs/core-concepts/internal-packages.md"
+    },
+    {
+      "title": "Managed toolchains",
+      "url": "https://turborepo.dev/docs/core-concepts/managed-toolchains",
+      "fetchUrl": "https://turborepo.dev/docs/core-concepts/managed-toolchains.md"
     },
     {
       "title": "Package and Task Graphs",
@@ -332,6 +337,11 @@
       "fetchUrl": "https://turborepo.dev/docs/guides/tools/vitest.md"
     },
     {
+      "title": "Updating turbo.lock with dependency bots",
+      "url": "https://turborepo.dev/docs/guides/updating-turbo-lock",
+      "fetchUrl": "https://turborepo.dev/docs/guides/updating-turbo-lock.md"
+    },
+    {
       "title": "Introduction",
       "url": "https://turborepo.dev/docs/index",
       "fetchUrl": "https://turborepo.dev/docs/index.md"
@@ -407,6 +417,11 @@
       "fetchUrl": "https://turborepo.dev/docs/reference.md"
     },
     {
+      "title": "Additional tools",
+      "url": "https://turborepo.dev/docs/reference/additional-tools",
+      "fetchUrl": "https://turborepo.dev/docs/reference/additional-tools.md"
+    },
+    {
       "title": "bin",
       "url": "https://turborepo.dev/docs/reference/bin",
       "fetchUrl": "https://turborepo.dev/docs/reference/bin.md"
@@ -447,6 +462,11 @@
       "fetchUrl": "https://turborepo.dev/docs/reference/eslint-plugin-turbo.md"
     },
     {
+      "title": "exec",
+      "url": "https://turborepo.dev/docs/reference/exec",
+      "fetchUrl": "https://turborepo.dev/docs/reference/exec.md"
+    },
+    {
       "title": "generate",
       "url": "https://turborepo.dev/docs/reference/generate",
       "fetchUrl": "https://turborepo.dev/docs/reference/generate.md"
@@ -455,6 +475,11 @@
       "title": "File glob specification",
       "url": "https://turborepo.dev/docs/reference/globs",
       "fetchUrl": "https://turborepo.dev/docs/reference/globs.md"
+    },
+    {
+      "title": "hook",
+      "url": "https://turborepo.dev/docs/reference/hook",
+      "fetchUrl": "https://turborepo.dev/docs/reference/hook.md"
     },
     {
       "title": "info",
@@ -480,6 +505,11 @@
       "title": "ls",
       "url": "https://turborepo.dev/docs/reference/ls",
       "fetchUrl": "https://turborepo.dev/docs/reference/ls.md"
+    },
+    {
+      "title": "Managed toolchain platforms",
+      "url": "https://turborepo.dev/docs/reference/managed-toolchain-platforms",
+      "fetchUrl": "https://turborepo.dev/docs/reference/managed-toolchain-platforms.md"
     },
     {
       "title": "Options overview",
@@ -510,6 +540,16 @@
       "title": "scan (Deprecated)",
       "url": "https://turborepo.dev/docs/reference/scan",
       "fetchUrl": "https://turborepo.dev/docs/reference/scan.md"
+    },
+    {
+      "title": "setup",
+      "url": "https://turborepo.dev/docs/reference/setup",
+      "fetchUrl": "https://turborepo.dev/docs/reference/setup.md"
+    },
+    {
+      "title": "Setup policy",
+      "url": "https://turborepo.dev/docs/reference/setup-policy",
+      "fetchUrl": "https://turborepo.dev/docs/reference/setup-policy.md"
     },
     {
       "title": "System environment variables",

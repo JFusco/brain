@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "source": "supabase-docs",
-  "revision": "fdf59469184fe4800da45bb90e5edf644ff6b8c608535c29e7d93e5b8809f52c",
+  "revision": "4834e71417416d08b0d19480d51b556dd58374b4ff80492b60acf4ac966990b1",
   "origin": "https://supabase.com/docs/sitemap.xml",
   "skills": [],
   "docs": [],
@@ -295,6 +295,11 @@
       "title": "auth / phone login",
       "url": "https://supabase.com/docs/guides/auth/phone-login",
       "fetchUrl": "https://supabase.com/docs/guides/auth/phone-login.md"
+    },
+    {
+      "title": "phone login / update phone number",
+      "url": "https://supabase.com/docs/guides/auth/phone-login/update-phone-number",
+      "fetchUrl": "https://supabase.com/docs/guides/auth/phone-login/update-phone-number.md"
     },
     {
       "title": "quickstarts / astrojs",
@@ -1125,6 +1130,16 @@
       "title": "pipelines / snowflake",
       "url": "https://supabase.com/docs/guides/database/replication/pipelines/snowflake",
       "fetchUrl": "https://supabase.com/docs/guides/database/replication/pipelines/snowflake.md"
+    },
+    {
+      "title": "replication / read replicas",
+      "url": "https://supabase.com/docs/guides/database/replication/read-replicas",
+      "fetchUrl": "https://supabase.com/docs/guides/database/replication/read-replicas.md"
+    },
+    {
+      "title": "read replicas / getting started",
+      "url": "https://supabase.com/docs/guides/database/replication/read-replicas/getting-started",
+      "fetchUrl": "https://supabase.com/docs/guides/database/replication/read-replicas/getting-started.md"
     },
     {
       "title": "database / secure data",
@@ -2070,16 +2085,6 @@
       "title": "project transfer / what changes",
       "url": "https://supabase.com/docs/guides/platform/project-transfer/what-changes",
       "fetchUrl": "https://supabase.com/docs/guides/platform/project-transfer/what-changes.md"
-    },
-    {
-      "title": "platform / read replicas",
-      "url": "https://supabase.com/docs/guides/platform/read-replicas",
-      "fetchUrl": "https://supabase.com/docs/guides/platform/read-replicas.md"
-    },
-    {
-      "title": "read replicas / getting started",
-      "url": "https://supabase.com/docs/guides/platform/read-replicas/getting-started",
-      "fetchUrl": "https://supabase.com/docs/guides/platform/read-replicas/getting-started.md"
     },
     {
       "title": "platform / regions",

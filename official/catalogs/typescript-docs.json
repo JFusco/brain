@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "source": "typescript-docs",
-  "revision": "933b7d265d68f3423bbc145684ff250837ec3f6300332ad6d3e79f177e9e2154",
+  "revision": "5807d737817c0772e5b14d90a185bdd6706603b622ce67b9c8e39bf225361927",
   "origin": "https://www.typescriptlang.org/sitemap-index.xml",
   "skills": [],
   "docs": [],
@@ -757,6 +757,11 @@
       "fetchUrl": "https://www.typescriptlang.org/tsconfig/composite.html"
     },
     {
+      "title": "tsconfig / contentMappers.html",
+      "url": "https://www.typescriptlang.org/tsconfig/contentMappers.html",
+      "fetchUrl": "https://www.typescriptlang.org/tsconfig/contentMappers.html"
+    },
+    {
       "title": "tsconfig / customConditions.html",
       "url": "https://www.typescriptlang.org/tsconfig/customConditions.html",
       "fetchUrl": "https://www.typescriptlang.org/tsconfig/customConditions.html"
@@ -780,6 +785,11 @@
       "title": "tsconfig / diagnostics.html",
       "url": "https://www.typescriptlang.org/tsconfig/diagnostics.html",
       "fetchUrl": "https://www.typescriptlang.org/tsconfig/diagnostics.html"
+    },
+    {
+      "title": "tsconfig / disableDynamicImportExtensionRewriting.html",
+      "url": "https://www.typescriptlang.org/tsconfig/disableDynamicImportExtensionRewriting.html",
+      "fetchUrl": "https://www.typescriptlang.org/tsconfig/disableDynamicImportExtensionRewriting.html"
     },
     {
       "title": "tsconfig / disableFilenameBasedTypeAcquisition.html",

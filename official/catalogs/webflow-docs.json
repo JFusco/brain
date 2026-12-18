@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "source": "webflow-docs",
-  "revision": "e5dc908e53c87fe78356e15762470e0d2d5d1b6f21935bfb7889b52e18d87545",
+  "revision": "8cb9ed420cdb501c12c1c5523ad96fe5b77e6d529b6a1db60e6e4adaae926c8f",
   "origin": "https://developers.webflow.com/sitemap.xml",
   "skills": [],
   "docs": [],
@@ -717,6 +717,11 @@
       "fetchUrl": "https://developers.webflow.com/data/reference/branches/branch-merged.md"
     },
     {
+      "title": "reference / cms",
+      "url": "https://developers.webflow.com/data/reference/cms",
+      "fetchUrl": "https://developers.webflow.com/data/reference/cms.md"
+    },
+    {
       "title": "collection fields / create",
       "url": "https://developers.webflow.com/data/reference/cms/collection-fields/create",
       "fetchUrl": "https://developers.webflow.com/data/reference/cms/collection-fields/create.md"
@@ -1102,9 +1107,19 @@
       "fetchUrl": "https://developers.webflow.com/data/reference/enterprise/workspace-audit-logs/get.md"
     },
     {
+      "title": "workspace management / cancel site plan",
+      "url": "https://developers.webflow.com/data/reference/enterprise/workspace-management/cancel-site-plan",
+      "fetchUrl": "https://developers.webflow.com/data/reference/enterprise/workspace-management/cancel-site-plan.md"
+    },
+    {
       "title": "workspace management / create",
       "url": "https://developers.webflow.com/data/reference/enterprise/workspace-management/create",
       "fetchUrl": "https://developers.webflow.com/data/reference/enterprise/workspace-management/create.md"
+    },
+    {
+      "title": "workspace management / create site plan",
+      "url": "https://developers.webflow.com/data/reference/enterprise/workspace-management/create-site-plan",
+      "fetchUrl": "https://developers.webflow.com/data/reference/enterprise/workspace-management/create-site-plan.md"
     },
     {
       "title": "workspace management / delete",
@@ -1125,6 +1140,11 @@
       "title": "workspace management / update",
       "url": "https://developers.webflow.com/data/reference/enterprise/workspace-management/update",
       "fetchUrl": "https://developers.webflow.com/data/reference/enterprise/workspace-management/update.md"
+    },
+    {
+      "title": "workspace management / update site addons",
+      "url": "https://developers.webflow.com/data/reference/enterprise/workspace-management/update-site-addons",
+      "fetchUrl": "https://developers.webflow.com/data/reference/enterprise/workspace-management/update-site-addons.md"
     },
     {
       "title": "workspace members / bulk remove members",
@@ -1457,6 +1477,36 @@
       "fetchUrl": "https://developers.webflow.com/data/reference/sdks.md"
     },
     {
+      "title": "site backups / create",
+      "url": "https://developers.webflow.com/data/reference/site-backups/create",
+      "fetchUrl": "https://developers.webflow.com/data/reference/site-backups/create.md"
+    },
+    {
+      "title": "site backups / get",
+      "url": "https://developers.webflow.com/data/reference/site-backups/get",
+      "fetchUrl": "https://developers.webflow.com/data/reference/site-backups/get.md"
+    },
+    {
+      "title": "site backups / get restore task",
+      "url": "https://developers.webflow.com/data/reference/site-backups/get-restore-task",
+      "fetchUrl": "https://developers.webflow.com/data/reference/site-backups/get-restore-task.md"
+    },
+    {
+      "title": "site backups / get task",
+      "url": "https://developers.webflow.com/data/reference/site-backups/get-task",
+      "fetchUrl": "https://developers.webflow.com/data/reference/site-backups/get-task.md"
+    },
+    {
+      "title": "site backups / list",
+      "url": "https://developers.webflow.com/data/reference/site-backups/list",
+      "fetchUrl": "https://developers.webflow.com/data/reference/site-backups/list.md"
+    },
+    {
+      "title": "site backups / restore",
+      "url": "https://developers.webflow.com/data/reference/site-backups/restore",
+      "fetchUrl": "https://developers.webflow.com/data/reference/site-backups/restore.md"
+    },
+    {
       "title": "google tag manager / delete",
       "url": "https://developers.webflow.com/data/reference/site-configuration/google-tag-manager/delete",
       "fetchUrl": "https://developers.webflow.com/data/reference/site-configuration/google-tag-manager/delete.md"
@@ -1592,9 +1642,19 @@
       "fetchUrl": "https://developers.webflow.com/data/reference/webhooks/events/page-metadata-updated.md"
     },
     {
+      "title": "events / site backup",
+      "url": "https://developers.webflow.com/data/reference/webhooks/events/site-backup",
+      "fetchUrl": "https://developers.webflow.com/data/reference/webhooks/events/site-backup.md"
+    },
+    {
       "title": "events / site publish",
       "url": "https://developers.webflow.com/data/reference/webhooks/events/site-publish",
       "fetchUrl": "https://developers.webflow.com/data/reference/webhooks/events/site-publish.md"
+    },
+    {
+      "title": "events / site restore",
+      "url": "https://developers.webflow.com/data/reference/webhooks/events/site-restore",
+      "fetchUrl": "https://developers.webflow.com/data/reference/webhooks/events/site-restore.md"
     },
     {
       "title": "webhooks / get",

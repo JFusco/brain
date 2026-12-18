@@ -27,9 +27,9 @@ aliases: ["react", "hooks"]
   - [composition-patterns](https://github.com/vercel-labs/agent-skills/blob/18e8440f8e9eebe072fe1617bf19af957e942a97/skills/composition-patterns/SKILL.md).
   - [react-best-practices](https://github.com/vercel-labs/agent-skills/blob/18e8440f8e9eebe072fe1617bf19af957e942a97/skills/react-best-practices/SKILL.md).
   - [web-design-guidelines](https://github.com/vercel-labs/agent-skills/blob/18e8440f8e9eebe072fe1617bf19af957e942a97/skills/web-design-guidelines/SKILL.md).
-- **vercel-plugin** — 41 skills and 247 docs at a pinned commit; default-branch; revision `795cefe50d009c9a466529f7c64ff79643d3c163`; fetched 2026-12-15.
+- **vercel-plugin** — 41 skills and 259 docs at a pinned commit; default-branch; revision `42bd25624984d83ad52a6d8d085dc2dd41a06d03`; fetched 2026-12-18.
   - [Complete Vercel plugin catalog](../vercel/INDEX.md).
-  - [react-best-practices](https://github.com/vercel/vercel-plugin/blob/795cefe50d009c9a466529f7c64ff79643d3c163/skills/react-best-practices/SKILL.md).
+  - [react-best-practices](https://github.com/vercel/vercel-plugin/blob/42bd25624984d83ad52a6d8d085dc2dd41a06d03/skills/react-best-practices/SKILL.md).
 - **react-index** — link catalog of 181 pages; rolling-url; revision `f11f98b97a8058eb49961acbe5ea184220de3e923819806e755d37f87d922175`; fetched 2026-11-12.
   - [Catalog source](https://react.dev/llms.txt); search it with `lookup --domain react`.
 - **react-docs** — link catalog of 227 pages; default-branch; revision `3d9862bce9612a3aefb110d6e1f623e907e8bce2`; fetched 2026-12-07.
