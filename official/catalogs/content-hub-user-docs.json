@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "source": "content-hub-user-docs",
-  "revision": "8270a19ce9782897150d18561c6dd51b355693e6d2007fb215223a18647cdf72",
+  "revision": "abc864b5c0e4aed06e37970d78ccc3d936701b9e4a66d6e210989092d8b42c5c",
   "origin": "https://doc.sitecore.com/ch/en/users/content-hub/sitemap.xml",
   "skills": [],
   "docs": [],
@@ -1752,11 +1752,6 @@
       "fetchUrl": "https://doc.sitecore.com/ch/en/users/content-hub/enable-drafts.html"
     },
     {
-      "title": "content hub / enable image or video ai analysis 1522601.html",
-      "url": "https://doc.sitecore.com/ch/en/users/content-hub/enable-image-or-video-ai-analysis-1522601.html",
-      "fetchUrl": "https://doc.sitecore.com/ch/en/users/content-hub/enable-image-or-video-ai-analysis-1522601.html"
-    },
-    {
       "title": "content hub / enable image or video ai analysis.html",
       "url": "https://doc.sitecore.com/ch/en/users/content-hub/enable-image-or-video-ai-analysis.html",
       "fetchUrl": "https://doc.sitecore.com/ch/en/users/content-hub/enable-image-or-video-ai-analysis.html"
@@ -2185,11 +2180,6 @@
       "title": "content hub / ideation flow.html",
       "url": "https://doc.sitecore.com/ch/en/users/content-hub/ideation-flow.html",
       "fetchUrl": "https://doc.sitecore.com/ch/en/users/content-hub/ideation-flow.html"
-    },
-    {
-      "title": "content hub / image ai analysis 1522602.html",
-      "url": "https://doc.sitecore.com/ch/en/users/content-hub/image-ai-analysis-1522602.html",
-      "fetchUrl": "https://doc.sitecore.com/ch/en/users/content-hub/image-ai-analysis-1522602.html"
     },
     {
       "title": "content hub / image ai analysis.html",
@@ -3557,19 +3547,9 @@
       "fetchUrl": "https://doc.sitecore.com/ch/en/users/content-hub/version.html"
     },
     {
-      "title": "content hub / video ai analysis 1522603.html",
-      "url": "https://doc.sitecore.com/ch/en/users/content-hub/video-ai-analysis-1522603.html",
-      "fetchUrl": "https://doc.sitecore.com/ch/en/users/content-hub/video-ai-analysis-1522603.html"
-    },
-    {
       "title": "content hub / video ai analysis.html",
       "url": "https://doc.sitecore.com/ch/en/users/content-hub/video-ai-analysis.html",
       "fetchUrl": "https://doc.sitecore.com/ch/en/users/content-hub/video-ai-analysis.html"
-    },
-    {
-      "title": "content hub / video indexer detail page 1522606.html",
-      "url": "https://doc.sitecore.com/ch/en/users/content-hub/video-indexer-detail-page-1522606.html",
-      "fetchUrl": "https://doc.sitecore.com/ch/en/users/content-hub/video-indexer-detail-page-1522606.html"
     },
     {
       "title": "content hub / video indexer detail page.html",

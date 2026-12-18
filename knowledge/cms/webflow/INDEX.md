@@ -84,7 +84,7 @@ No curated notes yet.
 <!-- brain:official:start -->
 ## Official sources
 
-- **webflow-docs** — link catalog of 749 pages; rolling-url; revision `e5dc908e53c87fe78356e15762470e0d2d5d1b6f21935bfb7889b52e18d87545`; fetched 2026-12-15.
+- **webflow-docs** — link catalog of 761 pages; rolling-url; revision `8cb9ed420cdb501c12c1c5523ad96fe5b77e6d529b6a1db60e6e4adaae926c8f`; fetched 2026-12-18.
   - [Catalog source](https://developers.webflow.com/sitemap.xml); search it with `lookup --domain cms/webflow`.
 - **webflow-university-resources** — link catalog of 10 pages; rolling-url; revision `4a1a739c088dd682318c1747a830c2f84102a2e44e43c40c0a825748d5a5f992`; fetched 2026-11-01.
   - [Catalog source](https://university.webflow.com/sitemap.xml); search it with `lookup --domain cms/webflow`.

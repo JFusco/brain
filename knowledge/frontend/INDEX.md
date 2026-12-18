@@ -31,11 +31,11 @@ aliases: ["frontend"]
   - [Catalog source](https://www.w3.org/International/techniques/authoring-html); search it with `lookup --domain frontend`.
 - **playwright-docs** — link catalog of 148 pages; rolling-url; revision `2b872424e6169ff0fd683c0180343963f96230188d530e2b5be4706daaa9829c`; fetched 2026-10-22.
   - [Catalog source](https://playwright.dev/sitemap.xml); search it with `lookup --domain frontend`.
-- **web-features-baseline** — 0 skills and 4 docs at a pinned commit; default-branch; revision `855ac02a1776afb9885e687a78fcce3b6caa953d`; fetched 2026-12-16.
-  - [docs/baseline.md](https://github.com/web-platform-dx/web-features/blob/855ac02a1776afb9885e687a78fcce3b6caa953d/docs/baseline.md).
-  - [packages/compute-baseline/README.md](https://github.com/web-platform-dx/web-features/blob/855ac02a1776afb9885e687a78fcce3b6caa953d/packages/compute-baseline/README.md).
-  - [packages/web-features/README.md](https://github.com/web-platform-dx/web-features/blob/855ac02a1776afb9885e687a78fcce3b6caa953d/packages/web-features/README.md).
-  - [README.md](https://github.com/web-platform-dx/web-features/blob/855ac02a1776afb9885e687a78fcce3b6caa953d/README.md).
+- **web-features-baseline** — 0 skills and 4 docs at a pinned commit; default-branch; revision `45d176fb90efbd1abe8d704db3441f5f734b02f5`; fetched 2026-12-18.
+  - [docs/baseline.md](https://github.com/web-platform-dx/web-features/blob/45d176fb90efbd1abe8d704db3441f5f734b02f5/docs/baseline.md).
+  - [packages/compute-baseline/README.md](https://github.com/web-platform-dx/web-features/blob/45d176fb90efbd1abe8d704db3441f5f734b02f5/packages/compute-baseline/README.md).
+  - [packages/web-features/README.md](https://github.com/web-platform-dx/web-features/blob/45d176fb90efbd1abe8d704db3441f5f734b02f5/packages/web-features/README.md).
+  - [README.md](https://github.com/web-platform-dx/web-features/blob/45d176fb90efbd1abe8d704db3441f5f734b02f5/README.md).
 - **motion-docs** — link catalog of 159 pages; rolling-url; revision `f16ec4294d9199750560469646b939cdb9a998bc877f2e8a7c6ecbff33b4b33a`; fetched 2026-12-04.
   - [Catalog source](https://motion.dev/llms.txt); search it with `lookup --domain frontend`.
 <!-- brain:official:end -->

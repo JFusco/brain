@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "source": "vercel-docs",
-  "revision": "7f905f3d7810111a2840032c46eb47fb85da4665431f008f4712699b7d3d634e",
+  "revision": "1c8ee99e47aaebd78ea0d94ed1374c98a3faced0451f1001a55af363db266d29",
   "origin": "https://vercel.com/docs/sitemap.md",
   "skills": [],
   "docs": [],
@@ -57,12 +57,12 @@
       "fetchUrl": "https://vercel.com/docs/agent-harnesses/fx.md"
     },
     {
-      "title": "Agent Harnesses You Can Run Durably on Vercel",
+      "title": "Choosing an Agent Harness for Vercel",
       "url": "https://vercel.com/docs/agent-harnesses/harnesses",
       "fetchUrl": "https://vercel.com/docs/agent-harnesses/harnesses.md"
     },
     {
-      "title": "Observability for Durable Agent Harnesses",
+      "title": "Tracing Durable Agent Sessions with Agent Runs",
       "url": "https://vercel.com/docs/agent-harnesses/observability",
       "fetchUrl": "https://vercel.com/docs/agent-harnesses/observability.md"
     },
@@ -222,7 +222,7 @@
       "fetchUrl": "https://vercel.com/docs/agent-resources/vercel-mcp/tools.md"
     },
     {
-      "title": "Access Groups",
+      "title": "Vercel MCP Tools: Access Groups",
       "url": "https://vercel.com/docs/agent-resources/vercel-mcp/tools/access-groups",
       "fetchUrl": "https://vercel.com/docs/agent-resources/vercel-mcp/tools/access-groups.md"
     },
@@ -252,7 +252,7 @@
       "fetchUrl": "https://vercel.com/docs/agent-resources/vercel-mcp/tools/access-groups/read_access_group_project.md"
     },
     {
-      "title": "Agent Runs",
+      "title": "Vercel MCP Tools: Agent Runs",
       "url": "https://vercel.com/docs/agent-resources/vercel-mcp/tools/agent-runs",
       "fetchUrl": "https://vercel.com/docs/agent-resources/vercel-mcp/tools/agent-runs.md"
     },
@@ -332,7 +332,7 @@
       "fetchUrl": "https://vercel.com/docs/agent-resources/vercel-mcp/tools/billing/list_billing_charges.md"
     },
     {
-      "title": "Caching",
+      "title": "Vercel MCP Tools: Caching",
       "url": "https://vercel.com/docs/agent-resources/vercel-mcp/tools/caching",
       "fetchUrl": "https://vercel.com/docs/agent-resources/vercel-mcp/tools/caching.md"
     },
@@ -662,7 +662,7 @@
       "fetchUrl": "https://vercel.com/docs/agent-resources/vercel-mcp/tools/drains/update_drain.md"
     },
     {
-      "title": "Drives",
+      "title": "Vercel MCP Tools: Drives",
       "url": "https://vercel.com/docs/agent-resources/vercel-mcp/tools/drives",
       "fetchUrl": "https://vercel.com/docs/agent-resources/vercel-mcp/tools/drives.md"
     },
@@ -837,9 +837,39 @@
       "fetchUrl": "https://vercel.com/docs/agent-resources/vercel-mcp/tools/firewall.md"
     },
     {
+      "title": "activate_team_firewall_config",
+      "url": "https://vercel.com/docs/agent-resources/vercel-mcp/tools/firewall/activate_team_firewall_config",
+      "fetchUrl": "https://vercel.com/docs/agent-resources/vercel-mcp/tools/firewall/activate_team_firewall_config.md"
+    },
+    {
       "title": "add_bypass_ip",
       "url": "https://vercel.com/docs/agent-resources/vercel-mcp/tools/firewall/add_bypass_ip",
       "fetchUrl": "https://vercel.com/docs/agent-resources/vercel-mcp/tools/firewall/add_bypass_ip.md"
+    },
+    {
+      "title": "approve_page_integrity_item",
+      "url": "https://vercel.com/docs/agent-resources/vercel-mcp/tools/firewall/approve_page_integrity_item",
+      "fetchUrl": "https://vercel.com/docs/agent-resources/vercel-mcp/tools/firewall/approve_page_integrity_item.md"
+    },
+    {
+      "title": "batch_approve_page_integrity_items",
+      "url": "https://vercel.com/docs/agent-resources/vercel-mcp/tools/firewall/batch_approve_page_integrity_items",
+      "fetchUrl": "https://vercel.com/docs/agent-resources/vercel-mcp/tools/firewall/batch_approve_page_integrity_items.md"
+    },
+    {
+      "title": "batch_delete_page_integrity_items",
+      "url": "https://vercel.com/docs/agent-resources/vercel-mcp/tools/firewall/batch_delete_page_integrity_items",
+      "fetchUrl": "https://vercel.com/docs/agent-resources/vercel-mcp/tools/firewall/batch_delete_page_integrity_items.md"
+    },
+    {
+      "title": "batch_reject_page_integrity_items",
+      "url": "https://vercel.com/docs/agent-resources/vercel-mcp/tools/firewall/batch_reject_page_integrity_items",
+      "fetchUrl": "https://vercel.com/docs/agent-resources/vercel-mcp/tools/firewall/batch_reject_page_integrity_items.md"
+    },
+    {
+      "title": "clear_page_integrity_inventory",
+      "url": "https://vercel.com/docs/agent-resources/vercel-mcp/tools/firewall/clear_page_integrity_inventory",
+      "fetchUrl": "https://vercel.com/docs/agent-resources/vercel-mcp/tools/firewall/clear_page_integrity_inventory.md"
     },
     {
       "title": "get_active_attack_status",
@@ -857,9 +887,69 @@
       "fetchUrl": "https://vercel.com/docs/agent-resources/vercel-mcp/tools/firewall/get_firewall_config.md"
     },
     {
+      "title": "get_page_integrity_config",
+      "url": "https://vercel.com/docs/agent-resources/vercel-mcp/tools/firewall/get_page_integrity_config",
+      "fetchUrl": "https://vercel.com/docs/agent-resources/vercel-mcp/tools/firewall/get_page_integrity_config.md"
+    },
+    {
+      "title": "get_page_integrity_script_src_preview",
+      "url": "https://vercel.com/docs/agent-resources/vercel-mcp/tools/firewall/get_page_integrity_script_src_preview",
+      "fetchUrl": "https://vercel.com/docs/agent-resources/vercel-mcp/tools/firewall/get_page_integrity_script_src_preview.md"
+    },
+    {
+      "title": "get_team_firewall_config",
+      "url": "https://vercel.com/docs/agent-resources/vercel-mcp/tools/firewall/get_team_firewall_config",
+      "fetchUrl": "https://vercel.com/docs/agent-resources/vercel-mcp/tools/firewall/get_team_firewall_config.md"
+    },
+    {
+      "title": "get_team_firewall_config_projects",
+      "url": "https://vercel.com/docs/agent-resources/vercel-mcp/tools/firewall/get_team_firewall_config_projects",
+      "fetchUrl": "https://vercel.com/docs/agent-resources/vercel-mcp/tools/firewall/get_team_firewall_config_projects.md"
+    },
+    {
+      "title": "list_page_integrity_items",
+      "url": "https://vercel.com/docs/agent-resources/vercel-mcp/tools/firewall/list_page_integrity_items",
+      "fetchUrl": "https://vercel.com/docs/agent-resources/vercel-mcp/tools/firewall/list_page_integrity_items.md"
+    },
+    {
+      "title": "list_suggested_connect_src_patterns",
+      "url": "https://vercel.com/docs/agent-resources/vercel-mcp/tools/firewall/list_suggested_connect_src_patterns",
+      "fetchUrl": "https://vercel.com/docs/agent-resources/vercel-mcp/tools/firewall/list_suggested_connect_src_patterns.md"
+    },
+    {
+      "title": "list_suggested_script_approval_patterns",
+      "url": "https://vercel.com/docs/agent-resources/vercel-mcp/tools/firewall/list_suggested_script_approval_patterns",
+      "fetchUrl": "https://vercel.com/docs/agent-resources/vercel-mcp/tools/firewall/list_suggested_script_approval_patterns.md"
+    },
+    {
+      "title": "list_team_firewall_configs",
+      "url": "https://vercel.com/docs/agent-resources/vercel-mcp/tools/firewall/list_team_firewall_configs",
+      "fetchUrl": "https://vercel.com/docs/agent-resources/vercel-mcp/tools/firewall/list_team_firewall_configs.md"
+    },
+    {
+      "title": "modify_team_firewall_config_draft",
+      "url": "https://vercel.com/docs/agent-resources/vercel-mcp/tools/firewall/modify_team_firewall_config_draft",
+      "fetchUrl": "https://vercel.com/docs/agent-resources/vercel-mcp/tools/firewall/modify_team_firewall_config_draft.md"
+    },
+    {
       "title": "put_firewall_config",
       "url": "https://vercel.com/docs/agent-resources/vercel-mcp/tools/firewall/put_firewall_config",
       "fetchUrl": "https://vercel.com/docs/agent-resources/vercel-mcp/tools/firewall/put_firewall_config.md"
+    },
+    {
+      "title": "put_page_integrity_config",
+      "url": "https://vercel.com/docs/agent-resources/vercel-mcp/tools/firewall/put_page_integrity_config",
+      "fetchUrl": "https://vercel.com/docs/agent-resources/vercel-mcp/tools/firewall/put_page_integrity_config.md"
+    },
+    {
+      "title": "put_team_firewall_config",
+      "url": "https://vercel.com/docs/agent-resources/vercel-mcp/tools/firewall/put_team_firewall_config",
+      "fetchUrl": "https://vercel.com/docs/agent-resources/vercel-mcp/tools/firewall/put_team_firewall_config.md"
+    },
+    {
+      "title": "reject_page_integrity_item",
+      "url": "https://vercel.com/docs/agent-resources/vercel-mcp/tools/firewall/reject_page_integrity_item",
+      "fetchUrl": "https://vercel.com/docs/agent-resources/vercel-mcp/tools/firewall/reject_page_integrity_item.md"
     },
     {
       "title": "remove_bypass_ip",
@@ -875,6 +965,11 @@
       "title": "update_firewall_config",
       "url": "https://vercel.com/docs/agent-resources/vercel-mcp/tools/firewall/update_firewall_config",
       "fetchUrl": "https://vercel.com/docs/agent-resources/vercel-mcp/tools/firewall/update_firewall_config.md"
+    },
+    {
+      "title": "update_team_firewall_config",
+      "url": "https://vercel.com/docs/agent-resources/vercel-mcp/tools/firewall/update_team_firewall_config",
+      "fetchUrl": "https://vercel.com/docs/agent-resources/vercel-mcp/tools/firewall/update_team_firewall_config.md"
     },
     {
       "title": "Global Config",
@@ -1032,7 +1127,7 @@
       "fetchUrl": "https://vercel.com/docs/agent-resources/vercel-mcp/tools/key-management/update_kms_issuer_policy.md"
     },
     {
-      "title": "Microfrontends",
+      "title": "Vercel MCP Tools: Microfrontends",
       "url": "https://vercel.com/docs/agent-resources/vercel-mcp/tools/microfrontends",
       "fetchUrl": "https://vercel.com/docs/agent-resources/vercel-mcp/tools/microfrontends.md"
     },
@@ -1047,7 +1142,7 @@
       "fetchUrl": "https://vercel.com/docs/agent-resources/vercel-mcp/tools/microfrontends/get_microfrontends_config_for_project.md"
     },
     {
-      "title": "Networking",
+      "title": "Vercel MCP Tools: Networking",
       "url": "https://vercel.com/docs/agent-resources/vercel-mcp/tools/networking",
       "fetchUrl": "https://vercel.com/docs/agent-resources/vercel-mcp/tools/networking.md"
     },
@@ -1087,7 +1182,7 @@
       "fetchUrl": "https://vercel.com/docs/agent-resources/vercel-mcp/tools/networking/upsert_connector_project_connection.md"
     },
     {
-      "title": "Observability",
+      "title": "Vercel MCP Tools: Observability",
       "url": "https://vercel.com/docs/agent-resources/vercel-mcp/tools/observability",
       "fetchUrl": "https://vercel.com/docs/agent-resources/vercel-mcp/tools/observability.md"
     },
@@ -1217,7 +1312,7 @@
       "fetchUrl": "https://vercel.com/docs/agent-resources/vercel-mcp/tools/projects/verify_project_domain.md"
     },
     {
-      "title": "Rolling Releases",
+      "title": "Vercel MCP Tools: Rolling Releases",
       "url": "https://vercel.com/docs/agent-resources/vercel-mcp/tools/rolling-releases",
       "fetchUrl": "https://vercel.com/docs/agent-resources/vercel-mcp/tools/rolling-releases.md"
     },
@@ -1272,7 +1367,7 @@
       "fetchUrl": "https://vercel.com/docs/agent-resources/vercel-mcp/tools/rolling-releases/update_rolling_release_config.md"
     },
     {
-      "title": "Routing",
+      "title": "Vercel MCP Tools: Routing",
       "url": "https://vercel.com/docs/agent-resources/vercel-mcp/tools/routing",
       "fetchUrl": "https://vercel.com/docs/agent-resources/vercel-mcp/tools/routing.md"
     },
@@ -1567,7 +1662,7 @@
       "fetchUrl": "https://vercel.com/docs/agent-resources/vercel-mcp/tools/toolbar/reply_to_toolbar_thread.md"
     },
     {
-      "title": "Vercel CI",
+      "title": "Vercel MCP Tools: Vercel CI",
       "url": "https://vercel.com/docs/agent-resources/vercel-mcp/tools/vercel-ci",
       "fetchUrl": "https://vercel.com/docs/agent-resources/vercel-mcp/tools/vercel-ci.md"
     },
@@ -1790,6 +1885,11 @@
       "title": "AI Gateway OIDC Authentication",
       "url": "https://vercel.com/docs/ai-gateway/authentication-and-byok/oidc",
       "fetchUrl": "https://vercel.com/docs/ai-gateway/authentication-and-byok/oidc.md"
+    },
+    {
+      "title": "Authenticate AI Gateway with Workload Identity",
+      "url": "https://vercel.com/docs/ai-gateway/authentication-and-byok/workload-identity",
+      "fetchUrl": "https://vercel.com/docs/ai-gateway/authentication-and-byok/workload-identity.md"
     },
     {
       "title": "Coding Agents and Chat Platforms with AI Gateway",
@@ -2807,7 +2907,7 @@
       "fetchUrl": "https://vercel.com/docs/analytics.md"
     },
     {
-      "title": "Accessing Metrics with Vercel CLI",
+      "title": "Query Web Analytics Metrics with the Vercel CLI",
       "url": "https://vercel.com/docs/analytics/accessing-metrics-with-vercel-cli",
       "fetchUrl": "https://vercel.com/docs/analytics/accessing-metrics-with-vercel-cli.md"
     },
@@ -2927,7 +3027,7 @@
       "fetchUrl": "https://vercel.com/docs/build-output-api/configuration.md"
     },
     {
-      "title": "Daemons",
+      "title": "Daemons in the Build Output API",
       "url": "https://vercel.com/docs/build-output-api/daemons",
       "fetchUrl": "https://vercel.com/docs/build-output-api/daemons.md"
     },
@@ -2942,7 +3042,7 @@
       "fetchUrl": "https://vercel.com/docs/build-output-api/primitives.md"
     },
     {
-      "title": "Services",
+      "title": "Services in the Build Output API",
       "url": "https://vercel.com/docs/build-output-api/services",
       "fetchUrl": "https://vercel.com/docs/build-output-api/services.md"
     },
@@ -3042,7 +3142,7 @@
       "fetchUrl": "https://vercel.com/docs/chat-sdk/adapters.md"
     },
     {
-      "title": "Using eve with Chat SDK",
+      "title": "Route Chat SDK Messages to an eve Agent",
       "url": "https://vercel.com/docs/chat-sdk/eve",
       "fetchUrl": "https://vercel.com/docs/chat-sdk/eve.md"
     },
@@ -3072,7 +3172,7 @@
       "fetchUrl": "https://vercel.com/docs/chat-sdk/examples/slack-github-issues.md"
     },
     {
-      "title": "Build Campaign Tracking Links in Slack",
+      "title": "Build UTM Campaign Links in Slack",
       "url": "https://vercel.com/docs/chat-sdk/examples/slack-utm-links",
       "fetchUrl": "https://vercel.com/docs/chat-sdk/examples/slack-utm-links.md"
     },
@@ -3087,27 +3187,27 @@
       "fetchUrl": "https://vercel.com/docs/chat-sdk/frameworks.md"
     },
     {
-      "title": "Chat SDK with Hono",
+      "title": "Build a Bot with Chat SDK and Hono",
       "url": "https://vercel.com/docs/chat-sdk/frameworks/hono",
       "fetchUrl": "https://vercel.com/docs/chat-sdk/frameworks/hono.md"
     },
     {
-      "title": "Chat SDK with Next.js",
+      "title": "Build a Bot with Chat SDK and Next.js",
       "url": "https://vercel.com/docs/chat-sdk/frameworks/nextjs",
       "fetchUrl": "https://vercel.com/docs/chat-sdk/frameworks/nextjs.md"
     },
     {
-      "title": "Chat SDK with Nitro",
+      "title": "Build a Bot with Chat SDK and Nitro",
       "url": "https://vercel.com/docs/chat-sdk/frameworks/nitro",
       "fetchUrl": "https://vercel.com/docs/chat-sdk/frameworks/nitro.md"
     },
     {
-      "title": "Chat SDK with Nuxt",
+      "title": "Build a Bot with Chat SDK and Nuxt",
       "url": "https://vercel.com/docs/chat-sdk/frameworks/nuxt",
       "fetchUrl": "https://vercel.com/docs/chat-sdk/frameworks/nuxt.md"
     },
     {
-      "title": "Chat SDK with TanStack Start",
+      "title": "Build a Bot with Chat SDK and TanStack Start",
       "url": "https://vercel.com/docs/chat-sdk/frameworks/tanstack-start",
       "fetchUrl": "https://vercel.com/docs/chat-sdk/frameworks/tanstack-start.md"
     },
@@ -3117,17 +3217,17 @@
       "fetchUrl": "https://vercel.com/docs/chat-sdk/integrations.md"
     },
     {
-      "title": "Chat SDK with AI Gateway",
+      "title": "Stream Chat SDK Replies with AI Gateway",
       "url": "https://vercel.com/docs/chat-sdk/integrations/ai-gateway",
       "fetchUrl": "https://vercel.com/docs/chat-sdk/integrations/ai-gateway.md"
     },
     {
-      "title": "Chat SDK with Vercel Connect",
+      "title": "Use Vercel Connect with a Chat SDK Slack Bot",
       "url": "https://vercel.com/docs/chat-sdk/integrations/connect",
       "fetchUrl": "https://vercel.com/docs/chat-sdk/integrations/connect.md"
     },
     {
-      "title": "Chat SDK with Vercel Daemons",
+      "title": "Process Chat SDK Jobs with Vercel Daemons",
       "url": "https://vercel.com/docs/chat-sdk/integrations/daemons",
       "fetchUrl": "https://vercel.com/docs/chat-sdk/integrations/daemons.md"
     },
@@ -3137,22 +3237,22 @@
       "fetchUrl": "https://vercel.com/docs/chat-sdk/integrations/observability.md"
     },
     {
-      "title": "Chat SDK with Vercel Passport",
+      "title": "Save Chat SDK History per User with Vercel Passport",
       "url": "https://vercel.com/docs/chat-sdk/integrations/passport",
       "fetchUrl": "https://vercel.com/docs/chat-sdk/integrations/passport.md"
     },
     {
-      "title": "Chat SDK with Vercel Sandbox",
+      "title": "Analyze CSV Attachments with Chat SDK and Vercel Sandbox",
       "url": "https://vercel.com/docs/chat-sdk/integrations/sandbox",
       "fetchUrl": "https://vercel.com/docs/chat-sdk/integrations/sandbox.md"
     },
     {
-      "title": "Chat SDK with Vercel Workflows",
+      "title": "Add Slack Approvals with Chat SDK and Vercel Workflows",
       "url": "https://vercel.com/docs/chat-sdk/integrations/workflows",
       "fetchUrl": "https://vercel.com/docs/chat-sdk/integrations/workflows.md"
     },
     {
-      "title": "Getting Started with Chat SDK",
+      "title": "Build and Deploy a Slack Bot with Chat SDK",
       "url": "https://vercel.com/docs/chat-sdk/quickstart",
       "fetchUrl": "https://vercel.com/docs/chat-sdk/quickstart.md"
     },
@@ -3172,7 +3272,7 @@
       "fetchUrl": "https://vercel.com/docs/checks/creating-checks.md"
     },
     {
-      "title": "Vercel CI",
+      "title": "Set Up Vercel CI for Turborepo Tasks",
       "url": "https://vercel.com/docs/ci",
       "fetchUrl": "https://vercel.com/docs/ci.md"
     },
@@ -3182,7 +3282,7 @@
       "fetchUrl": "https://vercel.com/docs/ci/configuration.md"
     },
     {
-      "title": "Vercel CI Environment Variables",
+      "title": "Manage Environment Variables for Vercel CI",
       "url": "https://vercel.com/docs/ci/environment-variables",
       "fetchUrl": "https://vercel.com/docs/ci/environment-variables.md"
     },
@@ -3207,7 +3307,7 @@
       "fetchUrl": "https://vercel.com/docs/ci/guides/integration-tests.md"
     },
     {
-      "title": "Images",
+      "title": "Choose a Container Image for Vercel CI",
       "url": "https://vercel.com/docs/ci/image",
       "fetchUrl": "https://vercel.com/docs/ci/image.md"
     },
@@ -3732,7 +3832,7 @@
       "fetchUrl": "https://vercel.com/docs/connect.md"
     },
     {
-      "title": "Vercel Connect Branding",
+      "title": "Customize Vercel Connect Branding",
       "url": "https://vercel.com/docs/connect/branding",
       "fetchUrl": "https://vercel.com/docs/connect/branding.md"
     },
@@ -3742,7 +3842,7 @@
       "fetchUrl": "https://vercel.com/docs/connect/concepts.md"
     },
     {
-      "title": "API key connectors in Vercel Connect",
+      "title": "API Key Connectors in Vercel Connect",
       "url": "https://vercel.com/docs/connect/concepts/api-key",
       "fetchUrl": "https://vercel.com/docs/connect/concepts/api-key.md"
     },
@@ -3757,22 +3857,22 @@
       "fetchUrl": "https://vercel.com/docs/connect/concepts/connectors.md"
     },
     {
-      "title": "Connector installations in Vercel Connect",
+      "title": "Connector Installations in Vercel Connect",
       "url": "https://vercel.com/docs/connect/concepts/installations",
       "fetchUrl": "https://vercel.com/docs/connect/concepts/installations.md"
     },
     {
-      "title": "Project links in Vercel Connect",
+      "title": "Project Links in Vercel Connect",
       "url": "https://vercel.com/docs/connect/concepts/project-links",
       "fetchUrl": "https://vercel.com/docs/connect/concepts/project-links.md"
     },
     {
-      "title": "Provider tokens in Vercel Connect",
+      "title": "Provider Tokens in Vercel Connect",
       "url": "https://vercel.com/docs/connect/concepts/tokens",
       "fetchUrl": "https://vercel.com/docs/connect/concepts/tokens.md"
     },
     {
-      "title": "Webhook triggers for Vercel Connect",
+      "title": "Webhook Triggers for Vercel Connect",
       "url": "https://vercel.com/docs/connect/concepts/triggers",
       "fetchUrl": "https://vercel.com/docs/connect/concepts/triggers.md"
     },
@@ -3797,7 +3897,7 @@
       "fetchUrl": "https://vercel.com/docs/connect/frameworks/better-auth.md"
     },
     {
-      "title": "Chat SDK with Vercel Connect",
+      "title": "Vercel Connect Credentials and Triggers for Chat SDK Adapters",
       "url": "https://vercel.com/docs/connect/frameworks/chat-sdk",
       "fetchUrl": "https://vercel.com/docs/connect/frameworks/chat-sdk.md"
     },
@@ -3817,12 +3917,12 @@
       "fetchUrl": "https://vercel.com/docs/connect/limits.md"
     },
     {
-      "title": "MCP Events",
+      "title": "Subscribe to MCP Events with Vercel Connect",
       "url": "https://vercel.com/docs/connect/mcp-events",
       "fetchUrl": "https://vercel.com/docs/connect/mcp-events.md"
     },
     {
-      "title": "Observability",
+      "title": "Monitor Vercel Connect Token Requests and Triggers",
       "url": "https://vercel.com/docs/connect/observability",
       "fetchUrl": "https://vercel.com/docs/connect/observability.md"
     },
@@ -3837,22 +3937,22 @@
       "fetchUrl": "https://vercel.com/docs/connect/pricing.md"
     },
     {
-      "title": "For Service Providers",
+      "title": "Vercel Connect OAuth Requirements for Service Providers",
       "url": "https://vercel.com/docs/connect/providers",
       "fetchUrl": "https://vercel.com/docs/connect/providers.md"
     },
     {
-      "title": "Python SDK Reference",
+      "title": "Vercel Connect Python SDK Reference",
       "url": "https://vercel.com/docs/connect/python-sdk-reference",
       "fetchUrl": "https://vercel.com/docs/connect/python-sdk-reference.md"
     },
     {
-      "title": "Quickstart",
+      "title": "Vercel Connect Quickstart: Create a Linear Connector",
       "url": "https://vercel.com/docs/connect/quickstart",
       "fetchUrl": "https://vercel.com/docs/connect/quickstart.md"
     },
     {
-      "title": "Security and Data Storage",
+      "title": "Vercel Connect Security and Data Storage",
       "url": "https://vercel.com/docs/connect/security",
       "fetchUrl": "https://vercel.com/docs/connect/security.md"
     },
@@ -3867,7 +3967,7 @@
       "fetchUrl": "https://vercel.com/docs/connect/services/aws.md"
     },
     {
-      "title": "TypeScript SDK Reference",
+      "title": "Vercel Connect TypeScript SDK Reference",
       "url": "https://vercel.com/docs/connect/ts-sdk-reference",
       "fetchUrl": "https://vercel.com/docs/connect/ts-sdk-reference.md"
     },
@@ -3882,7 +3982,7 @@
       "fetchUrl": "https://vercel.com/docs/container-registry/cli-reference.md"
     },
     {
-      "title": "Getting Started",
+      "title": "Push Your First Image to Vercel Container Registry",
       "url": "https://vercel.com/docs/container-registry/getting-started",
       "fetchUrl": "https://vercel.com/docs/container-registry/getting-started.md"
     },
@@ -3907,22 +4007,22 @@
       "fetchUrl": "https://vercel.com/docs/custom-error-pages.md"
     },
     {
-      "title": "Daemons",
+      "title": "Vercel Daemons Overview",
       "url": "https://vercel.com/docs/daemons",
       "fetchUrl": "https://vercel.com/docs/daemons.md"
     },
     {
-      "title": "Daemon Configuration Reference",
+      "title": "Vercel Daemons Configuration Reference",
       "url": "https://vercel.com/docs/daemons/config-reference",
       "fetchUrl": "https://vercel.com/docs/daemons/config-reference.md"
     },
     {
-      "title": "Daemons Limits",
+      "title": "Vercel Daemons Limits and Pricing",
       "url": "https://vercel.com/docs/daemons/limits",
       "fetchUrl": "https://vercel.com/docs/daemons/limits.md"
     },
     {
-      "title": "Managing Daemons",
+      "title": "Managing Vercel Daemons",
       "url": "https://vercel.com/docs/daemons/managing-daemons",
       "fetchUrl": "https://vercel.com/docs/daemons/managing-daemons.md"
     },
@@ -3932,7 +4032,7 @@
       "fetchUrl": "https://vercel.com/docs/daemons/migrate.md"
     },
     {
-      "title": "Tracing in Daemons",
+      "title": "Tracing Vercel Daemons with OpenTelemetry",
       "url": "https://vercel.com/docs/daemons/tracing",
       "fetchUrl": "https://vercel.com/docs/daemons/tracing.md"
     },
@@ -4182,12 +4282,12 @@
       "fetchUrl": "https://vercel.com/docs/domains/working-with-domains.md"
     },
     {
-      "title": "Adding & Configuring a Custom Domain",
+      "title": "Add a Custom Domain to a Vercel Project",
       "url": "https://vercel.com/docs/domains/working-with-domains/add-a-domain",
       "fetchUrl": "https://vercel.com/docs/domains/working-with-domains/add-a-domain.md"
     },
     {
-      "title": "Assigning a custom domain to an environment",
+      "title": "Assign a Custom Domain to a Vercel Environment",
       "url": "https://vercel.com/docs/domains/working-with-domains/add-a-domain-to-environment",
       "fetchUrl": "https://vercel.com/docs/domains/working-with-domains/add-a-domain-to-environment.md"
     },
@@ -4307,27 +4407,27 @@
       "fetchUrl": "https://vercel.com/docs/drives.md"
     },
     {
-      "title": "Drives CLI Reference",
+      "title": "Vercel Drives CLI Reference",
       "url": "https://vercel.com/docs/drives/cli-reference",
       "fetchUrl": "https://vercel.com/docs/drives/cli-reference.md"
     },
     {
-      "title": "Pricing and Limits",
+      "title": "Vercel Drives Pricing and Limits",
       "url": "https://vercel.com/docs/drives/pricing",
       "fetchUrl": "https://vercel.com/docs/drives/pricing.md"
     },
     {
-      "title": "Python SDK Reference",
+      "title": "Vercel Drives Python SDK Reference",
       "url": "https://vercel.com/docs/drives/python-sdk-reference",
       "fetchUrl": "https://vercel.com/docs/drives/python-sdk-reference.md"
     },
     {
-      "title": "Quickstart",
+      "title": "Getting Started with Vercel Drives",
       "url": "https://vercel.com/docs/drives/quickstart",
       "fetchUrl": "https://vercel.com/docs/drives/quickstart.md"
     },
     {
-      "title": "JS SDK Reference",
+      "title": "Vercel Drives JavaScript SDK Reference",
       "url": "https://vercel.com/docs/drives/sdk-reference",
       "fetchUrl": "https://vercel.com/docs/drives/sdk-reference.md"
     },
@@ -4422,7 +4522,7 @@
       "fetchUrl": "https://vercel.com/docs/flags/marketplace.md"
     },
     {
-      "title": "Observability",
+      "title": "Track Feature Flag Evaluations with Web Analytics",
       "url": "https://vercel.com/docs/flags/observability",
       "fetchUrl": "https://vercel.com/docs/flags/observability.md"
     },
@@ -4702,12 +4802,12 @@
       "fetchUrl": "https://vercel.com/docs/functions.md"
     },
     {
-      "title": "Configuring Functions",
+      "title": "Configuring Vercel Functions",
       "url": "https://vercel.com/docs/functions/configuring-functions",
       "fetchUrl": "https://vercel.com/docs/functions/configuring-functions.md"
     },
     {
-      "title": "Advanced Configuration",
+      "title": "Vercel Functions Bundling and Utility Files",
       "url": "https://vercel.com/docs/functions/configuring-functions/advanced-configuration",
       "fetchUrl": "https://vercel.com/docs/functions/configuring-functions/advanced-configuration.md"
     },
@@ -4722,7 +4822,7 @@
       "fetchUrl": "https://vercel.com/docs/functions/configuring-functions/memory.md"
     },
     {
-      "title": "Configuring regions for Vercel Functions",
+      "title": "Configuring Regions for Vercel Functions",
       "url": "https://vercel.com/docs/functions/configuring-functions/region",
       "fetchUrl": "https://vercel.com/docs/functions/configuring-functions/region.md"
     },
@@ -4732,12 +4832,12 @@
       "fetchUrl": "https://vercel.com/docs/functions/configuring-functions/runtime.md"
     },
     {
-      "title": "Debugging slow Vercel Functions",
+      "title": "Debugging Slow Vercel Functions",
       "url": "https://vercel.com/docs/functions/debug-slow-functions",
       "fetchUrl": "https://vercel.com/docs/functions/debug-slow-functions.md"
     },
     {
-      "title": "Functions API Reference",
+      "title": "Vercel Functions API Reference",
       "url": "https://vercel.com/docs/functions/functions-api-reference",
       "fetchUrl": "https://vercel.com/docs/functions/functions-api-reference.md"
     },
@@ -4762,12 +4862,12 @@
       "fetchUrl": "https://vercel.com/docs/functions/logs.md"
     },
     {
-      "title": "Getting started with Vercel Functions",
+      "title": "Getting Started with Vercel Functions",
       "url": "https://vercel.com/docs/functions/quickstart",
       "fetchUrl": "https://vercel.com/docs/functions/quickstart.md"
     },
     {
-      "title": "Runtimes",
+      "title": "Vercel Functions Runtimes",
       "url": "https://vercel.com/docs/functions/runtimes",
       "fetchUrl": "https://vercel.com/docs/functions/runtimes.md"
     },
@@ -4777,7 +4877,7 @@
       "fetchUrl": "https://vercel.com/docs/functions/runtimes/bun.md"
     },
     {
-      "title": "Container Runtime",
+      "title": "Deploy a Container Image with Vercel Functions",
       "url": "https://vercel.com/docs/functions/runtimes/container",
       "fetchUrl": "https://vercel.com/docs/functions/runtimes/container.md"
     },
@@ -4797,12 +4897,12 @@
       "fetchUrl": "https://vercel.com/docs/functions/runtimes/node-js.md"
     },
     {
-      "title": "Advanced Node.js Usage",
+      "title": "Configure Node.js Builds and Runtime Options for Vercel Functions",
       "url": "https://vercel.com/docs/functions/runtimes/node-js/advanced-node-configuration",
       "fetchUrl": "https://vercel.com/docs/functions/runtimes/node-js/advanced-node-configuration.md"
     },
     {
-      "title": "Supported Node.js versions",
+      "title": "Supported Node.js Versions on Vercel",
       "url": "https://vercel.com/docs/functions/runtimes/node-js/node-js-versions",
       "fetchUrl": "https://vercel.com/docs/functions/runtimes/node-js/node-js-versions.md"
     },
@@ -4817,7 +4917,7 @@
       "fetchUrl": "https://vercel.com/docs/functions/runtimes/python/api-directory.md"
     },
     {
-      "title": "Set the Python version for your Vercel project",
+      "title": "Set the Python Version for Your Vercel Project",
       "url": "https://vercel.com/docs/functions/runtimes/python/python-version",
       "fetchUrl": "https://vercel.com/docs/functions/runtimes/python/python-version.md"
     },
@@ -4827,12 +4927,12 @@
       "fetchUrl": "https://vercel.com/docs/functions/runtimes/ruby.md"
     },
     {
-      "title": "Using the Rust Runtime with Vercel functions",
+      "title": "Using the Rust Runtime with Vercel Functions",
       "url": "https://vercel.com/docs/functions/runtimes/rust",
       "fetchUrl": "https://vercel.com/docs/functions/runtimes/rust.md"
     },
     {
-      "title": "Using WebAssembly \\(Wasm\\)",
+      "title": "Use WebAssembly in a Next.js Route Handler on Vercel",
       "url": "https://vercel.com/docs/functions/runtimes/wasm",
       "fetchUrl": "https://vercel.com/docs/functions/runtimes/wasm.md"
     },
@@ -4847,17 +4947,17 @@
       "fetchUrl": "https://vercel.com/docs/functions/troubleshooting.md"
     },
     {
-      "title": "Fluid compute pricing",
+      "title": "Vercel Functions Pricing with Fluid compute",
       "url": "https://vercel.com/docs/functions/usage-and-pricing",
       "fetchUrl": "https://vercel.com/docs/functions/usage-and-pricing.md"
     },
     {
-      "title": "Legacy Usage & Pricing for Functions",
+      "title": "Legacy Pricing for Vercel Functions",
       "url": "https://vercel.com/docs/functions/usage-and-pricing/legacy-pricing",
       "fetchUrl": "https://vercel.com/docs/functions/usage-and-pricing/legacy-pricing.md"
     },
     {
-      "title": "WebSockets",
+      "title": "Serving WebSockets with Vercel Functions",
       "url": "https://vercel.com/docs/functions/websockets",
       "fetchUrl": "https://vercel.com/docs/functions/websockets.md"
     },
@@ -4927,7 +5027,7 @@
       "fetchUrl": "https://vercel.com/docs/global-config.md"
     },
     {
-      "title": "Getting started with Global Config",
+      "title": "Getting Started with Global Config",
       "url": "https://vercel.com/docs/global-config/get-started",
       "fetchUrl": "https://vercel.com/docs/global-config/get-started.md"
     },
@@ -4937,7 +5037,7 @@
       "fetchUrl": "https://vercel.com/docs/global-config/global-config-dashboard.md"
     },
     {
-      "title": "Using Global Config with an integration",
+      "title": "Global Config Integrations",
       "url": "https://vercel.com/docs/global-config/global-config-integrations",
       "fetchUrl": "https://vercel.com/docs/global-config/global-config-integrations.md"
     },
@@ -4962,12 +5062,12 @@
       "fetchUrl": "https://vercel.com/docs/global-config/global-config-integrations/statsig-global-config.md"
     },
     {
-      "title": "Global Config Limits and pricing",
+      "title": "Global Config Limits and Pricing",
       "url": "https://vercel.com/docs/global-config/global-config-limits",
       "fetchUrl": "https://vercel.com/docs/global-config/global-config-limits.md"
     },
     {
-      "title": "@vercel/global-config",
+      "title": "Global Config SDK Reference",
       "url": "https://vercel.com/docs/global-config/global-config-sdk",
       "fetchUrl": "https://vercel.com/docs/global-config/global-config-sdk.md"
     },
@@ -4982,7 +5082,7 @@
       "fetchUrl": "https://vercel.com/docs/global-config/using-global-config.md"
     },
     {
-      "title": "Managing Global Configs with Vercel REST API",
+      "title": "Managing Global Configs with the Vercel REST API",
       "url": "https://vercel.com/docs/global-config/vercel-api",
       "fetchUrl": "https://vercel.com/docs/global-config/vercel-api.md"
     },
@@ -5032,7 +5132,7 @@
       "fetchUrl": "https://vercel.com/docs/image-optimization/limits-and-pricing.md"
     },
     {
-      "title": "Managing Usage & Costs",
+      "title": "Manage Image Optimization Usage and Costs",
       "url": "https://vercel.com/docs/image-optimization/managing-image-optimization-costs",
       "fetchUrl": "https://vercel.com/docs/image-optimization/managing-image-optimization-costs.md"
     },
@@ -5177,6 +5277,31 @@
       "fetchUrl": "https://vercel.com/docs/integrations/create-integration/native-integration.md"
     },
     {
+      "title": "OIDC Resource Tokens for Native Integrations",
+      "url": "https://vercel.com/docs/integrations/create-integration/oidc-resource-tokens",
+      "fetchUrl": "https://vercel.com/docs/integrations/create-integration/oidc-resource-tokens.md"
+    },
+    {
+      "title": "OIDC Resource Token Claims and Custom Claims Reference",
+      "url": "https://vercel.com/docs/integrations/create-integration/oidc-resource-tokens/claims",
+      "fetchUrl": "https://vercel.com/docs/integrations/create-integration/oidc-resource-tokens/claims.md"
+    },
+    {
+      "title": "Managing Resource Credential Types and Migrating to OIDC",
+      "url": "https://vercel.com/docs/integrations/create-integration/oidc-resource-tokens/credential-types",
+      "fetchUrl": "https://vercel.com/docs/integrations/create-integration/oidc-resource-tokens/credential-types.md"
+    },
+    {
+      "title": "Setting Up Product Aliases, Guides, and Testing for OIDC",
+      "url": "https://vercel.com/docs/integrations/create-integration/oidc-resource-tokens/product-setup",
+      "fetchUrl": "https://vercel.com/docs/integrations/create-integration/oidc-resource-tokens/product-setup.md"
+    },
+    {
+      "title": "Verifying OIDC Resource Tokens and Managing JWKS",
+      "url": "https://vercel.com/docs/integrations/create-integration/oidc-resource-tokens/verify-tokens",
+      "fetchUrl": "https://vercel.com/docs/integrations/create-integration/oidc-resource-tokens/verify-tokens.md"
+    },
+    {
       "title": "Implementing secrets rotation",
       "url": "https://vercel.com/docs/integrations/create-integration/secrets-rotation",
       "fetchUrl": "https://vercel.com/docs/integrations/create-integration/secrets-rotation.md"
@@ -5245,6 +5370,11 @@
       "title": "Add a Native Integration",
       "url": "https://vercel.com/docs/integrations/install-an-integration/product-integration",
       "fetchUrl": "https://vercel.com/docs/integrations/install-an-integration/product-integration.md"
+    },
+    {
+      "title": "Connect to Marketplace Resources with OIDC Tokens",
+      "url": "https://vercel.com/docs/integrations/install-an-integration/resource-tokens",
+      "fetchUrl": "https://vercel.com/docs/integrations/install-an-integration/resource-tokens.md"
     },
     {
       "title": "Secure Your Resource",
@@ -5722,42 +5852,42 @@
       "fetchUrl": "https://vercel.com/docs/partial-prerendering/quickstart.md"
     },
     {
-      "title": "Restrict access to deployments with Passport",
+      "title": "Protect Deployments with Vercel Passport",
       "url": "https://vercel.com/docs/passport",
       "fetchUrl": "https://vercel.com/docs/passport.md"
     },
     {
-      "title": "Configure additional identity scopes",
+      "title": "Configure Additional Identity Scopes for Vercel Passport",
       "url": "https://vercel.com/docs/passport/additional-identity-scopes",
       "fetchUrl": "https://vercel.com/docs/passport/additional-identity-scopes.md"
     },
     {
-      "title": "Forward Passport identity to another backend",
+      "title": "Forward Vercel Passport Identity to Another Backend",
       "url": "https://vercel.com/docs/passport/forward-identity",
       "fetchUrl": "https://vercel.com/docs/passport/forward-identity.md"
     },
     {
-      "title": "Python SDK Reference",
+      "title": "Vercel Passport Python SDK Reference",
       "url": "https://vercel.com/docs/passport/python-sdk-reference",
       "fetchUrl": "https://vercel.com/docs/passport/python-sdk-reference.md"
     },
     {
-      "title": "Read Passport identity in your application",
+      "title": "Read Vercel Passport Identity in Your Application",
       "url": "https://vercel.com/docs/passport/read-identity",
       "fetchUrl": "https://vercel.com/docs/passport/read-identity.md"
     },
     {
-      "title": "Set up Passport with an identity provider",
+      "title": "Set Up Vercel Passport with an Identity Provider",
       "url": "https://vercel.com/docs/passport/set-up-identity-provider",
       "fetchUrl": "https://vercel.com/docs/passport/set-up-identity-provider.md"
     },
     {
-      "title": "Passport token claims",
+      "title": "Vercel Passport Token Claims",
       "url": "https://vercel.com/docs/passport/token-claims",
       "fetchUrl": "https://vercel.com/docs/passport/token-claims.md"
     },
     {
-      "title": "Verify forwarded Passport tokens",
+      "title": "Verify Forwarded Vercel Passport Tokens",
       "url": "https://vercel.com/docs/passport/verify-identity",
       "fetchUrl": "https://vercel.com/docs/passport/verify-identity.md"
     },
@@ -5790,6 +5920,11 @@
       "title": "Billing FAQ for Pro Plan",
       "url": "https://vercel.com/docs/plans/pro-plan/billing",
       "fetchUrl": "https://vercel.com/docs/plans/pro-plan/billing.md"
+    },
+    {
+      "title": "Holiday Bundle",
+      "url": "https://vercel.com/docs/plans/pro-plan/holiday-bundle",
+      "fetchUrl": "https://vercel.com/docs/plans/pro-plan/holiday-bundle.md"
     },
     {
       "title": "Understanding Vercel",
@@ -6177,27 +6312,27 @@
       "fetchUrl": "https://vercel.com/docs/queues.md"
     },
     {
-      "title": "API Reference",
+      "title": "Vercel Queues HTTP API Reference",
       "url": "https://vercel.com/docs/queues/api",
       "fetchUrl": "https://vercel.com/docs/queues/api.md"
     },
     {
-      "title": "Queues concepts",
+      "title": "Vercel Queues Concepts",
       "url": "https://vercel.com/docs/queues/concepts",
       "fetchUrl": "https://vercel.com/docs/queues/concepts.md"
     },
     {
-      "title": "Queues Observability",
+      "title": "Monitor Vercel Queues with Observability",
       "url": "https://vercel.com/docs/queues/observability",
       "fetchUrl": "https://vercel.com/docs/queues/observability.md"
     },
     {
-      "title": "Poll Mode",
+      "title": "Vercel Queues Poll Mode",
       "url": "https://vercel.com/docs/queues/poll-mode",
       "fetchUrl": "https://vercel.com/docs/queues/poll-mode.md"
     },
     {
-      "title": "Pricing and Limits",
+      "title": "Vercel Queues Pricing and Limits",
       "url": "https://vercel.com/docs/queues/pricing",
       "fetchUrl": "https://vercel.com/docs/queues/pricing.md"
     },
@@ -6207,7 +6342,7 @@
       "fetchUrl": "https://vercel.com/docs/queues/python-sdk.md"
     },
     {
-      "title": "Quickstart",
+      "title": "Vercel Queues Quickstart: Send and Process a Message",
       "url": "https://vercel.com/docs/queues/quickstart",
       "fetchUrl": "https://vercel.com/docs/queues/quickstart.md"
     },
@@ -8487,7 +8622,7 @@
       "fetchUrl": "https://vercel.com/docs/rest-api/teams/update-team-directory-sync-role-mappings.md"
     },
     {
-      "title": "POST /api-keys",
+      "title": "POST /v1/api-keys",
       "url": "https://vercel.com/docs/rest-api/untagged/createapikeys",
       "fetchUrl": "https://vercel.com/docs/rest-api/untagged/createapikeys.md"
     },
@@ -8852,7 +8987,7 @@
       "fetchUrl": "https://vercel.com/docs/routing.md"
     },
     {
-      "title": "Routing Middleware",
+      "title": "How Routing Middleware Works on Vercel",
       "url": "https://vercel.com/docs/routing-middleware",
       "fetchUrl": "https://vercel.com/docs/routing-middleware.md"
     },
@@ -8892,7 +9027,7 @@
       "fetchUrl": "https://vercel.com/docs/routing/redirects/bulk-redirects.md"
     },
     {
-      "title": "Getting Started",
+      "title": "Import and Publish Bulk Redirects on Vercel",
       "url": "https://vercel.com/docs/routing/redirects/bulk-redirects/getting-started",
       "fetchUrl": "https://vercel.com/docs/routing/redirects/bulk-redirects/getting-started.md"
     },
@@ -8932,102 +9067,102 @@
       "fetchUrl": "https://vercel.com/docs/sandbox.md"
     },
     {
-      "title": "Understanding Sandboxes",
+      "title": "Vercel Sandbox Concepts",
       "url": "https://vercel.com/docs/sandbox/concepts",
       "fetchUrl": "https://vercel.com/docs/sandbox/concepts.md"
     },
     {
-      "title": "Sandbox Authentication",
+      "title": "Vercel Sandbox Authentication",
       "url": "https://vercel.com/docs/sandbox/concepts/authentication",
       "fetchUrl": "https://vercel.com/docs/sandbox/concepts/authentication.md"
     },
     {
-      "title": "Sandbox Credentials",
+      "title": "Vercel Sandbox Managed Credentials",
       "url": "https://vercel.com/docs/sandbox/concepts/credentials",
       "fetchUrl": "https://vercel.com/docs/sandbox/concepts/credentials.md"
     },
     {
-      "title": "Drives",
+      "title": "Mount Vercel Drives in a Sandbox",
       "url": "https://vercel.com/docs/sandbox/concepts/drives",
       "fetchUrl": "https://vercel.com/docs/sandbox/concepts/drives.md"
     },
     {
-      "title": "Sandbox firewall",
+      "title": "Vercel Sandbox Firewall",
       "url": "https://vercel.com/docs/sandbox/concepts/firewall",
       "fetchUrl": "https://vercel.com/docs/sandbox/concepts/firewall.md"
     },
     {
-      "title": "Images",
+      "title": "Vercel Sandbox Images",
       "url": "https://vercel.com/docs/sandbox/concepts/images",
       "fetchUrl": "https://vercel.com/docs/sandbox/concepts/images.md"
     },
     {
-      "title": "Run isolated AI agents in one sandbox",
+      "title": "Run Multiple AI Agents in One Vercel Sandbox",
       "url": "https://vercel.com/docs/sandbox/concepts/multi-agent",
       "fetchUrl": "https://vercel.com/docs/sandbox/concepts/multi-agent.md"
     },
     {
-      "title": "Persistence",
+      "title": "Vercel Sandbox Persistence",
       "url": "https://vercel.com/docs/sandbox/concepts/persistent-sandboxes",
       "fetchUrl": "https://vercel.com/docs/sandbox/concepts/persistent-sandboxes.md"
     },
     {
-      "title": "Sandbox Regions",
+      "title": "Vercel Sandbox Regions",
       "url": "https://vercel.com/docs/sandbox/concepts/regions",
       "fetchUrl": "https://vercel.com/docs/sandbox/concepts/regions.md"
     },
     {
-      "title": "Runtimes",
+      "title": "Legacy Vercel Sandbox Runtimes",
       "url": "https://vercel.com/docs/sandbox/concepts/runtimes",
       "fetchUrl": "https://vercel.com/docs/sandbox/concepts/runtimes.md"
     },
     {
-      "title": "Using Secure Compute with Sandbox",
+      "title": "Use Secure Compute with Vercel Sandbox",
       "url": "https://vercel.com/docs/sandbox/concepts/secure-compute",
       "fetchUrl": "https://vercel.com/docs/sandbox/concepts/secure-compute.md"
     },
     {
-      "title": "Sandbox security model",
+      "title": "Vercel Sandbox Security Model",
       "url": "https://vercel.com/docs/sandbox/concepts/security",
       "fetchUrl": "https://vercel.com/docs/sandbox/concepts/security.md"
     },
     {
-      "title": "Sandbox Snapshots",
+      "title": "Vercel Sandbox Snapshots",
       "url": "https://vercel.com/docs/sandbox/concepts/snapshots",
       "fetchUrl": "https://vercel.com/docs/sandbox/concepts/snapshots.md"
     },
     {
-      "title": "Tags",
+      "title": "Vercel Sandbox Tags",
       "url": "https://vercel.com/docs/sandbox/concepts/tags",
       "fetchUrl": "https://vercel.com/docs/sandbox/concepts/tags.md"
     },
     {
-      "title": "Ecosystem",
+      "title": "Vercel Sandbox Integrations",
       "url": "https://vercel.com/docs/sandbox/ecosystem",
       "fetchUrl": "https://vercel.com/docs/sandbox/ecosystem.md"
     },
     {
-      "title": "AgentEnv by Scale AI",
+      "title": "Run AgentEnv Evaluations with Vercel Sandbox",
       "url": "https://vercel.com/docs/sandbox/ecosystem/agentenv",
       "fetchUrl": "https://vercel.com/docs/sandbox/ecosystem/agentenv.md"
     },
     {
-      "title": "Anthropic SDK",
+      "title": "Run Code in Vercel Sandbox with the Anthropic SDK",
       "url": "https://vercel.com/docs/sandbox/ecosystem/anthropic-sdk",
       "fetchUrl": "https://vercel.com/docs/sandbox/ecosystem/anthropic-sdk.md"
     },
     {
-      "title": "Box Mount",
+      "title": "Sync Files with Box Mount in Vercel Sandbox",
       "url": "https://vercel.com/docs/sandbox/ecosystem/box-mount",
       "fetchUrl": "https://vercel.com/docs/sandbox/ecosystem/box-mount.md"
     },
     {
-      "title": "Cursor Cloud Agents",
+      "title": "Cursor Cloud Agents on Vercel Sandbox",
       "url": "https://vercel.com/docs/sandbox/ecosystem/cursor",
       "fetchUrl": "https://vercel.com/docs/sandbox/ecosystem/cursor.md"
     },
     {
-      "title": "Devin",
+      "title": "Run Devin Outposts Sessions in Vercel Sandbox",
       "url": "https://vercel.com/docs/sandbox/ecosystem/devin",
       "fetchUrl": "https://vercel.com/docs/sandbox/ecosystem/devin.md"
     },
@@ -9037,27 +9172,27 @@
       "fetchUrl": "https://vercel.com/docs/sandbox/ecosystem/flue.md"
     },
     {
-      "title": "Gemini API Managed Agents",
+      "title": "Gemini API Managed Agents with Vercel Sandbox",
       "url": "https://vercel.com/docs/sandbox/ecosystem/gemini-api",
       "fetchUrl": "https://vercel.com/docs/sandbox/ecosystem/gemini-api.md"
     },
     {
-      "title": "Harbor and Terminal-Bench",
+      "title": "Run Terminal-Bench with Harbor on Vercel Sandbox",
       "url": "https://vercel.com/docs/sandbox/ecosystem/harbor",
       "fetchUrl": "https://vercel.com/docs/sandbox/ecosystem/harbor.md"
     },
     {
-      "title": "Herdr",
+      "title": "Run Coding Agents in Vercel Sandbox with Herdr",
       "url": "https://vercel.com/docs/sandbox/ecosystem/herdr",
       "fetchUrl": "https://vercel.com/docs/sandbox/ecosystem/herdr.md"
     },
     {
-      "title": "Hermes",
+      "title": "Run Hermes Terminal Commands in Vercel Sandbox",
       "url": "https://vercel.com/docs/sandbox/ecosystem/hermes",
       "fetchUrl": "https://vercel.com/docs/sandbox/ecosystem/hermes.md"
     },
     {
-      "title": "LangChain",
+      "title": "Run Code in Vercel Sandbox with LangChain",
       "url": "https://vercel.com/docs/sandbox/ecosystem/langchain",
       "fetchUrl": "https://vercel.com/docs/sandbox/ecosystem/langchain.md"
     },
@@ -9067,22 +9202,22 @@
       "fetchUrl": "https://vercel.com/docs/sandbox/ecosystem/mastra.md"
     },
     {
-      "title": "OpenAI Agents API",
+      "title": "OpenAI Agents API Sessions with Vercel Sandbox",
       "url": "https://vercel.com/docs/sandbox/ecosystem/openai-agents-api",
       "fetchUrl": "https://vercel.com/docs/sandbox/ecosystem/openai-agents-api.md"
     },
     {
-      "title": "OpenAI SDK",
+      "title": "Run Code in Vercel Sandbox with the OpenAI SDK",
       "url": "https://vercel.com/docs/sandbox/ecosystem/openai-sdk",
       "fetchUrl": "https://vercel.com/docs/sandbox/ecosystem/openai-sdk.md"
     },
     {
-      "title": "OpenCode",
+      "title": "Running OpenCode in Vercel Sandbox",
       "url": "https://vercel.com/docs/sandbox/ecosystem/opencode",
       "fetchUrl": "https://vercel.com/docs/sandbox/ecosystem/opencode.md"
     },
     {
-      "title": "Paseo",
+      "title": "Run Coding Agents in Vercel Sandbox with Paseo",
       "url": "https://vercel.com/docs/sandbox/ecosystem/paseo",
       "fetchUrl": "https://vercel.com/docs/sandbox/ecosystem/paseo.md"
     },
@@ -9092,27 +9227,27 @@
       "fetchUrl": "https://vercel.com/docs/sandbox/ecosystem/tanstack-ai.md"
     },
     {
-      "title": "Sandbox Examples",
+      "title": "Vercel Sandbox Examples",
       "url": "https://vercel.com/docs/sandbox/examples",
       "fetchUrl": "https://vercel.com/docs/sandbox/examples.md"
     },
     {
-      "title": "Clone a private Git repository",
+      "title": "Clone a Private Git Repository into a Vercel Sandbox",
       "url": "https://vercel.com/docs/sandbox/examples/clone-a-private-git-repository",
       "fetchUrl": "https://vercel.com/docs/sandbox/examples/clone-a-private-git-repository.md"
     },
     {
-      "title": "Create a sandbox and run code",
+      "title": "Create a Vercel Sandbox and Run Code",
       "url": "https://vercel.com/docs/sandbox/examples/create-a-sandbox-and-run-code",
       "fetchUrl": "https://vercel.com/docs/sandbox/examples/create-a-sandbox-and-run-code.md"
     },
     {
-      "title": "Debug with an interactive shell",
+      "title": "Debug a Vercel Sandbox with an Interactive Shell",
       "url": "https://vercel.com/docs/sandbox/examples/debug-with-an-interactive-shell",
       "fetchUrl": "https://vercel.com/docs/sandbox/examples/debug-with-an-interactive-shell.md"
     },
     {
-      "title": "Delete a sandbox",
+      "title": "Delete a Vercel Sandbox",
       "url": "https://vercel.com/docs/sandbox/examples/delete-a-sandbox",
       "fetchUrl": "https://vercel.com/docs/sandbox/examples/delete-a-sandbox.md"
     },
@@ -9122,62 +9257,62 @@
       "fetchUrl": "https://vercel.com/docs/sandbox/examples/desktop-streaming.md"
     },
     {
-      "title": "Execute long-running tasks",
+      "title": "Run Long Tasks in Vercel Sandbox",
       "url": "https://vercel.com/docs/sandbox/examples/execute-long-running-tasks",
       "fetchUrl": "https://vercel.com/docs/sandbox/examples/execute-long-running-tasks.md"
     },
     {
-      "title": "Expose a port",
+      "title": "Expose a Port in Vercel Sandbox",
       "url": "https://vercel.com/docs/sandbox/examples/expose-a-port",
       "fetchUrl": "https://vercel.com/docs/sandbox/examples/expose-a-port.md"
     },
     {
-      "title": "Install system packages",
+      "title": "Install System Packages in Vercel Sandbox",
       "url": "https://vercel.com/docs/sandbox/examples/install-system-packages",
       "fetchUrl": "https://vercel.com/docs/sandbox/examples/install-system-packages.md"
     },
     {
-      "title": "Monitor your sandbox",
+      "title": "Monitor Vercel Sandbox Sessions and Usage",
       "url": "https://vercel.com/docs/sandbox/examples/monitor-your-sandbox",
       "fetchUrl": "https://vercel.com/docs/sandbox/examples/monitor-your-sandbox.md"
     },
     {
-      "title": "Mount remote storage",
+      "title": "Mount Remote Storage in Vercel Sandbox",
       "url": "https://vercel.com/docs/sandbox/examples/mount-remote-storage",
       "fetchUrl": "https://vercel.com/docs/sandbox/examples/mount-remote-storage.md"
     },
     {
-      "title": "Prepare files and download artifacts",
+      "title": "Upload Files and Download Build Artifacts with Vercel Sandbox",
       "url": "https://vercel.com/docs/sandbox/examples/prepare-files-and-download-artifacts",
       "fetchUrl": "https://vercel.com/docs/sandbox/examples/prepare-files-and-download-artifacts.md"
     },
     {
-      "title": "Resume a long-lived sandbox",
+      "title": "Resume a Persistent Vercel Sandbox",
       "url": "https://vercel.com/docs/sandbox/examples/resume-a-long-lived-sandbox",
       "fetchUrl": "https://vercel.com/docs/sandbox/examples/resume-a-long-lived-sandbox.md"
     },
     {
-      "title": "Running commands in a Vercel Sandbox",
+      "title": "Run Commands with the Vercel Sandbox CLI",
       "url": "https://vercel.com/docs/sandbox/examples/run-commands-in-sandbox",
       "fetchUrl": "https://vercel.com/docs/sandbox/examples/run-commands-in-sandbox.md"
     },
     {
-      "title": "Snapshot and restore a prepared environment",
+      "title": "Snapshot and Restore a Vercel Sandbox",
       "url": "https://vercel.com/docs/sandbox/examples/snapshot-and-restore",
       "fetchUrl": "https://vercel.com/docs/sandbox/examples/snapshot-and-restore.md"
     },
     {
-      "title": "Start a coding agent from the CLI",
+      "title": "Start a Coding Agent with the Vercel Sandbox CLI",
       "url": "https://vercel.com/docs/sandbox/examples/start-a-coding-agent",
       "fetchUrl": "https://vercel.com/docs/sandbox/examples/start-a-coding-agent.md"
     },
     {
-      "title": "Stop a sandbox",
+      "title": "Stop a Vercel Sandbox",
       "url": "https://vercel.com/docs/sandbox/examples/stop-a-sandbox",
       "fetchUrl": "https://vercel.com/docs/sandbox/examples/stop-a-sandbox.md"
     },
     {
-      "title": "Sandbox Lifecycle Webhooks",
+      "title": "Vercel Sandbox Lifecycle Webhooks",
       "url": "https://vercel.com/docs/sandbox/lifecycle-webhooks",
       "fetchUrl": "https://vercel.com/docs/sandbox/lifecycle-webhooks.md"
     },
@@ -9187,12 +9322,12 @@
       "fetchUrl": "https://vercel.com/docs/sandbox/migrate.md"
     },
     {
-      "title": "Vercel Sandbox pricing and quotas",
+      "title": "Vercel Sandbox Pricing and Quotas",
       "url": "https://vercel.com/docs/sandbox/pricing",
       "fetchUrl": "https://vercel.com/docs/sandbox/pricing.md"
     },
     {
-      "title": "Quickstart",
+      "title": "Vercel Sandbox Quickstart: Run Your First Command",
       "url": "https://vercel.com/docs/sandbox/quickstart",
       "fetchUrl": "https://vercel.com/docs/sandbox/quickstart.md"
     },
@@ -9202,22 +9337,22 @@
       "fetchUrl": "https://vercel.com/docs/sandbox/sdk.md"
     },
     {
-      "title": "Sandbox CLI Reference",
+      "title": "Vercel Sandbox CLI Reference",
       "url": "https://vercel.com/docs/sandbox/sdk/cli",
       "fetchUrl": "https://vercel.com/docs/sandbox/sdk/cli.md"
     },
     {
-      "title": "JS SDK Reference",
+      "title": "Vercel Sandbox JavaScript SDK Reference",
       "url": "https://vercel.com/docs/sandbox/sdk/javascript",
       "fetchUrl": "https://vercel.com/docs/sandbox/sdk/javascript.md"
     },
     {
-      "title": "Python SDK Reference",
+      "title": "Vercel Sandbox Python SDK Reference",
       "url": "https://vercel.com/docs/sandbox/sdk/python",
       "fetchUrl": "https://vercel.com/docs/sandbox/sdk/python.md"
     },
     {
-      "title": "Schedules",
+      "title": "Vercel Schedules Overview",
       "url": "https://vercel.com/docs/schedules",
       "fetchUrl": "https://vercel.com/docs/schedules.md"
     },
@@ -9247,62 +9382,62 @@
       "fetchUrl": "https://vercel.com/docs/schedules/agents/pi.md"
     },
     {
-      "title": "Schedules Concepts",
+      "title": "Vercel Schedules Concepts",
       "url": "https://vercel.com/docs/schedules/concepts",
       "fetchUrl": "https://vercel.com/docs/schedules/concepts.md"
     },
     {
-      "title": "Schedules Configuration Reference",
+      "title": "Vercel Schedules Configuration Reference",
       "url": "https://vercel.com/docs/schedules/configuration",
       "fetchUrl": "https://vercel.com/docs/schedules/configuration.md"
     },
     {
-      "title": "Cron Jobs",
+      "title": "Vercel Cron Jobs Overview \\(Legacy\\)",
       "url": "https://vercel.com/docs/schedules/cron-jobs",
       "fetchUrl": "https://vercel.com/docs/schedules/cron-jobs.md"
     },
     {
-      "title": "Managing Cron Jobs",
+      "title": "Managing Vercel Cron Jobs",
       "url": "https://vercel.com/docs/schedules/cron-jobs/manage-cron-jobs",
       "fetchUrl": "https://vercel.com/docs/schedules/cron-jobs/manage-cron-jobs.md"
     },
     {
-      "title": "Getting started with cron jobs",
+      "title": "Getting Started with Vercel Cron Jobs",
       "url": "https://vercel.com/docs/schedules/cron-jobs/quickstart",
       "fetchUrl": "https://vercel.com/docs/schedules/cron-jobs/quickstart.md"
     },
     {
-      "title": "Usage & Pricing for Cron Jobs",
+      "title": "Vercel Cron Jobs Usage and Pricing",
       "url": "https://vercel.com/docs/schedules/cron-jobs/usage-and-pricing",
       "fetchUrl": "https://vercel.com/docs/schedules/cron-jobs/usage-and-pricing.md"
     },
     {
-      "title": "Handling Scheduled Runs",
+      "title": "Handling Runs from Vercel Schedules",
       "url": "https://vercel.com/docs/schedules/handle-runs",
       "fetchUrl": "https://vercel.com/docs/schedules/handle-runs.md"
     },
     {
-      "title": "Vercel Schedules: API Reference",
+      "title": "Vercel Schedules HTTP API Reference",
       "url": "https://vercel.com/docs/schedules/http-api",
       "fetchUrl": "https://vercel.com/docs/schedules/http-api.md"
     },
     {
-      "title": "Schedules Limits",
+      "title": "Vercel Schedules Limits by Plan",
       "url": "https://vercel.com/docs/schedules/limits",
       "fetchUrl": "https://vercel.com/docs/schedules/limits.md"
     },
     {
-      "title": "Testing Schedules Locally",
+      "title": "Testing Vercel Schedules Locally",
       "url": "https://vercel.com/docs/schedules/local-development",
       "fetchUrl": "https://vercel.com/docs/schedules/local-development.md"
     },
     {
-      "title": "Managing Schedules",
+      "title": "Managing Vercel Schedules",
       "url": "https://vercel.com/docs/schedules/manage",
       "fetchUrl": "https://vercel.com/docs/schedules/manage.md"
     },
     {
-      "title": "Migrating from Cron Jobs to Schedules",
+      "title": "Migrating from Cron Jobs to Vercel Schedules",
       "url": "https://vercel.com/docs/schedules/migrate-from-cron-jobs",
       "fetchUrl": "https://vercel.com/docs/schedules/migrate-from-cron-jobs.md"
     },
@@ -9312,7 +9447,7 @@
       "fetchUrl": "https://vercel.com/docs/schedules/multi-tenant.md"
     },
     {
-      "title": "Getting Started with Schedules",
+      "title": "Getting Started with Vercel Schedules",
       "url": "https://vercel.com/docs/schedules/quickstart",
       "fetchUrl": "https://vercel.com/docs/schedules/quickstart.md"
     },
@@ -9322,17 +9457,17 @@
       "fetchUrl": "https://vercel.com/docs/schedules/sdk.md"
     },
     {
-      "title": "Vercel Schedules: JS SDK Reference",
+      "title": "Vercel Schedules JavaScript SDK Reference",
       "url": "https://vercel.com/docs/schedules/sdk/javascript",
       "fetchUrl": "https://vercel.com/docs/schedules/sdk/javascript.md"
     },
     {
-      "title": "Vercel Schedules: Python SDK Reference",
+      "title": "Vercel Schedules Python SDK Reference",
       "url": "https://vercel.com/docs/schedules/sdk/python",
       "fetchUrl": "https://vercel.com/docs/schedules/sdk/python.md"
     },
     {
-      "title": "Starting Workflows from Schedules",
+      "title": "Starting Workflows from Vercel Schedules",
       "url": "https://vercel.com/docs/schedules/workflows",
       "fetchUrl": "https://vercel.com/docs/schedules/workflows.md"
     },
@@ -9387,32 +9522,32 @@
       "fetchUrl": "https://vercel.com/docs/security/shared-responsibility.md"
     },
     {
-      "title": "Services",
+      "title": "Vercel Services",
       "url": "https://vercel.com/docs/services",
       "fetchUrl": "https://vercel.com/docs/services.md"
     },
     {
-      "title": "Service bindings",
+      "title": "Service Bindings on Vercel",
       "url": "https://vercel.com/docs/services/bindings",
       "fetchUrl": "https://vercel.com/docs/services/bindings.md"
     },
     {
-      "title": "Service configuration reference",
+      "title": "Vercel Services Configuration Reference",
       "url": "https://vercel.com/docs/services/config-reference",
       "fetchUrl": "https://vercel.com/docs/services/config-reference.md"
     },
     {
-      "title": "Experimental Services",
+      "title": "Experimental Services on Vercel",
       "url": "https://vercel.com/docs/services/experimental",
       "fetchUrl": "https://vercel.com/docs/services/experimental.md"
     },
     {
-      "title": "Services Pricing and Limits",
+      "title": "Vercel Services Pricing and Limits",
       "url": "https://vercel.com/docs/services/pricing",
       "fetchUrl": "https://vercel.com/docs/services/pricing.md"
     },
     {
-      "title": "Services routing",
+      "title": "Routing for Vercel Services",
       "url": "https://vercel.com/docs/services/routing",
       "fetchUrl": "https://vercel.com/docs/services/routing.md"
     },
@@ -9472,7 +9607,7 @@
       "fetchUrl": "https://vercel.com/docs/speed-insights.md"
     },
     {
-      "title": "Accessing Metrics with Vercel CLI",
+      "title": "Query Speed Insights Metrics with the Vercel CLI",
       "url": "https://vercel.com/docs/speed-insights/accessing-metrics-with-vercel-cli",
       "fetchUrl": "https://vercel.com/docs/speed-insights/accessing-metrics-with-vercel-cli.md"
     },
@@ -9482,7 +9617,7 @@
       "fetchUrl": "https://vercel.com/docs/speed-insights/limits-and-pricing.md"
     },
     {
-      "title": "Managing Usage & Costs",
+      "title": "Manage Speed Insights Usage and Costs",
       "url": "https://vercel.com/docs/speed-insights/managing-usage",
       "fetchUrl": "https://vercel.com/docs/speed-insights/managing-usage.md"
     },
@@ -9522,7 +9657,7 @@
       "fetchUrl": "https://vercel.com/docs/spend-management.md"
     },
     {
-      "title": "Vercel Storage overview",
+      "title": "Vercel Storage Overview",
       "url": "https://vercel.com/docs/storage",
       "fetchUrl": "https://vercel.com/docs/storage.md"
     },
@@ -9567,7 +9702,7 @@
       "fetchUrl": "https://vercel.com/docs/two-factor-enforcement.md"
     },
     {
-      "title": "Vercel Blob",
+      "title": "Vercel Blob Object Storage",
       "url": "https://vercel.com/docs/vercel-blob",
       "fetchUrl": "https://vercel.com/docs/vercel-blob.md"
     },
@@ -9577,12 +9712,12 @@
       "fetchUrl": "https://vercel.com/docs/vercel-blob/client-upload.md"
     },
     {
-      "title": "Vercel Blob examples",
+      "title": "Vercel Blob Examples",
       "url": "https://vercel.com/docs/vercel-blob/examples",
       "fetchUrl": "https://vercel.com/docs/vercel-blob/examples.md"
     },
     {
-      "title": "Managing Vercel Blob storage from the CLI",
+      "title": "Manage Vercel Blob Storage from the CLI",
       "url": "https://vercel.com/docs/vercel-blob/manage-blob-storage",
       "fetchUrl": "https://vercel.com/docs/vercel-blob/manage-blob-storage.md"
     },
@@ -9592,22 +9727,22 @@
       "fetchUrl": "https://vercel.com/docs/vercel-blob/migrate.md"
     },
     {
-      "title": "Private Storage",
+      "title": "Private Storage with Vercel Blob",
       "url": "https://vercel.com/docs/vercel-blob/private-storage",
       "fetchUrl": "https://vercel.com/docs/vercel-blob/private-storage.md"
     },
     {
-      "title": "Public Storage",
+      "title": "Public Storage with Vercel Blob",
       "url": "https://vercel.com/docs/vercel-blob/public-storage",
       "fetchUrl": "https://vercel.com/docs/vercel-blob/public-storage.md"
     },
     {
-      "title": "Python SDK Reference",
+      "title": "Vercel Blob Python SDK Reference",
       "url": "https://vercel.com/docs/vercel-blob/python-sdk-reference",
       "fetchUrl": "https://vercel.com/docs/vercel-blob/python-sdk-reference.md"
     },
     {
-      "title": "Security",
+      "title": "Vercel Blob Security",
       "url": "https://vercel.com/docs/vercel-blob/security",
       "fetchUrl": "https://vercel.com/docs/vercel-blob/security.md"
     },
@@ -9617,17 +9752,17 @@
       "fetchUrl": "https://vercel.com/docs/vercel-blob/server-upload.md"
     },
     {
-      "title": "Vercel Blob Pricing",
+      "title": "Vercel Blob Pricing and Limits",
       "url": "https://vercel.com/docs/vercel-blob/usage-and-pricing",
       "fetchUrl": "https://vercel.com/docs/vercel-blob/usage-and-pricing.md"
     },
     {
-      "title": "JS SDK Reference",
+      "title": "Vercel Blob JavaScript SDK Reference",
       "url": "https://vercel.com/docs/vercel-blob/using-blob-sdk",
       "fetchUrl": "https://vercel.com/docs/vercel-blob/using-blob-sdk.md"
     },
     {
-      "title": "Vercel Signed URLs",
+      "title": "Signed URLs for Vercel Blob",
       "url": "https://vercel.com/docs/vercel-blob/vercel-signed-urls",
       "fetchUrl": "https://vercel.com/docs/vercel-blob/vercel-signed-urls.md"
     },
@@ -9742,47 +9877,47 @@
       "fetchUrl": "https://vercel.com/docs/vercel-toolbar.md"
     },
     {
-      "title": "Accessibility Audit Tool",
+      "title": "Audit Accessibility with the Vercel Toolbar",
       "url": "https://vercel.com/docs/vercel-toolbar/accessibility-audit-tool",
       "fetchUrl": "https://vercel.com/docs/vercel-toolbar/accessibility-audit-tool.md"
     },
     {
-      "title": "Toolbar Browser Extensions",
+      "title": "Vercel Toolbar Browser Extensions",
       "url": "https://vercel.com/docs/vercel-toolbar/browser-extension",
       "fetchUrl": "https://vercel.com/docs/vercel-toolbar/browser-extension.md"
     },
     {
-      "title": "Adding custom commands to the Vercel Toolbar",
+      "title": "Add Custom Commands to the Vercel Toolbar",
       "url": "https://vercel.com/docs/vercel-toolbar/custom-commands",
       "fetchUrl": "https://vercel.com/docs/vercel-toolbar/custom-commands.md"
     },
     {
-      "title": "Add the Vercel Toolbar to local and production environments",
+      "title": "Vercel Toolbar on Localhost and in Production",
       "url": "https://vercel.com/docs/vercel-toolbar/in-production-and-localhost",
       "fetchUrl": "https://vercel.com/docs/vercel-toolbar/in-production-and-localhost.md"
     },
     {
-      "title": "Add the Vercel Toolbar to your local environment",
+      "title": "Add the Vercel Toolbar to Localhost",
       "url": "https://vercel.com/docs/vercel-toolbar/in-production-and-localhost/add-to-localhost",
       "fetchUrl": "https://vercel.com/docs/vercel-toolbar/in-production-and-localhost/add-to-localhost.md"
     },
     {
-      "title": "Add the Vercel Toolbar to your production environment",
+      "title": "Add the Vercel Toolbar to Production",
       "url": "https://vercel.com/docs/vercel-toolbar/in-production-and-localhost/add-to-production",
       "fetchUrl": "https://vercel.com/docs/vercel-toolbar/in-production-and-localhost/add-to-production.md"
     },
     {
-      "title": "Interaction Timing Tool",
+      "title": "Inspect Interaction Timing with the Vercel Toolbar",
       "url": "https://vercel.com/docs/vercel-toolbar/interaction-timing-tool",
       "fetchUrl": "https://vercel.com/docs/vercel-toolbar/interaction-timing-tool.md"
     },
     {
-      "title": "Layout Shift Tool",
+      "title": "Inspect Layout Shifts with the Vercel Toolbar",
       "url": "https://vercel.com/docs/vercel-toolbar/layout-shift-tool",
       "fetchUrl": "https://vercel.com/docs/vercel-toolbar/layout-shift-tool.md"
     },
     {
-      "title": "Managing the visibility of the Vercel Toolbar",
+      "title": "Manage Vercel Toolbar Visibility",
       "url": "https://vercel.com/docs/vercel-toolbar/managing-toolbar",
       "fetchUrl": "https://vercel.com/docs/vercel-toolbar/managing-toolbar.md"
     },
@@ -9802,17 +9937,17 @@
       "fetchUrl": "https://vercel.com/docs/workflows.md"
     },
     {
-      "title": "Workflow Concepts",
+      "title": "Vercel Workflows Concepts",
       "url": "https://vercel.com/docs/workflows/concepts",
       "fetchUrl": "https://vercel.com/docs/workflows/concepts.md"
     },
     {
-      "title": "Workflow Pricing and Limits",
+      "title": "Vercel Workflows Pricing and Limits",
       "url": "https://vercel.com/docs/workflows/pricing",
       "fetchUrl": "https://vercel.com/docs/workflows/pricing.md"
     },
     {
-      "title": "Workflow Data Retention",
+      "title": "Vercel Workflows Data Retention",
       "url": "https://vercel.com/docs/workflows/retention",
       "fetchUrl": "https://vercel.com/docs/workflows/retention.md"
     }

@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "source": "openai-agent-docs",
-  "revision": "0a639d5c6b0cbfbc645e4187b47ade83fb045ac3ae0fc46a5698d552c468e92b",
+  "revision": "61b2f9f83ea20f5bd8f5f4323bbe0462aba29725c3af4330db03344f6d94a34d",
   "origin": "https://developers.openai.com/api/docs/llms.txt",
   "skills": [],
   "docs": [],
@@ -167,6 +167,21 @@
       "fetchUrl": "https://developers.openai.com/api/docs/guides/agents-api/overview.md"
     },
     {
+      "title": "CI diagnosis agent",
+      "url": "https://developers.openai.com/api/docs/guides/agents-api/prebuilt-agents/ci-diagnosis",
+      "fetchUrl": "https://developers.openai.com/api/docs/guides/agents-api/prebuilt-agents/ci-diagnosis.md"
+    },
+    {
+      "title": "Code review agent",
+      "url": "https://developers.openai.com/api/docs/guides/agents-api/prebuilt-agents/code-review",
+      "fetchUrl": "https://developers.openai.com/api/docs/guides/agents-api/prebuilt-agents/code-review.md"
+    },
+    {
+      "title": "Security review agent",
+      "url": "https://developers.openai.com/api/docs/guides/agents-api/prebuilt-agents/security-review",
+      "fetchUrl": "https://developers.openai.com/api/docs/guides/agents-api/prebuilt-agents/security-review.md"
+    },
+    {
       "title": "Agents API quickstart",
       "url": "https://developers.openai.com/api/docs/guides/agents-api/quickstart",
       "fetchUrl": "https://developers.openai.com/api/docs/guides/agents-api/quickstart.md"
@@ -200,6 +215,11 @@
       "title": "Reuse memory and history across sessions",
       "url": "https://developers.openai.com/api/docs/guides/agents-api/sessions/memory-and-history",
       "fetchUrl": "https://developers.openai.com/api/docs/guides/agents-api/sessions/memory-and-history.md"
+    },
+    {
+      "title": "Check an agent's work with outcomes",
+      "url": "https://developers.openai.com/api/docs/guides/agents-api/sessions/outcomes",
+      "fetchUrl": "https://developers.openai.com/api/docs/guides/agents-api/sessions/outcomes.md"
     },
     {
       "title": "Session webhooks",
