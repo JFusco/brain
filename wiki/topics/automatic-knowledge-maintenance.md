@@ -454,3 +454,7 @@ The [timing and event journal](../journal/2026-12-15-local-event-and-timing-cont
 ## December 16 desktop and event guidance
 
 The [desktop and event journal](../journal/2026-12-16-desktop-and-event-guidance.md) separates reachable controls, process access, artifact identity and input attribution from application acceptance. Existing validation and SQLite notes gain focused extensions; two frontend playbooks are revalidated. Proposed procedures retain their limits, unchanged dated advice retains its review signals, and independent review plus native merged-byte verification remain required.
+
+## December 18 scoped session evidence
+
+The [scoped session journal](../journal/2026-12-18-scoped-session-evidence.md) records versioned CCX discovery and evidence boundaries, disclosure command distinctions and the continuing Contentful Preview/Sync documentation conflict. Source inspection does not establish runtime reproduction. Private histories remain separate from reusable guidance, and fresh independent review plus native completion still gate acceptance.
