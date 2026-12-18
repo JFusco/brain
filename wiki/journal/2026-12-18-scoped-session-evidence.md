@@ -7,7 +7,7 @@ plans: ["2026-12-18-curate-scoped-session-evidence-and-revalidate-controls-88695
 
 # Scoped session evidence and reference revalidation
 
-The CCX playbook separates a lookup identifier from an authorized discovery scope, and prior session evidence from current interface acceptance. Official v0.18.0 source grounds summary filtering and lookup behavior; diagnostic and handoff procedures remain proposals. Historical experiments and conversations are not publication evidence.
+The CCX playbook separates session and project selection from an independently verified isolation boundary, and prior session evidence from current interface acceptance. Official v0.18.0 source grounds summary filtering and discovery beyond a selected project; diagnostic and handoff procedures remain proposals. Historical experiments and conversations are not publication evidence.
 
 The disclosure note now distinguishes cancelable dialog requests from direct closing while retaining APG keyboard and assistive-technology limits. The Contentful note compares the current pinned skill with the live Preview API overview: its Sync example still conflicts with the documented API limitation.
 
