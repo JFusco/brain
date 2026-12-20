@@ -3,6 +3,7 @@ import test from 'node:test';
 import { curatedBlock, validateKnowledge } from '../scripts/lib/branch/guidance/knowledge.mjs';
 import { guidanceState } from '../scripts/lib/branch/guidance/freshness.mjs';
 import { knowledgeProblems } from '../scripts/lib/branch/check/knowledge-rules.mjs';
+import { reviewWindow } from '../scripts/lib/tree/curation/stale.mjs';
 
 const note = fields =>
   `---\n${Object.entries(fields)
@@ -96,4 +97,33 @@ test('freshness flags changed or missing cited sources and elapsed review dates'
     ['source-unavailable'],
   );
   assert.equal(guidanceState('status: retired', active).status, 'retired');
+});
+
+test('nightly shortlists cover a stable backlog even when source changes fill the limit', () => {
+  const changed = Array.from({ length: 7 }, (_, i) => 'changed-' + i);
+  const overdue = ['due-1', 'due-2', 'due-3', 'due-4'];
+  const pages = [...changed, ...overdue];
+  const completed = {};
+  const seen = new Set();
+  for (let i = 0; i < 3; i++) {
+    const batch = reviewWindow(pages, 4, completed);
+    assert.equal(batch.length, 4);
+    assert.equal(new Set(batch).size, 4);
+    assert.ok(batch.some(page => overdue.includes(page)));
+    batch.forEach(page => seen.add(page));
+    completed[i] = { trigger: 'scheduled-agent', phase: 'completed' };
+  }
+  assert.deepEqual(seen, new Set(pages));
+});
+
+test('only a completed scheduled run advances the shortlist', () => {
+  const pages = ['one', 'two', 'three', 'four'];
+  const history = {
+    retry: { trigger: 'scheduled-agent', phase: 'failed' },
+    manual: { trigger: 'manual', phase: 'completed' },
+  };
+  assert.deepEqual(reviewWindow(pages, 2, history), reviewWindow(pages, 2, {}));
+  history.next = { trigger: 'scheduled-agent', phase: 'completed' };
+  assert.deepEqual(reviewWindow(pages, 2, history), ['two', 'four']);
+  assert.deepEqual(reviewWindow(pages, 4, history), pages);
 });
