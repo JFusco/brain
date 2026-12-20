@@ -738,7 +738,6 @@ Brain CLI commands never create commits or remotes and never push. The separate 
 The native `.githooks/pre-commit` runs the blocking Brain privacy check, then the advisory wiki lifecycle. Wiki plan discovery is scoped to a private empty home with `WIKI_HOME` to exclude raw agent sessions. `knowledge/` remains the reusable guidance base; `wiki/` is the project history.
 
 ```sh
-node scripts/wiki/build-graph.cjs
 node scripts/wiki/check.cjs
 ```
 

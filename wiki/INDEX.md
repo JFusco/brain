@@ -20,8 +20,17 @@ This wiki is the durable project record for decisions, executed plans, and subst
 - [Code quality gate and architecture](./topics/code-quality.md) — verify:ci, hooks, focused tests and module layers.
 - `wiki/topics/` — durable decision and domain pages.
 - `wiki/journal/` — chronological substantive-change entries.
-- `wiki/connections.md` — generated relationship summary.
 
-For a direct single-topic history or rationale question, use the links above and open only the page they route to. Only for a cross-page question, run `node scripts/wiki/navigate.cjs --intent why --query "<terms>"` (or `wiring` / `impact`) and read only its byte-counted itinerary. Never bulk-load `wiki/` or `scripts/wiki/graph/data/graph.json`. If navigation returns candidates or no route, retry with exact Source and Target node IDs; if ambiguity remains, ask one focused question or use one targeted `rg`.
+For a direct single-topic history or rationale question, use the links above and open only the page they route to. Only for a cross-page question, run `node scripts/wiki/navigate.cjs --intent why --query "<terms>"` (or `wiring` / `impact`) and read only its byte-counted itinerary. Never bulk-load `wiki/`. If navigation returns candidates or no route, retry with exact `--from` and `--to` node IDs; if ambiguity remains, ask one focused question or use one targeted `rg`.
 
 Wiki navigation is command-line only. The visual Brain is a separate knowledge interface; wiki content never enters its graph.
+
+## Additional topics
+
+- [GitHub-hosted official maintenance](./topics/hosted-maintenance.md)
+- [Daily link warning investigation](./topics/link-warning-investigation.md)
+- [Office knowledge interfaces](./topics/office-interfaces.md)
+- [Checkout evidence in Project Memory](./topics/project-memory-checkouts.md)
+- [Project Memory hook verification](./topics/project-memory-hook-verification.md)
+- [Living visual Brain](./topics/visual-brain.md)
+- [Wiki navigation](./topics/wiki-navigation.md)
