@@ -472,3 +472,7 @@ The [desktop and event journal](../journal/2026-12-16-desktop-and-event-guidance
 ## December 18 scoped session evidence
 
 The [scoped session journal](../journal/2026-12-18-scoped-session-evidence.md) records versioned CCX discovery and evidence boundaries, disclosure command distinctions and the continuing Contentful Preview/Sync documentation conflict. Source inspection does not establish runtime reproduction. Private histories remain separate from reusable guidance, and fresh independent review plus native completion still gate acceptance.
+
+## December 20 input and result authority
+
+The [input and result journal](../journal/2026-12-20-input-and-result-authority.md) distinguishes input delivery, editable draft ownership, disclosure authorization and completed-run saves. Proposed controls retain their application-specific limits. Capacity guidance uses current primary references; unrelated stale flags remain. Historical outcomes stay private, and independent content review plus native completion continue to precede capture acceptance.
