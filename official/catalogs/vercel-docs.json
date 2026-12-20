@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "source": "vercel-docs",
-  "revision": "1c8ee99e47aaebd78ea0d94ed1374c98a3faced0451f1001a55af363db266d29",
+  "revision": "bfd1b7aaaa2208b8c551989a993936af53ec2283641bc6ed6885209ff841213a",
   "origin": "https://vercel.com/docs/sitemap.md",
   "skills": [],
   "docs": [],
@@ -7117,6 +7117,11 @@
       "fetchUrl": "https://vercel.com/docs/rest-api/drains/validate-drain-delivery-configuration.md"
     },
     {
+      "title": "Change drive files in a batch",
+      "url": "https://vercel.com/docs/rest-api/drives/change-drive-files-in-a-batch",
+      "fetchUrl": "https://vercel.com/docs/rest-api/drives/change-drive-files-in-a-batch.md"
+    },
+    {
       "title": "Create a drive snapshot",
       "url": "https://vercel.com/docs/rest-api/drives/create-a-drive-snapshot",
       "fetchUrl": "https://vercel.com/docs/rest-api/drives/create-a-drive-snapshot.md"
@@ -7130,6 +7135,16 @@
       "title": "Delete a drive snapshot",
       "url": "https://vercel.com/docs/rest-api/drives/delete-a-drive-snapshot",
       "fetchUrl": "https://vercel.com/docs/rest-api/drives/delete-a-drive-snapshot.md"
+    },
+    {
+      "title": "Export drive files",
+      "url": "https://vercel.com/docs/rest-api/drives/export-drive-files",
+      "fetchUrl": "https://vercel.com/docs/rest-api/drives/export-drive-files.md"
+    },
+    {
+      "title": "Flush a drive",
+      "url": "https://vercel.com/docs/rest-api/drives/flush-a-drive",
+      "fetchUrl": "https://vercel.com/docs/rest-api/drives/flush-a-drive.md"
     },
     {
       "title": "Fork a drive",
@@ -7147,14 +7162,34 @@
       "fetchUrl": "https://vercel.com/docs/rest-api/drives/get-a-drive.md"
     },
     {
+      "title": "Get a drive file",
+      "url": "https://vercel.com/docs/rest-api/drives/get-a-drive-file",
+      "fetchUrl": "https://vercel.com/docs/rest-api/drives/get-a-drive-file.md"
+    },
+    {
       "title": "Get a drive snapshot",
       "url": "https://vercel.com/docs/rest-api/drives/get-a-drive-snapshot",
       "fetchUrl": "https://vercel.com/docs/rest-api/drives/get-a-drive-snapshot.md"
     },
     {
+      "title": "Get drive filesystem capabilities",
+      "url": "https://vercel.com/docs/rest-api/drives/get-drive-filesystem-capabilities",
+      "fetchUrl": "https://vercel.com/docs/rest-api/drives/get-drive-filesystem-capabilities.md"
+    },
+    {
       "title": "Get or create a drive",
       "url": "https://vercel.com/docs/rest-api/drives/get-or-create-a-drive",
       "fetchUrl": "https://vercel.com/docs/rest-api/drives/get-or-create-a-drive.md"
+    },
+    {
+      "title": "Import a tar archive into a drive",
+      "url": "https://vercel.com/docs/rest-api/drives/import-a-tar-archive-into-a-drive",
+      "fetchUrl": "https://vercel.com/docs/rest-api/drives/import-a-tar-archive-into-a-drive.md"
+    },
+    {
+      "title": "List drive files",
+      "url": "https://vercel.com/docs/rest-api/drives/list-drive-files",
+      "fetchUrl": "https://vercel.com/docs/rest-api/drives/list-drive-files.md"
     },
     {
       "title": "List drive snapshots",
@@ -7165,6 +7200,26 @@
       "title": "List drives",
       "url": "https://vercel.com/docs/rest-api/drives/list-drives",
       "fetchUrl": "https://vercel.com/docs/rest-api/drives/list-drives.md"
+    },
+    {
+      "title": "Read a drive file",
+      "url": "https://vercel.com/docs/rest-api/drives/read-a-drive-file",
+      "fetchUrl": "https://vercel.com/docs/rest-api/drives/read-a-drive-file.md"
+    },
+    {
+      "title": "Remove a drive file",
+      "url": "https://vercel.com/docs/rest-api/drives/remove-a-drive-file",
+      "fetchUrl": "https://vercel.com/docs/rest-api/drives/remove-a-drive-file.md"
+    },
+    {
+      "title": "Rename a drive file",
+      "url": "https://vercel.com/docs/rest-api/drives/rename-a-drive-file",
+      "fetchUrl": "https://vercel.com/docs/rest-api/drives/rename-a-drive-file.md"
+    },
+    {
+      "title": "Write a drive file",
+      "url": "https://vercel.com/docs/rest-api/drives/write-a-drive-file",
+      "fetchUrl": "https://vercel.com/docs/rest-api/drives/write-a-drive-file.md"
     },
     {
       "title": "Dangerously delete by source image",
@@ -9097,6 +9152,11 @@
       "fetchUrl": "https://vercel.com/docs/sandbox/concepts/images.md"
     },
     {
+      "title": "Vercel Sandbox Lifecycle Webhooks",
+      "url": "https://vercel.com/docs/sandbox/concepts/lifecycle-webhooks",
+      "fetchUrl": "https://vercel.com/docs/sandbox/concepts/lifecycle-webhooks.md"
+    },
+    {
       "title": "Run Multiple AI Agents in One Vercel Sandbox",
       "url": "https://vercel.com/docs/sandbox/concepts/multi-agent",
       "fetchUrl": "https://vercel.com/docs/sandbox/concepts/multi-agent.md"
@@ -9232,6 +9292,11 @@
       "fetchUrl": "https://vercel.com/docs/sandbox/examples.md"
     },
     {
+      "title": "Run Android in a Vercel Sandbox",
+      "url": "https://vercel.com/docs/sandbox/examples/android",
+      "fetchUrl": "https://vercel.com/docs/sandbox/examples/android.md"
+    },
+    {
       "title": "Clone a Private Git Repository into a Vercel Sandbox",
       "url": "https://vercel.com/docs/sandbox/examples/clone-a-private-git-repository",
       "fetchUrl": "https://vercel.com/docs/sandbox/examples/clone-a-private-git-repository.md"
@@ -9310,11 +9375,6 @@
       "title": "Stop a Vercel Sandbox",
       "url": "https://vercel.com/docs/sandbox/examples/stop-a-sandbox",
       "fetchUrl": "https://vercel.com/docs/sandbox/examples/stop-a-sandbox.md"
-    },
-    {
-      "title": "Vercel Sandbox Lifecycle Webhooks",
-      "url": "https://vercel.com/docs/sandbox/lifecycle-webhooks",
-      "fetchUrl": "https://vercel.com/docs/sandbox/lifecycle-webhooks.md"
     },
     {
       "title": "Migrate to Vercel Sandbox",

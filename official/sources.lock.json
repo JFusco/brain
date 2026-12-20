@@ -26,10 +26,10 @@
       "catalogSha256": "4f03c466a291d6b8c9181a2ecaa4995340b779ea8f00b09d1d64dd61d33c5fe5"
     },
     "contentful-skills": {
-      "revision": "e3afec23f87c4a2ded4c219e261e667b60cbaa20",
-      "fetchedAt": "2026-12-18T22:07:29.775Z",
+      "revision": "f931baede6c1235c52c0163aee93d763dfba235d",
+      "fetchedAt": "2026-12-20T22:05:42.736Z",
       "track": "default-branch",
-      "catalogSha256": "3fdfe115d60f9f347d531c488d8309af84075265a28fc454873a94e2ba99edcd"
+      "catalogSha256": "86312c9d857b0ce8b6d7f09f882c8c5f7315a14c5a13152331d251c27767c53c"
     },
     "optimizely-sdk": {
       "revision": "446cfe9a4c386f879cc61efe99a52a2a8553362d",
@@ -50,10 +50,10 @@
       "catalogSha256": "a03215f816e8ed573114594350555ac0c8c41d8e8aabe4282e355d5cf44a7c74"
     },
     "vercel-docs": {
-      "revision": "1c8ee99e47aaebd78ea0d94ed1374c98a3faced0451f1001a55af363db266d29",
-      "fetchedAt": "2026-12-18T22:07:36.281Z",
+      "revision": "bfd1b7aaaa2208b8c551989a993936af53ec2283641bc6ed6885209ff841213a",
+      "fetchedAt": "2026-12-20T22:05:48.146Z",
       "track": "rolling-url",
-      "catalogSha256": "13333bc2cb4d25111f9357784d242e9b6072a2a6184111fc398184d15520310d"
+      "catalogSha256": "c03d2e7dccccf9ae49c70348896fdf28b0da53d4fbd56a8d1e1133f6ea77612b"
     },
     "contentstack-docs": {
       "revision": "a9723d3e48877ff69356a4c1d756f529a821627cdc0e7ee28e026b4d239347dc",
@@ -158,10 +158,10 @@
       "catalogSha256": "db7b2f08ebe8e5ad01d6c81c782f4ccf7a69ccbd6349510f363c181c49a394ca"
     },
     "owasp-cheat-sheets": {
-      "revision": "2acd6fdd32dd5a1fc784837e17ef48626af8eafcf93a719fcea2d93876b44b82",
-      "fetchedAt": "2026-12-09T22:04:27.228Z",
+      "revision": "c586a5a0c8244e337ae2c2cea0dccc449448d0e05b283a3d290eac71b6464d45",
+      "fetchedAt": "2026-12-20T22:06:26.021Z",
       "track": "rolling-url",
-      "catalogSha256": "57b2d49785ac353654f27f90f46165719585f06cf1d44feaaeebd81c430ed45a"
+      "catalogSha256": "c1d9d3f6e86c8db4d3553d9ef4aafdfc97cea52f7fe9c72e413caf169bfa342a"
     },
     "schemaorg-docs": {
       "revision": "fd5f6e3f496d0f569a651cc9f87b867dc9659da7d6ad010607c5bf1501822dee",
@@ -284,10 +284,10 @@
       "catalogSha256": "4c2a32d029f3825004b8916199996e9f9a0dc934cd148fc2235ee74878e49e4d"
     },
     "turborepo-docs": {
-      "revision": "215869e727bc10d9bb5c799675733ead3d54817af8e41d4d60dfbde8e2dbef89",
-      "fetchedAt": "2026-12-18T22:08:26.112Z",
+      "revision": "55a7c2078c10f17e10d2f8adedd776f11f2de07ed6068dfe6e2f0d197b8eb71f",
+      "fetchedAt": "2026-12-20T22:06:43.600Z",
       "track": "rolling-url",
-      "catalogSha256": "41f798820a0ed686ac3808b262c1b30562f543a0afc24a064e15cddc9c8d5d59"
+      "catalogSha256": "439215a2ef3edc84c8c69deb3601b7325b86c468bab68a8cbdf2ee78e16223b9"
     },
     "motion-docs": {
       "revision": "f16ec4294d9199750560469646b939cdb9a998bc877f2e8a7c6ecbff33b4b33a",
@@ -302,10 +302,10 @@
       "catalogSha256": "e889a1d94d6af0fdc523ef405406d56a7d2034eb70eae4c3f0de966d7ebf30ed"
     },
     "agent-browser-skills": {
-      "revision": "9f01d4036f9abab5841f0bd759e128002d64ddbf",
-      "fetchedAt": "2026-12-18T22:08:33.608Z",
+      "revision": "bd5d91b1a0c56ea784a2198fb2e55b228d1c2559",
+      "fetchedAt": "2026-12-20T22:06:48.627Z",
       "track": "default-branch",
-      "catalogSha256": "715b087e4da3ba31825184aa9956b7348898d4435cef00d1608adc99101ddfd4"
+      "catalogSha256": "931b038e2d292d3f934629ab4b789e631e6cff77d87b36d804eaf5645c1b3691"
     },
     "agent-skills-docs": {
       "revision": "c559c83aa7aab907d45f60db66e0656c40ad908ea412d9bb9647b2bda197e798",
@@ -326,10 +326,10 @@
       "catalogSha256": "246e0ad3e9ca0889f7d0ea12f11957277ce0bbf570c83eeb84f1e5f1f9769c38"
     },
     "anthropic-agent-docs": {
-      "revision": "b52356bd9980b54b13b051938a151c08c5d647738c86af5509dc6bfa9453edab",
-      "fetchedAt": "2026-12-09T22:05:00.175Z",
+      "revision": "4ac58082056f32ca2d559b2452e67f9f185f48fb477fdac3bb1e517e9890358b",
+      "fetchedAt": "2026-12-20T22:06:51.629Z",
       "track": "rolling-url",
-      "catalogSha256": "9314c68178793ff2e4429fe7d591dc0bd9e867031c8f092e5ea39fe42ed2f0d9"
+      "catalogSha256": "735dcb71fd37b89399e9ea0c38a631e108c71cc139c40122952289c0e8719299"
     },
     "openai-agent-docs": {
       "revision": "61b2f9f83ea20f5bd8f5f4323bbe0462aba29725c3af4330db03344f6d94a34d",
