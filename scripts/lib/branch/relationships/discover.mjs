@@ -15,6 +15,16 @@ function compatible(a, b) {
   return fits(a, b) && fits(b, a);
 }
 
+export function compatibleNotes(source, target) {
+  if (
+    source.domain.startsWith('cms/') &&
+    target.domain.startsWith('cms/') &&
+    source.domain !== target.domain
+  )
+    return false;
+  return compatible(source.versions, target.versions);
+}
+
 function phrases(text) {
   const result = new Set();
   for (const line of text.toLowerCase().split(/[\n.,:;()[\]!?]/)) {
@@ -60,12 +70,6 @@ export function discover(graph, day) {
   for (const source of notes)
     for (const target of notes) {
       if (source.id >= target.id || linked.has(key(source.id, target.id))) continue;
-      if (
-        source.domain.startsWith('cms/') &&
-        target.domain.startsWith('cms/') &&
-        source.domain !== target.domain
-      )
-        continue;
       const shared = [...source.terms].filter(
         t =>
           frequency.get(t) <= 5 &&
@@ -80,7 +84,7 @@ export function discover(graph, day) {
         !shared.some(t => t.split(' ').some(w => source.keywords.has(w) && target.keywords.has(w)))
       )
         continue;
-      if (!compatible(source.versions, target.versions)) continue;
+      if (!compatibleNotes(source, target)) continue;
       const [from, to] = a > b ? [target, source] : [source, target];
       const terms = shared
         .sort(

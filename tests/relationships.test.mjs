@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import { indexNote, indexLinks } from '../scripts/lib/branch/search/sections.mjs';
+import { directions } from '../scripts/lib/branch/relationships/directions.mjs';
 import { discover } from '../scripts/lib/branch/relationships/discover.mjs';
 import { replay } from '../scripts/lib/branch/relationships/replay.mjs';
 import { advisory, assessment, comparison } from '../scripts/lib/branch/relationships/report.mjs';
@@ -47,6 +48,33 @@ test('discovery keeps stale evidence visible, skips reverse links, conflicting v
   assert.deepEqual(pair[0].revalidate, [b.id]);
   assert.deepEqual(pair[0].terms, ['keyboard focus']);
   assert.deepEqual(discover(fixture([a, b], [edge(b, a)]), day), []);
+});
+
+test('direction trials isolate each compatible backlink and leave published reading unchanged', () => {
+  const a = note('a', 'Focus destination', '', ['react@19'], 'cms/a');
+  const b = note('b', 'Key handling', '', ['react@19'], 'cms/a');
+  const c = note('c', 'Other reading');
+  const d = note('d', 'Already linked');
+  const old = note('old', 'Earlier edition', '', ['react@18'], 'cms/a');
+  const other = note('other', 'Different product', '', [], 'cms/b');
+  b.freshness.status = 'needs-revalidation';
+  const graph = fixture(
+    [a, b, c, d, old, other],
+    [edge(b, a), edge(c, a), edge(d, a), edge(a, d), edge(old, a), edge(other, a)],
+  );
+  const suite = [{ query: 'Focus destination', expected: [a.id, b.id] }];
+  const { current, trials } = directions(graph, suite);
+  assert.equal(current.bothWithinOneLink, 0);
+  assert.deepEqual(
+    trials.map(t => [t.source, t.target, t.trial.bothWithinOneLink]),
+    [
+      [a.id, b.id, 1],
+      [a.id, c.id, 0],
+    ],
+  );
+  assert.deepEqual(trials[0].revalidate, [b.id]);
+  assert.deepEqual(trials[0].changes[0].reachable, [1, 2]);
+  assert.deepEqual(replay(graph, [], suite).current, current);
 });
 
 test('replay measures gains and losses on Office search without changing subsequent live ties', () => {
