@@ -21,7 +21,7 @@ Use this when a growing theme needs clear ownership or the repository already re
 1. Inspect the existing theme entry point and agreed folder layout before moving tokens. Keep the application stylesheet as an explicit import entry point.
 2. Split only the responsibilities that need separate ownership, such as primitives, semantic colors, typography, spacing, breakpoints, or effects. Preserve import order and one authoritative definition per token.
 3. Define utility-generating variables in top-level `@theme` blocks. Keep ordinary CSS variables in `:root` when they should not create utilities. Import the token modules from the entry stylesheet.
-4. If another consumer needs variables that the build does not use, check the emitted CSS. Tailwind generates only used theme variables by default. Consider `@theme static` for a block whose variables must always ship. This controls variable output, not which class names Tailwind detects.
+4. **Proposed check.** If another consumer needs variables that the build does not use, inspect the emitted CSS. Tailwind documents that it generates only used theme variables by default and that `@theme static` emits all theme variables in its block. Variable emission is separate from class detection. Consider `@theme static` for a block whose variables must always ship.
 5. Reuse the agreed tokens and utilities in authored presentation. Keep any permitted runtime colors or measured values narrowly scoped and documented in the consuming project.
 
 Organizing files by responsibility is an optional convention for teams that maintain tokens separately.

@@ -30,6 +30,8 @@ Record the build, component or page, state, viewport, source revision and actual
 
 ## Evidence and limits
 
-Source detection, theme references, upgrade changes, responsive queries and state variants were verified against the linked official pages. The pinned catalog source was retrieved with Git blob checks; focused excerpt/hash receipts are retained privately without full page bodies. The October review used v4.3 documentation. Check version-specific details against the installed package before adopting them.
+Source detection, theme references, upgrade changes, responsive queries and state variants were verified against the linked official Tailwind pages. The pinned Tailwind catalog source was retrieved with Git blob checks; focused excerpt/hash receipts are retained privately without full page bodies. The October review used Tailwind v4.3 documentation. Check version-specific details against the installed package before adopting them.
+
+The rolling Storybook CSS loading reference linked in step 1 was checked on 2026-12-20. For the proposed stylesheet checks, confirm the preview entry for the installed Storybook release. Whether an imported Tailwind source stylesheet is processed depends on the Storybook builder configuration.
 
 No application, production build, Storybook, browser interaction or design file was inspected. These checks establish neither a defect nor successful project acceptance. This note complements token organization and evidence reporting; it does not replace either or authorize changes in another project.
