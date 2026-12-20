@@ -461,6 +461,10 @@ rotates with completed scheduled runs so persistent source changes leave room
 for overdue notes. This changes which warnings the curator sees. The curator
 still decides what the evidence supports.
 
+[File comparisons](../journal/2026-12-20-cited-file-changes.md) refine the
+curator's priority when a repository changes outside the pinned citations.
+Keep the warning and the original evidence date until the claims are reviewed.
+
 
 ## December 14 asset capability limits
 

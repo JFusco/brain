@@ -12,7 +12,8 @@ export function guidanceState(
   if (status !== 'current')
     return { status, reasons, supersededBy: scalar(raw, 'superseded_by') || null };
   for (const match of scalar(raw, 'provenance').matchAll(
-    /\b([a-z0-9][a-z0-9-]+)@([a-f0-9]{12,64})(?=$|[^a-f0-9])/g,
+    // An owner/repository@commit reference does not name a registry source.
+    /(?<![\w./-])([a-z0-9][a-z0-9-]+)@([a-f0-9]{12,64})(?=$|[^a-f0-9])/g,
   )) {
     const current = active.sources[match[1]];
     if (!current) reasons.push({ kind: 'source-unavailable', source: match[1] });
