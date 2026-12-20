@@ -3,10 +3,10 @@ title: "Separate hook event identity, relationships and input origin"
 format: "playbook"
 domain: "tooling"
 aliases: ["tool event identity", "conversation attribution", "per-input origin", "parent tool relationship"]
-evidence_date: "2026-12-16"
-reviewed_at: "2026-12-16"
+evidence_date: "2026-12-20"
+reviewed_at: "2026-12-20"
 applicability: "Local event collectors using versioned coding-assistant hooks; Grok Agents Window and Codex examples are separate rolling contracts, not universal field aliases"
-provenance: "Official Grok Agents Window hooks and Codex hooks documentation read 2026-12-16; proposed identity, origin and attribution checks"
+provenance: "Official Grok Agents Window and Codex hooks references re-read 2026-12-20; Codex rust-v0.179.0-alpha.5.1 dispatcher and first-turn test inspected; proposed identity, origin and attribution checks"
 status: "current"
 versions: []
 ---
@@ -34,6 +34,14 @@ Use when correlating tool completions, child tasks and conversation activity. De
 **Proposed practice:** send the same synthetic instruction through the composer and through an authorized automation path, then repeat after restart. Compare counts for the intended conversation with totals across the disposable project, including missing events and extra conversations. Retain counts and match flags, not transcripts or payloads. Keep uncertain attribution separate from verified activity; timing, model names, window titles and transcript references do not independently establish origin.
 
 Count launches, rejections, accepted inputs and committed records separately using [delivery-stage evidence](external-event-validation.md#measure-delivery-stages-separately). A normal reply in the host is not proof that an optional collector saved the event. For the timing of context injection, use [prompt-hook delivery](prompt-hook-delivery.md).
+
+## Verify the input route before the match rule
+
+**Versioned source evidence:** in Codex tag `rust-v0.179.0-alpha.5.1`, the [input dispatcher](https://github.com/openai/codex/blob/rust-v0.179.0-alpha.5.1/codex-rs/core/src/hook_runtime.rs#L780-L824) builds the prompt-hook input from user-input text. Response items, function output and inter-agent messages take separate paths that skip that hook. The [first-turn test](https://github.com/openai/codex/blob/rust-v0.179.0-alpha.5.1/codex-rs/core/tests/suite/hooks.rs#L1737-L1781) submits text programmatically and compares the hook's prompt field with it. Programmatic submission alone therefore does not establish a bypass.
+
+**Proposed practice:** submit a distinctive harmless first message through the normal user-input path and compare the hook's text in that same turn. Compare in memory and retain only the match result. Test tool-output and delegated-message paths separately. Keep the original task-match rule until delivery of the intended input has been established; a correct answer or request count does not prove the hook saw it.
+
+The pinned source does not establish a desktop client's input mapping, the origin of an arbitrary input, or a typing-versus-pasting distinction. Verify those independently for the installed host.
 
 ## Evidence and limits
 
