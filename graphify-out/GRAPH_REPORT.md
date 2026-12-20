@@ -1,65 +1,65 @@
 # Graph Report - brain  (2026-12-20)
 
 ## Corpus Check
-- 293 files · ~89,135 words
+- 294 files · ~89,537 words
 - Verdict: corpus is large enough that graph structure adds value.
 
 ## Summary
-- 1446 nodes · 5606 edges · 49 communities (47 shown, 2 thin omitted)
+- 1452 nodes · 5636 edges · 49 communities (47 shown, 2 thin omitted)
 - Extraction: 96% EXTRACTED · 4% INFERRED · 0% AMBIGUOUS · INFERRED: 233 edges (avg confidence: 0.85)
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `6a896447`
+- Built from commit: `4535de2d`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
 ## Community Hubs (Navigation)
-- at
-- documentation/fetch.mjs
-- explore.js
-- readJSON
+- sha
+- hosted/setup.mjs
+- button
+- ref_node_path
 - wiki-graph.cjs
-- lib/controls.js
+- panel.js
 - plans.cjs
 - refresh-issue-state.cjs
-- published.mjs
+- blobs.mjs
 - plans.cjs
-- rebuild
+- readJSON
 - archive-plan.cjs
-- animate.js
-- hosted/setup.mjs
-- metrics.js
+- server.mjs
+- setup-clients.js
+- $
 - routing.cjs
 - retired-links.cjs
+- on-merge-sync.cjs
+- projectContext
 - refresh-issue-state.cjs
-- styleguide.js
-- network.js
 - reading.mjs
-- dns.mjs
+- at
 - snapshot
-- model/motion.js
-- flow
+- styleguide.js
+- record.js
 - private-paths.mjs
 - memory-hooks.mjs
 - setup.js
-- main.js
+- published-read.mjs
 - reconcile-merges.cjs
 - common.cjs
-- track
+- revisions.js
 - tree/hosted/weekly.mjs
 - validate_pr_body.cjs
-- dates.cjs
+- cli/commands.mjs
+- time.mjs
 - fs-safe.mjs
-- capture-nebula.js
-- sha
+- snapshot.mjs
 - is-pin-courier-pr.cjs
-- $
+- lib/controls.js
 - office.js
 - outcome-graph.js
 - memory/activity.js
 - baseline.js
-- registry.mjs
+- writeJSON
 - element
 - connectReports
 - revision-contract.js
@@ -93,105 +93,105 @@
 
 ## Communities (49 total, 2 thin omitted)
 
-### Community 0 - "at"
+### Community 0 - "sha"
 Cohesion: 0.16
-Nodes (28): domainFor(), publicationMappings(), existingRequest(), receiptFrom(), recordRequest(), requestBinding(), refreshSummary(), summary() (+20 more)
+Nodes (32): cleanExcerptCache(), readExcerpt(), storeExcerpt(), domainFor(), existingRequest(), receiptFrom(), recordRequest(), requestBinding() (+24 more)
 
-### Community 1 - "documentation/fetch.mjs"
-Cohesion: 0.13
-Nodes (27): buildCatalog(), relativeProblems(), skillPolicy(), skillsOf(), ACCEPT, fetchDocumentationCatalog(), codePoint(), decode() (+19 more)
+### Community 1 - "hosted/setup.mjs"
+Cohesion: 0.06
+Nodes (52): binary, expected, files, gh, profile, result, buildCatalog(), relativeProblems() (+44 more)
 
-### Community 2 - "explore.js"
-Cohesion: 0.12
-Nodes (30): connections(), explore(), dispose(), mode(), show(), view(), figures(), showFolderCounts() (+22 more)
+### Community 2 - "button"
+Cohesion: 0.15
+Nodes (24): button(), connections(), edges(), explore(), dispose(), mode(), show(), view() (+16 more)
 
-### Community 3 - "readJSON"
-Cohesion: 0.07
-Nodes (87): classify(), retryDelay(), dueBuckets(), HEALTHY, roundRobin(), linkSummary(), CHECKS, checks() (+79 more)
+### Community 3 - "ref_node_path"
+Cohesion: 0.10
+Nodes (53): CHECKS, checks(), activeAttempt(), LEDGER, loadLedger(), MAX_ATTEMPTS, REASON_CODE, saveLedger() (+45 more)
 
 ### Community 4 - "wiki-graph.cjs"
-Cohesion: 0.17
-Nodes (26): fs, main(), path, digest(), ensureInside(), hasSymlinkComponent(), remoteSlug(), slash() (+18 more)
+Cohesion: 0.36
+Nodes (12): ensureInside(), slash(), collect(), add(), frontmatterTarget(), fs, kind(), normalizeWikiRoot() (+4 more)
 
-### Community 5 - "lib/controls.js"
-Cohesion: 0.16
-Nodes (24): picker(), continuation(), handoff(), disableButton(), reviewError(), commit(), decisionKey(), mountReviews() (+16 more)
+### Community 5 - "panel.js"
+Cohesion: 0.18
+Nodes (21): continuation(), handoff(), reviewError(), commit(), decisionKey(), onCommit(), outcomeDetail(), proposalDecision() (+13 more)
 
 ### Community 6 - "plans.cjs"
-Cohesion: 0.19
-Nodes (18): walk(), association(), auditedDigests(), candidate(), collapseByTitle(), discover(), fromMarkdown(), fs (+10 more)
+Cohesion: 0.18
+Nodes (19): walk(), association(), auditedDigests(), candidate(), cleanCursor(), collapseByTitle(), discover(), fromMarkdown() (+11 more)
 
 ### Community 7 - "refresh-issue-state.cjs"
 Cohesion: 0.14
-Nodes (31): audit(), branchIssueNumbers(), classify(), distinctiveTitleWords(), { execFileSync }, extractPaths(), findPrForMergeSubject(), fmtCommit() (+23 more)
+Nodes (29): audit(), branchIssueNumbers(), classify(), distinctiveTitleWords(), { execFileSync }, extractPaths(), findPrForMergeSubject(), fmtCommit() (+21 more)
 
-### Community 8 - "published.mjs"
-Cohesion: 0.14
-Nodes (25): knowledgeProblems(), guidanceState(), CURATED, curatedBlock(), isNote(), validateKnowledge(), publishedGuidance(), compareCurrentNote() (+17 more)
+### Community 8 - "blobs.mjs"
+Cohesion: 0.18
+Nodes (17): verifyWithdrawal(), knowledgeProblems(), guidanceState(), CURATED, curatedBlock(), isNote(), validateKnowledge(), compareCurrentNote() (+9 more)
 
 ### Community 9 - "plans.cjs"
 Cohesion: 0.13
 Nodes (19): { execFileSync }, git(), publish(), { setTimeout: delay }, verifyBase(), { appendFileSync, readFileSync }, { execFileSync }, mappedCommit() (+11 more)
 
-### Community 10 - "rebuild"
-Cohesion: 0.26
-Nodes (16): domainCoverage(), neighborhood(), overviewReferences(), loadGraph(), renderInventory(), tween(), resetSession(), focusNode() (+8 more)
+### Community 10 - "readJSON"
+Cohesion: 0.12
+Nodes (31): linkSummary(), claimRefusal(), checkPackageRelease(), packageReleaseStatus(), checkUiPatternsRelease(), { file: packageFile, identity: packageIdentity }, release, uiPatterns() (+23 more)
 
 ### Community 11 - "archive-plan.cjs"
-Cohesion: 0.13
-Nodes (28): fs, main(), parse(), path, archive(), cell(), defaultSource(), ensureIndex() (+20 more)
+Cohesion: 0.10
+Nodes (38): fs, main(), parse(), path, archive(), cell(), defaultSource(), ensureIndex() (+30 more)
 
-### Community 12 - "animate.js"
-Cohesion: 0.24
-Nodes (18): edgeKey(), endpoint(), needsAttention(), animate(), motion(), orbitGalaxy(), origin, pulseCorona() (+10 more)
+### Community 12 - "server.mjs"
+Cohesion: 0.10
+Nodes (30): note(), postApi(), allowed, baselineSections, calendarDay(), confirmations, digest(), privateActions (+22 more)
 
-### Community 13 - "hosted/setup.mjs"
-Cohesion: 0.17
-Nodes (11): binary, expected, files, gh, profile, result, archive(), checksumFor() (+3 more)
+### Community 13 - "setup-clients.js"
+Cohesion: 0.18
+Nodes (21): checkout(), digest(), endpoints, hasPlan(), matches(), pair(), path(), paths() (+13 more)
 
-### Community 14 - "metrics.js"
-Cohesion: 0.11
-Nodes (43): usageText(), resolveLink(), renderMarkdown(), api(), navigate(), opener(), adoptSession(), currentSession() (+35 more)
+### Community 14 - "$"
+Cohesion: 0.05
+Nodes (120): hubDomain(), $, hash(), activityText(), domainCoverage(), edgeKey(), endpoint(), needsAttention() (+112 more)
 
 ### Community 15 - "routing.cjs"
-Cohesion: 0.14
-Nodes (27): main(), parseArgs(), usage(), adjacency(), edgeCost(), edgeKey(), edgeType(), EVIDENCE_TYPE_PRIORITY (+19 more)
+Cohesion: 0.13
+Nodes (26): main(), parseArgs(), usage(), adjacency(), edgeCost(), edgeKey(), edgeType(), EVIDENCE_TYPE_PRIORITY (+18 more)
 
 ### Community 16 - "retired-links.cjs"
 Cohesion: 0.25
 Nodes (7): collectTokens(), markdown, obsidianCommentBlock(), parseParagraph, propertyLinks(), retiredLinkCandidates(), startsCommentInParagraph()
 
-### Community 17 - "refresh-issue-state.cjs"
-Cohesion: 0.21
-Nodes (23): advanceFence(), closingIssues(), githubRefs(), key(), normalizeGithubQuery(), normalizeRepository(), parseGithubQuery(), ref() (+15 more)
+### Community 17 - "on-merge-sync.cjs"
+Cohesion: 0.15
+Nodes (29): fs, main(), path, hasSymlinkComponent(), fieldSpan(), frontmatterProblems(), keyPattern(), list() (+21 more)
 
-### Community 18 - "styleguide.js"
-Cohesion: 0.19
-Nodes (12): disabled, filter, preference(), preview, reset, respond(), sample(), size() (+4 more)
+### Community 18 - "projectContext"
+Cohesion: 0.25
+Nodes (16): projectContext(), projectDirectory(), packageName, versionConstraint(), versionFit(), compatible(), connectingPath(), current() (+8 more)
 
-### Community 19 - "network.js"
-Cohesion: 0.12
-Nodes (30): hubDomain(), activityText(), displayPosition(), domainAnchor(), INDEX_ID, isVisible(), position(), emitActiveParticles() (+22 more)
+### Community 19 - "refresh-issue-state.cjs"
+Cohesion: 0.20
+Nodes (19): advanceFence(), closingIssues(), githubRefs(), key(), normalizeGithubQuery(), normalizeRepository(), parseGithubQuery(), ref() (+11 more)
 
 ### Community 20 - "reading.mjs"
-Cohesion: 0.06
-Nodes (48): emitted(), publishedMap(), publishedSnapshot(), publishedSearch(), acquire(), alive(), breakStale(), ownerPid() (+40 more)
+Cohesion: 0.20
+Nodes (18): directions(), compatibleNotes(), gaps(), link(), plain(), previewStamp(), reading(), readingRole() (+10 more)
 
-### Community 21 - "dns.mjs"
-Cohesion: 0.43
-Nodes (3): addresses, lookup(), probe()
+### Community 21 - "at"
+Cohesion: 0.30
+Nodes (14): publicationMappings(), refreshSummary(), summary(), pinnedPackage(), file(), identity(), policyHash(), at() (+6 more)
 
 ### Community 22 - "snapshot"
-Cohesion: 0.06
-Nodes (69): database(), day(), captureLookup(), eventsAfter(), latestSequence(), metricsWarning(), record(), beginLookupActivity() (+61 more)
+Cohesion: 0.17
+Nodes (27): database(), day(), captureLookup(), eventsAfter(), latestSequence(), metricsWarning(), record(), beginLookupActivity() (+19 more)
 
-### Community 23 - "model/motion.js"
-Cohesion: 0.12
-Nodes (32): active, bindMotion(), settle(), cancelMotion(), canMove(), effect(), reveal(), staggerIn() (+24 more)
+### Community 23 - "styleguide.js"
+Cohesion: 0.07
+Nodes (55): BURST_MS, CAPTURE_MS, captureDuration(), CATCH_UP_MS, active, bindMotion(), settle(), cancelMotion() (+47 more)
 
-### Community 24 - "flow"
-Cohesion: 0.67
-Nodes (4): edges(), flow(), draw(), svg()
+### Community 24 - "record.js"
+Cohesion: 0.29
+Nodes (12): submitButton(), mutate(), recordKey(), detail(), editButton(), labels, previewCheckpoint(), recordStatus() (+4 more)
 
 ### Community 25 - "private-paths.mjs"
 Cohesion: 0.20
@@ -202,60 +202,60 @@ Cohesion: 0.15
 Nodes (23): approvedMemoryHooks(), files, location, verifyTerminal(), approvedRuntime(), bundleHash(), add(), visit() (+15 more)
 
 ### Community 27 - "setup.js"
-Cohesion: 0.09
-Nodes (43): blocks(), inline(), acknowledge(), acknowledgements, activated(), isWrite(), named(), object() (+35 more)
+Cohesion: 0.17
+Nodes (24): project(), acknowledge(), acknowledgements, activated(), isWrite(), named(), object(), pendingJob() (+16 more)
 
-### Community 28 - "main.js"
-Cohesion: 0.31
-Nodes (10): hash(), setNavigator(), addBackgroundStars(), addNebulae(), createGalaxy(), glowSprite(), glowTexture(), createAfterglow() (+2 more)
+### Community 28 - "published-read.mjs"
+Cohesion: 0.27
+Nodes (8): emitted(), publishedMap(), publishedRead(), publishedSnapshot(), decodeNote(), NOTE_BYTE_LIMIT, boundedStdin(), officeCommands
 
 ### Community 29 - "reconcile-merges.cjs"
-Cohesion: 0.20
-Nodes (14): collectPulls(), copyWikiForDryRun(), { execFileSync }, flattenPages(), fs, githubRequest(), isWikiBotPull(), main() (+6 more)
+Cohesion: 0.21
+Nodes (15): remoteSlug(), collectPulls(), copyWikiForDryRun(), { execFileSync }, flattenPages(), fs, githubRequest(), isWikiBotPull() (+7 more)
 
 ### Community 30 - "common.cjs"
-Cohesion: 0.12
-Nodes (23): fs, main(), parse(), path, atomicWrite(), crypto, { execFileSync }, fs (+15 more)
+Cohesion: 0.18
+Nodes (15): main(), parse(), fs, main(), parse(), path, atomicWrite(), crypto (+7 more)
 
-### Community 31 - "track"
-Cohesion: 1.00
-Nodes (3): track(), cancel(), finish()
+### Community 31 - "revisions.js"
+Cohesion: 0.32
+Nodes (12): badge(), distinctPrefix(), entry(), format, group(), labels, lastCheck(), readRevisions() (+4 more)
 
 ### Community 32 - "tree/hosted/weekly.mjs"
 Cohesion: 0.21
-Nodes (16): run, body(), driftLine(), localLine(), MARKER, short(), TITLE, bounded() (+8 more)
+Nodes (18): run, body(), driftLine(), localLine(), MARKER, short(), TITLE, bounded() (+10 more)
 
 ### Community 33 - "validate_pr_body.cjs"
 Cohesion: 0.36
 Nodes (8): fs, main(), readableText(), REQUIRED_CHECKS, REQUIRED_SECTIONS, sections(), validatePullRequestBody(), withoutComments()
 
-### Community 35 - "dates.cjs"
-Cohesion: 0.31
-Nodes (12): today(), dateFromPlanBasename(), dateFromSessionPath(), evidenceDates(), fileMtimeDate(), fs, gitCommitDate(), inferPlanDate() (+4 more)
+### Community 34 - "cli/commands.mjs"
+Cohesion: 0.20
+Nodes (9): args(), BARE_FLAGS, BOOLEAN_FLAGS, COMMANDS, HELP, plan(), knowledgeCommands, maintenanceCommands (+1 more)
+
+### Community 35 - "time.mjs"
+Cohesion: 0.40
+Nodes (7): classify(), retryDelay(), dueBuckets(), HEALTHY, roundRobin(), DAY, checkLinks()
 
 ### Community 37 - "fs-safe.mjs"
 Cohesion: 0.14
-Nodes (29): CONFIG_FILES, CONTENT_ROOTS, stagedEntries(), treeEntries(), localLinkProblems(), discovered(), PRIVATE_STORAGE, repositoryProblems() (+21 more)
+Nodes (23): CONFIG_FILES, CONTENT_ROOTS, stagedEntries(), treeEntries(), localLinkProblems(), discovered(), PRIVATE_STORAGE, repositoryProblems() (+15 more)
 
-### Community 39 - "capture-nebula.js"
-Cohesion: 0.24
-Nodes (8): BURST_MS, CAPTURE_MS, captureDuration(), CATCH_UP_MS, converge, createCaptureNebula(), SECTOR, SPREAD
-
-### Community 40 - "sha"
+### Community 40 - "snapshot.mjs"
 Cohesion: 0.14
-Nodes (34): cleanExcerptCache(), readExcerpt(), storeExcerpt(), linkPool(), excerpt(), fetchExcerpt(), indexLookupLinks(), installedEntries() (+26 more)
+Nodes (20): publishedSearch(), common, discover(), key(), phrases(), rankEntries(), index, indexLinks() (+12 more)
 
-### Community 42 - "$"
-Cohesion: 0.20
-Nodes (22): $, projectState(), recordActions(), mutate(), recordKey(), notice(), pair(), clientNames (+14 more)
+### Community 42 - "lib/controls.js"
+Cohesion: 0.19
+Nodes (23): picker(), projectState(), recordActions(), disableButton(), notice(), pair(), mountReviews(), projectChoices() (+15 more)
 
 ### Community 43 - "office.js"
-Cohesion: 0.16
-Nodes (24): actionRow(), input(), officePanel(), boundOffice(), disconnect(), results(), revokeBinding(), settle() (+16 more)
+Cohesion: 0.17
+Nodes (23): actionRow(), input(), officePanel(), boundOffice(), disconnect(), results(), revokeBinding(), settle() (+15 more)
 
 ### Community 44 - "outcome-graph.js"
-Cohesion: 0.08
-Nodes (36): sources(), captions, detail(), flowMap(), draw(), node(), place(), steps (+28 more)
+Cohesion: 0.10
+Nodes (28): captions, detail(), flowMap(), draw(), node(), place(), steps, vector() (+20 more)
 
 ### Community 45 - "memory/activity.js"
 Cohesion: 0.26
@@ -265,13 +265,13 @@ Nodes (11): activity(), show(), lengths(), loadActivity(), reasons(), days(), la
 Cohesion: 0.25
 Nodes (12): baseline(), labels, loadBaseline(), reason(), mountBaseline(), refresh(), valid(), digest() (+4 more)
 
-### Community 49 - "registry.mjs"
-Cohesion: 0.20
-Nodes (21): officialSections(), catalogBytes(), catalogHosts(), catalogPath(), lock(), readCatalog(), registry(), runnerBlocked() (+13 more)
+### Community 49 - "writeJSON"
+Cohesion: 0.16
+Nodes (27): publishedGuidance(), linkPool(), indexLookupLinks(), lookupEntries(), webURL(), officialSections(), catalogBytes(), catalogPath() (+19 more)
 
 ### Community 50 - "element"
-Cohesion: 0.17
-Nodes (31): button(), submitButton(), element(), confirmAction(), checkResult(), labels, correction(), changed() (+23 more)
+Cohesion: 0.18
+Nodes (24): sources(), element(), confirmAction(), checkResult(), labels, correction(), removesSource(), trackOutcome() (+16 more)
 
 ### Community 51 - "connectReports"
 Cohesion: 0.46
@@ -287,17 +287,17 @@ Nodes (6): checkout(), event(), revision(), revisionRows(), states, time()
 ## Suggested Questions
 _Questions this graph is uniquely positioned to answer:_
 
-- **Why does `element()` connect `element` to `explore.js`, `lib/controls.js`, `rebuild`, `$`, `office.js`, `animate.js`, `metrics.js`, `memory/activity.js`, `baseline.js`, `outcome-graph.js`, `styleguide.js`, `network.js`, `model/motion.js`, `setup.js`?**
-  _High betweenness centrality (0.228) - this node is a cross-community bridge._
-- **Should `documentation/fetch.mjs` be split into smaller, more focused modules?**
-  _Cohesion score 0.12660028449502134 - nodes in this community are weakly interconnected._
-- **Why does `show()` connect `explore.js` to `element`, `readJSON`, `$`, `fs-safe.mjs`?**
-  _High betweenness centrality (0.133) - this node is a cross-community bridge._
-- **Should `explore.js` be split into smaller, more focused modules?**
-  _Cohesion score 0.12063492063492064 - nodes in this community are weakly interconnected._
-- **Why does `notice()` connect `$` to `sha`, `element`, `lib/controls.js`?**
-  _High betweenness centrality (0.114) - this node is a cross-community bridge._
-- **Should `readJSON` be split into smaller, more focused modules?**
-  _Cohesion score 0.06838709677419355 - nodes in this community are weakly interconnected._
+- **Why does `element()` connect `element` to `button`, `panel.js`, `lib/controls.js`, `office.js`, `outcome-graph.js`, `memory/activity.js`, `$`, `baseline.js`, `setup-clients.js`, `styleguide.js`, `record.js`, `setup.js`, `revisions.js`?**
+  _High betweenness centrality (0.199) - this node is a cross-community bridge._
+- **Should `hosted/setup.mjs` be split into smaller, more focused modules?**
+  _Cohesion score 0.05945945945945946 - nodes in this community are weakly interconnected._
+- **Why does `catalog()` connect `sha` to `hosted/setup.mjs`, `readJSON`, `lib/controls.js`, `writeJSON`?**
+  _High betweenness centrality (0.135) - this node is a cross-community bridge._
+- **Should `ref_node_path` be split into smaller, more focused modules?**
+  _Cohesion score 0.1002921129503408 - nodes in this community are weakly interconnected._
+- **Why does `notice()` connect `lib/controls.js` to `sha`, `element`, `panel.js`, `$`?**
+  _High betweenness centrality (0.134) - this node is a cross-community bridge._
 - **Should `refresh-issue-state.cjs` be split into smaller, more focused modules?**
-  _Cohesion score 0.1350806451612903 - nodes in this community are weakly interconnected._
+  _Cohesion score 0.14482758620689656 - nodes in this community are weakly interconnected._
+- **Should `plans.cjs` be split into smaller, more focused modules?**
+  _Cohesion score 0.12561576354679804 - nodes in this community are weakly interconnected._

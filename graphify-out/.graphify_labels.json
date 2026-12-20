@@ -4,7 +4,6 @@
   "9": "plans.cjs",
   "11": "archive-plan.cjs",
   "15": "routing.cjs",
-  "17": "refresh-issue-state.cjs",
   "29": "reconcile-merges.cjs",
   "33": "validate_pr_body.cjs"
 }
