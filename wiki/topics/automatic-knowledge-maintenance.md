@@ -442,6 +442,11 @@ connections between published notes without touching the inbox. Only a reviewed
 knowledge change adds a real link. Private analysis can fail without invalidating
 a claim. Preserve the gap instead of treating it as a neutral assessment.
 
+The [reading direction experiment](../journal/2026-12-20-reading-directions.md)
+checks one missing return link at a time outside nightly curation. Use
+`node scripts/relationships.mjs --directions` to inspect reach and rank.
+An improvement in a fixed question does not establish better task outcomes.
+
 
 ## December 14 asset capability limits
 

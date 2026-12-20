@@ -34,6 +34,23 @@ other wording edits. No simulated result enters live search, activity or feedbac
   A higher score alone cannot demonstrate better answers. Real downstream use
   would require separate task evidence.
 
+## Check a missing reading direction
+
+Run `node scripts/relationships.mjs --directions` for a local simulation.
+The ordinary preview and nightly review still skip pairs already linked either way.
+
+For each first result in the fixed questions, the simulation finds published
+notes that link to it. It tests the missing return link by itself against the
+same questions. It skips existing return links, incompatible versions and
+different CMS products. The expected answers are used for scoring only.
+
+Compare `current` with each `trial`. Each entry in `changes` gives the query,
+objective and before/after values for primary rank and the number of expected
+notes within reach. An empty list means those measures did not change. A newly
+reachable note can still distract a reader. Check the decision it supports
+and revalidate flagged notes before considering a link. No results are saved,
+no links are written and the trials cannot change what an agent receives.
+
 ## Personal reader
 
 Use a separate local Obsidian reader of committed knowledge. A Bases table can
