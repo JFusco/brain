@@ -189,8 +189,8 @@ importers:
   .:
     dependencies:
       cms-field-vocabulary:
-        specifier: 1.18.0
-        version: 1.18.0
+        specifier: 1.18.2
+        version: 1.18.2
       ui-design-brain:
         specifier: 1.18.13
         version: 1.18.13
@@ -453,8 +453,8 @@ packages:
     resolution: {integrity: sha512-k7ndgKhwoQveBL+/1tqGJYNz097I7WOvwbmmU2AR5+magtbjPWQTS1C5vzGkBC8Ym8UWRzfKUzUUqFLypY4Q+w==}
     engines: {node: '>=20'}
 
-  cms-field-vocabulary@1.18.0:
-    resolution: {integrity: sha512-DzUzxjEXZGQ2RJxARYF4WCZW+8O41xUobzC3kH7tBEuBkQB8Be+pvBDby5LES5QfPn2vWzwqg9ErmR+f5RseDg==}
+  cms-field-vocabulary@1.18.2:
+    resolution: {integrity: sha512-9jwgA5qQXbdMEcqKS0ESmUST6xgVFq/n5SIlGiJSUOzCPFNlI5LuevyY8nhGjxle3WMmkrJDPum7Ekf939HoAQ==}
     engines: {node: '>=24.14.0'}
     hasBin: true
 
@@ -1090,7 +1090,7 @@ snapshots:
       strip-ansi: 7.2.0
       wrap-ansi: 9.0.2
 
-  cms-field-vocabulary@1.18.0: {}
+  cms-field-vocabulary@1.18.2: {}
 
   conventional-changelog-angular@9.4.0:
     dependencies:
