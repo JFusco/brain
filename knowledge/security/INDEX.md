@@ -33,7 +33,7 @@ Route application authentication, authorization, sessions, data handling, inject
 <!-- brain:official:start -->
 ## Official sources
 
-- **owasp-cheat-sheets** — link catalog of 144 pages; rolling-url; revision `2acd6fdd32dd5a1fc784837e17ef48626af8eafcf93a719fcea2d93876b44b82`; fetched 2026-12-09.
+- **owasp-cheat-sheets** — link catalog of 145 pages; rolling-url; revision `c586a5a0c8244e337ae2c2cea0dccc449448d0e05b283a3d290eac71b6464d45`; fetched 2026-12-20.
   - [Catalog source](https://cheatsheetseries.owasp.org/sitemap.xml); search it with `lookup --domain security`.
 - **owasp-asvs** — link catalog of 27 pages; pinned; revision `5cf9b032440be53ce345ab3c130fda46ba1ce7a2`; fetched 2026-10-22.
   - [Catalog source](https://github.com/OWASP/ASVS/tree/5cf9b032440be53ce345ab3c130fda46ba1ce7a2/5.0/en/); search it with `lookup --domain security`.

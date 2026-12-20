@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "source": "owasp-cheat-sheets",
-  "revision": "2acd6fdd32dd5a1fc784837e17ef48626af8eafcf93a719fcea2d93876b44b82",
+  "revision": "c586a5a0c8244e337ae2c2cea0dccc449448d0e05b283a3d290eac71b6464d45",
   "origin": "https://cheatsheetseries.owasp.org/sitemap.xml",
   "skills": [],
   "docs": [],
@@ -590,6 +590,11 @@
       "title": "cheatsheets / SQL_Injection_Prevention_Cheat_Sheet.html",
       "url": "https://cheatsheetseries.owasp.org/cheatsheets/SQL_Injection_Prevention_Cheat_Sheet.html",
       "fetchUrl": "https://cheatsheetseries.owasp.org/cheatsheets/SQL_Injection_Prevention_Cheat_Sheet.html"
+    },
+    {
+      "title": "cheatsheets / SSH_Security_Cheat_Sheet.html",
+      "url": "https://cheatsheetseries.owasp.org/cheatsheets/SSH_Security_Cheat_Sheet.html",
+      "fetchUrl": "https://cheatsheetseries.owasp.org/cheatsheets/SSH_Security_Cheat_Sheet.html"
     },
     {
       "title": "cheatsheets / Subdomain_Takeover_Prevention_Cheat_Sheet.html",
