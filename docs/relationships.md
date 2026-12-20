@@ -72,3 +72,20 @@ the analysis date and revision next to the suggestions. Treat an older analysis
 as historical after publication. A hand-run preview is separate from completed
 nightly evidence. Keep operational receipts, judgments, identifiers, local
 configuration and private captures outside the vault. Do not edit the mirror.
+
+## Inspect gaps and documentation conflicts
+
+Run `node scripts/relationships.mjs --gaps` to print an optional Markdown
+section for a disposable copy of Knowledge health. It samples up to three
+fixed questions where the primary note was reachable but the supporting
+note missed both the top five and the first result’s direct links. The
+expected pair is a diagnostic aid. Check whether the second note changes
+the decision before proposing a link. A miss alone says nothing about
+whether guidance exists or an agent would use it.
+
+Separately, the preview shows up to three passages explicitly labeled
+**Documentation conflict** in **Where guidance differs**. It does not
+infer contradictions from different conditions, dates or versions. Read
+the linked note and compare the applicable product, operation and current
+sources. This sample cannot rule out unmarked disagreements. Neither
+sample changes search, the reader or nightly curation.

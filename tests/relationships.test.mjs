@@ -3,7 +3,7 @@ import test from 'node:test';
 import { indexNote, indexLinks } from '../scripts/lib/branch/search/sections.mjs';
 import { directions } from '../scripts/lib/branch/relationships/directions.mjs';
 import { discover } from '../scripts/lib/branch/relationships/discover.mjs';
-import { reading } from '../scripts/lib/branch/relationships/reading.mjs';
+import { gaps, reading } from '../scripts/lib/branch/relationships/reading.mjs';
 import { replay } from '../scripts/lib/branch/relationships/replay.mjs';
 import { advisory, assessment, comparison } from '../scripts/lib/branch/relationships/report.mjs';
 import { publishedSearch } from '../scripts/lib/branch/office/published-search.mjs';
@@ -172,4 +172,41 @@ test('nightly analysis uses the claimed date, saves privately and fails without 
     assert.equal(result.ok, false);
     assert.doesNotMatch(result.notice, /sensitive/);
   }
+});
+
+test('gaps show unreachable support only for compatible pairs with a reachable primary', () => {
+  const a = note('a', 'Artwork', '', ['react@19'], 'cms/a');
+  const b = note('b', 'Visibility');
+  const old = note('old', 'Earlier', '', ['react@18']);
+  const other = note('other', 'Different product', '', [], 'cms/b');
+  const suite = [b, old, other].map(n => ({
+    query: 'Artwork',
+    objective: n.title,
+    expected: [a.id, n.id],
+  }));
+  suite.push({ query: 'Artwork', objective: 'One note', expected: [a.id] });
+  const entries = [a, b, old, other];
+  const result = gaps(fixture(entries), suite);
+  assert.match(result, /Visibility/);
+  assert.doesNotMatch(result, /Earlier|Different product|One note/);
+  assert.doesNotMatch(gaps(fixture(entries, [edge(a, b)]), suite), /Visibility/);
+  assert.doesNotMatch(
+    gaps(fixture(entries), [{ query: 'Unknown', expected: [a.id, b.id] }]),
+    /Visibility/,
+  );
+});
+
+test('only an authored conflict is quoted, as text, with review warnings and no correction history', () => {
+  const a = note('a', 'Limits');
+  a.freshness.status = 'needs-revalidation';
+  const graph = fixture([a]);
+  graph.bodies.set(a.id, '## Where guidance differs\nDefer offscreen images only.');
+  assert.doesNotMatch(gaps(graph, []), /Limits/);
+  graph.bodies.set(
+    a.id,
+    '## Where guidance differs\n**Documentation conflict:** A allows 300 but B allows 500. ![[embed]]\n\n## Corrections\nEarlier total',
+  );
+  const result = gaps(graph, []);
+  assert.match(result, /Limits.*Recheck sources[\s\S]*300 but B allows 500/);
+  assert.doesNotMatch(result, /Earlier total|!\[\[/);
 });

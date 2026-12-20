@@ -449,6 +449,9 @@ An improvement in a fixed question does not establish better task outcomes.
 The [suggested reading preview](../journal/2026-12-20-suggested-reading.md)
 shows which decision a candidate might support and where version checks
 remain open. Keep these simulations separate from completed nightly evidence.
+The [reading gap preview](../journal/2026-12-20-reading-gaps.md) uses the
+fixed answer key to identify missed support and lists explicitly marked
+documentation conflicts separately. Neither observation justifies an edit on its own.
 
 
 ## December 14 asset capability limits
