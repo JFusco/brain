@@ -135,7 +135,7 @@ export const knowledgeCommands = {
     usage: [`${B} curation stale [--limit 12]`, `${B} curation hubs`],
     mutating: () => true,
     subcommands: {
-      stale: flags => staleGuidance({ limit: flags.limit ?? 12, write: true }),
+      stale: flags => staleGuidance({ limit: flags.limit ?? 12, write: true, rotate: true }),
       hubs: () => ({ changed: generateHubs() }),
     },
   },

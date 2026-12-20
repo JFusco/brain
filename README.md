@@ -404,6 +404,13 @@ Coverage distinguishes catalogued links and website pointers. Cataloguing a link
 
 Notes cite sources as `source-id@revision`. When a catalog's revision moves, `curation stale` flags the citing notes.
 
+When the list exceeds the limit, `curation stale` spreads the priority order
+across successive batches. Each completed scheduled run in the primary checkout
+advances the selection. Retries, manual runs and repeated reads do not. Spare
+slots go to the highest-priority remaining notes. With 70 unchanged warnings
+and a limit of 12, six batches cover all 70. Changes in the list can shift
+the batches. Showing a warning never clears it.
+
 `official sync [source-id...]` rebuilds catalogs in memory and writes only the catalog, its lock entry and the hubs. It uses authenticated GitHub API access through `gh` when available, verified HTTPS downloads, bounded archive parsing and selected regular files. Nothing downloaded is executed or kept beyond the catalog, and each catalog is secret-scanned before it is written. A truncated tree, exceeded bound or failed index keeps the previous good catalog rather than publishing a partial replacement. An index with no matching links fails before `additionalPages` are added, so supplements cannot stand in for an empty sitemap. Collection indexes decode HTTP gzip and gzip sitemap bytes within the configured expansion limit, including gzip data served at an XML URL. Unsupported content encodings, corrupt compression and decoded HTML/binary content still fail validation. A DNS-over-HTTPS fallback is configured for this machine; it changes no system DNS settings and can be disabled in `brain.config.json`.
 
 `check`, including the pre-commit `check --staged`, verifies:

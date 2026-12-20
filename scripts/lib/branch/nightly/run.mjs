@@ -5,8 +5,11 @@ import { ROOT } from '../../leaf/paths.mjs';
 import { git, coordinator } from '../platform/git.mjs';
 import { branchFile } from './paths.mjs';
 
+export function coordinatorLedger() {
+  return readJSON(path.join(coordinator(), '.state/nightly.json'), {});
+}
 export function activeRun(runId) {
-  const attempt = readJSON(path.join(coordinator(), '.state/nightly.json'), {}).active;
+  const attempt = coordinatorLedger().active;
   if (!attempt || attempt.id !== runId || attempt.protocolVersion !== 2)
     throw new Error('The original active version 2 nightly run is required');
   return attempt;

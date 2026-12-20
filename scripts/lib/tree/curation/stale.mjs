@@ -2,8 +2,25 @@ import { writeJSON } from '../../leaf/fs-safe.mjs';
 import { at } from '../../leaf/paths.mjs';
 import { now } from '../../leaf/time.mjs';
 import { publishedGuidance } from '../../branch/guidance/published.mjs';
+import { coordinatorLedger } from '../../branch/nightly/run.mjs';
 
-export function staleGuidance({ limit = 12, write = false } = {}) {
+// Spread high-priority notes across the cycle, then fill spare slots from the top.
+export function reviewWindow(pages, limit, completed) {
+  if (pages.length <= limit) return pages;
+  const rounds = Math.ceil(pages.length / limit);
+  const turn =
+    Object.values(completed).filter(
+      run => run.trigger === 'scheduled-agent' && run.phase === 'completed',
+    ).length % rounds;
+  const batch = pages.filter((_, i) => i % rounds === turn);
+  for (const page of pages) {
+    if (batch.length === limit) break;
+    if (!batch.includes(page)) batch.push(page);
+  }
+  return batch;
+}
+
+export function staleGuidance({ limit = 12, write = false, rotate = false } = {}) {
   limit = Number(limit);
   if (!Number.isInteger(limit) || limit < 1 || limit > 100)
     throw new Error('Guidance limit must be between 1 and 100');
@@ -26,7 +43,10 @@ export function staleGuidance({ limit = 12, write = false } = {}) {
   const result = {
     generatedAt: now(),
     total: pages.length,
-    pages: pages.slice(0, limit),
+    pages:
+      rotate && pages.length > limit
+        ? reviewWindow(pages, limit, coordinatorLedger().completed ?? {})
+        : pages.slice(0, limit),
     notice:
       'A changed source or elapsed review date requires claim verification, not automatic replacement of provenance or advice.',
   };
