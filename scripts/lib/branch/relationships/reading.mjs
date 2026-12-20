@@ -1,11 +1,18 @@
 import { projectContext } from '../project/context.mjs';
 import { versionFit } from '../project/versions.mjs';
+import { compatibleNotes } from './discover.mjs';
+import { replay } from './replay.mjs';
+import { section } from '../visual/guidance-graph.mjs';
 import { directions } from './directions.mjs';
 import { tasks } from './tasks.mjs';
 
+function plain(text) {
+  return text.replace(/[^\p{L}\p{N} .,:()/-]/gu, c => '&#' + c.codePointAt(0) + ';');
+}
+
 function link(note, context) {
   if (!/^knowledge\/[a-z0-9_/-]+\.md$/.test(note.id)) throw new Error('Invalid reading path');
-  const title = note.title.replace(/[^\p{L}\p{N} .,:()/-]/gu, c => '&#' + c.codePointAt(0) + ';');
+  const title = plain(note.title);
   const fit = versionFit(note.versions, context).status;
   const checks = [];
   if (fit !== 'matched')
@@ -38,11 +45,7 @@ export function reading(graph, query, suite = tasks) {
     '',
     task.objective,
     '',
-    '*Local simulation · ' +
-      new Date().toISOString().slice(0, 10) +
-      ' UTC · `' +
-      graph.revision.slice(0, 9) +
-      '`*',
+    previewStamp(graph),
     '',
   ];
   if (!trials.length)
@@ -74,4 +77,75 @@ export function reading(graph, query, suite = tasks) {
     'Reach counts expected notes in the top five or linked from the first result. Answer quality was not tested.',
   );
   return lines.join('\n');
+}
+
+function previewStamp(graph) {
+  return (
+    '*Local simulation · ' +
+    new Date().toISOString().slice(0, 10) +
+    ' UTC · `' +
+    graph.revision.slice(0, 9) +
+    '`*'
+  );
+}
+
+// The fixed answer key diagnoses misses after replay. It never proposes or scores a link.
+export function gaps(graph, suite = tasks) {
+  const { rows, skipped } = replay(graph, [], suite);
+  const notes = new Map(graph.entries.filter(n => n.kind === 'curated-note').map(n => [n.id, n]));
+  const misses = [];
+  for (const task of rows) {
+    if (task.expected.length !== 2) continue;
+    const [primary, support] = task.expected.map(id => notes.get(id));
+    if (
+      !task.current.reachable.includes(primary.id) ||
+      task.current.reachable.includes(support.id) ||
+      !compatibleNotes(primary, support)
+    )
+      continue;
+    const context = projectContext(undefined, { versions: task.versions });
+    misses.push(
+      [
+        '**' + task.query + '** · ' + task.objective,
+        'Primary · ' + link(primary, context),
+        'Check · ' + link(support, context),
+        support.applicability ? plain(support.applicability) : '',
+      ]
+        .filter(Boolean)
+        .join('  \n'),
+    );
+  }
+
+  // A documented difference can be intentional. Show only explicitly marked conflicts.
+  const conflicts = [];
+  for (const note of notes.values()) {
+    const boundary = section(graph.bodies.get(note.id), 'Where guidance differs');
+    const claim = boundary.split(/\n\s*\n/).find(p => /^\*\*Documentation conflict[,:]/i.test(p));
+    // section() caps excerpts at 4000 characters. Never quote a potentially clipped claim.
+    if (!claim || boundary.length >= 4000) continue;
+    conflicts.push(
+      [
+        link(note, projectContext()),
+        note.applicability ? 'Note scope · ' + plain(note.applicability) : '',
+        '> ' + plain(claim.replaceAll('**', '').replace(/\s+/g, ' ')),
+      ]
+        .filter(Boolean)
+        .join('\n\n'),
+    );
+    if (conflicts.length === 3) break;
+  }
+  return [
+    '## Reading gaps and conflicts',
+    previewStamp(graph),
+    '### Supporting notes outside reach',
+    rows.length +
+      ' fixed questions tested · ' +
+      skipped.length +
+      ' skipped. Showing up to three compatible pairs.',
+    'The primary note was in reach. The second was outside the top five and the first result’s direct links. Would it change the decision?',
+    ...(misses.length ? misses.slice(0, 3) : ['No eligible misses.']),
+    '### Documented conflicts to recheck',
+    'Up to three author-flagged passages. Confirm the operation, product and version against current sources before acting.',
+    ...(conflicts.length ? conflicts : ['No explicitly marked documentation conflicts found.']),
+  ].join('\n\n');
 }
