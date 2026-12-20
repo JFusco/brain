@@ -446,6 +446,9 @@ The [reading direction experiment](../journal/2026-12-20-reading-directions.md)
 checks one missing return link at a time outside nightly curation. Use
 `node scripts/relationships.mjs --directions` to inspect reach and rank.
 An improvement in a fixed question does not establish better task outcomes.
+The [suggested reading preview](../journal/2026-12-20-suggested-reading.md)
+shows which decision a candidate might support and where version checks
+remain open. Keep these simulations separate from completed nightly evidence.
 
 
 ## December 14 asset capability limits

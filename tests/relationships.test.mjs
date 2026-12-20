@@ -3,6 +3,7 @@ import test from 'node:test';
 import { indexNote, indexLinks } from '../scripts/lib/branch/search/sections.mjs';
 import { directions } from '../scripts/lib/branch/relationships/directions.mjs';
 import { discover } from '../scripts/lib/branch/relationships/discover.mjs';
+import { reading } from '../scripts/lib/branch/relationships/reading.mjs';
 import { replay } from '../scripts/lib/branch/relationships/replay.mjs';
 import { advisory, assessment, comparison } from '../scripts/lib/branch/relationships/report.mjs';
 import { publishedSearch } from '../scripts/lib/branch/office/published-search.mjs';
@@ -75,6 +76,32 @@ test('direction trials isolate each compatible backlink and leave published read
   assert.deepEqual(trials[0].revalidate, [b.id]);
   assert.deepEqual(trials[0].changes[0].reachable, [1, 2]);
   assert.deepEqual(replay(graph, [], suite).current, current);
+});
+
+test('reading separates new reach from a different decision and flags unknown versions', () => {
+  const a = note('a', 'Focus destination', '', ['react@19']);
+  const b = note('b', 'Key handling');
+  const c = note('c', 'Other [reading](sample)', '', ['react@19']);
+  b.freshness.status = 'needs-revalidation';
+  const graph = fixture([a, b, c], [edge(b, a), edge(c, a)]);
+  const suite = [
+    {
+      query: 'Focus destination',
+      objective: 'Return focus after closing.',
+      expected: [a.id, b.id],
+      versions: 'react@19',
+    },
+    { query: 'Other', objective: 'Choose a theme.', expected: [c.id, a.id] },
+  ];
+  const view = reading(graph, suite[0].query, suite);
+  assert.match(view, /Return focus after closing\./);
+  assert.match(
+    view,
+    /1 → 2 expected notes in reach[^]*frontend\/b\.md\) · Versions unconfirmed · Recheck sources/,
+  );
+  assert.match(view, /No change in reach[^]*frontend\/c\.md\)[^]*Choose a theme/);
+  assert.equal(view.match(/Versions unconfirmed/g).length, 1);
+  assert.ok(!view.includes('[reading](sample)'));
 });
 
 test('replay measures gains and losses on Office search without changing subsequent live ties', () => {
