@@ -485,3 +485,7 @@ The [scoped session journal](../journal/2026-12-18-scoped-session-evidence.md) r
 ## December 20 input and result authority
 
 The [input and result journal](../journal/2026-12-20-input-and-result-authority.md) distinguishes input delivery, editable draft ownership, disclosure authorization and completed-run saves. Proposed controls retain their application-specific limits. Capacity guidance uses current primary references; unrelated stale flags remain. Historical outcomes stay private, and independent content review plus native completion continue to precede capture acceptance.
+
+## December 20 framework guidance review
+
+The [Tailwind review](../journal/2026-12-20-tailwind-review.md) records the source checks for stylesheet loading, token emission and sizing lookup order.
