@@ -23,7 +23,5 @@
   "29": "reconcile-merges.cjs",
   "30": "dates.cjs",
   "33": "validate_pr_body.cjs",
-  "34": "lib/activity.js",
-  "35": "renderMarkdown",
   "36": "is-pin-courier-pr.cjs"
 }
