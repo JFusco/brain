@@ -51,6 +51,19 @@ reachable note can still distract a reader. Check the decision it supports
 and revalidate flagged notes before considering a link. No results are saved,
 no links are written and the trials cannot change what an agent receives.
 
+## Explain suggested reading
+
+Run `node scripts/relationships.mjs --reading "CSS hover"` to print a Markdown
+section for a disposable copy of Knowledge health at the root of the knowledge
+folder. Choose a fixed query from `scripts/lib/branch/relationships/tasks.mjs`.
+The preview tests the missing return links for that question alone. Each
+candidate shows the change in reach and its role in the fixed questions.
+A note expected for a different decision may still be useful here.
+
+Version checks use only the question's stated versions. Verify unconfirmed
+versions and check flagged sources before relying on either note. This local
+preview never updates the reader or records a nightly result.
+
 ## Personal reader
 
 Use a separate local Obsidian reader of committed knowledge. A Bases table can
