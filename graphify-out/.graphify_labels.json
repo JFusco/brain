@@ -14,7 +14,6 @@
   "14": "plans.cjs",
   "15": "routing.cjs",
   "17": "refresh-issue-state.cjs",
-  "19": "lock.mjs",
   "20": "private-paths.mjs",
   "22": "route.mjs",
   "24": "sections.mjs",
