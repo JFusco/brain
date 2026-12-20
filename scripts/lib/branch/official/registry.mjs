@@ -18,7 +18,9 @@ export const catalogBytes = doc => Buffer.from(JSON.stringify(doc, null, 2) + '\
 export function readCatalog(id, entry = lock().sources[id]) {
   const file = at(catalogPath(id));
   noSymlinks(at('official'), file);
-  const bytes = fs.readFileSync(file);
+  return verifiedCatalog(id, entry, fs.readFileSync(file));
+}
+export function verifiedCatalog(id, entry, bytes) {
   if (!entry || sha(bytes) !== entry.catalogSha256)
     throw new Error(`Catalog differs from its lock entry: ${id}`);
   const doc = parseJSON(bytes);

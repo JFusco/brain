@@ -404,6 +404,15 @@ Coverage distinguishes catalogued links and website pointers. Cataloguing a link
 
 Notes cite sources as `source-id@revision`. When a catalog's revision moves, `curation stale` flags the citing notes.
 
+A qualified `owner/repository@commit` is separate from a registry pin.
+For GitHub file links pinned to a changed source's full commit, `curation stale`
+compares Git blob IDs in the current and historical catalogs against their
+respective locks. For the cited revision, `citedFiles` lists the
+compared paths and whether their contents changed. A missing comparison means unknown.
+Only a note with unchanged files for every changed source loses the source
+priority boost in the shortlist. It remains flagged. File identity alone
+cannot verify the claim or resolve a conflict.
+
 When the list exceeds the limit, `curation stale` spreads the priority order
 across successive batches. Each completed scheduled run in the primary checkout
 advances the selection. Retries, manual runs and repeated reads do not. Spare

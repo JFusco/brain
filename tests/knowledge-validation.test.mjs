@@ -3,7 +3,8 @@ import test from 'node:test';
 import { curatedBlock, validateKnowledge } from '../scripts/lib/branch/guidance/knowledge.mjs';
 import { guidanceState } from '../scripts/lib/branch/guidance/freshness.mjs';
 import { knowledgeProblems } from '../scripts/lib/branch/check/knowledge-rules.mjs';
-import { reviewWindow } from '../scripts/lib/tree/curation/stale.mjs';
+import { compareCitations } from '../scripts/lib/tree/curation/citations.mjs';
+import { reviewWindow, sourcePriority } from '../scripts/lib/tree/curation/stale.mjs';
 
 const note = fields =>
   `---\n${Object.entries(fields)
@@ -83,7 +84,11 @@ test('freshness flags changed or missing cited sources and elapsed review dates'
     changed.reasons.map(r => r.kind),
     ['source-changed'],
   );
-  const gone = guidanceState(raw('gone@abcdef012345', '2000-01-01'), active);
+  const gone = guidanceState(
+    raw('owner/types-generator@abcdef012345; gone@abcdef012345', '2000-01-01'),
+    active,
+  );
+  assert.equal(gone.reasons[0].source, 'gone');
   assert.deepEqual(
     gone.reasons.map(r => r.kind),
     ['source-unavailable', 'review-due'],
@@ -97,6 +102,44 @@ test('freshness flags changed or missing cited sources and elapsed review dates'
     ['source-unavailable'],
   );
   assert.equal(guidanceState('status: retired', active).status, 'retired');
+});
+
+test('a matching file lowers shortlist priority only with complete evidence for every changed source', () => {
+  const url = (revision, path) => 'https://github.com/org/guide/blob/' + revision + '/' + path;
+  const catalog = revision => ({
+    revision,
+    skills: [{ url: url(revision, 'SKILL.md'), gitBlobSha: 'a'.repeat(40) }],
+    docs: [{ url: url(revision, 'preview.md'), gitBlobSha: 'b'.repeat(40) }],
+    pages: [],
+  });
+  const before = catalog('1'.repeat(40));
+  const after = catalog('2'.repeat(40));
+  const body = '[Guide](' + before.skills[0].url + ') [API](' + before.docs[0].url + '#sync)';
+  const change = () => ({
+    kind: 'source-changed',
+    citedFiles: compareCitations(body, before, after),
+  });
+  const same = change();
+  assert.equal(sourcePriority({ reasons: [same] }, true), false);
+  assert.equal(sourcePriority({ reasons: [same] }, false), true);
+  assert.equal(sourcePriority({ reasons: [same, { kind: 'source-changed' }] }, true), true);
+
+  assert.equal(sourcePriority({ reasons: [same, { kind: 'source-unavailable' }] }, true), true);
+  assert.equal(
+    compareCitations(body + ' [Other](' + url('main', 'other.md') + ')', before, after),
+    undefined,
+  );
+
+  after.docs[0].gitBlobSha = 'c'.repeat(40);
+  const edited = change();
+  assert.deepEqual(
+    edited.citedFiles.filter(file => file.changed).map(file => file.path),
+    ['preview.md'],
+  );
+  assert.equal(sourcePriority({ reasons: [edited] }, true), true);
+  after.docs = [];
+  assert.equal(change().citedFiles, undefined);
+  assert.equal(sourcePriority({ reasons: [change()] }, true), true);
 });
 
 test('nightly shortlists cover a stable backlog even when source changes fill the limit', () => {

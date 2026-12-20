@@ -3,6 +3,16 @@ import { at } from '../../leaf/paths.mjs';
 import { now } from '../../leaf/time.mjs';
 import { publishedGuidance } from '../../branch/guidance/published.mjs';
 import { coordinatorLedger } from '../../branch/nightly/run.mjs';
+import { citedFiles } from './citations.mjs';
+
+export function sourcePriority(page, shortlist) {
+  const canLower = shortlist && !page.reasons.some(r => r.kind === 'source-unavailable');
+  return page.reasons.some(
+    r =>
+      r.kind === 'source-changed' &&
+      (!canLower || !r.citedFiles?.length || r.citedFiles.some(file => file.changed)),
+  );
+}
 
 // Spread high-priority notes across the cycle, then fill spare slots from the top.
 export function reviewWindow(pages, limit, completed) {
@@ -26,27 +36,29 @@ export function staleGuidance({ limit = 12, write = false, rotate = false } = {}
     throw new Error('Guidance limit must be between 1 and 100');
   const pages = publishedGuidance()
     .filter(page => page.freshness.status === 'needs-revalidation')
-    .map(({ path, title, domain, sha256, freshness }) => ({
-      path,
-      title,
-      domain,
-      sha256,
-      ...freshness,
-    }));
+    .map(({ path, title, domain, sha256, freshness, body }) => {
+      if (rotate) {
+        for (const reason of freshness.reasons) {
+          if (reason.kind !== 'source-changed') continue;
+          const files = citedFiles(body, reason);
+          if (files) reason.citedFiles = files;
+        }
+      }
+      return { path, title, domain, sha256, ...freshness };
+    });
+  const shortlist = rotate && pages.length > limit;
   pages.sort(
     (a, b) =>
-      Number(b.reasons.some(r => r.kind === 'source-changed')) -
-        Number(a.reasons.some(r => r.kind === 'source-changed')) ||
+      Number(sourcePriority(b, shortlist)) - Number(sourcePriority(a, shortlist)) ||
       (a.reviewDueAt || '').localeCompare(b.reviewDueAt || '') ||
       a.path.localeCompare(b.path),
   );
   const result = {
     generatedAt: now(),
     total: pages.length,
-    pages:
-      rotate && pages.length > limit
-        ? reviewWindow(pages, limit, coordinatorLedger().completed ?? {})
-        : pages.slice(0, limit),
+    pages: shortlist
+      ? reviewWindow(pages, limit, coordinatorLedger().completed ?? {})
+      : pages.slice(0, limit),
     notice:
       'A changed source or elapsed review date requires claim verification, not automatic replacement of provenance or advice.',
   };
