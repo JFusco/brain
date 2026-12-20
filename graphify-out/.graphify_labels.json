@@ -1,26 +1,15 @@
 {
-  "1": "hosted/setup.mjs",
   "3": "hosted/setup.mjs",
   "4": "ref_node_path",
-  "5": "blobs.mjs",
   "6": "plans.cjs",
   "7": "refresh-issue-state.cjs",
-  "8": "blobs.mjs",
   "9": "plans.cjs",
-  "10": "routing.cjs",
   "11": "archive-plan.cjs",
   "12": "refresh-issue-state.cjs",
   "13": "projectContext",
-  "14": "plans.cjs",
   "15": "routing.cjs",
   "17": "refresh-issue-state.cjs",
-  "20": "private-paths.mjs",
   "22": "route.mjs",
-  "24": "sections.mjs",
-  "25": "rebuild",
-  "28": "snapshot",
   "29": "reconcile-merges.cjs",
-  "30": "dates.cjs",
-  "33": "validate_pr_body.cjs",
-  "36": "is-pin-courier-pr.cjs"
+  "33": "validate_pr_body.cjs"
 }
