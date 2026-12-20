@@ -452,6 +452,9 @@ remain open. Keep these simulations separate from completed nightly evidence.
 The [reading gap preview](../journal/2026-12-20-reading-gaps.md) uses the
 fixed answer key to identify missed support and lists explicitly marked
 documentation conflicts separately. Neither observation justifies an edit on its own.
+The [agent decision trial](../journal/2026-12-20-agent-decisions.md) found
+more supporting reads and a tie on all six decisions. Keep the current
+nightly behavior. Assess decisions separately from reach and consultation.
 
 
 ## December 14 asset capability limits

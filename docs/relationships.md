@@ -64,6 +64,9 @@ Version checks use only the question's stated versions. Verify unconfirmed
 versions and check flagged sources before relying on either note. This local
 preview never updates the reader or records a nightly result.
 
+See the [agent decision trial](agent-decisions.md) for the separate comparison
+of the current result, a related link and a reminder.
+
 ## Personal reader
 
 Use a separate local Obsidian reader of committed knowledge. A Bases table can
