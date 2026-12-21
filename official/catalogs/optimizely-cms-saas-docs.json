@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "source": "optimizely-cms-saas-docs",
-  "revision": "6a05595c6fc6ffb7d0543ca469f350ba3435ad6a19fab194a5b2584c40cd20e3",
+  "revision": "7c7338f6e661f13cddf64aa2af9a754c099c76c859c9634a7a4cf4c4ea85ff1c",
   "origin": "https://docs.optimizely.com/llms.txt",
   "skills": [],
   "docs": [],
@@ -1335,6 +1335,11 @@
       "title": "Search engine optimization",
       "url": "https://docs.optimizely.com/cms-saas/docs/search-engine-optimization.md",
       "fetchUrl": "https://docs.optimizely.com/cms-saas/docs/search-engine-optimization.md"
+    },
+    {
+      "title": "Security checklist",
+      "url": "https://docs.optimizely.com/cms-saas/docs/security-checklist.md",
+      "fetchUrl": "https://docs.optimizely.com/cms-saas/docs/security-checklist.md"
     },
     {
       "title": "Select styles",

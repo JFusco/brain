@@ -162,3 +162,7 @@ Two dated notes distinguish vendor model positioning and effort tradeoffs from p
 [Issue 257](https://github.com/JFusco/brain/issues/257) registers `openai-agent-docs` in Tooling from the official API guides index, with selected current model pages and ChatGPT/Codex authoring/configuration references. The source allows only `developers.openai.com` and `learn.chatgpt.com`, with a 400-page and one-index ceiling. The index is not recursively crawled, and endpoint-reference trees are outside this registration. Catalog contents are links/metadata; no vendor bodies, skills or rules are installed.
 
 Two dated notes cover current general-purpose GPT-6/GPT-6.1 strengths and tradeoffs, reasoning/tool boundaries, and skill/reference/instruction/command-rule authoring. They complement the Claude notes by preserving provider and product distinctions, including Codex startup discovery versus API request construction. Model choices remain vendor guidance and proposed evaluation practice; no performance or loader acceptance is claimed. An unavailable best-practices page was omitted after the official index target also returned 404; the private discovery receipt retains that failure.
+
+## Restore Optimizely product catalogs
+
+[Issue 708](https://github.com/JFusco/brain/issues/708) requires the published Optimizely directory to list every configured product section. The loader visits only the registered API, documentation and release-note indexes. Any missing or empty section blocks replacement of that product catalog.

@@ -27,7 +27,7 @@ aliases: ["optimizely-saas"]
   - [docs/guides/dam-assets.md](https://github.com/episerver/content-js-sdk/blob/446cfe9a4c386f879cc61efe99a52a2a8553362d/docs/guides/dam-assets.md).
   - [docs/guides/deploy-to-frontend-hosting.md](https://github.com/episerver/content-js-sdk/blob/446cfe9a4c386f879cc61efe99a52a2a8553362d/docs/guides/deploy-to-frontend-hosting.md).
   - [docs/guides/display-templates.md](https://github.com/episerver/content-js-sdk/blob/446cfe9a4c386f879cc61efe99a52a2a8553362d/docs/guides/display-templates.md).
-- **optimizely-cms-saas-docs** — link catalog of 281 pages; rolling-url; revision `6a05595c6fc6ffb7d0543ca469f350ba3435ad6a19fab194a5b2584c40cd20e3`; fetched 2026-12-04.
+- **optimizely-cms-saas-docs** — link catalog of 282 pages; rolling-url; revision `7c7338f6e661f13cddf64aa2af9a754c099c76c859c9634a7a4cf4c4ea85ff1c`; fetched 2026-12-21.
   - [Catalog source](https://docs.optimizely.com/llms.txt); search it with `lookup --domain cms/optimizely-saas`.
 - **optimizely-graph-docs** — link catalog of 194 pages; rolling-url; revision `dd143c290b60521818e01bc2af007bc91f39b8217bd37ed01a928418f1f2967d`; fetched 2026-11-24.
   - [Catalog source](https://docs.optimizely.com/llms.txt); search it with `lookup --domain cms/optimizely-saas`.

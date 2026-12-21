@@ -74,10 +74,10 @@
       "catalogSha256": "68c47dbe1f452c975689f8b6f6cfdffb8db5178fc836f7ab14200d4f842ed39f"
     },
     "optimizely-cms-saas-docs": {
-      "revision": "6a05595c6fc6ffb7d0543ca469f350ba3435ad6a19fab194a5b2584c40cd20e3",
-      "fetchedAt": "2026-12-04T22:20:28.485Z",
+      "revision": "7c7338f6e661f13cddf64aa2af9a754c099c76c859c9634a7a4cf4c4ea85ff1c",
+      "fetchedAt": "2026-12-21T12:42:16.894Z",
       "track": "rolling-url",
-      "catalogSha256": "847885da3618c439ed636957a5619962e64a0ac3191de6117e319a585ca17ab0"
+      "catalogSha256": "3be268a9a1dbcf44b24db0d6250210ca01363345ffafc0a3dee0658d1734d135"
     },
     "optimizely-graph-docs": {
       "revision": "dd143c290b60521818e01bc2af007bc91f39b8217bd37ed01a928418f1f2967d",

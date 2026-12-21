@@ -333,6 +333,12 @@
       ],
       "kind": "collection",
       "indexUrl": "https://docs.optimizely.com/llms.txt",
+      "indexSections": [
+        "api",
+        "docs",
+        "release-notes"
+      ],
+      "maxIndexes": 4,
       "allowedHosts": [
         "docs.optimizely.com"
       ],
@@ -353,6 +359,12 @@
       ],
       "kind": "collection",
       "indexUrl": "https://docs.optimizely.com/llms.txt",
+      "indexSections": [
+        "api",
+        "docs",
+        "release-notes"
+      ],
+      "maxIndexes": 4,
       "allowedHosts": [
         "docs.optimizely.com"
       ],
@@ -443,6 +455,12 @@
       ],
       "kind": "collection",
       "indexUrl": "https://docs.optimizely.com/llms.txt",
+      "indexSections": [
+        "api",
+        "docs",
+        "release-notes"
+      ],
+      "maxIndexes": 4,
       "allowedHosts": [
         "docs.optimizely.com"
       ],
