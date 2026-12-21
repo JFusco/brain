@@ -511,3 +511,5 @@ The [Optimizely contract review](../journal/2026-12-20-optimizely-contracts.md) 
 The [SitecoreAI planning review](../journal/2026-12-20-sitecore-migration-planning.md) records the source checks for variants, naming and transfer dependencies.
 
 The [SitecoreAI import review](../journal/2026-12-20-sitecore-native-state.md) records the source checks for REST scope and native field readback.
+
+The [SitecoreAI publication review](../journal/2026-12-20-sitecore-publication.md) records the source checks for workflow restrictions, webhook decisions and search evidence.
