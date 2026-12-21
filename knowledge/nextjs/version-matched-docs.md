@@ -2,12 +2,12 @@
 title: "Read bundled Next.js docs for the installed release"
 domain: "nextjs"
 aliases: ["installed nextjs docs", "framework documentation"]
-evidence_date: "2026-10-15"
-reviewed_at: "2026-11-07"
+evidence_date: "2026-12-20"
+reviewed_at: "2026-12-20"
 status: "current"
 versions: ["next@>=16.2"]
 applicability: "Next.js 16.2 and later; resolve documentation from the application workspace"
-provenance: "nextjs-index@41ead42cac3a04c79525ecdf1b47217d208f1f75f99d2caad02f331a3b7ca45f; official agent guide fetched 2026-10-16, response SHA256 b0586577009083e7ad24bdbb9e6c7570c6a05b9af92be43dd220ac315bda7b22"
+provenance: "prior Next.js index 41ead42cac3a04c79525ecdf1b47217d208f1f75f99d2caad02f331a3b7ca45f; official agent guide fetched 2026-10-16, response SHA256 b0586577009083e7ad24bdbb9e6c7570c6a05b9af92be43dd220ac315bda7b22; nextjs-index@fd7df44bca5dd2e51be4d350933dc6f8ad5ffc4ba974a991d4fd396216fd43df; 16.5.3 agent guide and documentation index checked 2026-12-20"
 ---
 
 # Read bundled Next.js docs for the installed release
@@ -20,12 +20,18 @@ For applications on Next.js 16.2 or later, read the documentation included with 
 
 Resolve Next.js from the application workspace, which can differ from the repository root. Use Brain on demand with `lookup --project <root> --workspace <app> --domain nextjs --query <terms>`. Installed documentation is preferred when present; rolling website results remain explicitly unconfirmed for the target version.
 
-Preserve existing framework-managed instruction blocks. This guidance does not install Brain instructions, run a development server, or upgrade dependencies. If the package or its documentation is absent, establish the intended release before using official website guidance.
+Preserve existing framework-managed instruction blocks. A missing block does not establish that the package lacks documentation. Next.js 16.2 bundles docs without generating instructions. Versions 16.3 and 16.4 support managed instructions. For 16.5 and later the [agent guide](https://nextjs.org/docs/app/guides/ai-agents) documents `next dev` creating or updating them by default unless `agentRules` is disabled. This guidance does not install Brain instructions, run a development server, or upgrade dependencies. If the package or its documentation is absent, establish the intended release before using official website guidance.
 
 ## Evidence and limits
 
-The [official agent guide](https://nextjs.org/docs/app/guides/ai-agents) was rechecked on 2026-10-16; the [llms.txt index](https://nextjs.org/docs/llms.txt) supplies discovery metadata. The guide confirms bundled docs from 16.2; automatic framework-managed instructions are a separate feature available from 16.3. This note's constraint covers bundled documentation, not compatibility of every framework API. A changed catalog hash alone was not treated as revalidation.
+The [official agent guide](https://nextjs.org/docs/app/guides/ai-agents) was checked in October and again on December 20, 2026. The [llms.txt index](https://nextjs.org/docs/llms.txt) supplies discovery metadata. The availability of bundled docs and the generation of instruction files have separate version requirements. This note's constraint covers bundled documentation, not compatibility of every framework API. A changed catalog hash alone was not treated as revalidation.
 
-**Revalidated October 23, 2026:** The official agent guide was read again: bundled release-matched docs begin with Next.js 16.2; managed instructions begin with 16.3. Application-workspace resolution and preservation of existing instruction blocks remain appropriate. No consuming application was inspected or upgraded.
+**Revalidated October 23, 2026:** The official agent guide was read again and described bundled release-matched docs beginning with Next.js 16.2 and managed instructions beginning with 16.3. Application-workspace resolution and preservation of existing instruction blocks remained appropriate. No consuming application was inspected or upgraded.
 
-**Revalidated November 7, 2026:** the current official agent guide still distinguishes bundled docs in 16.2 from automatic managed instructions in 16.3. It now also explicitly distinguishes per-error pages under `/docs/messages`, which are available over the network and are not bundled. **Proposed:** use the error's official linked page when the installed bundle lacks that error guidance, while checking its applicability to the installed release. Preserve project instructions and confirm application-local package resolution; neither this documentation review nor Brain lookup verifies an application upgrade or runtime behavior.
+**Revalidated November 7, 2026:** The official agent guide still distinguished bundled docs in 16.2 from automatic managed instructions in 16.3. It also explicitly described per-error pages under `/docs/messages` as available over the network and not bundled.
+
+The December review confirmed that individual error pages under `/docs/messages` are available online. Check the installed package before assuming which files are present. **Proposed fallback.** If the installed bundle lacks an error explanation, follow the error's official link and check its applicability to the installed release. No consuming application was inspected or upgraded. Neither this documentation review nor Brain lookup verifies an application upgrade or runtime behavior.
+
+## Corrections
+
+**2026-12-20** — The previous wording implied automatic generation across versions from 16.3 onward. The [current agent guide](https://nextjs.org/docs/app/guides/ai-agents) describes support in 16.3–16.4 and explicitly documents the default for 16.5 and later.
