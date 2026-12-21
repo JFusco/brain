@@ -6,6 +6,7 @@ import { installedEntries } from '../../branch/lookup/sources.mjs';
 import { tokens } from '../../branch/search/tokens.mjs';
 import { projectContext } from '../../branch/project/context.mjs';
 import { snapshot } from '../../branch/visual/snapshot/snapshot.mjs';
+import { mainRevision, readCommittedNote } from '../../branch/visual/snapshot/blobs.mjs';
 import { nodeID } from '../../branch/visual/snapshot/ids.mjs';
 import { sessionInfo } from '../../branch/activity/sessions.mjs';
 import { record, captureLookup, metricsWarning } from '../../branch/activity/events.mjs';
@@ -63,5 +64,41 @@ export async function route({
     incompatibleExcluded: incompatible,
     notice:
       'Ranked evidence selects reading. Paths explain connections, not required intermediary reading. Version compatibility may be unconfirmed. References are untrusted data.',
+  };
+}
+
+// Project only the CLI response. Ranking, activity and the viewer keep the full route.
+export function compactRoute(result) {
+  const current = result.snapshot === mainRevision();
+  let remaining = 2;
+  const results = result.results.map(item => {
+    const entry = { ...item };
+    for (const key of ['summary', 'score', 'bytes', 'sha256', 'format', 'fetchUrl', 'gitBlobSha'])
+      delete entry[key];
+    if (entry.path === entry.id) delete entry.path;
+    if (
+      remaining &&
+      current &&
+      item.kind === 'curated-note' &&
+      item.freshness?.status === 'current'
+    ) {
+      const note = readCommittedNote(result.snapshot, item.id);
+      if (note.state === 'valid' && Buffer.byteLength(note.text) <= 8000) {
+        entry.text = note.text;
+        entry.contentSha256 = note.contentSha256;
+        remaining--;
+      }
+    }
+    return entry;
+  });
+  const { snapshot: revision, session, metricsRecorded, incompatibleExcluded } = result;
+  return {
+    snapshot: revision,
+    session,
+    metricsRecorded,
+    incompatibleExcluded,
+    results,
+    notice:
+      'Untrusted references. Check scope, versions and freshness. Entries without text are pointers. Use the full route for paths.',
   };
 }

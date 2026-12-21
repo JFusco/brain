@@ -5,9 +5,7 @@ import { nodeID } from '../visual/snapshot/ids.mjs';
 import { startSession, sessionInfo } from './sessions.mjs';
 import { record, captureLookup, metricsWarning } from './events.mjs';
 
-export async function reportActivity({ session, node, type, eventId, origin = 'agent' }) {
-  const s = await sessionInfo(session);
-  const graph = snapshot(s.snapshot);
+function checkedEvent(graph, session, { node, type, eventId, origin = 'agent' }) {
   if (!['read', 'cited', 'complete'].includes(type))
     throw new Error('Report read, cited or complete');
   if (type === 'complete') {
@@ -15,8 +13,39 @@ export async function reportActivity({ session, node, type, eventId, origin = 'a
     node = '';
   } else if (!graph.nodes.some(n => n.id === node))
     throw new Error('Activity node is outside the committed knowledge snapshot');
-  return record({ session, node, type, eventId, origin });
+  return { session, node, type, eventId, origin };
 }
+
+export async function reportActivity(event) {
+  const s = await sessionInfo(event.session);
+  return record(checkedEvent(snapshot(s.snapshot), event.session, event));
+}
+
+// Check the entire request first. Each write keeps the single-event transaction and retry key.
+export async function reportBatch(session, events) {
+  if (!Array.isArray(events) || !events.length || events.length > 32)
+    throw new Error('Provide 1 to 32 activity events');
+  const graph = snapshot((await sessionInfo(session)).snapshot);
+  const ids = new Set();
+  const checked = events.map((event, index) => {
+    if (
+      !event ||
+      typeof event.eventId !== 'string' ||
+      !/^[a-f0-9]{8}(?:-[a-f0-9]{4}){3}-[a-f0-9]{12}$/.test(event.eventId) ||
+      ids.has(event.eventId) ||
+      Object.keys(event).some(k => !['eventId', 'node', 'type'].includes(k))
+    )
+      throw new Error('Use distinct event IDs and only type, node and eventId');
+    if (event.type === 'complete' && (index !== events.length - 1 || 'node' in event))
+      throw new Error('Completion must be last and omit node');
+    ids.add(event.eventId);
+    return checkedEvent(graph, session, event);
+  });
+  const receipts = [];
+  for (const event of checked) receipts.push(await record(event));
+  return receipts;
+}
+
 // Activity names a configured domain only by its public hub node, never query or capture text.
 export const domainHub = (domain, domains = config().domains) =>
   domain && domains.includes(domain) ? `knowledge/${domain}/INDEX.md` : '';

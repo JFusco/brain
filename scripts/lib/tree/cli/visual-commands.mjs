@@ -21,19 +21,22 @@ export const visualCommands = {
     },
   },
   route: {
-    flags: ['query', 'domain', ...GRAPH_FLAGS, 'session'],
+    flags: ['query', 'domain', ...GRAPH_FLAGS, 'session', 'compact'],
     usage: [
-      `${B} route --query <terms> [--domain nextjs] [--versions next@16] [--project <path> --workspace <app>] [--session <id>]`,
+      `${B} route --query <terms> [--compact] [--domain nextjs] [--versions next@16] [--project <path> --workspace <app>] [--session <id>]`,
     ],
-    run: async flags =>
-      (await import('../visual/route.mjs')).route({
+    run: async flags => {
+      const { route, compactRoute } = await import('../visual/route.mjs');
+      const result = await route({
         query: flags.query,
         domain: flags.domain,
         versions: flags.versions,
         project: flags.project,
         workspace: flags.workspace,
         session: flags.session,
-      }),
+      });
+      return flags.compact ? JSON.stringify(compactRoute(result)) : result;
+    },
   },
   brief: {
     flags: ['query', 'domain', ...GRAPH_FLAGS, 'session'],
@@ -72,6 +75,7 @@ export const visualCommands = {
     usage: [
       `${B} activity start`,
       `${B} activity report --session <id> --type read|cited|complete [--node <id>] --event-id <uuid>`,
+      `${B} activity batch --session <id> '<JSON array of events>'`,
       `${B} activity summary [--period today|week|all]`,
     ],
     subcommands: {
@@ -81,6 +85,14 @@ export const visualCommands = {
         ),
       summary: async flags =>
         (await import('../../branch/activity/summary.mjs')).summary(flags.period),
+      batch: async (flags, args) => {
+        if (args.length !== 1 || Object.keys(flags).some(k => k !== 'session'))
+          throw new Error('Provide --session and one JSON event array');
+        return (await import('../../branch/activity/reporting.mjs')).reportBatch(
+          flags.session,
+          JSON.parse(args[0]),
+        );
+      },
       report: async flags =>
         (await import('../../branch/activity/reporting.mjs')).reportActivity({
           session: flags.session,
