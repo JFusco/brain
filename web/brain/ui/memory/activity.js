@@ -48,10 +48,7 @@ function activity(rows, state) {
   panel.append(summary);
   if (!items.length) {
     panel.append(
-      element(
-        'p',
-        'No daily counts yet. Older collectors only report lifetime totals. Send a prompt in a new chat and select Refresh.',
-      ),
+      element('p', 'No daily counts available. Some collectors only report lifetime totals.'),
     );
     return panel;
   }

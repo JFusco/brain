@@ -48,6 +48,8 @@ test('Activity keeps the graph before its live details and opens records for the
   assert.equal(details['aria-live'], 'polite');
   assert.equal(details.querySelector('h3').textContent, link.task);
   const agent = [...field.descendants()].find(n => n['aria-label']?.startsWith('Agents'));
+  assert.equal(agent['aria-label'], 'Agents · codex · 2 records');
+  assert.equal(agent.querySelector('small').textContent, '2 records');
   const change = agent.click();
   const response = summary => ({
     items: [{ kind: 'prompt', details: { summary }, created: 0, agent: 'codex' }],
@@ -58,6 +60,9 @@ test('Activity keeps the graph before its live details and opens records for the
   await Promise.resolve();
   assert.equal(details.querySelector('h3').textContent, link.agent);
   assert.equal(details.querySelector('p').textContent, 'Prompt topics · Latest selection');
+  assert.ok(
+    [...details.descendants()].some(n => n.textContent?.startsWith('Last recorded activity · ')),
+  );
   details.querySelector('button').click();
   assert.deepEqual(opened, { agent: link.agent });
 });

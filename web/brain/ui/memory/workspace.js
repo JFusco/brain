@@ -130,7 +130,7 @@ export async function workspace({
     return notice(
       tasks.length
         ? 'Select a worktree and task.'
-        : 'Send a prompt in an approved chat or bind a task, then select Refresh.',
+        : 'No tasks to browse here. Check Saved tasks in the Project Memory app, or select Refresh to check for new activity.',
     );
   const daily =
     chosen.activityAvailable === true
