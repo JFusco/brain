@@ -60,3 +60,5 @@ Claude Code behavior comes from its skills and memory documentation: a `disable-
 Codex and Cursor locations and switches come from search results; their documentation sites were blocked in the implementing cloud session. Discovery in each tool must be confirmed on Joe's Mac. Reported Cursor caveats: `disable-model-invocation` was reported ignored for project `.agents/skills`, and Cursor reportedly does not load `~/.agents/skills`.
 
 `skills/` sits outside the tool-discovered directory names (`.agents`, `.claude`, `.cursor`, `.codex`) that `check` rejects, so working inside Brain does not load the skill, and `check` scans it like other tracked content.
+
+The [domain index update](../journal/2026-12-21-domain-navigation.md) distinguishes Figma component reuse in Frontend from image fills in Design systems before a reader chooses a search domain.

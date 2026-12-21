@@ -9,7 +9,7 @@ This collection covers technical guidance and references that apply across proje
 
 Open the relevant domain, then only the pages it routes to. Official sections are generated; a curated note is published when its knowledge PR merges.
 
-- [Frontend](frontend/INDEX.md)
+- [Frontend (Figma component reuse, responsive sizing, browser checks)](frontend/INDEX.md)
 - [Accessibility (WCAG, WAI-ARIA)](accessibility/INDEX.md)
 - [Performance](performance/INDEX.md)
 - [Security](security/INDEX.md)
@@ -29,7 +29,7 @@ Open the relevant domain, then only the pages it routes to. Official sections ar
 - [WordPress](cms/wordpress/INDEX.md)
 - [Webflow](cms/webflow/INDEX.md)
 - [Tooling (build, test, packages, Node.js, agent skills and MCP)](tooling/INDEX.md)
-- [Design systems (tokens, design-to-code)](design-systems/INDEX.md)
+- [Design systems (tokens, design-to-code, Figma image fills, Storybook)](design-systems/INDEX.md)
 - [Salesforce B2B Commerce (LWR)](commerce/salesforce-b2b/INDEX.md)
 - [Unsorted learnings](_unsorted/INDEX.md)
 
