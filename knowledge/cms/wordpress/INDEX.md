@@ -9,7 +9,7 @@ Use these references for WordPress.org development. The website handbooks are ro
 
 ## Coverage and limits
 
-The `wordpress-docs` catalog follows the [official sitemap](https://developer.wordpress.org/sitemap.xml) and retains only these handbook paths. Counts at registration:
+The `wordpress-docs` catalog follows the [official sitemap](https://developer.wordpress.org/sitemap.xml) and retains only these handbook paths. The table shows the registration snapshot fetched on 2026-10-19. See [Official sources](#official-sources) for the latest catalog totals, revisions and fetch dates.
 
 | Handbook | Links |
 | --- | ---: |
@@ -24,9 +24,9 @@ The `wordpress-docs` catalog follows the [official sitemap](https://developer.wo
 
 The PHP code reference, WP-CLI commands, developer news, WordPress.com and third-party plugin manuals are not catalogued. These are sitemap-listed links, not a claim that every handbook page is discoverable or verified. Refresh uses `official sync wordpress-docs wordpress-agent-skills` and preserves the last good catalog on a failed required download or exceeded bound.
 
-The separate agent-skills catalog contains 19 skill entry points and 96 selected supporting documents at its recorded commit. They are reference only. Some skills declare WordPress 7.0+ or other feature-specific requirements; inspect the selected skill and the consuming project's actual core, PHP, Gutenberg and plugin versions. Brain reports version compatibility as unconfirmed here.
+At registration on 2026-10-19, the separate agent-skills catalog listed 19 skills and 96 documents at commit `55cd0f78b996f453c194a1a6ecc5c9a2e0f6cf15`. These skills are reference only. Check the [compatibility policy](https://github.com/WordPress/agent-skills/blob/e6d9f2b65f9d18c991c697423268418bf73cd498/docs/compatibility-policy.md) and the selected skill against the project's core, PHP, Gutenberg and plugin versions. The policy at `e6d9f2b` targets WordPress 7.0+ and PHP 7.4.0+. Brain reports version compatibility as unconfirmed here.
 
-[Documentation licensing](https://make.wordpress.org/docs/licensing/) distinguishes CC0 general content from GPLv2-or-later code snippets. The [agent-skills LICENSE](https://github.com/WordPress/agent-skills/blob/55cd0f78b996f453c194a1a6ecc5c9a2e0f6cf15/LICENSE) declares GPLv2 or later. Catalogs store links and metadata; focused retrieval keeps only a bounded excerpt and receipt.
+[Documentation licensing](https://make.wordpress.org/docs/licensing/) distinguishes CC0 general content from GPLv2-or-later code snippets. The [agent-skills LICENSE](https://github.com/WordPress/agent-skills/blob/e6d9f2b65f9d18c991c697423268418bf73cd498/LICENSE) declares GPLv2 or later. Catalogs store links and metadata; focused retrieval keeps only a bounded excerpt and receipt.
 
 ```sh
 node scripts/brain.mjs lookup --domain cms/wordpress --query "rest api authentication" --limit 1 --fetch
