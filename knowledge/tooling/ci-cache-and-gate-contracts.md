@@ -27,7 +27,7 @@ Use when a pull-request quality gate repeatedly misses caches or spends time on 
 
 ## Where guidance differs
 
-**Documented:** The linked `pnpm/action-setup` guide defaults `run_install` to `null`, leaving installation to a separate step. Its migration table describes a different action, `pnpm/setup`, which defaults to installing dependencies when `package.json` is present.
+**Documented:** The [pnpm/action-setup@v6](https://raw.githubusercontent.com/pnpm/action-setup/v6/README.md) guide documents support through pnpm 12 and a `run_install` default of `null`, leaving installation to a separate step. [pnpm/setup@v3](https://raw.githubusercontent.com/pnpm/setup/v3/README.md) requires pnpm 11 or newer (12 or newer on Intel macOS) and defaults to installing dependencies when `package.json` is present.
 
 ## Evidence and limits
 
