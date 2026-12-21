@@ -505,3 +505,7 @@ The [Contentstack operations review](../journal/2026-12-20-contentstack-operatio
 The [Optimizely ownership review](../journal/2026-12-20-optimizely-ownership.md) records the source checks for media placement and shared editorial ownership.
 
 The [Optimizely contract review](../journal/2026-12-20-optimizely-contracts.md) records the source checks for Graph contracts, component selection and fixture validation.
+
+## December 20 SitecoreAI review
+
+The [SitecoreAI planning review](../journal/2026-12-20-sitecore-migration-planning.md) records the source checks for variants, naming and transfer dependencies.
