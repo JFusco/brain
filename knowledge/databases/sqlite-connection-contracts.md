@@ -35,7 +35,7 @@ Distinguish a refused reservation before work begins from a later error after ef
 
 ## Where guidance differs
 
-**Documented:** [SQLite recommends `PRAGMA optimize=0x10002` on opening long-lived connections](https://sqlite.org/pragma.html#pragma_optimize), then `PRAGMA optimize` periodically and after schema changes such as CREATE INDEX. For short-lived connections the guide recommends `PRAGMA optimize` just before close.
+**Documented:** [SQLite recommends `PRAGMA optimize=0x10002` on opening long-lived connections](https://sqlite.org/pragma.html#pragma_optimize), then `PRAGMA optimize` periodically. For short-lived connections the guide recommends `PRAGMA optimize` just before close. For both connection lifetimes, SQLite recommends `PRAGMA optimize` after schema changes, especially `CREATE INDEX`.
 
 ## Evidence and limits
 
