@@ -597,3 +597,8 @@ The [CMS hub review](../journal/2026-12-21-cms-hub-guidance.md) records the sour
 The [four CMS decisions](../journal/2026-12-21-cms-decisions.md) record the remaining folder limit conflict and the SDK query caveat.
 
 The [catalog tracking procedure](../journal/2026-12-21-catalog-tracking.md) separates a reusable refresh issue from the evidence for each attempt.
+
+
+## December 21 model and desktop guidance
+
+The [model and desktop journal](../journal/2026-12-21-model-and-desktop-guidance.md) records a source-grounded Claude lineup correction, proposed packaged web-view and access/activity checks, and focused Next.js clarifications. Existing notes retain the lessons; private incident outcomes stay out of published guidance. Partial stale-note review does not clear unrelated flags, and documentation comparison is distinct from application or model acceptance.

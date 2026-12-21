@@ -3,7 +3,7 @@ title: "Await dynamic parameters in Next.js route handlers"
 domain: "nextjs"
 aliases: ["async params", "route context", "dynamic route handlers"]
 evidence_date: "2026-12-20"
-reviewed_at: "2026-12-20"
+reviewed_at: "2026-12-21"
 status: "current"
 versions: ["next@16"]
 applicability: "Next.js 16 App Router dynamic route handlers; confirmed against the 16.0.0 reference and current official docs, with installed-release verification still required"
@@ -18,7 +18,7 @@ Use this when implementing or migrating a dynamic App Router handler in Next.js 
 
 ## What to do
 
-Type the handler context's `params` member as a Promise of the route's parameter object. Make the handler async, await that member, then read or destructure its resolved properties. Unwrap `params` before spreading or enumerating it. If a helper accepts the promise itself, it can await it where the fields are first used.
+Type the handler context's `params` member as a Promise of the route's parameter object. Make the handler async, await that member, then read or destructure its resolved properties. Unwrap `params` before spreading or enumerating it. If a helper accepts the promise itself, it can await it where the fields are first used. **Proposed:** declare whether each helper accepts resolved fields or the promise, so moving code does not hide the asynchronous boundary. Forwarding a promise is different from reading its properties.
 
 For example, in `app/(catalog)/items/[sku]/route.ts`, type the context as `RouteContext<'/items/[sku]'>` after type generation. The route group `(catalog)` stays out of the URL. Read `const { sku } = await ctx.params` for the path segment and `request.nextUrl.searchParams.get('tab')` for a query value on a `NextRequest`. Correct parameter access does not establish authorization or resource existence.
 
@@ -29,3 +29,5 @@ The [official route reference](https://nextjs.org/docs/app/api-reference/file-co
 **Revalidated October 23, 2026:** The current route reference and asynchronous API migration guide were read again. Dynamic route-context params remain a Promise and must be awaited before property access/enumeration; URL search parameters remain a separate API. The historical 16.0.0 source evidence is retained, not newly described as runtime acceptance.
 
 **Revalidated November 6, 2026:** The route reference still awaits context params and separately demonstrates synchronous `request.nextUrl.searchParams.get(...)`. The migration guide includes spreading and enumeration among accesses that need unwrapping. A `RouteContext<'/users/[id]'>` helper is also documented after type generation; use it only where the installed release supports it. Neither correct typing nor awaiting a route value proves authorization or application behavior.
+
+**Revalidated December 21, 2026:** The current route and asynchronous API references still distinguish passing a promise from consuming it, including spread/enumeration. Route literals omit groups and query values use a separate request API. The helper-interface check is proposed; no route was executed.

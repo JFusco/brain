@@ -3,7 +3,7 @@ title: "Read bundled Next.js docs for the installed release"
 domain: "nextjs"
 aliases: ["installed nextjs docs", "framework documentation"]
 evidence_date: "2026-12-20"
-reviewed_at: "2026-12-20"
+reviewed_at: "2026-12-21"
 status: "current"
 versions: ["next@>=16.2"]
 applicability: "Next.js 16.2 and later; resolve documentation from the application workspace"
@@ -30,7 +30,7 @@ The [official agent guide](https://nextjs.org/docs/app/guides/ai-agents) was che
 
 **Revalidated November 7, 2026:** The official agent guide still distinguished bundled docs in 16.2 from automatic managed instructions in 16.3. It also explicitly described per-error pages under `/docs/messages` as available over the network and not bundled.
 
-The December review confirmed that individual error pages under `/docs/messages` are available online. Check the installed package before assuming which files are present. **Proposed fallback.** If the installed bundle lacks an error explanation, follow the error's official link and check its applicability to the installed release. No consuming application was inspected or upgraded. Neither this documentation review nor Brain lookup verifies an application upgrade or runtime behavior.
+The December 21 review confirmed that the current guide shows `messages/` in its bundled-directory example and also documents error pages over the network. That example does not establish the file inventory of every patch. Check the installed package, including its error documentation when present, before assuming which files are available. **Proposed fallback.** If the installed bundle lacks an error explanation, follow the error's official link and check its applicability to the installed release. No consuming application was inspected or upgraded. Neither this documentation review nor Brain lookup verifies an application upgrade or runtime behavior.
 
 ## Corrections
 
