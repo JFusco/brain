@@ -491,3 +491,7 @@ The [input and result journal](../journal/2026-12-20-input-and-result-authority.
 The [Tailwind review](../journal/2026-12-20-tailwind-review.md) records the source checks for stylesheet loading, token emission and sizing lookup order.
 
 The [Next.js review](../journal/2026-12-20-nextjs-review.md) records the source checks for route parameters, documentation versions and registered mock files.
+
+## December 20 Contentstack review
+
+The [Contentstack review](../journal/2026-12-20-contentstack-review.md) records the source checks for editor instructions, site fallbacks and CLI import recovery.

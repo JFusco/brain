@@ -2,12 +2,12 @@
 title: "Keep Contentstack import state with native concurrency"
 domain: "cms/contentstack"
 aliases: ["asset migration", "CLI backup directory", "UID mappings"]
-evidence_date: "2026-10-22"
-reviewed_at: "2026-10-26"
+evidence_date: "2026-12-20"
+reviewed_at: "2026-12-20"
 status: "current"
 versions: []
 applicability: "Planning Contentstack CLI asset imports and dependent module imports; exact installed CLI release must be checked"
-provenance: "contentstack-docs@4d7e54b65fe30d5c61704a2a22f9b19b91d49c345276593c93c1866ac9d12eb0; relevant rolling official pages read 2026-10-21; proposed practices, no bulk runtime validation"
+provenance: "contentstack-docs@a9723d3e48877ff69356a4c1d756f529a821627cdc0e7ee28e026b4d239347dc; prior Contentstack index 4d7e54b65fe30d5c61704a2a22f9b19b91d49c345276593c93c1866ac9d12eb0; official pages read 2026-10-21; linked guides and pinned sources rechecked 2026-12-20; proposed practices, no bulk runtime validation"
 ---
 
 # Keep Contentstack import state with native concurrency
@@ -19,9 +19,9 @@ Use this when choosing a one-time CLI import or an incremental asset writer, par
 ## What to do
 
 1. **Proposed:** evaluate the official CLI before building a custom uploader. Prepare its expected export-format input; arbitrary legacy files still need transformation. A cloud runner can remove dependence on one laptop, but needs access to inputs, credentials and retained import state.
-2. **Documented:** the [versioned import guide](https://www.contentstack.com/docs/headless-cms/import-content-using-the-cli/v1) supports asset-module imports, management-token authentication and separate asset/entry publication-skip options. It includes CI examples. Confirm flags against the selected CLI release and keep publication disabled during migration review; do not copy unrelated replacement or publication options.
+2. **Documented:** the [CLI 1.x import guide](https://www.contentstack.com/docs/headless-cms/import-content-using-the-cli/v1) and [CLI 2.x import guide](https://www.contentstack.com/docs/headless-cms/import-content-using-the-cli) support asset-module imports, management-token authentication and separate asset/entry publication-skip options. The CLI 1.x guide includes CI examples. **Proposed:** Confirm flags against the selected CLI release and keep publication disabled during migration review; do not copy unrelated replacement or publication options.
 3. **Documented:** the [configuration reference](https://www.contentstack.com/docs/headless-cms/contentstack-cli-configuration-reference) sets `modules.assets.uploadAssetsConcurrency` to two by default and provides folder-import controls. `cs-assets` is a separate service mode. **Proposed:** begin with native controls, measure successful throughput and throttling on a representative batch, then tune. Concurrency is not a promised assets-per-second rate; coordinate jobs against the actual organization limit.
-4. **Documented:** [CLI troubleshooting](https://www.contentstack.com/docs/headless-cms-cli-troubleshooting/faqs) explains that the backup directory carries UID mappings between module invocations and can become the working source of schemas and content. **Proposed:** retain the complete vendor working directory for one logical migration, input package and destination stack/branch. A mapping CSV alone is not an equivalent recovery package. Record the CLI version and invocation; check its `--backup-dir` semantics before use.
+4. **Documented:** [CLI troubleshooting](https://www.contentstack.com/docs/headless-cms-cli-troubleshooting/faqs) explains that entries read asset UID mappings from the backup directory. CLI 1.x reads global fields, content types and entries from that backup. CLI 2.x reads those modules from `--data-dir` and uses the backup for mappings and modules such as assets. **Proposed:** retain both the input directory and the matching backup for the same migration and destination stack/branch. A mapping CSV alone is not an equivalent recovery package. Record the CLI version and invocation; check its `--backup-dir` semantics before use.
 5. **Proposed:** preserve that state for dependent imports and supported retries. Inspect failed items and missing mappings before another mutation. Do not treat an uncertain upload as safe to repeat or discard state merely because file uploads finished. Keep necessary inputs, mappings and failure reports until acceptance; remove redundant temporary copies separately.
 
 ## Choose the transfer surface
@@ -34,7 +34,7 @@ Use this when choosing a one-time CLI import or an incremental asset writer, par
 
 ## Evidence and limits
 
-These three official pages were read on the evidence date. The configuration and troubleshooting guidance support native concurrency and state retention; they do not prove idempotence, duplicate avoidance, complete mappings or recovery on a particular CLI release. Check dependent references with a bounded sample before scaling.
+The configuration and troubleshooting guidance support native concurrency and state retention; they do not prove idempotence, duplicate avoidance, complete mappings or recovery on a particular CLI release. Check dependent references with a bounded sample before scaling.
 
 No bulk import, cloud job, throughput benchmark, organization-specific limit or unpublished rendering was validated. Frontend package versions are not CLI compatibility evidence. The browser and multipart references above were checked during the follow-up review. They do not establish a server-to-server URL-only importer. Preserve existing destination assets and ledgers while establishing how the selected tool recognizes previous work. Do not mix options from different CLI documentation tracks without checking the installed release. For editorial organization, use [asset ownership and reuse](asset-ownership-and-reuse.md).
 
@@ -46,7 +46,7 @@ The [pinned import-setup command](https://github.com/contentstack/cli-plugins/bl
 
 **Proposed:** reserve that classic CLI path for a controlled one-time import with a reviewed recovery plan. For incremental or interruptible migration, evaluate a CMA adapter that records pending attempts before upload, reconciles uncertain results against stable unique identities, explicitly creates/maps folders, sends the intended parent/tags and verifies required readback bytes. Existing assets must be preserved; deletion-and-reimport is not an automatic recovery action. Pin destination stack/branch and CLI release, serialize conflicting imports, use the intended token alias and skip publishing until review. Unique descriptive titles and filenames reduce ambiguity but do not prove identity.
 
-A [vendor migration adapter](https://github.com/contentstack/migration-v2/blob/3557746/api/src/services/runCli.service.ts) converts input then invokes the CLI; that architecture does not prove that every source format or pilot/expansion sequence is supported. The [Sitecore migration guide](https://www.contentstack.com/docs/headless-cms/sitecore-to-contentstack) concerns that framework and must not be generalized into a claim that all Contentstack integrations prohibit incremental work. Do not replace a proven adapter solely to imitate that tool.
+**Source observation.** The [migration runner at 3557746](https://github.com/contentstack/migration-v2/blob/3557746/api/src/services/runCli.service.ts) copies the source directory to a backup before invoking the CLI import. That step does not establish which formats can be converted or whether an initial import can be expanded safely. The [Sitecore migration guide](https://www.contentstack.com/docs/headless-cms/sitecore-to-contentstack) concerns that framework and must not be generalized into a claim that all Contentstack integrations prohibit incremental work. Do not replace a proven adapter solely to imitate that tool.
 
 **Revalidated October 22:** configuration, troubleshooting, asset limits and the pinned source were read. No stack write, CLI installation, interrupted import, matching algorithm or throughput benchmark ran. The earlier native-state advice remains useful for cross-module mappings; it is narrowed here for asset recovery.
 
@@ -59,3 +59,7 @@ Keep the original uncertain request unchanged. Add a verified outcome that ident
 See [branch and credential cleanup](branch-isolation-and-credential-cleanup.md).
 
 **Revalidated October 26, 2026:** The current versioned import, configuration, troubleshooting, duplication-limit, Bulk Operations and CMA asset references were checked. Native asset concurrency defaults, full working-directory/mapping retention, multipart parent targeting and unresolved duplicate/retry limits still support the bounded advice. This refresh does not turn backup retention into exactly-once uploads or reproduce the separately pinned classic-flow source observation. No import, interrupted retry or throughput benchmark ran.
+
+## Corrections
+
+**2026-12-20** — The earlier backup guidance left the source of schemas and entries unclear across releases. The [CLI troubleshooting guide](https://www.contentstack.com/docs/headless-cms-cli-troubleshooting/faqs) distinguishes 1.x backup reads from 2.x input-directory reads. Preserve both directories so a 2.x retry has the intended data as well as its mappings. The earlier conversion claim also went beyond the [pinned runner](https://github.com/contentstack/migration-v2/blob/3557746/api/src/services/runCli.service.ts), which shows a backup copy and CLI invocation. Verify format conversion separately.
