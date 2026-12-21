@@ -24,7 +24,7 @@ Use this when sites reuse a content model but need different presentation defaul
 **Proposed practice:** when a shared schema should remain identical and the difference is presentation policy, consider a site-specific fallback in the application.
 
 1. Select the site configuration explicitly; do not infer it from an unrelated entry.
-2. Decide whether an omitted field and a deliberately cleared field mean the same thing. Check whether the delivered data distinguishes those states. If it does and clearing a caption is meant to suppress it, apply the site caption only when the field is absent. Preserve meaningful authored values, including `false` and `0`, instead of using a blanket truthiness fallback.
+2. Decide whether an omitted field and a deliberately cleared field mean the same thing. Check whether the delivered data distinguishes those states. For example, if the delivered data distinguishes those states and clearing an image caption is meant to suppress it, apply the site's fallback caption only when the field is absent. Preserve meaningful authored values, including `false` and `0`, instead of using a blanket truthiness fallback.
 3. Document the effective fallback and apply the same policy to relevant preview and delivery consumers. Verify those consumers with authored, missing and intentionally empty values.
 4. If the value must be stored or visible as a CMS prefill, address that requirement separately. A rendering fallback neither writes entries nor changes the native field default.
 
