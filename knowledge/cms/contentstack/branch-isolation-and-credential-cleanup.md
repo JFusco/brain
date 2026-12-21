@@ -2,12 +2,12 @@
 title: "Verify branch isolation and credential cleanup separately"
 domain: "cms/contentstack"
 aliases: ["branch pilot", "credential rollback"]
-evidence_date: "2026-10-23"
-reviewed_at: "2026-11-21"
+evidence_date: "2026-12-20"
+reviewed_at: "2026-12-20"
 status: "current"
 versions: []
 applicability: "Contentstack CMA v3 branch planning and cleanup; entry-migration guidance for CLI 2.0.0 and above; account scope and installed versions unverified"
-provenance: "contentstack-docs@04d99e648a9c0c9cb6b94146945a2a6743a551a41d2a617bc8a758eb9e3d6291; official branch, merge, entry-migration, token and asset pages re-read 2026-11-21; proposed acceptance procedure"
+provenance: "contentstack-docs@a9723d3e48877ff69356a4c1d756f529a821627cdc0e7ee28e026b4d239347dc; prior Contentstack index 04d99e648a9c0c9cb6b94146945a2a6743a551a41d2a617bc8a758eb9e3d6291; official branch, merge, entry-migration, token and asset pages re-read 2026-11-21 and 2026-12-20; proposed acceptance procedure"
 ---
 
 # Verify branch isolation and credential cleanup separately
@@ -18,7 +18,7 @@ Use this when an authorized pilot uses a disposable Contentstack branch and temp
 
 ## What to do
 
-1. **Documented:** [child branches](https://www.contentstack.com/docs/headless-cms/about-branches) inherit source content, including assets, and child changes do not affect the parent. The [CMA asset reference](https://www.contentstack.com/docs/developers/apis/content-management-api/assets) supports branch-scoped requests and optional branch identification in applicable responses. **Proposed:** pin the actual branch UID, record the protected branch baseline and compare relevant native metadata afterward; labels alone do not establish request scope.
+1. **Documented:** [child branches](https://www.contentstack.com/docs/headless-cms/about-branches) inherit source content, including assets, and child changes do not affect the parent. The [CMA asset reference](https://www.contentstack.com/docs/developers/apis/content-management-api/assets) documents the `branch` header and `include_branch=true` to return `_branch` on supported requests. **Proposed:** pin the branch UID and check it against `_branch` where available. Record the protected branch baseline and compare relevant native metadata afterward.
 2. **Documented:** [management tokens](https://www.contentstack.com/docs/headless-cms/generate-a-management-token) can have selected branch/alias scope and read/write permissions. Date-based expiry occurs at midnight UTC on the chosen date. **Proposed:** record intended scope, permissions and expiry before an authorized temporary change, then verify the saved settings again after rollback. No token contents belong in published evidence.
 3. **Proposed:** verify authorized branch removal and protected-branch state separately from token restoration or revocation. Report an exception rather than silently treating branch deletion as credential invalidation. Today's date in an expiry picker is not proof of immediate revocation; confirm actual saved policy and its timing.
 
@@ -34,7 +34,7 @@ Use this when an authorized pilot uses a disposable Contentstack branch and temp
 
 1. Record the actual source/base/compare branch UIDs, frontend branch or alias, publishing environments and editor ownership. Branch names such as development or production do not establish that mapping.
 2. Compare schema changes and select the merge strategy deliberately. Review possible deletions and retain a verified recovery branch before changing production-facing schemas; confirm the account's actual branch allowance instead of assuming a fixed cap.
-3. Plan entries, locales, references and publication state separately. Review generated migration scripts and validate a non-production sample before use. Keep [native import mappings and recovery limits](asset-import-state.md) in scope when choosing export/import instead.
+3. Plan entries, locales, references and publication state separately. For an unpublished pilot, select **None** for environment cloning and verify publication state. Expect inherited entries and assets even with that selection. Review generated migration scripts and validate a non-production sample before use. Keep [native import mappings and recovery limits](asset-import-state.md) in scope when choosing export/import instead.
 4. Verify the resulting schema, entry identities/references and intended publication state independently. A successful merge job or alias change is not proof of complete entry migration. Branch deletion and token restoration remain separate authorized actions.
 
 No merge, entry migration, alias switch or rollback was exercised. This guidance does not establish UID preservation or taxonomy behavior for arbitrary imports, a universal editorial branch policy, account entitlements or permission to delete and recreate a branch.
