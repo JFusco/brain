@@ -3,10 +3,10 @@ title: "Prune tests by the behavior they protect"
 format: "playbook"
 domain: "tooling"
 aliases: ["test redundancy", "change detector tests", "DAMP tests"]
-evidence_date: "2026-11-02"
-reviewed_at: "2026-11-02"
+evidence_date: "2026-12-20"
+reviewed_at: "2026-12-20"
 applicability: "Proposed test-suite audit; applies only within authorized changes and preserves required project gates"
-provenance: "Official Google Software Engineering unit-testing chapter and Testing Blog read 2026-11-02; audit and cost-selection rules proposed, no suite changed"
+provenance: "Official Google Software Engineering unit-testing chapter and Testing Blog read 2026-11-02; audit and cost-selection rules proposed, no suite changed; rechecked 2026-12-20"
 status: "current"
 versions: []
 ---
@@ -30,7 +30,7 @@ Use when tests fail on harmless refactors or repeat coverage without a clear reg
 
 ## Prove the intended refusal
 
-**Documented, checked November 6, 2026:** [Node 24.14.0 assertions](https://github.com/nodejs/node/blob/v24.14.0/doc/api/assert.md#assertthrowsfn-error-message) accept error validators for `assert.throws` and `assert.rejects`; omitting one accepts an unrelated failure. Match a meaningful code, name, message pattern or validation predicate. A bare `Error` class usually does not identify the guard. A RegExp used directly as the validator tests the stringified error, including its name; a validation object's message pattern matches the message property. Choose anchors for the actual target rather than banning anchors universally.
+**Documented, checked November 6, 2026:** [Node 24.14.0 assertions](https://github.com/nodejs/node/blob/v24.14.0/doc/api/assert.md#assertthrowsfn-error-message) accept error validators for `assert.throws` and `assert.rejects`; omitting one accepts an unrelated failure. Match a meaningful code, name, message pattern or validation predicate. A bare `Error` class usually does not identify the guard. A RegExp used directly as the validator tests the stringified error, including its name; a validation object's message pattern matches the message property. Choose anchors for the actual target rather than banning anchors universally. The [same release’s rejection reference](https://raw.githubusercontent.com/nodejs/node/v24.14.0/doc/api/assert.md) says that when a callback passed to `assert.rejects` throws synchronously or returns a non-promise, the validator is skipped and the assertion returns a rejected promise. **Proposed:** use `assert.throws` for a synchronous guard and await `assert.rejects` when the contract promises a rejection.
 
 **Proposed audit:** temporarily capture the actual errors behind ambiguous assertions, using a local validator or reversible codemod, then replace the diagnostic code with deliberate matchers. For invalid-case tables, keep a case per meaningful guard clause even when messages coincide. Ensure fixtures pass earlier path, schema, seal and ownership checks so they reach the refusal being claimed. In an isolated authorized change, briefly remove the target clause and confirm the test fails, then restore the source exactly. This is focused mutation evidence, not permission to alter live guards. Retain critical slow tests; use [profiling and controlled clocks](node-test-performance.md) for avoidable cost.
 
