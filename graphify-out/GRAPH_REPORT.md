@@ -1,7 +1,7 @@
 # Graph Report - brain  (2026-12-21)
 
 ## Corpus Check
-- 294 files · ~90,171 words
+- 294 files · ~90,143 words
 - Verdict: corpus is large enough that graph structure adds value.
 
 ## Summary
@@ -10,7 +10,7 @@
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `f615afc3`
+- Built from commit: `cdef1cba`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -266,7 +266,7 @@ _Questions this graph is uniquely positioned to answer:_
 - **Should `$` be split into smaller, more focused modules?**
   _Cohesion score 0.05139751552795031 - nodes in this community are weakly interconnected._
 - **Why does `show()` connect `element` to `now`, `memory/graph.js`, `archive-plan.cjs`, `record.js`, `fs-safe.mjs`?**
-  _High betweenness centrality (0.144) - this node is a cross-community bridge._
+  _High betweenness centrality (0.143) - this node is a cross-community bridge._
 - **Should `now` be split into smaller, more focused modules?**
   _Cohesion score 0.07734553775743708 - nodes in this community are weakly interconnected._
 - **Why does `catalog()` connect `ui-patterns.mjs` to `archive-plan.cjs`, `plans.cjs`?**
