@@ -82,13 +82,6 @@ export async function workspace({
   const disable = disableButton(mutate);
   disable.disabled = records.disabling;
   controls.append(disable);
-  if (!task && !canReview)
-    controls.append(
-      element(
-        'small',
-        'Upgrade the paired runtime to review continuations, decisions and baseline changes.',
-      ),
-    );
   if (!task && (hasOutcomes || hasMap || hasOffice)) {
     viewButtons(container, controls, state, update, {
       activity: true,

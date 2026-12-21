@@ -61,7 +61,7 @@ export async function explore(
   header.append(title, actions);
   const stats = element('div', '');
   const diagnostics = element('div', '');
-  const coverage = missingChat();
+  const coverage = missingChat(Boolean(reviewFolder));
   const folders = element('div', '');
   const checks = element('div', '');
   panel.append(checks, header, canvas, stats, folders, coverage, diagnostics);

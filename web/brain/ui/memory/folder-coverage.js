@@ -41,18 +41,17 @@ export function folderCoverage(candidate, { tree, surfaces, current }) {
   return [panel];
 }
 
-export function missingChat() {
+export function missingChat(hasSetup) {
   const help = element('details', '');
   help.className = 'pm-folder-coverage';
   help.append(
     element('summary', 'Missing a Codex chat?'),
+    element('p', 'Check that the project and working folder match the chat, then select Refresh.'),
     element(
       'p',
-      'Two chats in one project can use different folders. Each folder needs activity permission for the app you used.',
-    ),
-    element(
-      'p',
-      'Open Project Memory setup from the chat’s working folder. Choose Set up in the project picker and check the saved permissions. After setup, send a new prompt and select Refresh. Earlier activity is never imported.',
+      hasSetup
+        ? 'Choose Set up in the project picker to check activity permissions for the listed folder. Earlier chats are not imported.'
+        : 'Only recorded activity appears here. Refresh checks for new records without importing past chats.',
     ),
   );
   return help;
