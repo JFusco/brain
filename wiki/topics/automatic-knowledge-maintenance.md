@@ -457,7 +457,9 @@ more supporting reads and a tie on all six decisions. Keep the current
 nightly behavior. Assess decisions separately from reach and consultation.
 
 The [nightly review shortlist](../journal/2026-12-20-stale-review-rotation.md)
-rotates with completed scheduled runs so persistent source changes leave room
+is [selected on refreshed main](../journal/2026-12-21-refreshed-shortlist.md)
+after the catalog and link stage. The earlier claim remains the comparison baseline.
+The shortlist rotates with completed scheduled runs so persistent source changes leave room
 for overdue notes. This changes which warnings the curator sees. The curator
 still decides what the evidence supports.
 
