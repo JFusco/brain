@@ -581,3 +581,7 @@ The [delivery review](../journal/2026-12-20-delivery-checks.md) records the sour
 ## December 21 testing review
 
 The [test evidence review](../journal/2026-12-21-test-cost.md) records the source checks for behavioral coverage, Node and batch timing.
+
+## December 21 capture review
+
+The [capture review](../journal/2026-12-21-capture-boundaries.md) records the source checks for UI state, vision inputs and navigation.
