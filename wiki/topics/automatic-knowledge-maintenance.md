@@ -513,3 +513,7 @@ The [SitecoreAI planning review](../journal/2026-12-20-sitecore-migration-planni
 The [SitecoreAI import review](../journal/2026-12-20-sitecore-native-state.md) records the source checks for REST scope and native field readback.
 
 The [SitecoreAI publication review](../journal/2026-12-20-sitecore-publication.md) records the source checks for workflow restrictions, webhook decisions and search evidence.
+
+## December 20 CMS source selection
+
+The [CMS routing review](../journal/2026-12-20-cms-preview-routing.md) records the source checks for Contentful Preview and product-specific SDK guidance.
