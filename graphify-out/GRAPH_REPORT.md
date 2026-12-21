@@ -1,7 +1,7 @@
 # Graph Report - brain  (2026-12-21)
 
 ## Corpus Check
-- 294 files · ~89,572 words
+- 294 files · ~89,809 words
 - Verdict: corpus is large enough that graph structure adds value.
 
 ## Summary
@@ -10,7 +10,7 @@
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `a1664983`
+- Built from commit: `3a5dc2ad`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -288,15 +288,15 @@ Nodes (8): emitted(), publishedMap(), publishedRead(), publishedSnapshot(), deco
 _Questions this graph is uniquely positioned to answer:_
 
 - **Why does `element()` connect `element` to `$`, `setup-clients.js`, `styleguide.js`, `memory/activity.js`, `submitButton`, `setup.js`, `revisions.js`, `record.js`, `plans.cjs`, `archive-plan.cjs`, `button`, `record.js`, `office.js`?**
-  _High betweenness centrality (0.200) - this node is a cross-community bridge._
+  _High betweenness centrality (0.201) - this node is a cross-community bridge._
 - **Should `$` be split into smaller, more focused modules?**
   _Cohesion score 0.05196540880503145 - nodes in this community are weakly interconnected._
 - **Why does `catalog()` connect `plans.cjs` to `archive-plan.cjs`, `readJSON`, `hosted/setup.mjs`, `routing.cjs`?**
-  _High betweenness centrality (0.133) - this node is a cross-community bridge._
+  _High betweenness centrality (0.132) - this node is a cross-community bridge._
 - **Should `now` be split into smaller, more focused modules?**
   _Cohesion score 0.1002921129503408 - nodes in this community are weakly interconnected._
 - **Why does `notice()` connect `archive-plan.cjs` to `$`, `element`, `record.js`, `plans.cjs`?**
-  _High betweenness centrality (0.133) - this node is a cross-community bridge._
+  _High betweenness centrality (0.132) - this node is a cross-community bridge._
 - **Should `styleguide.js` be split into smaller, more focused modules?**
   _Cohesion score 0.06599597585513078 - nodes in this community are weakly interconnected._
 - **Should `hosted/setup.mjs` be split into smaller, more focused modules?**
