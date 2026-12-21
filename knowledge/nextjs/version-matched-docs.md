@@ -26,8 +26,12 @@ Preserve existing framework-managed instruction blocks. A missing block does not
 
 The [official agent guide](https://nextjs.org/docs/app/guides/ai-agents) was checked in October and again on December 20, 2026. The [llms.txt index](https://nextjs.org/docs/llms.txt) supplies discovery metadata. The availability of bundled docs and the generation of instruction files have separate version requirements. This note's constraint covers bundled documentation, not compatibility of every framework API. A changed catalog hash alone was not treated as revalidation.
 
-The October 23 and November 7 reviews covered managed instructions and error guidance. The December review confirmed that individual error pages under `/docs/messages` are available online. **Proposed fallback.** If the installed bundle lacks an error explanation, follow the error's official link and check its applicability to the installed release. No consuming application was inspected or upgraded.
+**Revalidated October 23, 2026:** The official agent guide was read again and described bundled release-matched docs beginning with Next.js 16.2 and managed instructions beginning with 16.3. Application-workspace resolution and preservation of existing instruction blocks remained appropriate. No consuming application was inspected or upgraded.
+
+**Revalidated November 7, 2026:** The official agent guide still distinguished bundled docs in 16.2 from automatic managed instructions in 16.3. It also explicitly described per-error pages under `/docs/messages` as available over the network and not bundled.
+
+The December review confirmed that individual error pages under `/docs/messages` are available online. Check the installed package before assuming which files are present. **Proposed fallback.** If the installed bundle lacks an error explanation, follow the error's official link and check its applicability to the installed release. No consuming application was inspected or upgraded. Neither this documentation review nor Brain lookup verifies an application upgrade or runtime behavior.
 
 ## Corrections
 
-**2026-12-20** — The previous wording implied automatic generation across versions from 16.3 onward and ruled out bundled error pages. The [current agent guide](https://nextjs.org/docs/app/guides/ai-agents) describes support in 16.3–16.4, explicitly documents the default for 16.5 and later, and confirms network access to error pages. Check the installed package before assuming which files are present.
+**2026-12-20** — The previous wording implied automatic generation across versions from 16.3 onward. The [current agent guide](https://nextjs.org/docs/app/guides/ai-agents) describes support in 16.3–16.4 and explicitly documents the default for 16.5 and later.
