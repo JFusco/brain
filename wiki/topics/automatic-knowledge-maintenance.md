@@ -589,3 +589,7 @@ The [capture review](../journal/2026-12-21-capture-boundaries.md) records the so
 ## December 21 operations review
 
 The [operations review](../journal/2026-12-21-workflow-counts.md) records the source checks for vendor operations and workflow accounting.
+
+## December 21 CMS hub review
+
+The [CMS hub review](../journal/2026-12-21-cms-hub-guidance.md) records the source checks for WordPress coverage and Webflow setup.

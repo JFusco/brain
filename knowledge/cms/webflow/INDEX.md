@@ -9,7 +9,7 @@ Use these references for Webflow site, app and integration work. The developer d
 
 ## Coverage and limits
 
-The `webflow-docs` catalog follows the [official sitemap](https://developers.webflow.com/sitemap.xml). Counts at registration (2026-11-01):
+The `webflow-docs` catalog follows the [official sitemap](https://developers.webflow.com/sitemap.xml). The table shows the registration snapshot from 2026-11-01. See [Official sources](#official-sources) for the latest catalog totals, revisions and fetch dates.
 
 | Section | Links |
 | --- | ---: |
@@ -29,22 +29,20 @@ The developer changelog, the deprecated Data API v1 reference and the v2.0.0-bet
 
 The `webflow-university-resources` catalog follows the [Webflow University sitemap](https://university.webflow.com/sitemap.xml) but keeps only its `/resources/` pages: 10 links at registration (2026-11-01). Six are best-practice checklists (build and launch, design system, Optimize, Optimize for non-Webflow sites, reverse proxy and Localize) and four are role quick guides (content editor, designer, marketer and reviewer). Courses, course lessons, videos, the glossary, learning paths, assessments and certifications are product training, so they are excluded. The sitemap is served with an RSS content type, but the body is a standard sitemap. These checklists describe Designer and site-launch workflows rather than the developer API, so confirm the site plan and feature availability before you follow one.
 
-The `webflow-mcp-server` catalog pins one document, `README.md`, from the official [`webflow/mcp-server`](https://github.com/webflow/mcp-server) repository (MIT; `LICENCE` is selected for provenance but is not a catalog document). Commit `124b5caa38baf46ab51edea9220076c9785ceaf7` (2026-10-27) was catalogued at registration. The README covers:
+### Hosted MCP and the archived server
 
-- Remote setup for Cursor and Claude desktop, which authenticates with OAuth and uses a companion app in the Webflow Designer, and how to reset the OAuth token (`~/.mcp-auth`).
-- Local setup: `npx webflow-mcp-server@latest` with a `WEBFLOW_TOKEN` API token, plus an MCP Bridge App that you register and publish in your own workspace.
-- Troubleshooting, the Node.js 22.3.0 minimum and a known limitation of `pages_update_static_content`.
+For a new connection, follow [Webflow’s hosted MCP documentation](https://developers.webflow.com/mcp/reference/overview) for your client. The [Claude Code guide](https://developers.webflow.com/mcp/installing/claude-code) uses `https://mcp.webflow.com/mcp` over HTTP. The [README fetched on 2026-11-18](https://github.com/webflow/mcp-server/blob/f995c6335cc65dcc77f0d7105dccd958ecd7eec0/README.md) announces the archive of the open-source server repository and confirms continued development of the hosted service.
 
-When you use the README, keep these limits in mind:
+The `webflow-mcp-server` catalog selects only `README.md` from [`webflow/mcp-server`](https://github.com/webflow/mcp-server). Brain selects the MIT `LICENCE` file for provenance and excludes it from the document list. The registration snapshot (`124b5caa`, 2026-10-27) and the archived README (`f995c633`) describe the older remote and self-hosted setups. Use the hosted guide above for new connections.
 
-- **Outdated remote URL.** The remote client examples still use `https://mcp.webflow.com/sse`. The repository's `server.json` (version 2.0.0) and the current developer documentation use the streamable HTTP endpoint `https://mcp.webflow.com/mcp`, so follow the documentation pages for client configuration.
-- **Redirected links.** The README's `data/v2.0.0/docs/ai-tools` and `register-an-app` links now redirect to `/mcp/reference/overview` and `/apps/data/docs/register-an-app`.
+- **Outdated remote URL.** The archived README’s remote client examples use `https://mcp.webflow.com/sse`. The [server manifest](https://github.com/webflow/mcp-server/blob/f995c6335cc65dcc77f0d7105dccd958ecd7eec0/server.json) (version 2.0.0) lists the `/mcp` endpoint used in the Claude Code guide.
+- **Redirected links.** The README's `data/v2.0.0/docs/ai-tools` and `register-an-app` links redirected on 2026-12-20 to `/mcp/reference/overview` and `/apps/data/docs/register-an-app`.
 - **Tool reference.** The README's tool section points to a `./tools` directory that does not exist. Tool definitions are TypeScript under `src/tools/`, which Brain does not catalog. Use the `webflow-docs` pages for data, Designer and utility tools instead.
 - **Third-party bridge app.** The local bridge app is linked from a personal repository (`virat21/webflow-mcp-bridge-app`), which is not registered.
 
 ### Official skills and native agent
 
-The `webflow-skills` source catalogs [`webflow/webflow-skills`](https://github.com/webflow/webflow-skills) (MIT) at a pinned commit, `fd07213dfaac2ff33465ff367685711783261287` at registration (2026-11-01). Selected paths:
+The `webflow-skills` source first catalogued [`webflow/webflow-skills`](https://github.com/webflow/webflow-skills) (MIT) at commit `fd07213dfaac2ff33465ff367685711783261287` on 2026-11-01. The table shows the paths selected at registration.
 
 | Path | At registration |
 | --- | --- |
@@ -53,15 +51,17 @@ The `webflow-skills` source catalogs [`webflow/webflow-skills`](https://github.c
 | `README.md`, `plugins/webflow-skills/README.md` | Repository and plugin overviews |
 | `LICENSE` | MIT license text (retrieved, not catalogued) |
 
-The skills call Webflow MCP tools and need the Webflow MCP server (`https://mcp.webflow.com/mcp`, as the repository's `.mcp.json` declares) with access to the target site. Without that server they serve only as reading material. Check the site plan, token permissions and MCP client before applying a workflow. The `deploy-guide` skill links to `plugins/webflow-skills/references/CODE_COMPONENTS_REFERENCE.md`, which does not exist at the catalogued commit; the catalog records this as a reference issue.
+The [skills README fetched on 2026-12-14](https://github.com/webflow/webflow-skills/blob/7d2137f41f1302ee78a8d2f29ca90da770a70201/README.md) requires Webflow MCP access for site, CMS, audit, Designer and publishing workflows. CLI and Code Component workflows also require Node.js and the Webflow CLI. Check the site plan, token permissions and MCP client before applying a workflow.
 
-Plugin manifests are recorded here as metadata only. They are JSON, so the catalog does not index them, and Brain does not install them. At the catalogued commit the Claude, Codex and Cursor plugin manifests declare version 1.0.10, and the Codex and Cursor manifests also declare the MIT license:
+Both the registration commit and the 2026-12-14 revision (`7d2137f`) have the same unresolved reference. The `deploy-guide` skill links to `plugins/webflow-skills/references/CODE_COMPONENTS_REFERENCE.md`, which is absent from both revisions.
+
+Plugin manifests are recorded here as metadata only. They are JSON, so the catalog does not index them, and Brain does not install them. At both revisions, the Claude, Codex and Cursor plugin manifests declare version 1.0.10. The Codex and Cursor manifests also declare the MIT license.
 
 - Claude: `.claude-plugin/marketplace.json` and `plugins/webflow-skills/.claude-plugin/plugin.json`.
 - Codex: `.agents/plugins/marketplace.json` and `plugins/webflow-skills/.codex-plugin/plugin.json`, which points at the plugin's `.mcp.json`.
 - Cursor: `.cursor-plugin/marketplace.json` and `.cursor-plugin/plugin.json`, which list the skills directory and `agents/`.
 
-The repository publishes no hook definitions: no hook files exist at the catalogued commit and no manifest declares hooks. The Antigravity manifest, MCP configuration files, contributor instructions (`AGENTS.md`, `CLAUDE.md`, `CONTRIBUTING.md`), CI workflow and logos are not selected. Third-party Webflow skill repositories are not registered.
+Neither reviewed revision contains hook files or declares hooks in its plugin manifests. The Antigravity manifest, MCP configuration files, contributor instructions (`AGENTS.md`, `CLAUDE.md`, `CONTRIBUTING.md`), CI workflow and logos are not selected. Third-party Webflow skill repositories are not registered.
 
 These sources are reference only. Brain does not connect to a Webflow site, install, configure or run the MCP server or bridge app, or install or execute skills, plugins or the agent. Refresh them with `official sync webflow-docs`, `official sync webflow-university-resources`, `official sync webflow-mcp-server` and `official sync webflow-skills`. Neither the developer documentation nor Webflow University asserts an open content license, so Brain stores only links and metadata for them, and focused retrieval keeps just a bounded excerpt.
 
