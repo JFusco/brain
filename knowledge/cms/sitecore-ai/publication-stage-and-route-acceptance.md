@@ -3,10 +3,10 @@ title: "Match SitecoreAI acceptance to publication stage"
 format: "playbook"
 domain: "cms/sitecore-ai"
 aliases: ["null layout", "Preview versus Delivery", "workflow publish effects", "GUID controls"]
-evidence_date: "2026-11-15"
-reviewed_at: "2026-11-15"
+evidence_date: "2026-12-20"
+reviewed_at: "2026-12-20"
 applicability: "SitecoreAI Preview and Experience Edge Delivery GraphQL plus configured workflow actions; verify tenant schema and settings; frontend SDK version unknown"
-provenance: "sitecoreai-docs@a8f7324324b6fe528dba425e735432f2b5b5d1de1c620b7ef48c752441d9d375; official Preview, Delivery, query/schema, publishing restriction and workflow-action pages read 2026-11-15; proposed procedures"
+provenance: "sitecoreai-docs@89dd7e6d16a5292cc7669cad46a302bac56894cc898355657cc311706555f2ee; Preview, Delivery, query, schema, publishing restrictions and workflow actions checked 2026-12-20; previous index a8f7324324b6fe528dba425e735432f2b5b5d1de1c620b7ef48c752441d9d375; official Preview, Delivery, query/schema, publishing restriction and workflow-action pages read 2026-11-15; proposed procedures"
 status: "current"
 versions: []
 ---
@@ -39,11 +39,11 @@ A null response does not establish that an item was never published, identify a 
 
 ### Inspect the workflow's effects before advancing it
 
-**Documented:** [publishing restrictions](https://doc.sitecore.com/sai/en/users/sitecoreai/manage-content/content-editor/publishing/set-up-publishing-restrictions-for-an-item.html) require an item assigned to a workflow to reach its final state before it is publishable. The same page warns that Content Editor preview can fail for non-publishable items; that UI restriction is distinct from Preview GraphQL's draft-content capability. Empty scheduling fields alone therefore do not establish eligibility.
+**Documented:** [publishing restrictions](https://doc.sitecore.com/sai/en/users/sitecoreai/manage-content/content-editor/publishing/set-up-publishing-restrictions-for-an-item.html) require an item assigned to a workflow to reach its final state before it is publishable. Publishing Settings distinguish an individual version in the current language from item restrictions that cover every version and language. The same page warns that Content Editor preview can fail for non-publishable items; that UI restriction is distinct from Preview GraphQL's draft-content capability. Empty scheduling fields alone therefore do not establish eligibility.
 
 **Documented:** the standard [Auto Publish action](https://doc.sitecore.com/sai/en/developers/sitecoreai/content-modeling-and-presentation/workflow/workflow-reference/standard-and-custom-actions.html) supports options for children, related items, languages and publishing targets. Omitting targets selects all configured publishing targets; it does not identify which targets an environment has.
 
-**Proposed:** read the assigned workflow, current state, commands and enabled actions before transition. Determine affected datasource items, automatic publication, target/language parameters and webhook or notification destinations. A name or action type is a clue, not proof of every runtime effect. Scope permission to the evidenced effects rather than assuming approval for one page covers every action.
+**Proposed:** compare the intended item, language, version and release window against both sets of restrictions. Read the assigned workflow, current state, commands and enabled actions before transition. Determine affected datasource items, automatic publication, target/language parameters and webhook or notification destinations. A name or action type is a clue, not proof of every runtime effect. Scope permission to the evidenced effects rather than assuming approval for one page covers every action.
 
 Preserve the original execution lineage and drift refusal. If a planner derives the entire historical import, do not hand-filter its plan or add an alternate writer to manufacture a narrow pilot. First prepare a supported current scope with explicit dependencies and request budgets. Confirm notification and publication effects separately after any authorized execution.
 
