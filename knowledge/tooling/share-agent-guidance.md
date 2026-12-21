@@ -6,7 +6,7 @@ aliases: ["repo-local skills", "skills-lock", "AGENTS.md standards", "canonical 
 evidence_date: "2026-12-20"
 reviewed_at: "2026-12-20"
 applicability: "Proposed portability review for explicitly authorized repository-local agent instructions and skills; agent loaders and lock formats require individual verification"
-provenance: "Initial evidence 2026-10-26; agent-skills-docs@c559c83aa7aab907d45f60db66e0656c40ad908ea412d9bb9647b2bda197e798; official Agent Skills specification read; proposed process; Agent Skills specification and receiving-host guidance checked 2026-12-20"
+provenance: "Initial evidence 2026-10-26; agent-skills-docs@c559c83aa7aab907d45f60db66e0656c40ad908ea412d9bb9647b2bda197e798; official Agent Skills specification read; proposed process; anthropic-agent-docs@4ac58082056f32ca2d559b2452e67f9f185f48fb477fdac3bb1e517e9890358b; openai-agent-docs@61b2f9f83ea20f5bd8f5f4323bbe0462aba29725c3af4330db03344f6d94a34d; Agent Skills specification, Claude Code memory and Codex Build skills pages checked 2026-12-20"
 status: "current"
 versions: []
 ---
@@ -27,7 +27,7 @@ Use this when the owner explicitly asks to adopt standards or skills from anothe
 
 ## Where guidance differs
 
-**Documented:** [Claude Code project loading](https://code.claude.com/docs/en/memory) can already include `AGENTS.md` directly. [Codex CLI skill discovery](https://learn.chatgpt.com/docs/build-skills) omits descriptions from the initial list by default from 0.176.0, even though the shared format requires them.
+**Documented:** [Claude Code project loading](https://code.claude.com/docs/en/memory) supports direct `AGENTS.md` discovery from v2.1.277 (v2.1.281 for some sessions), provided no [Claude instruction file takes precedence](claude-skills-and-rules.md#where-guidance-differs). [Codex CLI skill discovery](https://learn.chatgpt.com/docs/build-skills) omits descriptions from the initial list by default from 0.176.0, even though the shared format requires them.
 
 ## Evidence and limits
 
