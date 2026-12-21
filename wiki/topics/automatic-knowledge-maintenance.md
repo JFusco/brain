@@ -565,3 +565,7 @@ The [Claude output review](../journal/2026-12-20-claude-output.md) records the s
 ## December 20 Claude context review
 
 The [Claude context review](../journal/2026-12-20-claude-context.md) records the source checks for rule discovery and cache accounting.
+
+## December 20 agent workflow review
+
+The [agent workflow review](../journal/2026-12-20-agent-contracts.md) records the source checks for CLI contracts, shared guidance and concurrency.

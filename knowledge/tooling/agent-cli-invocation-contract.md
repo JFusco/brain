@@ -3,10 +3,10 @@ title: "Pin an agent CLI judgment call's settings"
 format: "playbook"
 domain: "tooling"
 aliases: ["CLI model and effort", "agent harness argv", "schema-bound CLI judgment"]
-evidence_date: "2026-10-29"
-reviewed_at: "2026-12-15"
+evidence_date: "2026-12-20"
+reviewed_at: "2026-12-20"
 applicability: "Harnesses invoking Codex exec or Claude Code print mode; confirm installed CLI flags and model-supported effort levels"
-provenance: "openai-agent-docs@0a639d5c6b0cbfbc645e4187b47ade83fb045ac3ae0fc46a5698d552c468e92b; anthropic-agent-docs@b52356bd9980b54b13b051938a151c08c5d647738c86af5509dc6bfa9453edab; rolling official CLI/settings pages re-read 2026-12-15; no invocation experiment"
+provenance: "Initial evidence 2026-10-29; openai-agent-docs@61b2f9f83ea20f5bd8f5f4323bbe0462aba29725c3af4330db03344f6d94a34d; prior openai-agent-docs revision 0a639d5c6b0cbfbc645e4187b47ade83fb045ac3ae0fc46a5698d552c468e92b; anthropic-agent-docs@4ac58082056f32ca2d559b2452e67f9f185f48fb477fdac3bb1e517e9890358b; prior anthropic-agent-docs revision b52356bd9980b54b13b051938a151c08c5d647738c86af5509dc6bfa9453edab; rolling official CLI/settings pages re-read 2026-12-15; no invocation experiment; ChatGPT Learn settings and commands, Claude Code CLI and model configuration rechecked 2026-12-20"
 status: "current"
 versions: []
 ---
@@ -24,8 +24,12 @@ Use when a harness needs a repeatable model judgment across machines. Choose the
 1. Pass the intended model and supported effort explicitly on every invocation. Build a structured argument list; record the requested settings, CLI version, input identity and reported model when available. An omitted setting or a generic default label cannot establish which configuration ran. These controls improve reproducibility, not deterministic model output.
 2. For Codex, use `codex exec --model <id> -c 'model_reasoning_effort="<level>"' ...`. The [official settings guide](https://learn.chatgpt.com/docs/developer-settings) gives command-line overrides precedence over configuration defaults. The [command reference](https://learn.chatgpt.com/docs/developer-commands?surface=cli) documents `--ignore-user-config` as omitting user configuration while authentication still uses the configured Codex home. Treat that as a separate configuration decision; it is not complete isolation or permission to disable project protections.
 3. For Claude Code, use `claude -p --model <id> --effort <level> ...`. Its [CLI reference](https://code.claude.com/docs/en/cli-reference) documents model and effort overrides; supported effort levels depend on the model. Match tool, MCP, permission and session-persistence options to the actual authorized task. `--safe-mode` disables customizations and can remove required project guidance, so it is a troubleshooting option, not a universal harness preset.
-4. Choose the output contract deliberately. Codex documents `--output-schema`; Claude print mode documents `--json-schema` and JSON output formats. Preserve a local validator for the application's exact contract and distinguish schema failure, refusal, truncation and transport failure. If a provider's schema subset cannot express the contract, keep the alternative prompt/validation path explicitly documented and unverified until exercised.
-5. Treat image attachment and fallback behavior as separate contracts. Codex documents `--image`; verify the installed parser's image/stdin argument boundaries rather than assuming an untested separator fix. Do not configure an optional fallback model where the harness requires the requested model; verify effective fallback policy separately.
+4. Choose the output contract deliberately. A JSON event stream alone does not validate the final answer. Preserve a local validator for the application's exact contract and distinguish schema failure, refusal, truncation and transport failure. If a provider's schema subset cannot express the contract, keep the alternative prompt/validation path explicitly documented and unverified until exercised.
+5. Treat image attachment and fallback behavior as separate contracts. Codex documents `--image`; verify the installed parser's image/stdin argument boundaries rather than assuming an untested separator fix. The [Claude Code model configuration guide](https://code.claude.com/docs/en/model-config) documents a persistent `fallbackModel` setting and an access-related switch that can occur without a configured chain. If exact model identity is required, leave optional fallback unconfigured and check both effective settings and the actual model for the judgment. Leave the requirement unverified if the client supplies insufficient evidence.
+
+## Where guidance differs
+
+**Documented:** [Codex](https://learn.chatgpt.com/docs/developer-commands?surface=cli) `--output-schema` takes a schema file path for the final response. Its `--json` option emits a stream of newline-delimited events. [Claude print mode](https://code.claude.com/docs/en/cli-reference) accepts the schema itself with `--json-schema` and selects output encoding with `--output-format`.
 
 ## Evidence and limits
 

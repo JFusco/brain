@@ -3,10 +3,10 @@ title: "Coordinate agent concurrency with durable ownership"
 format: "playbook"
 domain: "tooling"
 aliases: ["single writer agents", "durable agent handoff", "clean context reviewer"]
-evidence_date: "2026-11-15"
-reviewed_at: "2026-11-15"
+evidence_date: "2026-12-20"
+reviewed_at: "2026-12-20"
 applicability: "Proposed delivery-harness policy for shared repositories and integration checkouts; independent isolated writers require separate ownership and integration design"
-provenance: "Cognition multi-agent engineering, Anthropic workflow/research, A2A task lifecycle and AWS idempotent retry articles read 2026-11-15; direct references are not catalog registrations; scheduler, handoff, recovery and lesson-evaluation policies proposed"
+provenance: "Cognition multi-agent engineering, Anthropic workflow/research, A2A task lifecycle and AWS idempotent retry articles read 2026-11-15; direct references are not catalog registrations; scheduler, handoff, recovery and lesson-evaluation policies proposed; vendor accounts, A2A lifecycle, AWS retry guidance, Git worktrees and Anthropic evaluation guidance checked 2026-12-20"
 status: "current"
 versions: []
 ---
@@ -25,7 +25,7 @@ Use when a serial delivery pipeline needs more throughput while preserving a sin
 
 1. Keep one authorized writer for the shared repository/integration checkout. Let read-only review or validation for one ticket overlap another ticket's writer only against immutable evidence. Isolated parallel writers are a separate design choice, not automatically safe because their directories differ.
 2. Persist each handoff's job state, exact commit, input identities, outputs, decision and next stage. Agent messaging can carry that reference, but must not be the only recovery record. Native delegation remains appropriate for required independent review; the owner interprets findings within task scope. Do not turn nested calls into untracked writers.
-3. Coordinate primary-checkout Git operations and other shared resources through a per-repository scheduler lock. An in-process lock suffices only when one process owns all participants; multiple coordinators require shared coordination. A ticket worktree does not isolate refs or all repository configuration.
+3. Coordinate primary-checkout Git operations and other shared resources through a per-repository scheduler lock. An in-process lock suffices only when one process owns all participants; multiple coordinators require shared coordination. [Git worktrees](https://git-scm.com/docs/git-worktree) have separate `HEAD` values, but share ordinary branch refs and the repository configuration by default. Check for a shared branch update even when working directories differ.
 4. Audit busy flags, slot allocation, eligibility/dispatch and Git serialization together. Choose a small explicit capacity; three slots is an unmeasured starting proposal, not an established optimum. Preserve fairness, holds and single-writer checks on restart as well as dispatch.
 5. Give the reviewer exact immutable evidence without inheriting author reasoning. Retain findings and focused repair budgets; route exhausted or uncertain work to the owner instead of silently adding another writer or restarting completed work. Resume from reconciled checkpoints, with independent read-back after uncertain remote effects.
 
@@ -33,9 +33,9 @@ The procedures below extend the same ownership boundary to role handoffs, recove
 
 ### Keep one handoff contract with role-specific evidence
 
-**Documented:** the [A2A task lifecycle](https://a2a-protocol.org/latest/topics/life-of-a-task/) distinguishes input/authentication interruptions from terminal completion, cancellation, rejection and failure. Terminal tasks cannot restart; related follow-ups use a new task in the same context. This protocol example does not require adopting A2A or establish acceptance in a particular harness. Anthropic's workflow guidance above supports simple composable orchestration with model discretion.
+**Documented:** the [A2A task lifecycle](https://a2a-protocol.org/latest/topics/life-of-a-task/) distinguishes input/authentication interruptions from terminal completion, cancellation, rejection and failure. A terminal task cannot restart. A related follow-up gets a new task ID in the same `contextId`. This protocol example does not require adopting A2A or establish acceptance in a particular harness. Anthropic's workflow guidance above supports simple composable orchestration with model discretion.
 
-**Proposed:** reuse the existing dispatcher, claims and external-action ledger. Have the harness supply assignment identity, candidate revision, scope and permitted actions; let each role return its canonical evidence payload. Derive routing from that payload and provider facts rather than asking a model to restate authority or maintain a second verdict. Validate identities, versions, candidate revisions, permissions and evidence references deterministically. Leave test strategy, diagnosis and explanatory prose to the agent within its assignment. Keep stable acceptance IDs across harmless wording edits; material requirement changes need a revised baseline. A schema-valid report still needs candidate-bound semantic and evidence checks before QA acceptance.
+**Proposed:** reuse the existing dispatcher, claims and external-action ledger. Have the harness supply assignment identity, candidate revision, scope and permitted actions; let each role return its canonical evidence payload. When resuming, match the exact task and revision. A shared conversation context alone cannot identify the handoff. Derive routing from that payload and provider facts rather than asking a model to restate authority or maintain a second verdict. Validate identities, versions, candidate revisions, permissions and evidence references deterministically. Leave test strategy, diagnosis and explanatory prose to the agent within its assignment. Keep stable acceptance IDs across harmless wording edits; material requirement changes need a revised baseline. A schema-valid report still needs candidate-bound semantic and evidence checks before QA acceptance.
 
 ### Recover the unfinished step according to its failure
 
@@ -49,7 +49,7 @@ Keep scoped durable human decisions separate from short-lived observations. Refr
 
 **Proposed:** select relevant installed lessons by assignment purpose and scope, keep the prompt section bounded, and record selected revisions and omissions. Lessons remain advisory: they cannot grant permissions or override governing instructions, current source or observed evidence. Track separately whether a lesson was supplied, whether the agent cites how it changed an action, and whether independent outcome evidence supports an improvement. Exposure alone proves neither use nor benefit.
 
-Return outcomes and conflicts through the existing asynchronous curation route; avoid a separate QA learning store or a new delivery gate. Repair recurring mechanical failures in deterministic code and behavior tests instead of teaching guard bypasses. Anthropic's evaluation guidance motivates measuring useful outcomes, but does not prove this lesson-evaluation policy improves a specific application.
+Return outcomes and conflicts through the existing asynchronous curation route; avoid a separate QA learning store or a new delivery gate. Repair recurring mechanical failures in deterministic code and behavior tests instead of teaching guard bypasses. [Anthropic's evaluation guidance](https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents) distinguishes an agent's report from the resulting state of the environment. For example, verify the saved revision independently before counting an edit as successful. That check alone cannot attribute success to a lesson.
 
 ## Evidence and limits
 
