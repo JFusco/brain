@@ -49,4 +49,4 @@ The placement, naming and collision-handling procedures are proposed practices r
 
 **2026-12-14:** Narrowed the earlier capacity guidance, which cited only the 10,000-folder page. The additional official CMA reference states 300 folders for create/update operations, so the current advice now discloses the conflict instead of implying one settled total. Optimizely organization/folder guidance and the dated AEM guidance were also re-read; their separate product and version limits remain. The existing folder-governance proposal is unchanged.
 
-**2026-12-20:** Clarified the scope of the AEM advice. Adobe prioritizes governance over browsing. That does not establish a blanket ban on project folders.
+**2026-12-20:** Replaced "warns against ad-hoc project folders" in step 6 to express the guidance in Adobe's September 24, 2025 AEM article directly. The rechecked passage prioritizes governance over browsing, identifying permissions, metadata profiles and workflows as folder organization criteria and search, metadata and tags as discovery tools.
