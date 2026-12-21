@@ -577,3 +577,7 @@ The [repository tools review](../journal/2026-12-20-tooling-layout.md) records t
 ## December 20 delivery review
 
 The [delivery review](../journal/2026-12-20-delivery-checks.md) records the source checks for dependency updates, bot PRs and CI evidence.
+
+## December 21 testing review
+
+The [test evidence review](../journal/2026-12-21-test-cost.md) records the source checks for behavioral coverage, Node and batch timing.
