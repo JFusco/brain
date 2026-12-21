@@ -14,7 +14,7 @@ provenance: "contentstack-docs@a9723d3e48877ff69356a4c1d756f529a821627cdc0e7ee28
 
 ## When to use this
 
-Use this when an authorized pilot uses a disposable Contentstack branch and temporary token access. Branch cleanup and credential cleanup are different outcomes. Also use the branch-change checklist below when planning schema promotion or entry migration.
+Use this when an authorized pilot uses a disposable Contentstack branch and temporary management token access. Branch cleanup and credential cleanup are different outcomes. Also use the branch-change checklist below when planning schema promotion or entry migration.
 
 ## What to do
 
