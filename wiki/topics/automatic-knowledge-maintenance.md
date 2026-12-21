@@ -557,3 +557,7 @@ The [application review](../journal/2026-12-20-security-scope.md) records the so
 ## December 20 OpenAI review
 
 The [OpenAI review](../journal/2026-12-20-openai-guidance.md) records the source checks for model selection and skill discovery.
+
+## December 20 Claude model review
+
+The [Claude output review](../journal/2026-12-20-claude-output.md) records the source checks for model selection and structured responses.
