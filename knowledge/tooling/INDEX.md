@@ -80,6 +80,8 @@ Route build configuration, test runners, component workshops, linting, package m
   - [inspect-in-devtools](https://github.com/ChromeDevTools/chrome-devtools-mcp/blob/a14ac44b81cbfbdd98be13913bcfa86859a15a2c/skills/inspect-in-devtools/SKILL.md) — reference only.
   - [memory-leak-debugging](https://github.com/ChromeDevTools/chrome-devtools-mcp/blob/a14ac44b81cbfbdd98be13913bcfa86859a15a2c/skills/memory-leak-debugging/SKILL.md) — reference only.
   - [troubleshooting](https://github.com/ChromeDevTools/chrome-devtools-mcp/blob/a14ac44b81cbfbdd98be13913bcfa86859a15a2c/skills/troubleshooting/SKILL.md) — reference only.
+- **ai-startup-skill** — 1 skills and 4 docs at a pinned commit; default-branch; revision `d36ea47175f5c200ef0fccd4687c1acd00d1d894`; fetched 2026-12-21.
+  - [ai-startup](https://github.com/vercel-labs/ai-startup/blob/d36ea47175f5c200ef0fccd4687c1acd00d1d894/skills/ai-startup/SKILL.md) — reference only.
 - **agent-browser-skills** — 12 skills and 15 docs at a pinned commit; default-branch; revision `bd5d91b1a0c56ea784a2198fb2e55b228d1c2559`; fetched 2026-12-20.
   - [agent-browser](https://github.com/vercel-labs/agent-browser/blob/bd5d91b1a0c56ea784a2198fb2e55b228d1c2559/skills/agent-browser/SKILL.md) — reference only.
   - [agentcore](https://github.com/vercel-labs/agent-browser/blob/bd5d91b1a0c56ea784a2198fb2e55b228d1c2559/skill-data/agentcore/SKILL.md) — reference only.
