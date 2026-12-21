@@ -545,3 +545,7 @@ The [TypeScript review](../journal/2026-12-20-typescript-layout.md) records the 
 ## December 20 rendering review
 
 The [rendering review](../journal/2026-12-20-rendering-cost.md) records the source checks for CMS contracts and responsive image loading.
+
+## December 20 SQLite review
+
+The [SQLite review](../journal/2026-12-20-sqlite-replay.md) records the source checks for connections, replay and immutable checkpoints.
