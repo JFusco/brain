@@ -278,10 +278,10 @@
       "catalogSha256": "389c2462debca63050accc65f401a0d2cb2e9b7ef2644a91b5dae4c2f05d1854"
     },
     "pnpm-docs": {
-      "revision": "061d48f90e9950e3ccaa694d144b89f0ffa42f5362ac49c17d907a0e0af4e4e0",
-      "fetchedAt": "2026-12-04T22:21:05.365Z",
+      "revision": "ae2601f687a15085333e94128231b69de10a4afa8af785e7a3c5d26933de13fd",
+      "fetchedAt": "2026-12-21T14:07:48.251Z",
       "track": "rolling-url",
-      "catalogSha256": "4c2a32d029f3825004b8916199996e9f9a0dc934cd148fc2235ee74878e49e4d"
+      "catalogSha256": "fe71b6b05a1199d6ba01a1350463527c0c49774541b3e72d59d43db6814b71e4"
     },
     "turborepo-docs": {
       "revision": "55a7c2078c10f17e10d2f8adedd776f11f2de07ed6068dfe6e2f0d197b8eb71f",
