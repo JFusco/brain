@@ -28,7 +28,7 @@ function respond(t, bytes, headers = {}) {
       response.headers = { 'content-type': 'text/xml', ...headers };
       response.on('end', () => request.emit('close'));
       callback(response);
-      response.end(bytes);
+      response.end(typeof bytes === 'function' ? bytes(_url.href) : bytes);
     });
     return request;
   });
@@ -105,4 +105,64 @@ test('decoded HTML challenges and binary data still fail document validation', a
     await assert.rejects(fetchDocumentationCatalog(spec), expected);
     t.mock.restoreAll();
   }
+});
+
+test('a sectioned Markdown index follows only listed product sections, one level deep', async t => {
+  const root = 'https://docs.example.com';
+  const source = {
+    ...spec,
+    indexFormat: 'markdown',
+    indexUrl: root + '/llms.txt',
+    includePrefixes: ['/product/'],
+    indexSections: ['docs', 'api'],
+    maxIndexes: 3,
+  };
+  const api = root + '/product/api/llms.txt',
+    docs = root + '/product/docs/llms.txt';
+  const link = url => '[Page](' + url + ')';
+  const contents = new Map([
+    [
+      source.indexUrl,
+      [
+        '/product/api/llms.txt',
+        docs + '#section',
+        docs + '#section',
+        root + '/other/docs/llms.txt',
+        'https://[',
+      ]
+        .map(link)
+        .join('\n'),
+    ],
+    [docs, ['../docs.md', 'start.md', 'nested/llms.txt', '../api/wrong.md'].map(link).join('\n')],
+    [api, link('reference.md')],
+  ]);
+  const requests = [];
+  respond(
+    t,
+    url => {
+      requests.push(url);
+      return contents.get(url);
+    },
+    { 'content-type': 'text/plain' },
+  );
+  await assert.rejects(
+    fetchDocumentationCatalog({ ...source, includePrefixes: [['/product/']] }),
+    /indexSections requires a Markdown product prefix/,
+  );
+  assert.deepEqual(requests, []);
+
+  const { pages } = await fetchDocumentationCatalog(source);
+  assert.deepEqual(requests, [source.indexUrl, docs, api]);
+  assert.deepEqual(
+    pages.map(page => page.url).sort(),
+    ['api/reference.md', 'docs.md', 'docs/start.md'].map(p => root + '/product/' + p),
+  );
+
+  contents.set(api, link('../api.md') + '\n' + link('../docs/start.md'));
+  await assert.rejects(fetchDocumentationCatalog(source), /Empty documentation section/);
+  contents.set(source.indexUrl, link(docs));
+  await assert.rejects(fetchDocumentationCatalog(source), /Missing documentation section/);
+  contents.set(source.indexUrl, [docs, api + '?format=other'].map(link).join('\n'));
+  await assert.rejects(fetchDocumentationCatalog(source), /Missing documentation section/);
+  await assert.rejects(fetchDocumentationCatalog({ ...source, maxIndexes: 2 }), /maxIndexes/);
 });

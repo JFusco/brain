@@ -38,6 +38,7 @@ const FIELDS = {
     ...COMMON,
     'indexUrl',
     'indexFormat',
+    'indexSections',
     'allowedHosts',
     'includePrefixes',
     'excludePrefixes',
