@@ -533,3 +533,7 @@ The [accessibility review](../journal/2026-12-20-accessible-controls.md) records
 ## December 20 design handoff review
 
 The [frontend review](../journal/2026-12-20-design-context.md) records the source checks for design evidence and artwork placement.
+
+## December 20 React review
+
+The [React review](../journal/2026-12-20-react-loading.md) records the source checks for loading boundaries and motion features.
