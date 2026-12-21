@@ -2,12 +2,12 @@
 title: "Share repeated CMS content by editorial ownership"
 domain: "cms/optimizely-saas"
 aliases: ["shared blocks", "inline blocks", "content reuse", "editorial ownership"]
-evidence_date: "2026-10-19"
-reviewed_at: "2026-11-21"
+evidence_date: "2026-12-20"
+reviewed_at: "2026-12-20"
 status: "current"
 versions: []
 applicability: "Optimizely CMS SaaS block reuse and migration planning; hosted version unknown; no SDK compatibility range established"
-provenance: "optimizely-cms-saas-docs@6a05595c6fc6ffb7d0543ca469f350ba3435ad6a19fab194a5b2584c40cd20e3; official blocks page re-read 2026-11-21"
+provenance: "optimizely-cms-saas-docs@6a05595c6fc6ffb7d0543ca469f350ba3435ad6a19fab194a5b2584c40cd20e3; official blocks page re-read 2026-11-21 and 2026-12-20"
 ---
 
 # Share repeated CMS content by editorial ownership
@@ -19,8 +19,8 @@ Use this when repeated content in an Optimizely CMS SaaS migration could either 
 ## What to do
 
 1. **Documented:** choose between two publishing models. Shared blocks are separate items with their own publishing lifecycle; edits affect their usages. Inline blocks belong to their containing item and publish with it. See [Optimizely's shared and inline blocks](https://docs.optimizely.com/cms-saas/docs/blocks).
-2. **Documented:** choose the shared block's folder for the required availability. Blocks under **For This Application** or **For All Applications** can be used on other pages; **For This Page** limits availability to the current page. Sharing and folder availability are separate decisions.
-3. **Proposed practice:** plan shared records for complete, identical blocks only within a confirmed language and editorial ownership scope. Preserve explicit exceptions for independently managed occurrences. Identical appearance or content alone does not establish that future edits should propagate.
+2. **Documented:** choose the shared block's folder for the required availability. Blocks under **For This Application** or **For All Applications** can be used on other pages; **For This Page** limits availability to the current page. Folder availability does not decide how a block can be placed. Optimizely documents dragging shared blocks into a content area and excludes them from the rich-text editor.
+3. **Proposed practice:** plan shared records for complete, identical blocks only within a confirmed language and editorial ownership scope. Before grouping, check that every intended placement accepts the shared block and that editors can find it there. Preserve explicit exceptions for independently managed occurrences. Identical appearance or content alone does not establish that future edits should propagate.
 4. **Proposed practice:** compare complete authored values, including links, media identities and nested content. Preserve meaningful missing-versus-null differences. Do not automatically promote empty layout wrappers or individual primitive fields. Decide separately whether a repeated presentation wrapper and its already-referenced underlying record should be shared.
 5. **Proposed practice:** derive matches from the captured inventory, persist ownership decisions and stable destination identities, then reconsider changed content and affected groups on later runs. Fingerprints help compare content; they should not replace the destination CMS identity on each edit. Avoid rescanning unchanged inputs solely to rediscover the same grouping.
 
