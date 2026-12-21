@@ -3,11 +3,11 @@ title: "Choose Claude models and effort by task"
 format: "playbook"
 domain: "tooling"
 aliases: ["Anthropic models", "Claude strengths and weaknesses", "Opus Sonnet Haiku Fable", "Claude effort"]
-evidence_date: "2026-12-04"
-reviewed_at: "2026-12-04"
-review_after: "2026-12-11"
+evidence_date: "2026-12-20"
+reviewed_at: "2026-12-20"
+review_after: "2026-12-27"
 applicability: "Claude API current general-purpose lineup as documented on the evidence date; product availability and provider IDs require separate checks"
-provenance: "anthropic-agent-docs@ca4b796f7347641927bb83a5175d28cec9a8bfe1297e5715edddda4615f7f0ba; official model overview, selection and Opus prompting pages compared claim by claim 2026-12-04"
+provenance: "anthropic-agent-docs@4ac58082056f32ca2d559b2452e67f9f185f48fb477fdac3bb1e517e9890358b; prior anthropic-agent-docs revision ca4b796f7347641927bb83a5175d28cec9a8bfe1297e5715edddda4615f7f0ba; official model overview, selection and Opus prompting pages compared claim by claim 2026-12-04; model overview, selection, effort, pricing and Opus 5.5 prompting checked 2026-12-20"
 status: "current"
 versions: []
 ---
@@ -20,7 +20,7 @@ Use when selecting a Claude model for coding, analysis, extraction or an agent w
 
 ## What to do
 
-The [model overview](https://platform.claude.com/docs/en/models/overview) gives these starting points:
+Use the [model overview](https://platform.claude.com/docs/en/models/overview) for Claude API IDs and relative latency, the [effort reference](https://platform.claude.com/docs/en/build-with-claude/effort) for defaults and the [pricing table](https://platform.claude.com/docs/en/about-claude/pricing) for the applicable billing tier.
 
 | Model / API ID | Default effort | Documented strength | Selection tradeoff |
 | --- | --- | --- | --- |
@@ -29,11 +29,13 @@ The [model overview](https://platform.claude.com/docs/en/models/overview) gives 
 | Sonnet 5.5 / `claude-sonnet-5-5` | `high` | Speed and intelligence balance | Faster and lower token pricing than Opus; its fit for difficult work needs task-specific evaluation. |
 | Haiku 5.5 / `claude-haiku-5-5` | `medium` | High-volume, latency-sensitive classification, extraction and routing | Fastest tier; low price does not establish sufficient quality on complex reasoning. |
 
-**Documented selection alternatives:** the [choosing-a-model guide](https://platform.claude.com/docs/en/about-claude/models/choosing-a-model) also recommends starting with Haiku for straightforward, latency-sensitive or cost-sensitive workloads, then upgrading for demonstrated capability gaps. Its capability-first path starts with Opus, optimizes effort, and considers Fable when difficult tasks still fall short. Choose the path by workload constraints rather than treating the overview's default as universal.
-
-1. **Documented:** [Opus 5.5 prompting guidance](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-opus-5-5) starts at explicit `medium` effort. Thinking is always on. Increase effort only when the measured quality gain justifies time and tokens. Equal effort names across model generations do not imply equal work. Leave output-token room for thinking and the answer; a small limit can truncate the response.
-2. **Proposed practice:** compare candidate models on the same representative tasks, required tools, acceptance criteria and output constraints. Record exact model ID, product/provider, effort, prompt, correctness, latency and total task cost. Escalate on demonstrated quality gaps; an authentication or transport failure is not evidence that a stronger model is needed.
+1. **Documented:** [Opus 5.5 prompting guidance](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-opus-5-5) starts at explicit `medium` effort. Thinking is always on. Equal effort names across model generations do not imply equal work. Thinking counts toward `max_tokens` even when hidden. **Proposed:** Increase effort only when the measured quality gain justifies time and tokens. Before treating a short answer as a model failure, check for truncation and compare completed answers under an adequate budget.
+2. **Proposed practice:** compare candidate models on the same representative tasks, required tools, acceptance criteria and output constraints. Record exact model ID, product/provider, effort, prompt, correctness, latency and total task cost. Check the provider column before sending a request. **Documented:** the overview lists `anthropic.claude-opus-5-5` for Amazon Bedrock and `claude-opus-5-5` for the direct API. **Proposed:** escalate on demonstrated quality gaps; an authentication or transport failure is not evidence that a stronger model is needed.
 3. **Proposed practice:** treat weaknesses as specific failure cases in that evaluation. Do not infer unsupported personality claims such as one model being inherently careless or universally best at design. Check specialized and legacy model pages separately when the task requires them.
+
+## Where guidance differs
+
+**Documented selection alternatives:** the [choosing-a-model guide](https://platform.claude.com/docs/en/about-claude/models/choosing-a-model) recommends starting with Haiku for straightforward, latency-sensitive or cost-sensitive workloads, then upgrading for demonstrated capability gaps. Its capability-first path starts with Opus, tunes the prompt and effort, and considers Fable if evaluations at `xhigh` or `max` still fall short. **Proposed:** choose the path by workload constraints rather than treating the overview's default as universal.
 
 ## Evidence and limits
 
