@@ -541,3 +541,7 @@ The [React review](../journal/2026-12-20-react-loading.md) records the source ch
 ## December 20 TypeScript review
 
 The [TypeScript review](../journal/2026-12-20-typescript-layout.md) records the source checks for import ownership and package optimization.
+
+## December 20 rendering review
+
+The [rendering review](../journal/2026-12-20-rendering-cost.md) records the source checks for CMS contracts and responsive image loading.
