@@ -695,7 +695,14 @@ It cannot establish task success or authorize publication.
 
 ### Nightly publication gate
 
-Run these commands from the primary checkout. Keep it on `main`; publishing uses temporary registered issue branches. Create and read back the issue before `checkout`. Use `--kind catalog` for catalogs/lock/official hub sections, or `--kind knowledge` for knowledge/wiki changes. At most one of each is published per run.
+Run these commands from the primary checkout. Keep it on `main`; publishing uses temporary registered issue branches. Select and read back the open issue before `checkout`. Use `--kind catalog` for catalogs/lock/official hub sections, or `--kind knowledge` for knowledge/wiki changes. At most one of each is published per run.
+
+**Routine catalog tracking.** Use one issue per routine catalog delivery, even when it takes multiple scheduled attempts. After a successful claim, search open issues for the same unfinished catalog refresh before filing one. Read the scope, comments, assignment, board state and linked work. Keep knowledge, source repairs and registrations separate. For every attempt, retain the New York run date and actual outcome in its own private run record, even for same-day retries with identical outcomes.
+
+- With no matching work, create one issue for the next verified refresh and bounded link check. A date in the title or a keyword match alone cannot establish scope.
+- Reuse a single matching open issue when the previous attempt has ended and the same requirements still apply. Verify ownership and check for a live checkout, branch, PR, hold or uncertain write first. Reconcile outstanding work under its original IDs. If a human hold is active, several issues match, or ownership, scope or the prior outcome is unclear, preserve any hold and report the blocker without taking over, starting a fresh checkout or filing a duplicate.
+- Reuse only the issue number. Give each new claim its own checkout slug and retain prior failures and receipts. Record substantive changes once, read them back and keep private run details local. Report a date-specific miss separately. A later success cannot satisfy that requirement.
+- Link the routine PR to that issue for normal closure. For an unchanged refresh, verify the completed run against the issue requirements and use the existing Office acceptance process. Confirm issue closure and the Done lane separately. Report any gap without replaying the refresh.
 
 A catalog commit must stage the complete generated refresh: the refreshed catalogs, the lock and every hub whose official section `official sync` or `curation hubs` regenerated. In the clean catalog worktree, run `git add official/catalogs official/sources.lock.json 'knowledge/*/INDEX.md'` and confirm `git diff --name-only` is empty before committing. The pre-commit `check --staged` compares staged hubs with the staged lock and catalogs; `Stale official section: <domain>` means that domain's regenerated hub is unstaged. Stage it and commit again; never bypass the hook.
 
