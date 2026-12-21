@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "source": "anthropic-agent-docs",
-  "revision": "4ac58082056f32ca2d559b2452e67f9f185f48fb477fdac3bb1e517e9890358b",
+  "revision": "af63dac08fbfb69a2925ed53923422c9d7a1d82782923c2ae93e7f5f276fa9b3",
   "origin": "https://platform.claude.com/llms.txt",
   "skills": [],
   "docs": [],
@@ -362,14 +362,44 @@
       "fetchUrl": "https://platform.claude.com/docs/en/build-with-claude/embeddings.md"
     },
     {
-      "title": "Extended thinking (legacy)",
+      "title": "Overview",
       "url": "https://platform.claude.com/docs/en/build-with-claude/extended-thinking",
       "fetchUrl": "https://platform.claude.com/docs/en/build-with-claude/extended-thinking.md"
     },
     {
-      "title": "Fallback credit",
+      "title": "Migration",
+      "url": "https://platform.claude.com/docs/en/build-with-claude/extended-thinking/migration",
+      "fetchUrl": "https://platform.claude.com/docs/en/build-with-claude/extended-thinking/migration.md"
+    },
+    {
+      "title": "Extended thinking reference",
+      "url": "https://platform.claude.com/docs/en/build-with-claude/extended-thinking/reference",
+      "fetchUrl": "https://platform.claude.com/docs/en/build-with-claude/extended-thinking/reference.md"
+    },
+    {
+      "title": "Troubleshooting",
+      "url": "https://platform.claude.com/docs/en/build-with-claude/extended-thinking/troubleshooting",
+      "fetchUrl": "https://platform.claude.com/docs/en/build-with-claude/extended-thinking/troubleshooting.md"
+    },
+    {
+      "title": "Overview",
       "url": "https://platform.claude.com/docs/en/build-with-claude/fallback-credit",
       "fetchUrl": "https://platform.claude.com/docs/en/build-with-claude/fallback-credit.md"
+    },
+    {
+      "title": "Pricing",
+      "url": "https://platform.claude.com/docs/en/build-with-claude/fallback-credit/pricing",
+      "fetchUrl": "https://platform.claude.com/docs/en/build-with-claude/fallback-credit/pricing.md"
+    },
+    {
+      "title": "Credit redemption",
+      "url": "https://platform.claude.com/docs/en/build-with-claude/fallback-credit/redemption",
+      "fetchUrl": "https://platform.claude.com/docs/en/build-with-claude/fallback-credit/redemption.md"
+    },
+    {
+      "title": "Troubleshooting",
+      "url": "https://platform.claude.com/docs/en/build-with-claude/fallback-credit/troubleshooting",
+      "fetchUrl": "https://platform.claude.com/docs/en/build-with-claude/fallback-credit/troubleshooting.md"
     },
     {
       "title": "Fast mode",
@@ -487,6 +517,11 @@
       "fetchUrl": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-opus-5-5.md"
     },
     {
+      "title": "Prompting Claude Opus 5.6",
+      "url": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-opus-5-6",
+      "fetchUrl": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-opus-5-6.md"
+    },
+    {
       "title": "Prompting Claude Sonnet 5",
       "url": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-sonnet-5",
       "fetchUrl": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-sonnet-5.md"
@@ -497,9 +532,114 @@
       "fetchUrl": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-sonnet-5-5.md"
     },
     {
-      "title": "Refusals and fallback",
+      "title": "Prompting Claude Sonnet 5.6",
+      "url": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-sonnet-5-6",
+      "fetchUrl": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-sonnet-5-6.md"
+    },
+    {
+      "title": "Overview",
       "url": "https://platform.claude.com/docs/en/build-with-claude/refusals-and-fallback",
       "fetchUrl": "https://platform.claude.com/docs/en/build-with-claude/refusals-and-fallback.md"
+    },
+    {
+      "title": "Overview",
+      "url": "https://platform.claude.com/docs/en/build-with-claude/refusals-and-fallback/client-side-fallback",
+      "fetchUrl": "https://platform.claude.com/docs/en/build-with-claude/refusals-and-fallback/client-side-fallback.md"
+    },
+    {
+      "title": "Client-side fallback",
+      "url": "https://platform.claude.com/docs/en/build-with-claude/refusals-and-fallback/client-side-fallback/reference",
+      "fetchUrl": "https://platform.claude.com/docs/en/build-with-claude/refusals-and-fallback/client-side-fallback/reference.md"
+    },
+    {
+      "title": "Troubleshooting",
+      "url": "https://platform.claude.com/docs/en/build-with-claude/refusals-and-fallback/client-side-fallback/troubleshooting",
+      "fetchUrl": "https://platform.claude.com/docs/en/build-with-claude/refusals-and-fallback/client-side-fallback/troubleshooting.md"
+    },
+    {
+      "title": "All examples",
+      "url": "https://platform.claude.com/docs/en/build-with-claude/refusals-and-fallback/examples",
+      "fetchUrl": "https://platform.claude.com/docs/en/build-with-claude/refusals-and-fallback/examples.md"
+    },
+    {
+      "title": "Recover a rejected retry",
+      "url": "https://platform.claude.com/docs/en/build-with-claude/refusals-and-fallback/examples/recovering-from-a-rejected-fallback-credit-retry",
+      "fetchUrl": "https://platform.claude.com/docs/en/build-with-claude/refusals-and-fallback/examples/recovering-from-a-rejected-fallback-credit-retry.md"
+    },
+    {
+      "title": "Retry on another model",
+      "url": "https://platform.claude.com/docs/en/build-with-claude/refusals-and-fallback/examples/retrying-a-refused-request-on-another-model",
+      "fetchUrl": "https://platform.claude.com/docs/en/build-with-claude/refusals-and-fallback/examples/retrying-a-refused-request-on-another-model.md"
+    },
+    {
+      "title": "Retry batch requests",
+      "url": "https://platform.claude.com/docs/en/build-with-claude/refusals-and-fallback/examples/retrying-refused-batch-requests",
+      "fetchUrl": "https://platform.claude.com/docs/en/build-with-claude/refusals-and-fallback/examples/retrying-refused-batch-requests.md"
+    },
+    {
+      "title": "Stream with fallback",
+      "url": "https://platform.claude.com/docs/en/build-with-claude/refusals-and-fallback/examples/streaming-a-response-with-server-side-fallback",
+      "fetchUrl": "https://platform.claude.com/docs/en/build-with-claude/refusals-and-fallback/examples/streaming-a-response-with-server-side-fallback.md"
+    },
+    {
+      "title": "Pricing",
+      "url": "https://platform.claude.com/docs/en/build-with-claude/refusals-and-fallback/pricing",
+      "fetchUrl": "https://platform.claude.com/docs/en/build-with-claude/refusals-and-fallback/pricing.md"
+    },
+    {
+      "title": "Overview",
+      "url": "https://platform.claude.com/docs/en/build-with-claude/refusals-and-fallback/reference",
+      "fetchUrl": "https://platform.claude.com/docs/en/build-with-claude/refusals-and-fallback/reference.md"
+    },
+    {
+      "title": "Categories",
+      "url": "https://platform.claude.com/docs/en/build-with-claude/refusals-and-fallback/reference/categories",
+      "fetchUrl": "https://platform.claude.com/docs/en/build-with-claude/refusals-and-fallback/reference/categories.md"
+    },
+    {
+      "title": "Fallback models",
+      "url": "https://platform.claude.com/docs/en/build-with-claude/refusals-and-fallback/reference/fallback-models",
+      "fetchUrl": "https://platform.claude.com/docs/en/build-with-claude/refusals-and-fallback/reference/fallback-models.md"
+    },
+    {
+      "title": "Fast mode",
+      "url": "https://platform.claude.com/docs/en/build-with-claude/refusals-and-fallback/reference/fast-mode",
+      "fetchUrl": "https://platform.claude.com/docs/en/build-with-claude/refusals-and-fallback/reference/fast-mode.md"
+    },
+    {
+      "title": "Responses",
+      "url": "https://platform.claude.com/docs/en/build-with-claude/refusals-and-fallback/reference/responses",
+      "fetchUrl": "https://platform.claude.com/docs/en/build-with-claude/refusals-and-fallback/reference/responses.md"
+    },
+    {
+      "title": "Overview",
+      "url": "https://platform.claude.com/docs/en/build-with-claude/refusals-and-fallback/server-side-fallback",
+      "fetchUrl": "https://platform.claude.com/docs/en/build-with-claude/refusals-and-fallback/server-side-fallback.md"
+    },
+    {
+      "title": "Pricing",
+      "url": "https://platform.claude.com/docs/en/build-with-claude/refusals-and-fallback/server-side-fallback/pricing",
+      "fetchUrl": "https://platform.claude.com/docs/en/build-with-claude/refusals-and-fallback/server-side-fallback/pricing.md"
+    },
+    {
+      "title": "Server-side requests",
+      "url": "https://platform.claude.com/docs/en/build-with-claude/refusals-and-fallback/server-side-fallback/requests",
+      "fetchUrl": "https://platform.claude.com/docs/en/build-with-claude/refusals-and-fallback/server-side-fallback/requests.md"
+    },
+    {
+      "title": "Server-side responses",
+      "url": "https://platform.claude.com/docs/en/build-with-claude/refusals-and-fallback/server-side-fallback/responses",
+      "fetchUrl": "https://platform.claude.com/docs/en/build-with-claude/refusals-and-fallback/server-side-fallback/responses.md"
+    },
+    {
+      "title": "Troubleshooting",
+      "url": "https://platform.claude.com/docs/en/build-with-claude/refusals-and-fallback/server-side-fallback/troubleshooting",
+      "fetchUrl": "https://platform.claude.com/docs/en/build-with-claude/refusals-and-fallback/server-side-fallback/troubleshooting.md"
+    },
+    {
+      "title": "Troubleshooting",
+      "url": "https://platform.claude.com/docs/en/build-with-claude/refusals-and-fallback/troubleshooting",
+      "fetchUrl": "https://platform.claude.com/docs/en/build-with-claude/refusals-and-fallback/troubleshooting.md"
     },
     {
       "title": "Search results",
@@ -542,6 +682,16 @@
       "fetchUrl": "https://platform.claude.com/docs/en/build-with-claude/structured-outputs/format-api-responses.md"
     },
     {
+      "title": "Later models",
+      "url": "https://platform.claude.com/docs/en/build-with-claude/structured-outputs/later-models",
+      "fetchUrl": "https://platform.claude.com/docs/en/build-with-claude/structured-outputs/later-models.md"
+    },
+    {
+      "title": "Output that never matches",
+      "url": "https://platform.claude.com/docs/en/build-with-claude/structured-outputs/output-that-never-matches",
+      "fetchUrl": "https://platform.claude.com/docs/en/build-with-claude/structured-outputs/output-that-never-matches.md"
+    },
+    {
       "title": "Raw JSON schema",
       "url": "https://platform.claude.com/docs/en/build-with-claude/structured-outputs/raw-json-schema",
       "fetchUrl": "https://platform.claude.com/docs/en/build-with-claude/structured-outputs/raw-json-schema.md"
@@ -577,19 +727,109 @@
       "fetchUrl": "https://platform.claude.com/docs/en/build-with-claude/thinking.md"
     },
     {
-      "title": "Steering and cost control",
-      "url": "https://platform.claude.com/docs/en/build-with-claude/thinking-steering-and-cost",
-      "fetchUrl": "https://platform.claude.com/docs/en/build-with-claude/thinking-steering-and-cost.md"
-    },
-    {
-      "title": "Tool and multi-turn workflows",
-      "url": "https://platform.claude.com/docs/en/build-with-claude/thinking-tool-workflows",
-      "fetchUrl": "https://platform.claude.com/docs/en/build-with-claude/thinking-tool-workflows.md"
-    },
-    {
       "title": "Troubleshooting",
       "url": "https://platform.claude.com/docs/en/build-with-claude/thinking-troubleshooting",
       "fetchUrl": "https://platform.claude.com/docs/en/build-with-claude/thinking-troubleshooting.md"
+    },
+    {
+      "title": "Adaptive thinking",
+      "url": "https://platform.claude.com/docs/en/build-with-claude/thinking/adaptive",
+      "fetchUrl": "https://platform.claude.com/docs/en/build-with-claude/thinking/adaptive.md"
+    },
+    {
+      "title": "All examples",
+      "url": "https://platform.claude.com/docs/en/build-with-claude/thinking/examples",
+      "fetchUrl": "https://platform.claude.com/docs/en/build-with-claude/thinking/examples.md"
+    },
+    {
+      "title": "Compare effort levels",
+      "url": "https://platform.claude.com/docs/en/build-with-claude/thinking/examples/comparing-effort-levels",
+      "fetchUrl": "https://platform.claude.com/docs/en/build-with-claude/thinking/examples/comparing-effort-levels.md"
+    },
+    {
+      "title": "Read a tool loop",
+      "url": "https://platform.claude.com/docs/en/build-with-claude/thinking/examples/reading-the-requests-of-a-tool-loop",
+      "fetchUrl": "https://platform.claude.com/docs/en/build-with-claude/thinking/examples/reading-the-requests-of-a-tool-loop.md"
+    },
+    {
+      "title": "Remind a quiet agent",
+      "url": "https://platform.claude.com/docs/en/build-with-claude/thinking/examples/reminding-a-quiet-agent-to-send-progress-updates",
+      "fetchUrl": "https://platform.claude.com/docs/en/build-with-claude/thinking/examples/reminding-a-quiet-agent-to-send-progress-updates.md"
+    },
+    {
+      "title": "Stream summaries",
+      "url": "https://platform.claude.com/docs/en/build-with-claude/thinking/examples/streaming-thinking-summaries",
+      "fetchUrl": "https://platform.claude.com/docs/en/build-with-claude/thinking/examples/streaming-thinking-summaries.md"
+    },
+    {
+      "title": "Think across tool calls",
+      "url": "https://platform.claude.com/docs/en/build-with-claude/thinking/examples/think-with-tools-across-turns",
+      "fetchUrl": "https://platform.claude.com/docs/en/build-with-claude/thinking/examples/think-with-tools-across-turns.md"
+    },
+    {
+      "title": "FAQ",
+      "url": "https://platform.claude.com/docs/en/build-with-claude/thinking/faq",
+      "fetchUrl": "https://platform.claude.com/docs/en/build-with-claude/thinking/faq.md"
+    },
+    {
+      "title": "Interleaved thinking",
+      "url": "https://platform.claude.com/docs/en/build-with-claude/thinking/interleaved",
+      "fetchUrl": "https://platform.claude.com/docs/en/build-with-claude/thinking/interleaved.md"
+    },
+    {
+      "title": "Pricing",
+      "url": "https://platform.claude.com/docs/en/build-with-claude/thinking/pricing",
+      "fetchUrl": "https://platform.claude.com/docs/en/build-with-claude/thinking/pricing.md"
+    },
+    {
+      "title": "Progress updates",
+      "url": "https://platform.claude.com/docs/en/build-with-claude/thinking/progress-updates",
+      "fetchUrl": "https://platform.claude.com/docs/en/build-with-claude/thinking/progress-updates.md"
+    },
+    {
+      "title": "Progress updates reference",
+      "url": "https://platform.claude.com/docs/en/build-with-claude/thinking/progress-updates/reference",
+      "fetchUrl": "https://platform.claude.com/docs/en/build-with-claude/thinking/progress-updates/reference.md"
+    },
+    {
+      "title": "All reference pages",
+      "url": "https://platform.claude.com/docs/en/build-with-claude/thinking/reference",
+      "fetchUrl": "https://platform.claude.com/docs/en/build-with-claude/thinking/reference.md"
+    },
+    {
+      "title": "Blocks",
+      "url": "https://platform.claude.com/docs/en/build-with-claude/thinking/reference/blocks",
+      "fetchUrl": "https://platform.claude.com/docs/en/build-with-claude/thinking/reference/blocks.md"
+    },
+    {
+      "title": "Configuration",
+      "url": "https://platform.claude.com/docs/en/build-with-claude/thinking/reference/configuration",
+      "fetchUrl": "https://platform.claude.com/docs/en/build-with-claude/thinking/reference/configuration.md"
+    },
+    {
+      "title": "Context and caching",
+      "url": "https://platform.claude.com/docs/en/build-with-claude/thinking/reference/context-and-caching",
+      "fetchUrl": "https://platform.claude.com/docs/en/build-with-claude/thinking/reference/context-and-caching.md"
+    },
+    {
+      "title": "With tool use",
+      "url": "https://platform.claude.com/docs/en/build-with-claude/thinking/reference/tool-use",
+      "fetchUrl": "https://platform.claude.com/docs/en/build-with-claude/thinking/reference/tool-use.md"
+    },
+    {
+      "title": "Thinking titles",
+      "url": "https://platform.claude.com/docs/en/build-with-claude/thinking/titles",
+      "fetchUrl": "https://platform.claude.com/docs/en/build-with-claude/thinking/titles.md"
+    },
+    {
+      "title": "Overview",
+      "url": "https://platform.claude.com/docs/en/build-with-claude/thinking/turn-off",
+      "fetchUrl": "https://platform.claude.com/docs/en/build-with-claude/thinking/turn-off.md"
+    },
+    {
+      "title": "Troubleshooting",
+      "url": "https://platform.claude.com/docs/en/build-with-claude/thinking/turn-off/troubleshooting",
+      "fetchUrl": "https://platform.claude.com/docs/en/build-with-claude/thinking/turn-off/troubleshooting.md"
     },
     {
       "title": "Token counting",
@@ -692,19 +932,24 @@
       "fetchUrl": "https://platform.claude.com/docs/en/models/opus-4-8/overview.md"
     },
     {
-      "title": "Migration guide",
-      "url": "https://platform.claude.com/docs/en/models/opus-5-5/migration-guide",
-      "fetchUrl": "https://platform.claude.com/docs/en/models/opus-5-5/migration-guide.md"
-    },
-    {
       "title": "Claude Opus 5.5",
       "url": "https://platform.claude.com/docs/en/models/opus-5-5/overview",
       "fetchUrl": "https://platform.claude.com/docs/en/models/opus-5-5/overview.md"
     },
     {
+      "title": "Migration guide",
+      "url": "https://platform.claude.com/docs/en/models/opus-5-6/migration-guide",
+      "fetchUrl": "https://platform.claude.com/docs/en/models/opus-5-6/migration-guide.md"
+    },
+    {
+      "title": "Claude Opus 5.6",
+      "url": "https://platform.claude.com/docs/en/models/opus-5-6/overview",
+      "fetchUrl": "https://platform.claude.com/docs/en/models/opus-5-6/overview.md"
+    },
+    {
       "title": "What's new",
-      "url": "https://platform.claude.com/docs/en/models/opus-5-5/whats-new-opus-5-5",
-      "fetchUrl": "https://platform.claude.com/docs/en/models/opus-5-5/whats-new-opus-5-5.md"
+      "url": "https://platform.claude.com/docs/en/models/opus-5-6/whats-new-opus-5-6",
+      "fetchUrl": "https://platform.claude.com/docs/en/models/opus-5-6/whats-new-opus-5-6.md"
     },
     {
       "title": "Claude Opus 5",
@@ -722,19 +967,24 @@
       "fetchUrl": "https://platform.claude.com/docs/en/models/sonnet-4-6/overview.md"
     },
     {
-      "title": "Migration guide",
-      "url": "https://platform.claude.com/docs/en/models/sonnet-5-5/migration-guide",
-      "fetchUrl": "https://platform.claude.com/docs/en/models/sonnet-5-5/migration-guide.md"
-    },
-    {
       "title": "Claude Sonnet 5.5",
       "url": "https://platform.claude.com/docs/en/models/sonnet-5-5/overview",
       "fetchUrl": "https://platform.claude.com/docs/en/models/sonnet-5-5/overview.md"
     },
     {
+      "title": "Migration guide",
+      "url": "https://platform.claude.com/docs/en/models/sonnet-5-6/migration-guide",
+      "fetchUrl": "https://platform.claude.com/docs/en/models/sonnet-5-6/migration-guide.md"
+    },
+    {
+      "title": "Claude Sonnet 5.6",
+      "url": "https://platform.claude.com/docs/en/models/sonnet-5-6/overview",
+      "fetchUrl": "https://platform.claude.com/docs/en/models/sonnet-5-6/overview.md"
+    },
+    {
       "title": "What's new",
-      "url": "https://platform.claude.com/docs/en/models/sonnet-5-5/whats-new-sonnet-5-5",
-      "fetchUrl": "https://platform.claude.com/docs/en/models/sonnet-5-5/whats-new-sonnet-5-5.md"
+      "url": "https://platform.claude.com/docs/en/models/sonnet-5-6/whats-new-sonnet-5-6",
+      "fetchUrl": "https://platform.claude.com/docs/en/models/sonnet-5-6/whats-new-sonnet-5-6.md"
     },
     {
       "title": "Claude Sonnet 5",
