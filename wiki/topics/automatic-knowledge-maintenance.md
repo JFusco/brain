@@ -521,3 +521,7 @@ The [CMS routing review](../journal/2026-12-20-cms-preview-routing.md) records t
 ## December 20 asset and design reviews
 
 The [asset and interaction review](../journal/2026-12-20-asset-placement.md) records the source checks for folder scope, image references and hover behavior.
+
+## December 20 Storybook review
+
+The [Storybook review](../journal/2026-12-20-storybook-evidence.md) records the source checks for story names, template content and browser tests.
