@@ -3,12 +3,12 @@ title: "Inspect SitecoreAI content models before REST updates"
 format: "playbook"
 domain: "cms/sitecore-ai"
 aliases: ["Content Types API", "Components API", "Content Items API", "REST PUT removes fields", "automation client"]
-evidence_date: "2026-12-06"
-reviewed_at: "2026-12-06"
+evidence_date: "2026-12-20"
+reviewed_at: "2026-12-20"
 status: "current"
 versions: []
 applicability: "SitecoreAI v1 Components, Content Types and Content Items REST APIs as published on 2026-12-06, plus the Authoring and Management GraphQL API; confirm the current OpenAPI contract and target environment before connected use"
-provenance: "sitecoreai-docs@bb9cdff351bb6be5d201eadb1cd524f623a5e6074657450b2e90473e8d8f1280; official v1 OpenAPI bundles and linked authoring/credential pages rechecked 2026-12-06 (components-api sha256 2866d125fbd4, content-types-api sha256 faf2793dd8f7, content-items-api sha256 0e42ebe6e4ad); OpenAPI host is not registered; proposed checks, no connected CMS check"
+provenance: "sitecoreai-docs@89dd7e6d16a5292cc7669cad46a302bac56894cc898355657cc311706555f2ee; all three v1 OpenAPI bundles (unchanged hashes), credential guidance and Authoring API examples checked 2026-12-20; previous index bb9cdff351bb6be5d201eadb1cd524f623a5e6074657450b2e90473e8d8f1280; official v1 OpenAPI bundles and linked authoring/credential pages rechecked 2026-12-06 (components-api sha256 2866d125fbd4, content-types-api sha256 faf2793dd8f7, content-items-api sha256 0e42ebe6e4ad); OpenAPI host is not registered; proposed checks, no connected CMS check"
 ---
 
 # Inspect SitecoreAI content models before REST updates
@@ -31,15 +31,15 @@ Use this when a tool or migration reads or changes SitecoreAI content types, com
 | Component draft `PUT` | Replaces all user-editable fields, with null values resetting optional fields to defaults; the entire Variants collection is replaced, removing variants not in the request, and rendering parameters and settings are each replaced entirely |
 | Component draft `PATCH` | Variants are added or replaced by name: omitting `variants` or sending `null` leaves them unchanged, a non-empty array preserves unlisted variants, and an empty array `[]` removes all variants |
 
-Content type and component `PATCH` operations are described only as updates, with no merge behavior stated. Component-draft `PATCH` states no merge behavior for properties other than variants.
+Content type and component `PATCH` operations are described only as updates, with no merge behavior stated. The [component draft schema](https://api-docs.sitecore.com/_bundle/sai/components-api/index.json?download=) for `PATCH` states no merge behavior for properties other than variants.
 
 **Proposed:** never send a `PUT` built from a partial model, a filtered read or a planned subset of fields. An add-only or incremental tool should not use full-replacement routes at all. Where an update is required, prefer the documented partial operations and read the resource back. Never send `variants: []` in a component-draft `PATCH` unless removing every variant is intended. For content type and component `PATCH`, and for draft properties other than variants, confirm the merge behavior in a non-production environment before relying on it.
 
 ### Start with bounded read-only inspection
 
-**Documented:** the Content Types list operation accepts one or more `id` query parameters; `search` and `id` are mutually exclusive, and when `id` is supplied only the first 50 IDs are processed and pagination is disabled. Most content type operations, including retrieve, `PUT` and `PATCH`, describe `environmentId` as defaulting to `main`, with only `main` currently supported; the list operation states no default. The Components API exposes component details, metadata, drafts, activation and the sites where a component is allowed (`GET /api/v1/components/{componentId}/sites`). The Content Items API includes hierarchy, validation and translation operations.
+**Documented:** the [Content Types list operation](https://api-docs.sitecore.com/_bundle/sai/content-types-api/index.json?download=) accepts one or more `id` query parameters; `search` and `id` are mutually exclusive, and when `id` is supplied only the first 50 IDs are processed and pagination is disabled. An explicit `id` also disables the `rootItemId` hierarchy filter and ignores the `x-sc-continuation` header. Most content type operations, including retrieve, `PUT` and `PATCH`, describe `environmentId` as defaulting to `main`, with only `main` currently supported; the list operation states no default. The Components API exposes component details, metadata, drafts, activation and the sites where a component is allowed (`GET /api/v1/components/{componentId}/sites`). The Content Items API includes hierarchy, validation and translation operations.
 
-**Proposed:** inspect the specific IDs a reviewed plan names rather than searching by name. Split an ID-filtered content-type lookup into requests of at most 50 IDs and account for every requested ID; pagination cannot recover IDs ignored beyond that limit. Compare each response's identity with the requested ID. Report expected-versus-actual differences in fields, field sources, datasource bindings or allowed sites as findings for review. Treat request failures, identity mismatches, malformed responses and a 404 for an item expected to exist as failed checks. Report new targets that the plan creates later as not inspected; they are not passes.
+**Proposed:** inspect the specific IDs a reviewed plan names rather than searching by name. Split an ID-filtered content-type lookup into requests of at most 50 IDs and account for every requested ID; pagination cannot recover IDs ignored beyond that limit. Compare each response's identity with the requested ID. If the inspection is limited to a subtree, check membership separately before relying on an ID lookup. Report expected-versus-actual differences in fields, field sources, datasource bindings or allowed sites as findings for review. Treat request failures, identity mismatches, malformed responses and a 404 for an item expected to exist as failed checks. Report new targets that the plan creates later as not inspected; they are not passes.
 
 ### Select the content item's language and version explicitly
 
