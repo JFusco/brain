@@ -553,3 +553,7 @@ The [SQLite review](../journal/2026-12-20-sqlite-replay.md) records the source c
 ## December 20 application security review
 
 The [application review](../journal/2026-12-20-security-scope.md) records the source checks for versioned requirements and CSP delivery.
+
+## December 20 OpenAI review
+
+The [OpenAI review](../journal/2026-12-20-openai-guidance.md) records the source checks for model selection and skill discovery.
