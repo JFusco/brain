@@ -2,12 +2,12 @@
 title: "Bound design preparation by stable inputs and ownership"
 domain: "frontend"
 aliases: ["design delegation", "shared document ownership", "small Figma selections"]
-evidence_date: "2026-10-21"
-reviewed_at: "2026-10-21"
+evidence_date: "2026-12-20"
+reviewed_at: "2026-12-20"
 status: "current"
 versions: []
 applicability: "Proposed coordination for design-to-code or code-to-design work sharing components or a native document; no measured multi-agent speedup"
-provenance: "Official Figma large-selection guidance read 2026-10-21; sanitized coordination proposal; no registered revision or benchmark"
+provenance: "figma-developer-docs@2d5605cca69aee5fdb695e090f7b47c18efc4d9c8100044dd38f9cb7d75751f8; official Figma large-selection guidance read 2026-10-21 without a recorded revision; sanitized coordination proposal; no benchmark; rechecked 2026-12-20"
 ---
 
 # Bound design preparation by stable inputs and ownership
@@ -18,11 +18,11 @@ Use this when deciding whether to divide design preparation among workers while 
 
 ## What to do
 
-**Documented:** [Figma recommends smaller selections](https://developers.figma.com/docs/figma-mcp-server/avoid-large-frames/) and a lightweight metadata outline before requesting detailed context for needed sections of a large design.
+**Documented:** [Figma recommends smaller selections](https://developers.figma.com/docs/figma-mcp-server/avoid-large-frames/) and using `get_metadata` for a lightweight outline before requesting detailed context for needed sections of a large design. Oversized selections can return incomplete results.
 
 **Proposed practice:** assign work only with stable inputs, a bounded independent output, explicit dependencies and ownership. Small selections reduce context; they do not make shared masters independent. Keep one owner for each shared source file and one coordinated mutation queue for a shared native document. Let workers report missing prerequisites instead of inventing IDs.
 
-Recheck source/design baselines before integration. Separate read-only diagnosis, preparation and evidence indexing from shared mutations. Reduce stale handoffs and redundant calls before adding workers. Record blocked, integration/rework and native-wait time separately if evaluating throughput. Review a frozen candidate without silently changing the input under review.
+**Proposed:** record the selected node IDs against the source revision. If the outline lists a required section missing from the detailed response, request that section separately or report the gap. Recheck source/design baselines before integration. Separate read-only diagnosis, preparation and evidence indexing from shared mutations. Reduce stale handoffs and redundant calls before adding workers. Record blocked, integration/rework and native-wait time separately if evaluating throughput. Review a frozen candidate without silently changing the input under review.
 
 ## Evidence and limits
 
