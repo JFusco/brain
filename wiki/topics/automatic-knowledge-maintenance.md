@@ -573,3 +573,7 @@ The [agent workflow review](../journal/2026-12-20-agent-contracts.md) records th
 ## December 20 repository tools review
 
 The [repository tools review](../journal/2026-12-20-tooling-layout.md) records the source checks for code maps, file moves and hooks.
+
+## December 20 delivery review
+
+The [delivery review](../journal/2026-12-20-delivery-checks.md) records the source checks for dependency updates, bot PRs and CI evidence.
