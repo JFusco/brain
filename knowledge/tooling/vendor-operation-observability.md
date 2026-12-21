@@ -3,10 +3,10 @@ title: "Preserve granularity when observing vendor operations"
 format: "playbook"
 domain: "tooling"
 aliases: ["opaque CLI telemetry", "operation attribution", "bounded metric labels"]
-evidence_date: "2026-11-07"
-reviewed_at: "2026-11-07"
+evidence_date: "2026-12-20"
+reviewed_at: "2026-12-20"
 applicability: "Proposed instrumentation for direct API calls and opaque vendor CLI or SDK operations; verify the deployed tool and telemetry schema"
-provenance: "Official Prometheus instrumentation, OpenTelemetry sensitive-data and Claude Code monitoring pages read 2026-11-07; direct URLs below are not a source registration; sanitized instrumentation proposals"
+provenance: "Official Prometheus instrumentation, OpenTelemetry sensitive-data and Claude Code monitoring pages read 2026-11-07; direct URLs below are not a source registration; sanitized instrumentation proposals; rechecked 2026-12-20"
 status: "current"
 versions: []
 ---
@@ -29,6 +29,8 @@ Use when direct requests and vendor-managed CLI/SDK work appear in one workflow 
 
 ## Evidence and limits
 
-**Documented:** [Prometheus instrumentation](https://prometheus.io/docs/practices/instrumentation/#do-not-overuse-labels) explains that label combinations create time series and recommends alternatives for high cardinality. [OpenTelemetry sensitive-data guidance](https://opentelemetry.io/docs/security/handling-sensitive-data/) calls for data minimization and review of instrumentation-emitted attributes. [Claude Code monitoring](https://code.claude.com/docs/en/monitoring-usage) exposes usage/request telemetry and content/identity controls; default-off content settings do not establish that all emitted attributes are safe for a given organization.
+**Documented:** [Prometheus instrumentation](https://prometheus.io/docs/practices/instrumentation/#do-not-overuse-labels) explains that label combinations create time series and recommends alternatives for high cardinality. [OpenTelemetry sensitive-data guidance](https://opentelemetry.io/docs/security/handling-sensitive-data/) calls for data minimization and review of instrumentation-emitted attributes. [Claude Code monitoring](https://code.claude.com/docs/en/monitoring-usage) exposes usage/request telemetry and content/identity controls; prompt text is redacted by default, while `user.email` can still be present. Inspect attributes separately from prompt settings.
+
+**Documented, rechecked December 20, 2026:** the same Claude Code guide says v2.1.349 expanded `api_request` coverage to include interrupted responses and additional background requests. When multiple attempt events are logged for one request, the `claude_code.llm_request` span aggregates their token counts. **Proposed:** record the CLI version with the observation. Before interpreting a jump in usage, compare event coverage across versions and avoid adding a span total to the attempts it already includes.
 
 The local-record strategy, context propagation and dispatch placement are proposed application designs. Native fields and control availability must be checked against the installed CLI; Claude documentation establishes no equivalent support in other vendors. No adapter was changed, vendor telemetry enabled, attribution defect reproduced or overhead/crash test run.
