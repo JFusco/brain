@@ -549,3 +549,7 @@ The [rendering review](../journal/2026-12-20-rendering-cost.md) records the sour
 ## December 20 SQLite review
 
 The [SQLite review](../journal/2026-12-20-sqlite-replay.md) records the source checks for connections, replay and immutable checkpoints.
+
+## December 20 application security review
+
+The [application review](../journal/2026-12-20-security-scope.md) records the source checks for versioned requirements and CSP delivery.
