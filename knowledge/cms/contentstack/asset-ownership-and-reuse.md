@@ -2,12 +2,12 @@
 title: "Organize Contentstack assets by ownership and reuse"
 domain: "cms/contentstack"
 aliases: ["asset folders", "asset metadata", "editorial asset library"]
-evidence_date: "2026-10-21"
-reviewed_at: "2026-12-14"
+evidence_date: "2026-12-20"
+reviewed_at: "2026-12-20"
 status: "current"
 versions: []
 applicability: "Editorial asset-library planning; distinguish stack assets from the separately enabled Assets service"
-provenance: "contentstack-docs@43423f692d63a1bb074c69acb489b5b609280e9db57e1e09503c38e02df1cd50; linked rolling official pages re-read 2026-12-14; proposed practices, no bulk runtime validation"
+provenance: "contentstack-docs@a9723d3e48877ff69356a4c1d756f529a821627cdc0e7ee28e026b4d239347dc; prior Contentstack index 43423f692d63a1bb074c69acb489b5b609280e9db57e1e09503c38e02df1cd50; linked official pages re-read 2026-12-14 and 2026-12-20; proposed practices, no bulk runtime validation"
 ---
 
 # Organize Contentstack assets by ownership and reuse
@@ -27,9 +27,13 @@ Use this before a large import or when editors cannot reliably find, maintain or
 
 ## Evidence and limits
 
-[Getting Started with Assets](https://www.contentstack.com/docs/assets/getting-started-with-assets) describes spaces, metadata and links to multiple CMS stacks for the newer Assets service. Do not infer those entitlements or cross-stack behaviors from ordinary stack assets; verify availability and field support. Its illustrative taxonomy is not a universal requirement. **Documented, checked December 14, 2026:** although the guide illustrates more field types, its current support note lists only single-line, number and group fields; the remaining illustrated types are described as forthcoming. **Proposed:** check supported types before designing rights, expiry or locale metadata; an example field is not evidence that its type is available.
+**Documented.** [Getting Started with Assets](https://www.contentstack.com/docs/assets/getting-started-with-assets) describes spaces, metadata and links to multiple CMS stacks for the newer Assets service. Workspaces support experiments within a space. Use separate spaces for separate websites or brands. Contentstack does not support substituting workspaces for spaces.
 
-Official pages were read on October 21. No account entitlement, production taxonomy, editor acceptance or asset delivery was exercised. The proposed folder depth, vocabulary and placement/master strategy extend documented mechanisms; they are not vendor requirements. For transfer state and UID mapping, see [native import guidance](asset-import-state.md).
+**Proposed.** Where the Assets service is enabled and editors need one library across sites, check which stacks can link to the shared space before duplicating files. Do not infer Assets-service entitlements, cross-stack linking or metadata field support from ordinary stack assets. Verify entitlement and field support for the service in use.
+
+**Documented, checked December 14 and 20, 2026.** The guide illustrates a sample taxonomy. Its support note lists only single-line, number and group fields and describes the remaining illustrated types as forthcoming. **Proposed:** check supported types before designing rights, expiry or locale metadata; an example field is not evidence that its type is available.
+
+The initial review was October 21. The December 20, 2026 review rechecked the linked asset references, including the field support note and both services’ limits. No account entitlement, production taxonomy, editor acceptance or asset delivery was exercised. The proposed folder depth, vocabulary and placement/master strategy extend documented mechanisms; they are not vendor requirements. For transfer state and UID mapping, see [native import guidance](asset-import-state.md).
 
 **Proposal boundary:** the vocabulary is a set of candidates for editor review, not a required schema or a claim that every field type is available. The master-file/crop and placement-text decisions are proposed modeling choices.
 

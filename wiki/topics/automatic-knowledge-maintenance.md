@@ -495,3 +495,5 @@ The [Next.js review](../journal/2026-12-20-nextjs-review.md) records the source 
 ## December 20 Contentstack review
 
 The [Contentstack review](../journal/2026-12-20-contentstack-review.md) records the source checks for editor instructions, site fallbacks and CLI import recovery.
+
+The [Contentstack modeling review](../journal/2026-12-20-contentstack-modeling.md) records the source checks for delivery types, field visibility and asset ownership.
