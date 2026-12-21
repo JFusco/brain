@@ -569,3 +569,7 @@ The [Claude context review](../journal/2026-12-20-claude-context.md) records the
 ## December 20 agent workflow review
 
 The [agent workflow review](../journal/2026-12-20-agent-contracts.md) records the source checks for CLI contracts, shared guidance and concurrency.
+
+## December 20 repository tools review
+
+The [repository tools review](../journal/2026-12-20-tooling-layout.md) records the source checks for code maps, file moves and hooks.
