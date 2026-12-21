@@ -593,3 +593,5 @@ The [operations review](../journal/2026-12-21-workflow-counts.md) records the so
 ## December 21 CMS hub review
 
 The [CMS hub review](../journal/2026-12-21-cms-hub-guidance.md) records the source checks for WordPress coverage and Webflow setup.
+
+The [four CMS decisions](../journal/2026-12-21-cms-decisions.md) record the remaining folder limit conflict and the SDK query caveat.
