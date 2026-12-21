@@ -8,7 +8,7 @@ const prefix = '--store-v1=';
 
 // Recover the one candidate argument as data. Verify its approval before
 // touching its path, then reconstruct and check the entire settings file.
-function approvedCommand(bytes, cursor, command, destination) {
+function approvedSuffix(bytes, cursor, command, destination) {
   const { hooks } = JSON.parse(bytes.toString('utf8'));
   const value = cursor
     ? hooks.beforeSubmitPrompt[0].command
@@ -27,35 +27,39 @@ function approvedCommand(bytes, cursor, command, destination) {
   if (fs.realpathSync(path) !== path) return;
   privateEntry(path, true);
   if (worktreeKey(path) !== destination.directory) return;
-  return command + ' ' + quote(arg);
+  return ' ' + quote(arg);
 }
 
 export function matchesSettings(bytes, client, cli, tree, destination) {
   const cursor = client === 'cursor';
-  const command = [
-    process.execPath,
-    '--disable-warning=ExperimentalWarning',
-    cli,
-    'auto-hook',
-    tree,
-    client,
-  ]
-    .map(quote)
-    .join(' ');
-  const exact = destination ? approvedCommand(bytes, cursor, command, destination) : command;
-  if (!exact) return false;
+  const command = name =>
+    [process.execPath, '--disable-warning=ExperimentalWarning', cli, 'auto-hook', tree, name]
+      .map(quote)
+      .join(' ');
+  const base = command(client);
+  const suffix = destination ? approvedSuffix(bytes, cursor, base, destination) : '';
+  if (suffix === undefined) return false;
+  const exact = base + suffix;
   const events = cursor
     ? ['beforeSubmitPrompt', 'postToolUse', 'stop', 'sessionStart', 'sessionEnd']
     : ['UserPromptSubmit', 'PostToolUse', 'Stop'];
   if (client === 'codex' || client === 'claude') events.push('SessionEnd');
-  const entry = cursor ? { command: exact } : { hooks: [{ type: 'command', command: exact }] };
+  const handler = value => ({ hooks: [{ type: 'command', command: value }] });
+  const entry = cursor ? { command: exact } : handler(exact);
+  const matches = hooks =>
+    bytes.equals(
+      Buffer.from(JSON.stringify(cursor ? { version: 1, hooks } : { hooks }, null, 2) + '\n'),
+    );
   // Legacy approvals allow the original events and optional lifecycle additions.
   // A destination-bound approval always requires the full current event set.
   const minimum = destination ? events.length : 3;
   for (let n = events.length; n >= minimum; n--) {
     const hooks = Object.fromEntries(events.slice(0, n).map(event => [event, [entry]]));
-    const expected = JSON.stringify(cursor ? { version: 1, hooks } : { hooks }, null, 2) + '\n';
-    if (bytes.equals(Buffer.from(expected))) return true;
+    if (matches(hooks)) return true;
+    if (destination && client === 'codex') {
+      hooks.PreModelRequest = [handler(command('codex-desktop') + suffix)];
+      return matches(hooks);
+    }
   }
   return false;
 }
