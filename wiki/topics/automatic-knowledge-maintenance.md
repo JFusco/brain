@@ -518,6 +518,6 @@ The [SitecoreAI publication review](../journal/2026-12-20-sitecore-publication.m
 
 The [CMS routing review](../journal/2026-12-20-cms-preview-routing.md) records the source checks for Contentful Preview and product-specific SDK guidance.
 
-## December 20 design and accessibility reviews
+## December 20 asset and design reviews
 
 The [asset and interaction review](../journal/2026-12-20-asset-placement.md) records the source checks for folder scope, image references and hover behavior.
