@@ -3,10 +3,10 @@ title: "Name Storybook stories by variant and state"
 format: "playbook"
 domain: "design-systems"
 aliases: ["story display names", "variant state naming", "shared story name plan"]
-evidence_date: "2026-11-05"
-reviewed_at: "2026-11-05"
-applicability: "Storybook component libraries and generated CSF stories; official naming documentation identifies 10.6, while naming vocabulary and generator checks are project conventions"
-provenance: "storybook-docs@c735625fe57a09cd61ddc13f2b80d4d8f548b9e8bacd52ca415aed3e1fd2ee42; live Storybook naming/structure, Figma variant and zeroheight naming guidance read 2026-11-05; no generator reproduction"
+evidence_date: "2026-12-20"
+reviewed_at: "2026-12-20"
+applicability: "Storybook component libraries and generated CSF stories; Storybook 11 naming documentation (10.6 at the initial review); naming vocabulary and generator checks are project conventions"
+provenance: "storybook-docs@eeda141cb06b27306db56bb3ec31d4f14b8c38314964d680c2da68287dffe5bd; live Storybook naming/structure, Figma variant and zeroheight naming guidance read 2026-11-05; no generator reproduction; rechecked 2026-12-20; historical revisions storybook-docs c735625fe57a09cd61ddc13f2b80d4d8f548b9e8bacd52ca415aed3e1fd2ee42"
 status: "current"
 versions: []
 ---
@@ -19,7 +19,7 @@ Use when a library has many variants, interaction states or viewport-specific st
 
 ## What to do
 
-**Documented mechanisms:** Storybook's [naming guide](https://storybook.js.org/docs/writing-stories/naming-components-and-hierarchy) supports slash-separated sidebar titles, start-cases exported story names and hoists a sole story whose display name matches its component title. The [structuring guide](https://storybook.js.org/blog/structuring-your-storybook/) distinguishes component feature stories covering states/variants from recipe stories composing components. [Figma's variant guide](https://www.figma.com/best-practices/creating-and-organizing-variants/) recommends properties aligned with code props and warns against unmanageable permutations. [Zeroheight's naming guide](https://help.zeroheight.com/hc/en-us/articles/36473861846043-Naming-conventions-for-your-design-system) supplies design-system vocabulary and places variant information before state; it does not define a Storybook standard.
+**Documented mechanisms:** Storybook's [naming guide](https://storybook.js.org/docs/writing-stories/naming-components-and-hierarchy) supports slash-separated sidebar titles and hoists a sole story when its display name exactly matches the last segment of the title. The [CSF reference](https://storybook.js.org/docs/writing-stories/csf) derives a default display name from the export in start case. Set the story’s `name` to change the label while preserving the export. The [structuring guide](https://storybook.js.org/blog/structuring-your-storybook/) distinguishes component feature stories covering states/variants from recipe stories composing components. [Figma's variant guide](https://www.figma.com/best-practices/creating-and-organizing-variants/) recommends properties aligned with code props and warns against unmanageable permutations. [Zeroheight's naming guide](https://help.zeroheight.com/hc/en-us/articles/36473861846043-Naming-conventions-for-your-design-system) supplies design-system vocabulary and places variant information before state; it does not define a Storybook standard.
 
 **Proposed naming contract:**
 
