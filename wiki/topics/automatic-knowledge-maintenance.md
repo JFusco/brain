@@ -537,3 +537,7 @@ The [frontend review](../journal/2026-12-20-design-context.md) records the sourc
 ## December 20 React review
 
 The [React review](../journal/2026-12-20-react-loading.md) records the source checks for loading boundaries and motion features.
+
+## December 20 TypeScript review
+
+The [TypeScript review](../journal/2026-12-20-typescript-layout.md) records the source checks for import ownership and package optimization.
