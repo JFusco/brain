@@ -1,7 +1,7 @@
-# Graph Report - brain  (2026-12-20)
+# Graph Report - brain  (2026-12-21)
 
 ## Corpus Check
-- 294 files · ~89,537 words
+- 294 files · ~89,572 words
 - Verdict: corpus is large enough that graph structure adds value.
 
 ## Summary
@@ -10,7 +10,7 @@
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `4535de2d`
+- Built from commit: `4adbcd4f`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -288,15 +288,15 @@ Nodes (6): checkout(), event(), revision(), revisionRows(), states, time()
 _Questions this graph is uniquely positioned to answer:_
 
 - **Why does `element()` connect `element` to `button`, `panel.js`, `lib/controls.js`, `office.js`, `outcome-graph.js`, `memory/activity.js`, `$`, `baseline.js`, `setup-clients.js`, `styleguide.js`, `record.js`, `setup.js`, `revisions.js`?**
-  _High betweenness centrality (0.199) - this node is a cross-community bridge._
+  _High betweenness centrality (0.202) - this node is a cross-community bridge._
 - **Should `hosted/setup.mjs` be split into smaller, more focused modules?**
   _Cohesion score 0.05945945945945946 - nodes in this community are weakly interconnected._
 - **Why does `catalog()` connect `sha` to `hosted/setup.mjs`, `readJSON`, `lib/controls.js`, `writeJSON`?**
-  _High betweenness centrality (0.135) - this node is a cross-community bridge._
+  _High betweenness centrality (0.132) - this node is a cross-community bridge._
 - **Should `ref_node_path` be split into smaller, more focused modules?**
   _Cohesion score 0.1002921129503408 - nodes in this community are weakly interconnected._
 - **Why does `notice()` connect `lib/controls.js` to `sha`, `element`, `panel.js`, `$`?**
-  _High betweenness centrality (0.134) - this node is a cross-community bridge._
+  _High betweenness centrality (0.132) - this node is a cross-community bridge._
 - **Should `refresh-issue-state.cjs` be split into smaller, more focused modules?**
   _Cohesion score 0.14482758620689656 - nodes in this community are weakly interconnected._
 - **Should `plans.cjs` be split into smaller, more focused modules?**
