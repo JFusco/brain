@@ -529,3 +529,7 @@ The [Storybook review](../journal/2026-12-20-storybook-evidence.md) records the 
 ## December 20 accessibility review
 
 The [accessibility review](../journal/2026-12-20-accessible-controls.md) records the source checks for focus visibility and image alternatives.
+
+## December 20 design handoff review
+
+The [frontend review](../journal/2026-12-20-design-context.md) records the source checks for design evidence and artwork placement.
