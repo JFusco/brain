@@ -3,10 +3,10 @@ title: "Confirm Launch allowance scope before consolidating sites"
 format: "playbook"
 domain: "cms/contentstack"
 aliases: ["Launch quotas", "multisite hosting capacity", "Launch entitlement"]
-evidence_date: "2026-11-09"
-reviewed_at: "2026-11-09"
+evidence_date: "2026-12-20"
+reviewed_at: "2026-12-20"
 applicability: "Contentstack Launch capacity planning; the organization's current agreement, plan and project configuration determine applicable allowances"
-provenance: "contentstack-docs@1bbcba6a610fa0f5d9e5da1016725d7462d0a92c09ef754a2747f506db6abcb9; official Launch definitions page read 2026-11-09; proposed planning recommendation, no contract or tenant validation"
+provenance: "contentstack-docs@a9723d3e48877ff69356a4c1d756f529a821627cdc0e7ee28e026b4d239347dc; prior Contentstack index 1bbcba6a610fa0f5d9e5da1016725d7462d0a92c09ef754a2747f506db6abcb9; official Launch definitions page read 2026-11-09 and 2026-12-20; proposed planning recommendation, no contract or tenant validation"
 status: "current"
 versions: []
 ---
@@ -19,14 +19,14 @@ Use before placing multiple sites in a shared Launch project/repository or estim
 
 ## What to do
 
-**Documented:** [Launch definitions](https://www.contentstack.com/docs/launch/launch-definitions-and-core-concepts) distinguishes build and server execution time, describes GB-hours, and directs plan-specific allocations to the applicable Services Description or representative. It describes origin-to-CDN bandwidth separately from overall Contentstack organization bandwidth. Its statement that build and server execution draw from the same allocation must not silently override different terms in an applicable agreement.
+**Documented:** [Launch definitions](https://www.contentstack.com/docs/launch/launch-definitions-and-core-concepts) describe a shared allocation for builds and server execution, measured in GB-hours (memory in GB × hours used). Launch bandwidth counts transfers from origin to CDN on cache misses. Responses served directly from the CDN cache do not count toward it. This allowance is separate from overall Contentstack organization bandwidth. Confirm actual allocations in the applicable Services Description or with a representative.
 
 **Proposed planning procedure:**
 
 1. Record the applicable agreement, measurement period, unit and aggregation level for each resource: organization, project or environment. Separate build time, server execution, origin bandwidth, domains and environments.
 2. Confirm hard limits, fair-use treatment, throttling, overage charges and the approval path for increases independently. No hard technical enforcement does not mean there is no entitlement limit or billable usage.
 3. Resolve contradictions explicitly, such as an organization-wide allowance described alongside a per-project domain count. Obtain current terms before treating either as a capacity input.
-4. Measure expected combined builds and runtime demand, payload sizes, request rates, timeouts and cache/revalidation behavior. Verify that the intended repository, routing and project arrangement supports both sites; a capacity quotation does not establish deployment compatibility.
+4. Estimate build and runtime GB-hours separately and add them for a shared allocation. Split cache hits from misses and measure bytes fetched from origin, especially after revalidation. Check request rates and timeouts separately. Verify that the intended repository, routing and project arrangement supports both sites; a capacity quotation does not establish deployment compatibility.
 5. Keep contractual scope and measured workload together in the decision record. Compare consolidation with separate projects using the same demand assumptions and operational requirements.
 
 ## Evidence and limits
