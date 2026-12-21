@@ -1,4 +1,4 @@
-const BARE_FLAGS = new Set(['current-status', 'include-withdrawn']);
+const BARE_FLAGS = new Set(['current-status', 'include-withdrawn', 'compact']);
 const BOOLEAN_FLAGS = new Set([
   ...BARE_FLAGS,
   'yes',

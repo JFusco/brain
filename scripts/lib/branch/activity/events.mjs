@@ -36,9 +36,11 @@ export async function record({ session, node = '', type, eventId, origin = 'agen
   db.exec('BEGIN IMMEDIATE');
   try {
     const prior = db
-      .prepare('SELECT id,dedupe FROM events WHERE id=? OR dedupe=?')
-      .get(eventId, dedupe);
+      .prepare('SELECT id,dedupe FROM events WHERE id=? OR dedupe=? ORDER BY id=? DESC')
+      .get(eventId, dedupe, eventId);
     if (prior) {
+      if (prior.dedupe !== dedupe)
+        throw new Error('Event ID already used for a different activity');
       db.exec('COMMIT');
       return { recorded: false, duplicate: true };
     }

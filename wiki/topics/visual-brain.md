@@ -21,3 +21,5 @@ Capture arrivals have an independent eight-second effect: violet stars converge 
 ## Domain-aware activity pulses
 
 The [activity pulses journal](../journal/2026-10-24-activity-pulses.md) records lookups and captures naming their domain by hub node, pulses landing at that domain, queued capture nebulas that each complete, a fading per-domain afterglow and a header heartbeat strip.
+
+The [compact CLI consultation](../journal/2026-12-21-compact-consultation.md) can include up to two current note bodies. Ordered activity batches reuse the existing recorder and leave returned results distinct from actual reads.
