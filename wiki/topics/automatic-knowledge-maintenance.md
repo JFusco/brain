@@ -525,3 +525,7 @@ The [asset and interaction review](../journal/2026-12-20-asset-placement.md) rec
 ## December 20 Storybook review
 
 The [Storybook review](../journal/2026-12-20-storybook-evidence.md) records the source checks for story names, template content and browser tests.
+
+## December 20 accessibility review
+
+The [accessibility review](../journal/2026-12-20-accessible-controls.md) records the source checks for focus visibility and image alternatives.
