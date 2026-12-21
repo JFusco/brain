@@ -87,6 +87,29 @@ test('one V2 destination covers the exact current settings for each client', t =
   assert.deepEqual(problems(), []);
 });
 
+test('only the exact desktop request can extend the complete V2 Codex settings', t => {
+  const { file, bytes, valid, argument, problems, write, reject } = withDestination(t);
+  const { hooks } = JSON.parse(valid);
+  const desktop = JSON.parse(boundSettings(bytes, 'codex-desktop', argument)).hooks.Stop;
+  const combined = { ...hooks, PreModelRequest: desktop };
+  const check = events => write(file, JSON.stringify({ hooks: events }, null, 2) + '\n');
+  check(combined);
+  assert.deepEqual(problems(), []);
+
+  const wrongStore = JSON.parse(boundSettings(bytes, 'codex-desktop', argument + 'Other')).hooks
+    .Stop;
+  for (const changed of [
+    { ...combined, PreModelRequest: hooks.Stop },
+    { ...combined, PreModelRequest: wrongStore },
+    { ...combined, SessionEnd: undefined },
+    { ...combined, SessionStart: desktop },
+    { PreModelRequest: desktop },
+  ]) {
+    check(changed);
+    reject();
+  }
+});
+
 test('V2 cannot fall back to a legacy, stale, or mixed command', t => {
   const { pin, digest, file, bytes, write, reject, problems, argument, approval, valid } =
     withDestination(t);
