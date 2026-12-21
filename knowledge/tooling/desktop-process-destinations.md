@@ -3,10 +3,10 @@ title: "Verify desktop tool destinations and process access"
 format: "playbook"
 domain: "tooling"
 aliases: ["helper directory access", "security scoped bookmarks", "explicit write destination"]
-evidence_date: "2026-12-16"
-reviewed_at: "2026-12-16"
+evidence_date: "2026-12-21"
+reviewed_at: "2026-12-21"
 applicability: "Desktop applications launching managed tools; macOS sandbox bookmarks and Node/Electron launch details require separate installed-version checks"
-provenance: "Apple sandbox file access and application launch documentation, Electron app documentation and Node 24 child_process documentation read 2026-12-16; proposed destination and access checks"
+provenance: "Apple sandbox file access and application launch documentation, Electron app documentation and Node 24 child_process documentation read 2026-12-16; proposed destination and access checks; Apple Foundation path resolution and WKWebView file loading read 2026-12-21; existing launch and access references rechecked 2026-12-21"
 status: "current"
 versions: []
 ---
@@ -33,6 +33,22 @@ Use independent disposable destinations to check routing. Launch the reviewed co
 
 **Proposed practice:** test the signed frontend and independently launched helper after relaunch, withdrawal of access and directory replacement. Keep a successful picker action from becoming a blanket claim that every helper operation is connected.
 
+## Check the packaged web view's real entry path
+
+**Documented:** Foundation's [file-URL resolution](https://developer.apple.com/documentation/foundation/nsurl/resolvingsymlinksinpath) resolves available symbolic links and can remove a leading `/private` when the resulting path exists. Different path strings can therefore refer to the same file. Unresolved links can remain. WKWebView's [file-loading method](https://developer.apple.com/documentation/webkit/wkwebview/loadfileurl(_:allowingreadaccessto:)) separately takes the content URL and the file or directory it may read.
+
+**Proposed:** use the same reviewed bundle-root resolver in the normal launch path and the test host. Resolve the root before deriving resource locations, then apply the application's containment and internal-symlink checks. Normalizing a path is not proof of provenance, containment or OS access; do not weaken those checks to make a string comparison pass.
+
+Directly launch the signed packaged app from a disposable build location as well as the test host. Check an expected heading and a working control inside the web view. A valid signature, running process or window frame does not establish that bundled HTML loaded. Keep this loading check separate from persistent access and helper-process checks.
+
+## Display saved grants and recorded activity separately
+
+**Proposed:** read permission records and event history independently and label each column with its source and scope. If one source is unavailable, retain valid values from the other. A saved grant, a recorded event and a current successful operation answer different questions; reserve a live-connection indicator for a direct, recent measurement.
+
+When an event identifies only a product family, show that shared activity once instead of attributing it to every launcher. Keep distinct grants visible. Distinguish no permission, no recorded events and unavailable evidence rather than turning any of them into zero or disconnected.
+
+Check populated rows and expected counts with synthetic fixtures: events without a grant, grants without events, an unavailable source, distinct folders and launchers, ambiguous shared activity, and a moved or unavailable folder. Assert the surviving column and visible labels. A screen that opens without overflow can still show an error instead of the expected table. These are proposed presentation checks, not evidence that a live integration works.
+
 ## Evidence and limits
 
-No signed application, bookmark transfer or destination-isolation test was performed. Confirm sandbox entitlements, deployment target, host command parser and actual process topology. These procedures do not authorize directory access or writes. For received data, use [external-event validation](external-event-validation.md) independently from destination selection.
+No signed application launch, status-table implementation, bookmark transfer or destination-isolation test was performed during this documentation review. Confirm sandbox entitlements, deployment target, host command parser and actual process topology. These procedures do not authorize directory access or writes. For received data, use [external-event validation](external-event-validation.md) independently from destination selection.
