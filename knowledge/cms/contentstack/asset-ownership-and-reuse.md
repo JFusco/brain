@@ -27,9 +27,9 @@ Use this before a large import or when editors cannot reliably find, maintain or
 
 ## Evidence and limits
 
-**Documented.** [Getting Started with Assets](https://www.contentstack.com/docs/assets/getting-started-with-assets) describes spaces, metadata and links to multiple CMS stacks for the newer Assets service. Workspaces support experiments within a space. The guide advises against using them for separate sites or brands.
+**Documented.** [Getting Started with Assets](https://www.contentstack.com/docs/assets/getting-started-with-assets) describes spaces, metadata and links to multiple CMS stacks for the newer Assets service. Workspaces support experiments within a space. Use separate spaces for separate websites or brands. Contentstack does not support substituting workspaces for spaces.
 
-**Proposed.** When editors need to reuse one library across sites, check which stacks can link to the shared space before duplicating files. Verify availability and field support separately for ordinary stack assets.
+**Proposed.** Where the Assets service is enabled and editors need one library across sites, check which stacks can link to the shared space before duplicating files. Do not infer Assets-service entitlements, cross-stack linking or metadata field support from ordinary stack assets. Verify entitlement and field support for the service in use.
 
 **Documented, checked December 14 and 20, 2026.** The guide illustrates a sample taxonomy. Its support note lists only single-line, number and group fields and describes the remaining illustrated types as forthcoming. **Proposed:** check supported types before designing rights, expiry or locale metadata; an example field is not evidence that its type is available.
 

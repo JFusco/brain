@@ -19,7 +19,7 @@ Use this when one field selection should change an author's available fields or 
 
 ## What to do
 
-**Documented:** Contentstack's [field visibility limitations](https://www.contentstack.com/docs/headless-cms/limitations-of-field-visibility-rules) allow at most ten rules per content type, five conditions per rule and five target fields per rule. Taxonomy fields cannot be operands. Fields marked Multiple are also excluded as operands. Check the complete list for the actual model.
+**Documented:** Contentstack's [field visibility limitations](https://www.contentstack.com/docs/headless-cms/limitations-of-field-visibility-rules) allow at most ten rules per content type, five conditions per rule and five target fields per rule. Taxonomy fields cannot be operands. Fields marked Multiple and several other field types are also excluded as operands. Check the complete list for the actual model.
 
 **Documented.** Check the target as well. Contentstack disallows mandatory fields and fields with validation such as a character limit or regular expression as targets. A field can be targeted only once per content type, including rules inherited from Global fields. Edit an inherited rule in the Global field.
 
