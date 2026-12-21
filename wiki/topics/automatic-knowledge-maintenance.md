@@ -561,3 +561,7 @@ The [OpenAI review](../journal/2026-12-20-openai-guidance.md) records the source
 ## December 20 Claude model review
 
 The [Claude output review](../journal/2026-12-20-claude-output.md) records the source checks for model selection and structured responses.
+
+## December 20 Claude context review
+
+The [Claude context review](../journal/2026-12-20-claude-context.md) records the source checks for rule discovery and cache accounting.
