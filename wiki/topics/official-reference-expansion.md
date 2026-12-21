@@ -97,7 +97,9 @@ The repository archive exceeded the existing 64 MiB download cap and was refused
 
 ## pnpm
 
-[Issue 203](https://github.com/JFusco/brain/issues/203) adds pnpm to Tooling from its single sitemap. Current-major docs sit at the site root (12.x at registration), so the source includes `/` and excludes the `/10.x` versioned docs, the `/11.x` sitemap entries (which redirect to the root), blog, `/r/` redirect shortcuts and donation and logo pages; the site homepage remains as an entry. Brain itself pins pnpm 10, a reminder that rolling current-major docs need version confirmation.
+[Issue 203](https://github.com/JFusco/brain/issues/203) adds pnpm to Tooling from its single sitemap. Current-major docs sit at the site root (12.x at registration), so the source includes `/` and excludes the `/10.x` versioned docs, the `/11.x` sitemap entries (which redirect to the root), blog, `/r/` redirect shortcuts and donation and logo pages; the site homepage remains as an entry. At registration Brain pinned pnpm 10. Check the package manifest for the current pin.
+
+[Issue 712](https://github.com/JFusco/brain/issues/712) keeps the stable pnpm documentation at the root and the separate pnpr pages. The 13.x preview joins the existing version exclusions. Check the root version and versioned paths at the next major release.
 
 ## Turborepo
 

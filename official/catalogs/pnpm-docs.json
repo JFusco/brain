@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "source": "pnpm-docs",
-  "revision": "061d48f90e9950e3ccaa694d144b89f0ffa42f5362ac49c17d907a0e0af4e4e0",
+  "revision": "ae2601f687a15085333e94128231b69de10a4afa8af785e7a3c5d26933de13fd",
   "origin": "https://pnpm.io/sitemap.xml",
   "skills": [],
   "docs": [],
@@ -885,6 +885,11 @@
       "title": "symlinked node modules structure",
       "url": "https://pnpm.io/symlinked-node-modules-structure",
       "fetchUrl": "https://pnpm.io/symlinked-node-modules-structure"
+    },
+    {
+      "title": "tools",
+      "url": "https://pnpm.io/tools",
+      "fetchUrl": "https://pnpm.io/tools"
     },
     {
       "title": "typescript",
