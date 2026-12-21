@@ -3,12 +3,12 @@ title: "Plan SitecoreAI migration evidence and dependencies"
 format: "playbook"
 domain: "cms/sitecore-ai"
 aliases: ["serialization transport", "deferred media", "mapping evidence", "migration acceptance"]
-evidence_date: "2026-12-06"
-reviewed_at: "2026-12-06"
+evidence_date: "2026-12-20"
+reviewed_at: "2026-12-20"
 status: "current"
 versions: []
 applicability: "Proposed planning for authored content in existing SitecoreAI models; target server, CLI, plugin and rendering SDK versions must be confirmed"
-provenance: "sitecoreai-docs@bb9cdff351bb6be5d201eadb1cd524f623a5e6074657450b2e90473e8d8f1280; linked official serialization, Authoring, transfer, Preview/Delivery and media pages rechecked 2026-12-06; api-docs.sitecore.com and the business-user media page are outside this registered developer catalog; proposed practices, no connected acceptance"
+provenance: "sitecoreai-docs@89dd7e6d16a5292cc7669cad46a302bac56894cc898355657cc311706555f2ee; official serialization, Authoring, transfer, media and Edge references checked 2026-12-20; previous index bb9cdff351bb6be5d201eadb1cd524f623a5e6074657450b2e90473e8d8f1280; linked official serialization, Authoring, transfer, Preview/Delivery and media pages rechecked 2026-12-06; api-docs.sitecore.com and the business-user media page are outside this registered developer catalog; proposed practices, no connected acceptance"
 ---
 
 # Plan SitecoreAI migration evidence and dependencies
@@ -35,9 +35,9 @@ Deferred-reference syntax is application-specific, not a Sitecore wire format. P
 
 ### Choose the media upload route by its contract
 
-**Documented:** the [Content Transfer API](https://api-docs.sitecore.com/sai/content-transfer-api/section/migrating-content/wait-for-the-transfer-to-be-ready) moves content between SitecoreAI environments in chunks. Chunks can be retrieved in parallel and saved in parallel with retrieval, but every chunk must be saved before the chunk set completes. The [Item Transfer API](https://api-docs.sitecore.com/sai/item-transfer-api/section/migrating-content/monitor-the-transfer) consumes the generated `.raif` files, each representing one item or an item with its descendants.
+**Documented:** the [Content Transfer API](https://api-docs.sitecore.com/sai/content-transfer-api/section/migrating-content/wait-for-the-transfer-to-be-ready) moves content between SitecoreAI environments in chunks. Chunks can be retrieved in parallel and saved in parallel with retrieval, but every chunk must be saved before the chunk set completes. The destination needs the same parent chain with matching item IDs. A transfer can succeed without the item appearing in the content tree if those parents are missing. The [Item Transfer API](https://api-docs.sitecore.com/sai/item-transfer-api/section/migrating-content/monitor-the-transfer) consumes the generated `.raif` files, each representing one item or an item with its descendants.
 
-**Proposed:** treat the per-file `uploadMedia` sequence, editor uploads and environment transfer as separate contracts. Use environment transfer for supported environment-to-environment moves, not as a route for loose source files; do not invent `.raif` generation for them. Do not infer that the authoring upload accepts archives or several binaries per request from what an editor UI offers. The authoring pages reviewed for this note state no concurrent-upload limit, which is an absence of guidance, not permission. Before parallelizing uploads, seek endpoint-specific vendor guidance; start from one operation at a time, serialize shared folder creation, record pending attempts before dispatch and read every result back. Compare complete verified applies, not raw upload time. Parallel chunk transfer does not establish parallel Authoring API behavior.
+**Proposed:** before an environment transfer, compare ancestor IDs and include any missing parents in the authorized scope. Treat the per-file `uploadMedia` sequence, editor uploads and environment transfer as separate contracts. Use environment transfer for supported environment-to-environment moves, not as a route for loose source files; do not invent `.raif` generation for them. Do not infer that the authoring upload accepts archives or several binaries per request from what an editor UI offers. The authoring pages reviewed for this note state no concurrent-upload limit, which is an absence of guidance, not permission. Before parallelizing uploads, seek endpoint-specific vendor guidance; start from one operation at a time, serialize shared folder creation, record pending attempts before dispatch and read every result back. Compare complete verified applies, not raw upload time. Parallel chunk transfer does not establish parallel Authoring API behavior.
 
 ### Wait for transfer completion before accepting the result
 
@@ -47,7 +47,7 @@ Deferred-reference syntax is application-specific, not a Sitecore wire format. P
 
 ### Keep Authoring and Delivery rate limits separate
 
-**Documented; rechecked December 6, 2026:** the [Authoring/Management limitations page](https://doc.sitecore.com/sai/en/developers/sitecoreai/content-modeling-and-presentation/sitecore-authoring-and-management-graphql-api/limitations-of-the-graphql-authoring-and-management-api.html) lists unsupported subscriptions, Security API user creation/deletion and GET requests; that page publishes no request-rate limit. The [Experience Edge limitations](https://doc.sitecore.com/sai/en/developers/sitecoreai/experience-edge/limitations-and-restrictions-of-experience-edge.html) separately document Delivery GraphQL's 80 requests/second, 429 responses and rate-limit headers. This Delivery figure does not establish an Authoring API allowance.
+**Documented; rechecked December 20, 2026:** the [Authoring/Management limitations page](https://doc.sitecore.com/sai/en/developers/sitecoreai/content-modeling-and-presentation/sitecore-authoring-and-management-graphql-api/limitations-of-the-graphql-authoring-and-management-api.html) lists unsupported subscriptions, Security API user creation/deletion and GET requests; that page publishes no request-rate limit. The [Experience Edge limitations](https://doc.sitecore.com/sai/en/developers/sitecoreai/experience-edge/limitations-and-restrictions-of-experience-edge.html) separately document Delivery GraphQL's 80 requests/second, 429 responses and rate-limit headers. This Delivery figure does not establish an Authoring API allowance.
 
 **Proposed:** retain serial authoring as a conservative starting policy while endpoint-specific limits are uncertain. Seek applicable vendor guidance or support confirmation before tuning parallel writes, and use bounded authorized measurements rather than treating a documented ceiling alone as a safe concurrency setting. Measure local versus HTTP cost first using [batch attribution](../../performance/batch-time-and-history-indexes.md). An unpublished limit may exist; serial success does not establish parallel behavior. The linked documentation was rechecked for this note; it does not establish a tenant-specific throughput allowance.
 

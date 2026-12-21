@@ -3,10 +3,10 @@ title: "Verify component fit and structured authoring"
 format: "playbook"
 domain: "cms/sitecore-ai"
 aliases: ["native component eligibility", "parent slot permissions", "structured authoring measurement"]
-evidence_date: "2026-11-17"
-reviewed_at: "2026-11-17"
+evidence_date: "2026-12-20"
+reviewed_at: "2026-12-20"
 applicability: "SitecoreAI headless component mapping and CMS migration review; inspect the actual destination library, deployed frontend and template configuration; installed SDK versions unknown"
-provenance: "sitecoreai-docs@990c292d5263b8072170408901f746c55a1e01403696b69cbf36e52f92467d77; official variant documentation read 2026-11-17; sanitized proposed mapping and measurement practices"
+provenance: "sitecoreai-docs@89dd7e6d16a5292cc7669cad46a302bac56894cc898355657cc311706555f2ee; official variant procedure checked 2026-12-20; previous index 990c292d5263b8072170408901f746c55a1e01403696b69cbf36e52f92467d77; official variant documentation read 2026-11-17; sanitized proposed mapping and measurement practices"
 status: "current"
 versions: []
 ---
@@ -25,7 +25,7 @@ Use when replacing source galleries, navigation groups, directories or integrati
 
 **Proposed:** keep component registration, frontend implementation, site/page-template eligibility, exact parent-slot permission and observed browser behavior as separate evidence. A component name or column ratio cannot establish legal placement. Inspect fields, inherited defaults, rendering parameters, named variants and child-slot definitions separately. Select a permitted composition that preserves meaningful image, title, link, target and ordering roles.
 
-**Proposed:** pilot the selected variant in its actual page context with representative item counts and normal editor controls. Verify displayed images, usable link actions and the result of a representative author edit. Record incomplete fit as unfinished work for that configuration, not a universal platform restriction. Reuse a verified mapping inventory at the same known revision; refresh affected evidence after schema, configuration or deployment changes. This does not require a second discovery engine. Keep [field/SDK contract provenance](../../tooling/cms-rendering-contract-provenance.md) separate from these placement checks.
+**Proposed:** if the expected variant is missing in Page builder, compare the name in code with the Variant Definition and check the page template in Variant Details before changing the content model. Pilot the selected variant in its actual page context with representative item counts and normal editor controls. Verify displayed images, usable link actions and the result of a representative author edit. Record incomplete fit as unfinished work for that configuration, not a universal platform restriction. Reuse a verified mapping inventory at the same known revision; refresh affected evidence after schema, configuration or deployment changes. This does not require a second discovery engine. Keep [field/SDK contract provenance](../../tooling/cms-rendering-contract-provenance.md) separate from these placement checks.
 
 ### Measure active source features
 
