@@ -585,3 +585,7 @@ The [test evidence review](../journal/2026-12-21-test-cost.md) records the sourc
 ## December 21 capture review
 
 The [capture review](../journal/2026-12-21-capture-boundaries.md) records the source checks for UI state, vision inputs and navigation.
+
+## December 21 operations review
+
+The [operations review](../journal/2026-12-21-workflow-counts.md) records the source checks for vendor progress and workflow accounting.
