@@ -499,3 +499,7 @@ The [Contentstack review](../journal/2026-12-20-contentstack-review.md) records 
 The [Contentstack modeling review](../journal/2026-12-20-contentstack-modeling.md) records the source checks for delivery types, field visibility and asset ownership.
 
 The [Contentstack operations review](../journal/2026-12-20-contentstack-operations.md) records the source checks for Kickstart, Launch capacity and branch isolation.
+
+## December 20 Optimizely review
+
+The [Optimizely ownership review](../journal/2026-12-20-optimizely-ownership.md) records the source checks for media placement and shared editorial ownership.
