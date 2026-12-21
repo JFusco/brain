@@ -152,12 +152,8 @@ export function detail(item, change, consult, records) {
     }),
     button('Consult Brain', consult),
   );
-  card.append(
-    controls,
-    element(
-      'p',
-      'A receiving binding can retrieve a continuation after you confirm the exact preview.',
-    ),
-  );
+  card.append(controls);
+  if (item.status !== 'claimed' && item.reviewHandoff)
+    card.append(element('p', 'Review and confirm the preview before sharing this continuation.'));
   return card;
 }

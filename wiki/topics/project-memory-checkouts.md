@@ -7,3 +7,5 @@ Knowledge remains available without pairing. The view switch disables the underl
 The local viewer owns history and outcomes. A separate client status surface cannot supply evidence for an outcome.
 
 Graph and Timeline share the same checkout permissions. During a refresh, hide the previous reading until the latest request confirms access. A late reply cannot replace a newer result. Keep report selection and inspector actions tied to the same response.
+
+[Project Memory companion support](../journal/2026-12-21-viewer-capabilities.md) keeps optional controls and instructions tied to the features offered by the paired runtime.
