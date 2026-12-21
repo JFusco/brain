@@ -84,7 +84,12 @@ for (const [total, setup] of [
     });
     await viewer.pair();
     await viewer.select('Choose a project', key);
-    const help = viewer.get('Missing a Codex chat?').parent;
+    viewer.get('Recorded activity');
+    viewer.get(
+      'All worktrees · ' + total + ' records · Saved tasks are separate in the Project Memory app.',
+    );
+    if (!total) viewer.get('No recorded activity on this page.');
+    const help = viewer.get('Why is a saved chat missing?').parent;
     assert.equal(help.open, total === 0);
     assert.equal(
       [...help.descendants()].some(row => row.textContent?.includes('Choose Set up')),

@@ -17,7 +17,6 @@ export function connections(links) {
     if (!agents.has(agent))
       agents.set(agent, {
         label: agent,
-        caption: agentTotal + ' saved',
         filter: { agent },
         count: agentTotal,
       });

@@ -31,7 +31,7 @@ export async function explore(
   const { project } = state;
   const header = element('div', '');
   header.className = 'pm-line pm-motion-bar';
-  const toolbar = segments('Project activity display');
+  const toolbar = segments('Recorded activity display');
   const canvas = element('div', '');
   canvas.className = 'pm-system';
   const title = element('div', '');
@@ -54,7 +54,7 @@ export async function explore(
     pressSegment(toolbar, isGraph ? showGraph : showList);
   }
   toolbar.append(showGraph, showList);
-  title.append(element('h2', 'Project activity'), summary);
+  title.append(element('h2', 'Recorded activity'), summary);
   const actions = element('div', '');
   actions.className = 'pm-line';
   actions.append(toolbar);
@@ -98,7 +98,8 @@ export async function explore(
       summary.textContent =
         'All worktrees · ' +
         total +
-        (total === 1 ? ' retained task record' : ' retained task records');
+        (total === 1 ? ' record' : ' records') +
+        ' · Saved tasks are separate in the Project Memory app.';
       if (!stats.firstElementChild) coverage.open = data.totals.total === 0;
       showFolderCounts(folders, data.codexFolders, reviewFolder);
       stats.replaceChildren(figures(data.totals));
@@ -115,13 +116,7 @@ export async function explore(
       if (offset) footer.append(button('Newer tasks', () => show(offset - 5)));
       if (data.more) footer.append(button('Older tasks', () => show(offset + 5)));
       if (!data.links.length) {
-        canvas.replaceChildren(
-          element(
-            'p',
-            'No task records on this page. Agent activity and handoff checkpoints appear here when saved.',
-          ),
-          footer,
-        );
+        canvas.replaceChildren(element('p', 'No recorded activity on this page.'), footer);
         return;
       }
       active = graph(data.links, state, view, fetchData, fail);

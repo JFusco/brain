@@ -6,6 +6,12 @@ From the Project Memory repository, run `pnpm run memory viewer`. Keep the compa
 
 Pairing lets you browse what the companion exposes. It does not enroll another checkout or start recording. If the project is missing, check that it is enabled in Project Memory, then select **Refresh**.
 
+## Recorded activity and Saved tasks
+
+Brain shows **Recorded activity** from the paired companion. The graph and timeline count records, so one task can contribute several records. A chat can appear in **Saved tasks** in the Project Memory Mac app without an activity record in Brain. The worktree and task picker is not a list of all saved chats.
+
+If a chat is missing, check **Saved tasks** in the Mac app and confirm the project and folder. The app reads **Saved access** from the saved tasks folder and **Last activity** from the activity folder. The timestamp tells you when a record was made. It cannot tell you whether a client is connected now. **Refresh** in Brain checks for new records without importing past chats.
+
 ## Browse the project
 
 - Use **Graph** to explore recorded work across worktrees. Select **Timeline** to browse individual records.

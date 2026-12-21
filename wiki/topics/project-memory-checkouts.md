@@ -9,3 +9,5 @@ The local viewer owns history and outcomes. A separate client status surface can
 Graph and Timeline share the same checkout permissions. During a refresh, hide the previous reading until the latest request confirms access. A late reply cannot replace a newer result. Keep report selection and inspector actions tied to the same response.
 
 [Project Memory companion support](../journal/2026-12-21-viewer-capabilities.md) keeps optional controls and instructions tied to the features offered by the paired runtime.
+
+[Recorded activity and saved tasks](../journal/2026-12-21-recorded-activity.md) distinguishes the activity shown by Brain from the Mac app’s saved task list. A previous event cannot establish a current connection.

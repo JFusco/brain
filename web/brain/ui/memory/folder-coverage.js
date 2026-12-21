@@ -45,13 +45,16 @@ export function missingChat(hasSetup) {
   const help = element('details', '');
   help.className = 'pm-folder-coverage';
   help.append(
-    element('summary', 'Missing a Codex chat?'),
-    element('p', 'Check that the project and working folder match the chat, then select Refresh.'),
+    element('summary', 'Why is a saved chat missing?'),
+    element(
+      'p',
+      'A chat can appear in Saved tasks without any recorded activity. Check the project and working folder, then select Refresh.',
+    ),
     element(
       'p',
       hasSetup
         ? 'Choose Set up in the project picker to check activity permissions for the listed folder. Earlier chats are not imported.'
-        : 'Only recorded activity appears here. Refresh checks for new records without importing past chats.',
+        : 'Refresh checks for new records. It does not import past chats.',
     ),
   );
   return help;

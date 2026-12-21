@@ -42,9 +42,12 @@ export function graph(links, state, view, fetchData, fail) {
       const pick = button('', () => select(node));
       pick.setAttribute(
         'aria-label',
-        titles[i] + ' · ' + node.label + ' · ' + node.caption + ' · ' + recordCount(node.count),
+        [titles[i], node.label, node.caption, recordCount(node.count)].filter(Boolean).join(' · '),
       );
-      pick.append(element('strong', node.label), element('small', node.caption));
+      pick.append(
+        element('strong', node.label),
+        element('small', node.caption ?? recordCount(node.count)),
+      );
       nodes.set(node, pick);
       rail.append(pick);
     }
@@ -94,7 +97,10 @@ export function graph(links, state, view, fetchData, fail) {
       detail.append(
         element(
           'small',
-          'Last activity · ' + new Date(item.created).toLocaleString() + ' · ' + item.agent,
+          'Last recorded activity · ' +
+            new Date(item.created).toLocaleString() +
+            ' · ' +
+            item.agent,
         ),
       );
     } catch (error) {
