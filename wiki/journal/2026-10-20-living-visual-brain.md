@@ -1,6 +1,7 @@
 ---
 title: "Build the living visual Brain"
 topics: [visual-brain]
+plans: ["2026-10-20-living-visual-brain-13ece996ca.md"]
 ---
 
 # Build the living visual Brain

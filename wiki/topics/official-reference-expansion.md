@@ -7,6 +7,8 @@ aliases: ["browser references", "official source additions"]
 
 Each source is delivered in its own issue-linked registration PR. Catalogs contain links and metadata; upstream page bodies are retrieved selectively, never mirrored or executed. Google Search Central is excluded by Joe's request.
 
+The entries below describe registration decisions. Check [official coverage](../../README.md#official-coverage), the [registry](../../official/sources.json) and the [lock](../../official/sources.lock.json) for current scope and revisions. See [local maintenance](automatic-knowledge-maintenance.md#official-references) for refresh and registration rules.
+
 ## MDN browser platform
 
 [Issue 119](https://github.com/JFusco/brain/issues/119) registers a bounded English sitemap subset under Frontend: HTML, CSS guides, JavaScript guides, HTTP, Fetch, Intersection Observer and Baseline. The 1,500-page and four-index limits refuse partial catalogs. MDN is publisher-maintained documentation; technical standards and project browser requirements retain their own authority. Baseline availability does not establish accessibility, usability or project acceptance.
@@ -99,7 +101,7 @@ The repository archive exceeded the existing 64 MiB download cap and was refused
 
 [Issue 203](https://github.com/JFusco/brain/issues/203) adds pnpm to Tooling from its single sitemap. Current-major docs sit at the site root (12.x at registration), so the source includes `/` and excludes the `/10.x` versioned docs, the `/11.x` sitemap entries (which redirect to the root), blog, `/r/` redirect shortcuts and donation and logo pages; the site homepage remains as an entry. At registration Brain pinned pnpm 10. Check the package manifest for the current pin.
 
-[Issue 712](https://github.com/JFusco/brain/issues/712) keeps the stable pnpm documentation at the root and the separate pnpr pages. The 13.x preview joins the existing version exclusions. Check the root version and versioned paths at the next major release.
+[Issue 712](https://github.com/JFusco/brain/issues/712) keeps the stable pnpm documentation at the root and the separate pnpr pages. The 13.x preview joins the existing version exclusions. Check the root version and versioned paths at the next major release. See the [stable catalog review](../journal/2026-12-21-pnpm-stable-catalog.md).
 
 ## Turborepo
 
@@ -157,14 +159,14 @@ The [source expansion review journal](../journal/2026-10-25-source-expansion-rev
 
 [Issue 256](https://github.com/JFusco/brain/issues/256) registers `anthropic-agent-docs` in Tooling from Anthropic's platform index, filtered to models, prompting, context, skills, tools and evaluation. Six explicit Claude Code pages cover instructions/rules, skills, best practices, model configuration, hooks and settings. The catalog has a 300-page and one-index ceiling, contains links/metadata only, and never installs skills. The requested skill-building PDF remains a website pointer because the text catalog excludes PDFs.
 
-Two dated notes distinguish vendor model positioning and effort tradeoffs from proposed task evaluations, and explain skill/reference structure separately from instructions and enforced permissions. They preserve the efficiency-first versus capability-first selection paths and client/version limits. No model benchmark, loader exercise or skill execution is claimed.
+The [registration](../journal/2026-10-27-anthropic-agent-guidance.md) led to separate notes on [Claude model selection](../../knowledge/tooling/claude-model-selection.md) and [skill authoring](../../knowledge/tooling/claude-skills-and-rules.md). They preserve the efficiency-first versus capability-first selection paths and client/version limits. No model benchmark, loader exercise or skill execution is claimed.
 
 ## OpenAI model and agent guidance
 
 [Issue 257](https://github.com/JFusco/brain/issues/257) registers `openai-agent-docs` in Tooling from the official API guides index, with selected current model pages and ChatGPT/Codex authoring/configuration references. The source allows only `developers.openai.com` and `learn.chatgpt.com`, with a 400-page and one-index ceiling. The index is not recursively crawled, and endpoint-reference trees are outside this registration. Catalog contents are links/metadata; no vendor bodies, skills or rules are installed.
 
-Two dated notes cover current general-purpose GPT-6/GPT-6.1 strengths and tradeoffs, reasoning/tool boundaries, and skill/reference/instruction/command-rule authoring. They complement the Claude notes by preserving provider and product distinctions, including Codex startup discovery versus API request construction. Model choices remain vendor guidance and proposed evaluation practice; no performance or loader acceptance is claimed. An unavailable best-practices page was omitted after the official index target also returned 404; the private discovery receipt retains that failure.
+The [registration](../journal/2026-10-27-openai-agent-guidance.md) led to separate notes on [OpenAI model selection](../../knowledge/tooling/openai-model-selection.md) and [skill and rule authoring](../../knowledge/tooling/openai-skills-and-rules.md). They complement the Claude notes by preserving provider and product distinctions, including Codex startup discovery versus API request construction. Model choices remain vendor guidance and proposed evaluation practice; no performance or loader acceptance is claimed. An unavailable best-practices page was omitted after the official index target also returned 404; the private discovery receipt retains that failure.
 
 ## Restore Optimizely product catalogs
 
-[Issue 708](https://github.com/JFusco/brain/issues/708) requires the published Optimizely directory to list every configured product section. The loader visits only the registered API, documentation and release-note indexes. Any missing or empty section blocks replacement of that product catalog.
+[Issue 708](https://github.com/JFusco/brain/issues/708) requires the published Optimizely directory to list every configured product section. The loader visits only the registered API, documentation and release-note indexes. Any missing or empty section blocks replacement of that product catalog. See the [section index repair](../journal/2026-12-21-optimizely-section-indexes.md).

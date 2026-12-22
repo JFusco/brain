@@ -1,6 +1,7 @@
 ---
 title: "Register stable Playwright documentation"
 topics: [official-reference-expansion]
+plans: ["2026-10-22-register-stable-playwright-documentation-cca258b831.md"]
 ---
 
 # Register stable Playwright documentation

@@ -1,6 +1,7 @@
 ---
 title: "Contentstack kickstart skill applicability"
 topics: [automatic-knowledge-maintenance]
+plans: ["2026-10-20-document-contentstack-kickstart-skill-scope-9925226d30.md"]
 ---
 
 # Contentstack kickstart skill applicability

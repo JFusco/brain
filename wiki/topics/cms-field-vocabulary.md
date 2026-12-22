@@ -5,12 +5,12 @@ title: "CMS field vocabulary"
 # CMS field vocabulary
 
 Brain reads the published `cms-field-vocabulary` package as structured reference
-data, with an exact dependency pin and npm integrity lock. The package remains the
+data, pinned in the [manifest](../../package.json) and [pnpm lockfile](../../pnpm-lock.yaml). The package remains the
 owner of native field definitions, value shapes and rendering operations; Brain's
 notes hold separate practical modeling guidance. Tables are not mirrored into
 notes or official catalogs.
 
-`lookup --cms-profile <exact-id>` explicitly opts into one product/version/surface
+[`lookup --cms-profile <exact-id>`](../../README.md#cms-field-vocabulary) explicitly opts into one product/version/surface
 profile. `vocabulary profiles` lists available profiles. Results retain canonical
 field identity, documented/undocumented claim status, official URLs and locators,
 package version, catalog hash and source-lock digest. Wrong domains, unavailable
@@ -24,7 +24,7 @@ npm metadata. The dependency's catalog and manifests remain in ignored
 `node_modules/`. Ordinary lookup omits the vocabulary. `--fetch` continues to fetch
 selected ordinary documentation pages, without revalidating field evidence.
 
-A newly claimed local nightly run performs an advisory npm release check. The
+A newly claimed local nightly run performs an [advisory npm release check](../../scripts/lib/branch/packages/releases.mjs). The
 private receipt retains the result; `maintenance status` reports it. Successful
 checks have a 24-hour window and failures back off for one hour while preserving
 the last good observation and last failure. A detected release never changes the

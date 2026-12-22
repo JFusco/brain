@@ -1,6 +1,7 @@
 ---
 title: "Evidence boundaries for publication, previews and design"
 topics: [automatic-knowledge-maintenance]
+plans: ["2026-12-04-qualify-map-publication-evidence-and-revalidate-model-guidance-39ff7a0b31.md"]
 ---
 
 # Evidence boundaries for publication, previews and design

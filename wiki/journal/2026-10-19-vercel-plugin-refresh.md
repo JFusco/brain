@@ -1,6 +1,7 @@
 ---
 title: "Refresh the Vercel plugin reference catalog"
 topics: [automatic-knowledge-maintenance]
+plans: ["2026-10-19-refresh-the-existing-vercel-plugin-catalog-0d34f8d5c8.md"]
 ---
 
 # Refresh the Vercel plugin reference catalog

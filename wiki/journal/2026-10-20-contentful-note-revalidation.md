@@ -1,6 +1,7 @@
 ---
 title: "Revalidate Contentful and CMS source guidance"
 topics: [automatic-knowledge-maintenance]
+plans: ["2026-10-20-revalidate-two-contentful-related-notes-386f1ba161.md"]
 ---
 
 # Revalidate Contentful and CMS source guidance

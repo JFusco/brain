@@ -4,6 +4,7 @@ date: "2026-10-18"
 topics: ["hosted-maintenance", "automatic-knowledge-maintenance"]
 issue: 'https://github.com/jfusco/brain/issues/45'
 issues: ['https://github.com/jfusco/brain/issues/45']
+plans: ["2026-10-18-restore-private-modes-on-hosted-operational-artifacts-98bc38798a.md"]
 ---
 
 # Restore private modes after hosted artifact download

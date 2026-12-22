@@ -22,8 +22,7 @@ separate identities. Aliases retain their contexts, and accessibility prose stay
 explicitly non-normative. The package is reference data, not an installed skill
 or an executable projection step.
 
-Extracted CMS release detection into `scripts/lib/package-releases.mjs` and reused
-it for UI Design Brain. CMS commands, saved state and its 1.3.0 pin are preserved.
+The shared [release checker](../../scripts/lib/branch/packages/releases.mjs), originally `scripts/lib/package-releases.mjs`, served both CMS vocabulary and [UI Design Brain](../../scripts/lib/branch/packages/ui-patterns.mjs). CMS commands, saved state and its 1.3.0 pin are preserved.
 Each package has separate private state, daily success throttling and one-hour
 failure backoff. Nightly claim records each advisory result, and maintenance
 status reports both. No dependency upgrade or PR creation happens automatically.

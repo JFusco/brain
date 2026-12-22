@@ -1,6 +1,7 @@
 ---
 title: "Register Agent Skills documentation"
 topics: [official-reference-expansion]
+plans: ["2026-10-25-register-agent-skills-documentation-4d7ca782ea.md"]
 ---
 
 # Register Agent Skills documentation
