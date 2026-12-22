@@ -1,6 +1,7 @@
 ---
 title: "Move nightly reference maintenance and review local"
 topics: [automatic-knowledge-maintenance]
+plans: ["2026-10-19-local-nightly-reference-maintenance-and-review-d2b90e939b.md"]
 ---
 
 # Move nightly reference maintenance and review local

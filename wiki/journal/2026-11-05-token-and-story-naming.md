@@ -2,6 +2,7 @@
 title: "Token collisions and story naming guidance"
 date: "2026-11-05"
 topics: ["automatic-knowledge-maintenance"]
+plans: ["2026-11-05-token-and-story-naming-guidance-78f71937d5.md"]
 ---
 
 # Token collisions and story naming guidance

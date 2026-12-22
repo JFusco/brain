@@ -9,6 +9,8 @@ issues: ['https://github.com/jfusco/brain/issues/16']
 
 # Project-scoped lesson capture
 
+> **Retired on October 18.** [Phase 2](2026-10-18-simplification-phase-2.md) removed these adapters and their installation and rollback commands. Use [explicit lesson capture](../../README.md#capture-lessons-from-working-chats) today.
+
 Useful recommendations left in working chats were not reaching Brain unless an agent explicitly captured them or saved them in an eligible harvested artifact. The approved integration closes that submission gap for explicitly enrolled Git projects, without reading conversation stores or installing global instructions.
 
 ## Resulting behavior
@@ -17,11 +19,11 @@ Useful recommendations left in working chats were not reaching Brain unless an a
 
 Agents are instructed to capture up to three useful lessons at substantive planning, investigation, and implementation checkpoints, including documentation-based proposals with clear evidence limits. The helper queues exact bytes privately, submits through the existing scanned capture command with an explicit configured domain, and retains uncertain deliveries. Flush processes at most three entries and stops on unavailable Brain. Quarantined receipts prevent automatic retries. Pending capture and curated publication remain distinct; the daily curator and its scope are unchanged.
 
-Root instruction adapters follow the official Codex project discovery, Claude imports, and Cursor always-applied rule formats linked in [the README](../../README.md#capture-lessons-from-working-chats). Nested overrides, context limits, interruption, permissions, and agent compliance remain practical limits. No live agent acceptance is claimed.
+Root instruction adapters follow the official Codex project discovery, Claude imports, and Cursor always-applied rule formats linked in [the original README](https://github.com/JFusco/brain/blob/a3ed82d9842dc8d284d2ae3f89d3afd2c04bdbb0/README.md#capture-lessons-from-working-chats). Nested overrides, context limits, interruption, permissions, and agent compliance remain practical limits. No live agent acceptance is claimed.
 
 ## Evidence and validation
 
-Implementation is in [integration management](../../scripts/lib/integration.mjs), [the project helper](../../scripts/integration/submit.mjs), [shared instructions](../../scripts/integration/instructions.md), and the existing CLI/capture modules. Syntax checks and official integrity passed. Runtime privacy/content checks passed with no issues or warnings. Scoped wiki discovery passed and found zero candidate plans. Graph generation and wiki integrity passed. Adapter generation was inspected in source; installation previews against another project and live submit/retry/recovery scenarios were not exercised. These checks establish structure and privacy, not live enrollment, agent compliance, or semantic quality.
+The original implementation included [integration management](https://github.com/JFusco/brain/blob/a3ed82d9842dc8d284d2ae3f89d3afd2c04bdbb0/scripts/lib/integration.mjs), [the project helper](https://github.com/JFusco/brain/blob/a3ed82d9842dc8d284d2ae3f89d3afd2c04bdbb0/scripts/integration/submit.mjs), [shared instructions](https://github.com/JFusco/brain/blob/a3ed82d9842dc8d284d2ae3f89d3afd2c04bdbb0/scripts/integration/instructions.md), and the existing CLI/capture modules. Syntax checks and official integrity passed. Runtime privacy/content checks passed with no issues or warnings. Scoped wiki discovery passed and found zero candidate plans. Graph generation and wiki integrity passed. Adapter generation was inspected in source; installation previews against another project and live submit/retry/recovery scenarios were not exercised. These checks establish structure and privacy, not live enrollment, agent compliance, or semantic quality.
 
 No other project was enrolled or modified. No global skill, memory, schedule, backup setting, or published knowledge page was changed. Tests, fixtures, fresh-session checks, dedicated QA, and review-agent audits remain deferred under the v1 procedures. The user subsequently requested the AGENTS Git delivery flow. [Issue 16](https://github.com/JFusco/brain/issues/16) tracks this implementation on its own branch from updated main. Delivery validation and the existing pre-commit privacy guard must pass before commit/push; no project enrollment or deployment is included.
 

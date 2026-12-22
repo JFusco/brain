@@ -15,7 +15,7 @@ Implemented and partial plan archives require evidence and at least one existing
 
 ## Frontmatter relationships
 
-Topic links may be declared with `topics: [topic-slug]`. Journal entries may link archived plans with `plans: [archive-filename.md]`. Every referenced topic and plan must exist; unresolved relationships fail validation.
+Topic links may be declared with `topics: [topic-slug]`. Journal entries may link archived plans with `plans: [archive-filename.md]`. Link each executed plan from the journal entry for the same change. Keep the plan body and its digest intact. Match by delivery evidence and scope before backfilling a missing link. Titles and dates alone can be misleading.
 
 Ordinary relative Markdown links between wiki pages are graph relationships too. Links to code or other files outside `wiki/`, like web citations, do not become nodes or edges.
 
@@ -23,7 +23,8 @@ Ordinary relative Markdown links between wiki pages are graph relationships too.
 
 - `node scripts/wiki/navigate.cjs --intent why|wiring|impact --query "<terms>"` returns the deterministic, byte-counted Markdown itinerary. Use exact `--from`/`--to` IDs after an ambiguous result; never bulk-load the wiki.
 - In Brain, use `WIKI_HOME="$PWD/.state/wiki-plan-scope" node scripts/wiki/discover-plans.cjs` to inspect repository history/plans while excluding home agent session stores. The native hook sets this privacy scope automatically. Do not use unscoped home discovery in this repository.
-- `node scripts/wiki/check.cjs` builds the relationship model in memory and rejects dangling relationships, non-wiki nodes, or executed archives without evidence and a topic.
+- [Wiki integrity](../scripts/wiki/check.cjs) validates frontmatter, archived body digests, evidence, ledger membership and the in-memory [Markdown graph](../scripts/wiki/lib/wiki-graph.cjs). It catches missing wiki destinations on ordinary journal and topic pages. Archived plan bodies can refer to older paths.
+- Check heading fragments, links outside the wiki and missing journal-to-plan relationships separately. A passing graph check cannot establish that those targets resolve. For a moved implementation, link to the maintained file. For retired behavior, pin the original file to its delivery commit and point readers to the replacement procedure.
 - The installer-owned pre-commit block is fail-open: it warns without blocking uncertain execution classification or lifecycle failures. It preserves a preceding command's nonzero status so advisory wiki work cannot mask a blocking lint or test gate.
 
-Brain removed the automatic merge and issue reconciliation workflows. Record history through the same-delivery rule above; Git history and PR descriptions remain the authoritative change log.
+Brain removed the automatic wiki writers for merged PRs and issue changes. [Wiki integrity](../.github/workflows/wiki-check.yml) is read-only. Record history through the same-delivery rule above; Git history and PR descriptions remain the authoritative change log.

@@ -1,6 +1,7 @@
 ---
 title: "Revalidate asset folder organization"
 topics: [automatic-knowledge-maintenance]
+plans: ["2026-12-13-revalidate-asset-folder-organization-guidance-06913f2609.md"]
 ---
 
 # Revalidate asset folder organization

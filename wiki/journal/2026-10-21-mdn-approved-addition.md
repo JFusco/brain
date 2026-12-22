@@ -1,6 +1,7 @@
 ---
 title: "Register bounded MDN browser references"
 topics: [official-reference-expansion]
+plans: ["2026-10-22-register-bounded-mdn-browser-references-99c78f5503.md"]
 ---
 
 # Register bounded MDN browser references

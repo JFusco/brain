@@ -26,9 +26,7 @@ reverified and no nightly publication run was started to exercise scheduling.
 An initial release command was refused by the shared mutation lock; the later
 sequential invocation succeeded without removing or bypassing the lock.
 
-Changed entry points: `scripts/lib/vocabulary.mjs`, `scripts/lib/lookup.mjs`,
-`scripts/brain.mjs`, `scripts/lib/maintenance.mjs`, `scripts/nightly.mjs`, the root
-package/lock, README and opt-in Brain skill. The normal privacy check scans the
+The original vocabulary, lookup and maintenance modules now live under [packages](../../scripts/lib/branch/packages/vocabulary.mjs), [lookup](../../scripts/lib/tree/lookup/lookup.mjs) and [maintenance status](../../scripts/lib/tree/maintenance/status.mjs). The delivery also changed [the CLI](../../scripts/brain.mjs), [nightly entry point](../../scripts/nightly.mjs), root manifest and lockfile, README and opt-in Brain skill. The normal privacy check scans the
 new package manifests. Tests and fixtures remain deferred.
 
 After the initial local implementation, the user explicitly requested a focused

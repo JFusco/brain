@@ -1,6 +1,7 @@
 ---
 title: "Shared CMS content follows editorial ownership"
 topics: [automatic-knowledge-maintenance]
+plans: ["2026-10-19-publish-editorial-ownership-guidance-2b6d4157c9.md"]
 ---
 
 # Shared CMS content follows editorial ownership

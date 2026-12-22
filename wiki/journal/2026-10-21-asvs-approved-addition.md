@@ -1,6 +1,7 @@
 ---
 title: "Register stable OWASP ASVS requirements"
 topics: [official-reference-expansion]
+plans: ["2026-10-22-register-stable-owasp-asvs-requirements-768a6ba276.md"]
 ---
 
 # Register stable OWASP ASVS requirements

@@ -1,6 +1,7 @@
 ---
 title: "Add five practical Brain workflows"
 topics: [brain-skill]
+plans: ["2026-10-22-add-five-practical-brain-workflows-bb09b93d50.md"]
 ---
 
 # Add five practical Brain workflows

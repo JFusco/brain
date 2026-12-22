@@ -1,5 +1,6 @@
 ---
 topics: [private-view]
+plans: ["2026-12-13-published-search-and-a-private-viewer-tab-b876d84087.md"]
 ---
 # Search and local viewer separation
 
