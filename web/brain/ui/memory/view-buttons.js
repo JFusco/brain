@@ -7,6 +7,7 @@ export function viewButtons(container, controls, state, update, available) {
   const current = state.view ?? 'activity';
   for (const [id, title] of [
     ['activity', 'Activity'],
+    ['lessons', 'Lessons'],
     ['outcomes', 'Outcomes'],
     ['map', 'How it works'],
     ['office', 'Office results'],

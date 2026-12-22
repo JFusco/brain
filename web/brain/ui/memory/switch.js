@@ -7,7 +7,7 @@ import { workspace } from './workspace.js';
 import { viewRequests } from './request.js';
 import { $, element } from '../../lib/dom.js';
 import { button, picker } from '../../lib/controls.js';
-import { pair, notice } from './panel.js';
+import { pair, notice, missingProject } from './panel.js';
 const fresh = () => ({
   project: '',
   tree: '',
@@ -115,6 +115,7 @@ export function bindMemory(onSwitch) {
       const local = projectState(owner.projects, project);
       const mutate = recordActions(local, state, signal, fetchData, update, fail, fresh);
       const projects = projectChoices(await fetchData('projects', { kind: 'setup-probe' }));
+      if (signal.aborted || owner !== pairing) return;
       const current = projects.find(p => p.key === project);
       const refresh = button('Refresh', () => !signal.aborted && !officeBusy() && load());
       controls.append(
@@ -130,12 +131,7 @@ export function bindMemory(onSwitch) {
         refresh,
         button('Disconnect', disconnect),
       );
-      if (!current)
-        return notice(
-          projects.length
-            ? 'Select an enabled project to browse its memory.'
-            : 'No enabled projects. Enable a permitted repository in the companion first.',
-        );
+      if (!current) return missingProject(state.view, projects.length);
       if (current.setupCandidate === true)
         return await setupPanel(content, project, fetchData, update, fail, signal, owner.checkouts);
       return await workspace({

@@ -1,3 +1,8 @@
+import {
+  lessonActions,
+  lessonQuery,
+  lessonResult,
+} from '../../../../../web/brain/lib/lesson-contract.js';
 import { lstatSync } from 'node:fs';
 import { homedir } from 'node:os';
 import { join } from 'node:path';
@@ -18,6 +23,7 @@ const mutations = new Set([
 ]);
 const allowed = [
   ...privateActions,
+  ...lessonActions,
   'projects',
   'tasks',
   'baseline',
@@ -85,7 +91,9 @@ export async function memory(req, url, send, connect = companion) {
   if (url.search) return send(400, {});
   req.setEncoding('utf8');
   const input = await body(req);
-  if (input?.action !== 'projects')
+  const lesson = lessonActions.includes(input?.action);
+  if (lesson && !lessonQuery(input)) return send(400, {});
+  if (!lesson && input?.action !== 'projects')
     strict(input, [
       'action',
       'project',
@@ -101,7 +109,8 @@ export async function memory(req, url, send, connect = companion) {
   const key = req.headers['x-memory-key'];
   if (!allowed.includes(input.action) || typeof key !== 'string' || !/^[a-z0-9_-]{16}$/i.test(key))
     return send(403, {});
-  if (['claim', 'refresh'].includes(input.action) || !validDetails(input)) return send(400, {});
+  if (['claim', 'refresh'].includes(input.action) || (!lesson && !validDetails(input)))
+    return send(400, {});
   const target = input.action === 'disable' ? input.project : input.id;
   if (
     [
@@ -130,6 +139,8 @@ export async function memory(req, url, send, connect = companion) {
       return sendProjects(await call({ action: 'projects' }), false, send);
     }
     if (input.action === 'projects') return sendProjects(result, probe, send);
+    if (result.status === 200 && lesson && !lessonResult(input.action, result.data))
+      return send(409, {});
     if (result.status === 200) return send(200, result.data);
     if (mutations.has(input.action))
       return send([400, 403, 409].includes(result.status) ? result.status : 503, {});

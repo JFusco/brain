@@ -4,6 +4,8 @@ Brain shows a checkout's recent observed revisions separately from task and outc
 
 Knowledge remains available without pairing. The view switch disables the underlying graph during entry. Switching back aborts the private request, makes its panel inert, then clears the outgoing content on completion. Hiding the page clears it immediately. The moving selection follows the size of the active button. Reduced motion retains selection, focus and spacing without animation.
 
+The paired [Lessons view](../../web/brain/ui/memory/lessons.js) requires a supported project and an explicit checkout selection. Its [request and response contract](../../web/brain/lib/lesson-contract.js) limits the browser to categories, client labels, times, check status, commit match and withheld counts. A changed or disconnected source clears previous observations.
+
 The local viewer owns history and outcomes. A separate client status surface cannot supply evidence for an outcome.
 
 Graph and Timeline share the same checkout permissions. During a refresh, hide the previous reading until the latest request confirms access. A late reply cannot replace a newer result. Keep report selection and inspector actions tied to the same response.

@@ -1,4 +1,5 @@
 @import './motion.css';
+@import './lessons.css';
 .in-memory #scene {
   pointer-events: none;
 }
