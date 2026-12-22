@@ -12,6 +12,14 @@ import { notice, disableButton } from './panel.js';
 import { skipped } from './skipped.js';
 import { timeline } from './timeline.js';
 
+function taskCoverage(coverage, events) {
+  if (typeof coverage === 'string' && coverage.trim()) return coverage;
+  if (events === true || events === 1)
+    return 'This repository allows filtered events. Check your coding app for approval and the timeline for received events.';
+  if (events === false || events === 0) return 'This repository allows checkpoints only.';
+  return 'Repository permissions are unknown.';
+}
+
 export async function workspace({
   state,
   setupKey,
@@ -158,10 +166,7 @@ export async function workspace({
   const items = await readHistory();
   const line = element(
     'small',
-    chosen.root.split('/').at(-1) +
-      ' · ' +
-      (chosen.coverage ||
-        (current.events ? 'Repository: filtered events on' : 'Repository: checkpoints only')),
+    chosen.root.split('/').at(-1) + ' · ' + taskCoverage(chosen.coverage, current.events),
   );
   line.title = chosen.root;
   content.replaceChildren(

@@ -225,7 +225,29 @@ test('correction rejection retains pairing and connection failures require fresh
   await pair('a'.repeat(16));
   await select('Choose a project', project);
   await select('Choose worktree and task', '0');
-  get('textContent', 'example · Repository: filtered events on');
+  const allowed =
+    'This repository allows filtered events. Check your coding app for approval and the timeline for received events.';
+  const checkpoints = 'This repository allows checkpoints only.';
+  const unknown = 'Repository permissions are unknown.';
+  get('textContent', 'example · ' + allowed);
+  get('textContent', 'example-task · checkpoint · ready');
+  for (const [events, coverage, expected] of [
+    [true, undefined, allowed],
+    [false, undefined, checkpoints],
+    [0, undefined, checkpoints],
+    [undefined, undefined, unknown],
+    ['0', undefined, unknown],
+    ['1', undefined, unknown],
+    [true, '   ', allowed],
+    [0, true, checkpoints],
+  ]) {
+    if (events === undefined) delete responses.projects[0].events;
+    else responses.projects[0].events = events;
+    responses.tasks[0].coverage = coverage;
+    await refresh();
+    get('textContent', 'example · ' + expected);
+  }
+  responses.projects[0].events = 1;
   responses.tasks[0].coverage = 'Checkout reporting off';
   await refresh();
   get('textContent', 'example · Checkout reporting off');
