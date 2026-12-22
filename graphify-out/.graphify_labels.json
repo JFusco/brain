@@ -17,7 +17,6 @@
   "28": "lock.mjs",
   "29": "reconcile-merges.cjs",
   "30": "private-paths.mjs",
-  "31": "common.cjs",
   "33": "validate_pr_body.cjs",
   "34": "submitButton",
   "35": "memory/activity.js",
