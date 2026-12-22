@@ -74,3 +74,61 @@ test('setup status is bound to its initiating job and operation, including ambig
   viewer.get('Continue');
   assert.equal(viewer.find('Activate checkout'), undefined);
 });
+
+test('setup, permission review and withdrawal identify the six clients without changing grants', async t => {
+  const candidate = { key: 'setup-' + identity.tree, name: 'Set up sample', setupCandidate: true };
+  const surfaces = ['claude', 'codex', 'codex-desktop', 'cursor', 'grok', 'grok-build'];
+  const names = ['Claude Code', 'Codex CLI', 'Codex Desktop', 'Cursor', 'Grok CLI', 'Grok Build'];
+  const grants = surfaces.map(surface => ({
+    surface,
+    events: surface === 'codex',
+    baseline: surface === 'claude',
+    reporting: surface === 'codex-desktop',
+  }));
+  const target = {
+    ...identity,
+    project: 'a'.repeat(64),
+    root: '/sample',
+    surfaces,
+    current: { grants },
+  };
+  const viewer = pairedViewer(t, ({ action, details }) => {
+    if (action === 'projects')
+      return { data: { kind: 'setup-v1', projects: [], candidates: [candidate] } };
+    if (action === 'setup_target') return { data: target };
+    const choices = { grants, sharing: [], future: false };
+    if (action === 'setup_review') {
+      assert.deepEqual(details, choices);
+      return { data: setupResult(target, details) };
+    }
+    assert.equal(action, 'setup_activate');
+    assert.deepEqual(details, { ...choices, version: 'b'.repeat(64), confirmed: true });
+    return { data: activated };
+  });
+  await viewer.pair();
+  assert.equal(viewer.count('setup_target'), 0);
+  await viewer.select('Choose a project', candidate.key);
+  const form = viewer.get('Review setup').parent.parent;
+  const legends = [...form.descendants()].filter(n => n.tag === 'legend');
+  assert.deepEqual(
+    legends.map(n => n.textContent),
+    names,
+  );
+  await viewer.click('Withdraw this checkout');
+  const apps = viewer.get('pm-withdraw-apps', 'className');
+  assert.deepEqual(
+    apps.children.map(n => n.textContent),
+    names,
+  );
+  await viewer.click('Keep permissions');
+  assert.equal(viewer.count('setup_revoke'), 0);
+  await form.onsubmit({ preventDefault() {} });
+  const permissions = viewer.all('pm-permissions', 'className');
+  assert.deepEqual(
+    permissions.map(n => n.querySelector('strong').textContent),
+    names,
+  );
+  assert.equal(viewer.count('setup_activate'), 0);
+  await viewer.click('Activate checkout');
+  assert.equal(viewer.count('setup_activate'), 1);
+});

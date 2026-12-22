@@ -3,6 +3,7 @@ import { element } from '../../lib/dom.js';
 import { button, submitButton } from '../../lib/controls.js';
 import { continuation } from './handoff.js';
 import { onCommit } from './pending.js';
+import { activityClientName } from './setup-clients.js';
 import { recordKey } from './mutation.js';
 const labels = {
   decision: 'Decision',
@@ -80,7 +81,11 @@ export function detail(item, change, consult, records) {
   card.append(
     element(
       'small',
-      item.agent + ' · ' + item.task + ' · ' + new Date(item.created).toLocaleString(),
+      activityClientName(item.agent) +
+        ' · ' +
+        item.task +
+        ' · ' +
+        new Date(item.created).toLocaleString(),
     ),
     element('h2', item.kind === 'checkpoint' ? 'Handoff preview' : 'Captured event'),
   );

@@ -1,6 +1,7 @@
 import { element } from '../../lib/dom.js';
 import { button } from '../../lib/controls.js';
 import { connections } from './connections.js';
+import { activityClientName } from './setup-clients.js';
 import { flow } from './flow.js';
 
 const titles = ['Worktrees', 'Tasks & chats', 'Agents'];
@@ -100,7 +101,7 @@ export function graph(links, state, view, fetchData, fail) {
           'Last recorded activity · ' +
             new Date(item.created).toLocaleString() +
             ' · ' +
-            item.agent,
+            activityClientName(item.agent),
         ),
       );
     } catch (error) {
