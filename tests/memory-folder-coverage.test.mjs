@@ -52,7 +52,12 @@ test('coverage uses only the selected setup form and does not apply draft permis
   await viewer.select('Choose a project', candidate.key);
   viewer.get('Allowed');
   viewer.get('No permission');
-  const group = viewer.all('Codex desktop').find(n => n.tag === 'legend').parent;
+  const coverage = viewer.get('pm-folder-coverage', 'className').querySelector('div');
+  assert.deepEqual(
+    coverage.children.map(row => row.firstElementChild.textContent),
+    ['Codex Desktop', 'Codex CLI'],
+  );
+  const group = viewer.all('Codex Desktop').find(n => n.tag === 'legend').parent;
   const [connect, observe] = [...group.descendants()].filter(n => n.tag === 'input');
   assert.equal(connect.checked, false);
   connect.checked = true;

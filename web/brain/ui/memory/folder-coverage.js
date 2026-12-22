@@ -1,9 +1,7 @@
 import { element } from '../../lib/dom.js';
+import { clientNames } from './setup-clients.js';
 
-const clients = [
-  ['codex-desktop', 'Codex desktop'],
-  ['codex', 'Codex CLI'],
-];
+const clients = ['codex-desktop', 'codex'];
 
 // Only describe permissions already shown in this setup form. A grant
 // cannot tell us whether a particular conversation sent an event.
@@ -16,19 +14,19 @@ function permission(grants, surface) {
 }
 
 export function folderCoverage(candidate, { tree, surfaces, current }) {
-  const apps = clients.filter(([surface]) => surfaces.includes(surface));
+  const apps = clients.filter(surface => surfaces.includes(surface));
   if (!apps.length) return [];
   const saved = /^[a-f0-9]{64}$/.test(tree) && candidate === 'setup-' + tree;
   const panel = element('section', '');
   panel.className = 'pm-folder-coverage';
   panel.append(element('strong', 'Saved activity permissions for this folder'));
   const rows = element('div', '');
-  for (const [surface, label] of apps) {
+  for (const surface of apps) {
     const status = permission(saved ? current?.grants : undefined, surface);
     const row = element('span', '');
     const value = element('b', status);
     if (status === 'Allowed') value.className = 'pm-folder-allowed';
-    row.append(element('span', label), value);
+    row.append(element('span', clientNames[surface]), value);
     rows.append(row);
   }
   panel.append(

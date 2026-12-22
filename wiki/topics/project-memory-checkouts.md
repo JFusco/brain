@@ -11,3 +11,5 @@ Graph and Timeline share the same checkout permissions. During a refresh, hide t
 [Project Memory companion support](../journal/2026-12-21-viewer-capabilities.md) keeps optional controls and instructions tied to the features offered by the paired runtime.
 
 [Recorded activity and saved tasks](../journal/2026-12-21-recorded-activity.md) distinguishes the activity shown by Brain from the Mac app’s saved task list. A previous event cannot establish a current connection.
+
+[Client names](../journal/2026-12-21-activity-client-names.md) describe the source recorded for an event. A shared Codex record cannot identify the app. Keep explicit permission choices separate and preserve the original client identifiers in requests.
