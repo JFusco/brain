@@ -62,15 +62,21 @@ export async function workspace({
     !task && ((state.view === 'map' && hasMap) || (state.view === 'outcomes' && hasOutcomes));
   const hasOffice = current.officeAvailable === true;
   const lessons = supportsLessons(current);
-  if (!task && (hasOutcomes || hasMap || hasOffice || lessons || state.view === 'lessons')) {
-    viewButtons(container, controls, state, update, {
+  if (
+    !task &&
+    (hasOutcomes || hasMap || hasOffice || lessons || state.view === 'lessons' || state.focusView)
+  ) {
+    viewButtons(controls, state, update, {
       activity: true,
       lessons,
       outcomes: hasOutcomes,
       map: hasMap,
       office: hasOffice,
     });
-    if (state.view === 'lessons') return lessonPanel(content, current, fetchData, signal);
+    if (state.view === 'lessons') {
+      if (!lessons) state.view = 'activity';
+      return lessonPanel(content, current, fetchData, signal);
+    }
   }
   const overview = {
     state,

@@ -52,8 +52,9 @@ export function bindMemory(onSwitch) {
       tab.tabIndex = active ? 0 : -1;
     });
     highlight($('views'));
-    if (privateView) load();
-    else window.dispatchEvent(new Event('resize'));
+    if (privateView) return load();
+    if (state.view === 'lessons') state = { ...state, view: 'activity', focusView: false };
+    window.dispatchEvent(new Event('resize'));
   }
   function consult() {
     show(false);
@@ -94,7 +95,7 @@ export function bindMemory(onSwitch) {
     const owner = pairing;
     controller = new AbortController();
     const { signal } = controller;
-    const { project } = state;
+    const { project, view } = state;
     const fetchData = viewRequests(owner, signal, error => {
       if (owner === pairing) lost(error);
     });
@@ -131,7 +132,11 @@ export function bindMemory(onSwitch) {
         refresh,
         button('Disconnect', disconnect),
       );
-      if (!current) return missingProject(state.view, projects.length);
+      if (!current) {
+        if (state.focusView) controls.firstElementChild.focus();
+        state = { ...state, view: view === 'lessons' ? 'activity' : view, focusView: false };
+        return missingProject(view, projects.length);
+      }
       if (current.setupCandidate === true)
         return await setupPanel(content, project, fetchData, update, fail, signal, owner.checkouts);
       return await workspace({
@@ -187,6 +192,7 @@ export function bindMemory(onSwitch) {
   });
   document.addEventListener('visibilitychange', () => {
     if (document.hidden) {
+      if (state.view === 'lessons') state = { ...state, view: 'activity', focusView: false };
       slide.stop();
       reset();
     } else if (!$('memory-panel').hidden) load('visibility');
