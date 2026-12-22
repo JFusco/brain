@@ -1,3 +1,4 @@
+import { lessonPanel, supportsLessons } from './lessons.js';
 import { viewButtons } from './view-buttons.js';
 import { officePanel } from './office.js';
 import { relationshipView } from './outcome-graph.js';
@@ -60,6 +61,17 @@ export async function workspace({
   const relationships =
     !task && ((state.view === 'map' && hasMap) || (state.view === 'outcomes' && hasOutcomes));
   const hasOffice = current.officeAvailable === true;
+  const lessons = supportsLessons(current);
+  if (!task && (hasOutcomes || hasMap || hasOffice || lessons || state.view === 'lessons')) {
+    viewButtons(container, controls, state, update, {
+      activity: true,
+      lessons,
+      outcomes: hasOutcomes,
+      map: hasMap,
+      office: hasOffice,
+    });
+    if (state.view === 'lessons') return lessonPanel(content, current, fetchData, signal);
+  }
   const overview = {
     state,
     signal,
@@ -91,12 +103,6 @@ export async function workspace({
   disable.disabled = records.disabling;
   controls.append(disable);
   if (!task && (hasOutcomes || hasMap || hasOffice)) {
-    viewButtons(container, controls, state, update, {
-      activity: true,
-      outcomes: hasOutcomes,
-      map: hasMap,
-      office: hasOffice,
-    });
     if (office)
       return officePanel(content, {
         project,

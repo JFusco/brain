@@ -12,6 +12,12 @@ Brain shows **Recorded activity** from the paired companion. The graph and timel
 
 If a chat is missing, check **Saved tasks** in the Mac app and confirm the project and folder. The app reads **Saved access** from the saved tasks folder and **Last activity** from the activity folder. The timestamp tells you when a record was made. It cannot tell you whether a client is connected now. **Refresh** in Brain checks for new records without importing past chats.
 
+## Inspect private lesson evidence
+
+With an opted-in project and a compatible paired companion, open **Lessons** and choose a checkout. Compare the checkout identifier when folder names match. Refresh clears the selection and checks access again. An unavailable list tells you nothing about the number of reports.
+
+The view shows retained reports from the last 30 days in the paired folder. An independent check can support or dispute the reported fix. The commit label shows whether that evidence applies to the same revision. Repeated categories are observations only. A withheld report cannot contribute a visible example. Open **Lessons** in the Mac app for the private problem, fix and reported check. Verify that both readers use the same folder and checkout before comparing totals.
+
 ## Browse the project
 
 - Use **Graph** to explore recorded work across worktrees. Select **Timeline** to browse individual records.
