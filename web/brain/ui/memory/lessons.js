@@ -5,7 +5,7 @@ import { evidenceList } from './lesson-evidence.js';
 import { notice } from './panel.js';
 
 function choices(rows) {
-  let width = 6;
+  let width = 12;
   while (width < 64 && new Set(rows.map(r => r.tree.slice(0, width))).size < rows.length) width++;
   return rows.map(({ tree, name }) => [tree, name + ' · ' + tree.slice(0, width)]);
 }
@@ -21,7 +21,7 @@ export function supportsLessons(current) {
 export async function lessonPanel(content, current, fetchData, signal) {
   if (!supportsLessons(current))
     return notice(
-      'Lessons are unavailable for this project. Check the paired source or return to Activity.',
+      'Report metadata is unavailable for this project. Check the paired source or return to Activity.',
     );
   const project = current.key;
   const scope = { project, version: 1 };
@@ -29,11 +29,11 @@ export async function lessonPanel(content, current, fetchData, signal) {
   panel.className = 'pm-lessons';
   panel.append(
     element('div', 'Private Project Memory · Last 30 days'),
-    element('h2', 'Lesson reports'),
+    element('h2', 'Report metadata'),
     element('p', 'Project · ' + current.name),
     element(
       'p',
-      'Open Lessons in the Mac app to read the problem, fix and check. These reports are separate from Office guidance and published knowledge.',
+      'To read the problem, fix and check, open Private reports in Project Memory on your Mac (Lessons in earlier versions). Confirm the saved folder and checkout before comparing reports.',
     ),
   );
   panel.firstElementChild.className = 'pm-eyebrow';

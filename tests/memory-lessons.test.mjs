@@ -7,7 +7,7 @@ import { pairedViewer } from './memory-pairing.test.mjs';
 
 const project = 'a'.repeat(64),
   tree = 'b'.repeat(64),
-  other = 'b'.repeat(6) + 'd'.repeat(58);
+  other = 'b'.repeat(12) + 'd'.repeat(52);
 const row = {
   operation: 'query',
   symptom: 'timeout',
@@ -102,14 +102,14 @@ async function open(t, version = 1, key = project) {
 
 test('an older companion offers no lesson controls or requests', async t => {
   const { viewer } = await open(t, 2);
-  assert(!viewer.find('Lessons'));
+  assert(!viewer.find('Report metadata'));
   assert.equal(viewer.count('lessonCheckouts'), 0);
 });
 
 for (const key of ['', 'alias']) {
   test('reject lesson discovery for project key ' + JSON.stringify(key), async t => {
     const { viewer } = await open(t, 1, key);
-    assert(!viewer.find('Lessons'));
+    assert(!viewer.find('Report metadata'));
     assert(
       !viewer.browser.some(({ request }) =>
         ['lessonCheckouts', 'lessons'].includes(request.action),
@@ -120,7 +120,7 @@ for (const key of ['', 'alias']) {
 
 test('a later checkout wins even with the same name and short identifier', async t => {
   const { viewer: v, state } = await open(t);
-  await v.click('Lessons');
+  await v.click('Report metadata');
   v.get('Project · Project <b>');
   v.get('Private Project Memory · Last 30 days');
   const label = 'Choose a checkout';
@@ -162,12 +162,19 @@ test('a later checkout wins even with the same name and short identifier', async
   );
 });
 
-for (const lost of ['project', 'capability', 'disconnect', 'refresh', 'different project']) {
+for (const lost of [
+  'project',
+  'capability',
+  'disconnect',
+  'refresh',
+  'different project',
+  'back',
+]) {
   test('withdraw stale lesson observations on ' + lost, async t => {
     const { viewer: v, state } = await open(t);
-    const second = { key: 'e'.repeat(64), name: 'Other' };
+    const second = { key: 'e'.repeat(64), name: 'Other', lessonsVersion: 1 };
     state.projects.push(second);
-    await v.click('Lessons');
+    await v.click('Report metadata');
     await v.select('Choose a checkout', tree);
     v.get('Repeated observations');
     const late = Promise.withResolvers();
@@ -177,7 +184,8 @@ for (const lost of ['project', 'capability', 'disconnect', 'refresh', 'different
     if (lost === 'project') state.projects = [];
     if (lost === 'capability') state.projects[0].lessonsVersion = 2;
     if (lost === 'refresh') state.listing = { status: 409 };
-    if (lost === 'different project') await v.select('Choose a project', second.key);
+    if (lost === 'back') await v.click('Back to Activity');
+    else if (lost === 'different project') await v.select('Choose a project', second.key);
     else await v.click(lost === 'disconnect' ? 'Disconnect' : 'Refresh');
     late.resolve({ data: inventory });
     await next();
@@ -186,7 +194,7 @@ for (const lost of ['project', 'capability', 'disconnect', 'refresh', 'different
         !v.find('Codex Desktop') &&
         !v.find('Choose a checkout', 'aria-label'),
     );
-    if (lost === 'project') v.get('Lessons unavailable. Choose an enabled project again.');
+    if (lost === 'project') v.get('Report metadata unavailable. Choose an enabled project again.');
     if (lost === 'refresh') v.get('Checkout list unavailable. Refresh to check again.');
   });
 }

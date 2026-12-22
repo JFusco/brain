@@ -14,9 +14,13 @@ If a chat is missing, check **Saved tasks** in the Mac app and confirm the proje
 
 ## Inspect private lesson evidence
 
-With an opted-in project and a compatible paired companion, open **Lessons** and choose a checkout. Compare the checkout identifier when folder names match. Refresh clears the selection and checks access again. An unavailable list tells you nothing about the number of reports.
+Start in **Activity**. With an opted-in project and a compatible companion, open **Report metadata** to request a list of checkouts. Choose one even if only one appears. The first picker identifies the project. The checkout picker shows the folder name and a short checkout identifier. **Back to Activity** clears the report view. **Refresh** clears the selection and checks access again. An unavailable list tells you nothing about the number of reports.
 
-The view shows retained reports from the last 30 days in the paired folder. An independent check can support or dispute the reported fix. The commit label shows whether that evidence applies to the same revision. Repeated categories are observations only. A withheld report cannot contribute a visible example. Open **Lessons** in the Mac app for the private problem, fix and reported check. Verify that both readers use the same folder and checkout before comparing totals.
+After switching to Knowledge, hiding the browser tab or losing access, return to Activity and open **Report metadata** again. Restoring access alone does not request the checkout list.
+
+Brain shows metadata for retained reports from the last 30 days in the paired folder. An independent check can support or dispute the reported fix. The commit label shows whether that evidence applies to the same revision. Repeated categories are observations only. Withheld reports do not contribute visible examples.
+
+For the private problem, fix and reported check, open **Private reports** in Project Memory on your Mac (**Lessons** in earlier versions). Confirm the saved folder and checkout before comparing totals. If two checkouts share the same short identifier, Brain shows extra characters. A matching prefix alone cannot confirm the checkout.
 
 ## Browse the project
 
