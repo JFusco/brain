@@ -2,6 +2,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import os from 'node:os';
 import { execFileSync } from 'node:child_process';
+import { approvedDesktop } from './memory-desktop.mjs';
 import { matchesSettings } from './memory-settings.mjs';
 import { approvedRuntime, privateEntry, worktreeKey } from './memory-runtime.mjs';
 
@@ -33,7 +34,12 @@ function verifyTerminal(file, cli, tree, git) {
   return fs.readFileSync(file).equals(Buffer.from(bytes));
 }
 
-export function approvedMemoryHooks(root, directories, home = location) {
+export function approvedMemoryHooks(
+  root,
+  directories,
+  home = location,
+  app = '/Applications/Project Memory.app',
+) {
   if (!directories.length) return true;
   try {
     const git = (...args) =>
@@ -45,6 +51,16 @@ export function approvedMemoryHooks(root, directories, home = location) {
       }).trimEnd();
     if (git('rev-parse', '--show-toplevel') !== fs.realpathSync(root)) return false;
     const tree = worktreeKey(git('rev-parse', '--absolute-git-dir'));
+    if (directories.includes('.agents'))
+      return approvedDesktop({
+        checkout: fs.realpathSync(root),
+        home,
+        tree,
+        git,
+        directories,
+        hooks: files,
+        app,
+      });
     const { cli, destination } = approvedRuntime(home, tree);
     for (const name of directories) {
       const rel = files.get(name);
