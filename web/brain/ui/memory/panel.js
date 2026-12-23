@@ -38,8 +38,10 @@ export function notice(message) {
 }
 
 export function missingProject(view, count) {
-  if (view === 'lessons')
-    return notice('Report metadata unavailable. Choose an enabled project again.');
+  if (view === 'lessons' && count)
+    return notice(
+      'Task reports unavailable. Check access in the companion or choose an enabled project if listed.',
+    );
   return notice(
     count
       ? 'Select an enabled project to browse its memory.'

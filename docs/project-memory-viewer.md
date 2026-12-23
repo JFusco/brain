@@ -12,15 +12,19 @@ Brain shows **Recorded activity** from the paired companion. The graph and timel
 
 If a chat is missing, check **Saved tasks** in the Mac app and confirm the project and folder. The app reads **Saved access** from the saved tasks folder and **Last activity** from the activity folder. The timestamp tells you when a record was made. It cannot tell you whether a client is connected now. **Refresh** in Brain checks for new records without importing past chats.
 
-## Inspect private lesson evidence
+<a id="inspect-private-lesson-evidence"></a>
 
-Start in **Activity**. With an opted-in project and a compatible companion, open **Report metadata** to request a list of checkouts. Choose one even if only one appears. The first picker identifies the project. The checkout picker shows the folder name and a short checkout identifier. **Back to Activity** clears the report view. **Refresh** clears the selection and checks access again. An unavailable list tells you nothing about the number of reports.
+## Inspect task reports
 
-After switching to Knowledge, hiding the browser tab or losing access, return to Activity and open **Report metadata** again. Restoring access alone does not request the checkout list.
+Start in **Activity**. With an opted-in project and a compatible companion, open **Task reports** to request a list of checkouts. Choose one even if only one appears. The first picker identifies the project. The checkout picker shows the folder name and a short checkout identifier. **Back to Activity** clears the report view. **Refresh** clears the selection and checks access again. An unavailable list tells you nothing about the number of reports.
 
-Brain shows metadata for retained reports from the last 30 days in the paired folder. An independent check can support or dispute the reported fix. The commit label shows whether that evidence applies to the same revision. Repeated categories are observations only. Withheld reports do not contribute visible examples.
+After switching to Knowledge, hiding the browser tab or losing access, return to Activity and open **Task reports** again. Restoring access alone does not request the checkout list.
 
-For the private problem, fix and reported check, open **Private reports** in Project Memory on your Mac (**Lessons** in earlier versions). Confirm the saved folder and checkout before comparing totals. If two checkouts share the same short identifier, Brain shows extra characters. A matching prefix alone cannot confirm the checkout.
+Brain shows metadata for reports associated with saved tasks from the last 30 days in the paired folder. An independent check can support or dispute the reported fix. The commit label shows whether that evidence applies to the same revision. Repeated categories are observations only. Withheld reports do not contribute visible examples.
+
+For the private problem, fix and reported check, open **Lessons → Reports** in Project Memory on your Mac. Confirm the saved folder and checkout before comparing totals. If two checkouts share the same short identifier, Brain shows extra characters. A matching prefix alone cannot confirm the checkout.
+
+**Lessons → For review** holds suggestions. **Lessons → Saved** holds lessons you kept privately and shows their independent checks when available. Brain cannot see or count either list. A quiet Activity screen, an empty report list or a withheld report tells you nothing about those lists. An independently verified report does not establish that you saved or shared a lesson.
 
 ## Browse the project
 

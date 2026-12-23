@@ -50,10 +50,10 @@ export function evidenceList(target, { rows, withheld }) {
   const count = element(
     'p',
     rows.length
-      ? rows.length + (rows.length === 1 ? ' report shown' : ' reports shown')
+      ? rows.length + (rows.length === 1 ? ' task report shown' : ' task reports shown')
       : withheld
-        ? 'All retained reports are withheld.'
-        : 'No retained reports for this checkout.',
+        ? 'All task reports for this checkout are withheld.'
+        : 'No task reports for this checkout in the last 30 days.',
   );
   count.setAttribute('role', 'status');
   target.append(count);
@@ -74,7 +74,7 @@ export function evidenceList(target, { rows, withheld }) {
     const aside = element('aside', '');
     aside.append(element('h3', 'Repeated observations'));
     for (const [name, total] of repeated)
-      aside.append(element('p', name + ' · ' + total + ' reports'));
+      aside.append(element('p', name + ' · ' + total + ' reports shown'));
     aside.append(
       element('small', 'These reports share a category. They may have different causes or fixes.'),
     );
