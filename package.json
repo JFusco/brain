@@ -7,7 +7,7 @@
     "node": ">=24.14.0"
   },
   "dependencies": {
-    "cms-field-vocabulary": "1.18.2",
+    "cms-field-vocabulary": "1.18.3",
     "ui-design-brain": "1.18.13"
   },
   "scripts": {
