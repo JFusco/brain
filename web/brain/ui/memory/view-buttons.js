@@ -8,7 +8,7 @@ function reportAccess(open) {
   row.append(
     element(
       'span',
-      'For the problem, fix and check, open Private reports in Project Memory on your Mac (Lessons in earlier versions).',
+      'Check the status of reports from saved tasks here. For the full text, open Project Memory → Lessons → Reports on your Mac.',
     ),
     open,
   );
@@ -46,7 +46,7 @@ export function viewButtons(controls, state, update, available) {
     pressSegment(nav, selected, previous);
   }
   if (current === 'activity' && available.lessons) {
-    const open = button('Report metadata', switchTo('lessons'));
+    const open = button('Task reports', switchTo('lessons'));
     (multiple ? nav : controls).after(reportAccess(open));
     if (from === 'lessons') return open.focus();
   }

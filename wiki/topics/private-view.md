@@ -10,7 +10,7 @@ The default **Knowledge** tab searches published guidance. Aliases, note section
 
 ## What requires consent
 
-[Report metadata](../journal/2026-12-22-report-access.md) is available from Activity on a compatible paired project. Opening it requests checkout choices. Selecting a checkout requests that checkout’s evidence. The [Mac reader](../../docs/project-memory-viewer.md#inspect-private-lesson-evidence) holds the problem, fix and reported check.
+The [Task reports](../journal/2026-12-23-task-reports.md) view keeps the [explicit selection flow](../journal/2026-12-22-report-access.md) in Activity. Opening the view requests checkout choices. Selecting one requests metadata for its recent reports from saved tasks. The [Mac reader](../../docs/project-memory-viewer.md#inspect-task-reports) shows the full report under **Lessons → Reports**. Suggestions and privately saved lessons have separate lists on the Mac. Brain cannot count them.
 
 The [paired companion](../journal/2026-12-21-viewer-capabilities.md) determines which controls are available. Pairing does not enable capture. [Local capture settings](../../README.md#knowledge-and-project-memory) need [separate approval](project-memory-hook-verification.md) for this checkout. The **Consult Brain** action prepares a general, editable question. Only an explicit search sends it to Knowledge.
 

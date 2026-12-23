@@ -21,19 +21,23 @@ export function supportsLessons(current) {
 export async function lessonPanel(content, current, fetchData, signal) {
   if (!supportsLessons(current))
     return notice(
-      'Report metadata is unavailable for this project. Check the paired source or return to Activity.',
+      'Task reports are unavailable for this project. Check the paired source or return to Activity.',
     );
   const project = current.key;
   const scope = { project, version: 1 };
   const panel = element('section', '');
   panel.className = 'pm-lessons';
   panel.append(
-    element('div', 'Private Project Memory · Last 30 days'),
-    element('h2', 'Report metadata'),
+    element('div', 'Paired folder · Last 30 days'),
+    element('h2', 'Task reports'),
     element('p', 'Project · ' + current.name),
     element(
       'p',
-      'To read the problem, fix and check, open Private reports in Project Memory on your Mac (Lessons in earlier versions). Confirm the saved folder and checkout before comparing reports.',
+      'On your Mac, open Project Memory → Lessons → Reports for the problem, fix and check. Match the paired folder and checkout.',
+    ),
+    element(
+      'p',
+      'Suggestions in For review and private lessons in Saved are separate. Brain can’t count them.',
     ),
   );
   panel.firstElementChild.className = 'pm-eyebrow';
@@ -53,7 +57,8 @@ export async function lessonPanel(content, current, fetchData, signal) {
   }
   const options = choices(listing.checkouts);
   if (!options.length) {
-    loading.textContent = 'No checkouts have retained reports in this paired project.';
+    loading.textContent =
+      'No task reports for this project in the paired folder in the last 30 days.';
     return;
   }
   const output = element('div', '');
@@ -61,7 +66,7 @@ export async function lessonPanel(content, current, fetchData, signal) {
   const select = picker('Choose a checkout', options, '', async tree => {
     if (signal.aborted) return;
     const round = ++generation;
-    const pending = element('p', 'Loading reports…');
+    const pending = element('p', 'Loading task reports…');
     pending.setAttribute('role', 'status');
     output.replaceChildren();
     if (!tree || !options.some(([id]) => tree === id)) return;
@@ -73,7 +78,8 @@ export async function lessonPanel(content, current, fetchData, signal) {
       evidenceList(output, reply);
     } catch {
       if (!signal.aborted && round === generation && tree === select.value)
-        pending.textContent = 'Reports unavailable for this checkout. Refresh to check access.';
+        pending.textContent =
+          'Task reports unavailable for this checkout. Refresh to check access.';
     }
   });
   loading.remove();
