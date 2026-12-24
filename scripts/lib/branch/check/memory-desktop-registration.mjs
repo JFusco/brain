@@ -26,7 +26,7 @@ function hook({ store, node, engine, tree }, client) {
   return JSON.stringify(cursor ? { version: 1, hooks } : { hooks }, null, 2) + '\n';
 }
 
-function servers({ node, runtime, checkout, saved }) {
+function servers({ node, runtime, checkout, saved, launcher }) {
   const list = values => '[' + values.map(value => JSON.stringify(value)).join(', ') + ']';
   const section = (name, action, tools) => [
     '[mcp_servers.project_memory_' + name + ']',
@@ -42,6 +42,17 @@ function servers({ node, runtime, checkout, saved }) {
   return [
     ...section('review', 'desktop-resume', ['prepare_resume', 'resume_saved']),
     ...section('save', 'desktop-save', ['prepare_save', 'propose_save']),
+    ...(launcher
+      ? [
+          '[mcp_servers.project_memory_drafts]',
+          'command = ' + JSON.stringify(launcher),
+          'args = ["--desktop-drafts"]',
+          'cwd = "/"',
+          'enabled_tools = ["prepare_lesson"]',
+          'tool_timeout_sec = 10',
+          '',
+        ]
+      : []),
   ].join('\n');
 }
 
@@ -50,7 +61,8 @@ export function desktopRegistration(layout, git, directories, hooks) {
   const { checkout } = layout;
   const expected = new Map();
   for (const [dir, name] of hooks) expected.set(dir + '/' + name, hook(layout, dir.slice(1)));
-  expected.set('.codex/config.toml', servers(layout));
+  const config = servers(layout);
+  expected.set('.codex/config.toml', config);
   for (const skill of ['resume', 'save']) {
     const dir = '.agents/skills/project-memory-' + skill;
     expected.set(dir + '/SKILL.md', null);
@@ -89,5 +101,5 @@ export function desktopRegistration(layout, git, directories, hooks) {
     if (text === null) skills[file] = createHash('sha256').update(bytes).digest('hex');
     else if (!bytes.equals(Buffer.from(text))) throw Error('Unexpected desktop settings');
   }
-  return skills;
+  return { skills, registration: createHash('sha256').update(config).digest('hex') };
 }
