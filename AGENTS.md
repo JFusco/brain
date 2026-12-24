@@ -1,8 +1,8 @@
-# Brain working procedures
+# Brain — agent guide
+
+## Project scope
 
 Work only within the requested scope. Commit or push only when the request includes Git delivery, using the flow below. Do not modify agent memories or change other project repositories unless invoked for that project. The only global registrations are the opt-in `brain` and `brain-capture` skills (`skills/`), which Joe links per the README.
-
-Runtime code is gated by focused `node:test` tests (`tests/`), ESLint, Prettier and an architecture check; run `pnpm run verify:ci` before delivering code changes. Keep tests to guards, decisions and contracts that matter; do not add trivial or snapshot tests. Fresh-session tests and dedicated QA remain out of scope. Joe authorized a separate content reviewer for nightly knowledge additions and changes. The Wiki integrity, Quality and Commit message lint GitHub checks remain enabled. Reference refresh, curation, review and verification run locally; never dispatch or re-enable Brain's reference-health or catalog-sync Actions. Keep ordinary runtime protections and report actual command outcomes.
 
 ## Trust and privacy
 
@@ -14,22 +14,87 @@ Runtime code is gated by focused `node:test` tests (`tests/`), ESLint, Prettier 
 
 ## Curation and publication
 
-Lessons arrive through `/brain-capture` (`capture --stdin`) into the private inbox. Publishing is an ordinary Git change: write or edit a note on an issue branch, run `curation hubs` and `check`, then open and merge the knowledge PR through the delivery flow below. A merged note with `status: current` (or no status) is published; there is no separate per-note approval ledger. Private nightly review/check receipts guard publication commits. The inbox is private collection storage, not an approval queue. Follow README → "Curation and publication" for commands. These rules always apply:
+Follow [Curation and publication](README.md#curation-and-publication),
+including “Account for the whole capture”, and the
+[Office interface contract](docs/office-interfaces.md). `/brain-capture`
+saves private evidence. Publication happens through a merged knowledge PR.
+Git records the decision. The inbox is private storage, with no separate
+per-note approval ledger.
 
-- For nightly curation, finish the catalog refresh and bounded link check first. After a catalog merge, safely fast-forward primary `main`. Even if catalogs were unchanged, select the review batch on current clean primary `main` with `node scripts/brain.mjs curation stale --limit 12` before reviewing suggestions or captures. The claim’s advisory preserves the earlier comparison only. Verify affected claims against the relevant official pages; never clear a stale signal by changing only a hash or review date.
-- Review at most 12 captures per night, rotating across the configured domains. The harvested backlog (`inbox list --backlog`) is reviewed only when Joe asks.
-- Pages use `knowledge/_templates/page.md` and prioritize practical best-practice decisions: when to use it, concrete actions, reasons, evidence and limits. Separate documented facts, observations and proposed practices, and preserve version context. Narrow a claim you can't check to a labeled observation, or leave it out. Never promote old project versions, incidental keyword matches, task completion claims or unsupported figures into general rules.
-- Publish useful unexercised recommendations as explicitly proposed practices with applicability and limits; a proposal does not require a new runtime experiment or benchmark merely to enter Brain. Never relabel a historical success claim as a proposal or imply it was reproduced. Keep engagement history in private evidence. A public note must make sense to another team from its technical conditions and sources alone. Exclude client names, links, requirements, architecture choices, exceptions, project inventories and delivery outcomes, even after anonymization. If the general lesson stands on its own, publish only that lesson with its evidence and limits.
-- Finish each individually reviewed capture where evidence permits, following README → "Account for the whole capture": a private coverage record keeps the original body hash, maps each useful claim to a published note section as a verified fact, labeled proposal or existing coverage, and gives a concrete reason for each exclusion. Keep unreproduced historical outcomes out of proposals. Never manufacture exclusions to clear unresolved useful evidence or accept based on similarity alone; this is run evidence, not an approval ledger.
-- Before writing a note, read the relevant hubs and notes for the same lesson in different words, and prefer extending an existing page. Keep distinct versions, applicability and evidence limits separate. Similarity alone never accepts, rejects or deletes evidence.
-- After the PR merges, accept every fully accounted-for capture with `inbox resolve <id...> --as accepted --pr <n> --publications '<json>'`; nightly/manual reruns must first finish final verification and successful run completion. Do not leave it pending solely because a clearly labeled proposal or deliberately excluded incident claim was not exercised again. Keep it pending when useful material remains unincorporated, evidence or scope is genuinely uncertain, required content review is missing/rejected/uncertain, or publication/completion has not succeeded. Reject only fully reviewed captures with no reusable guidance or evidence (`--as rejected`). Length, age, filename, format or tags alone never justify rejection. Never invent a lesson to populate a domain.
-- The publication JSON maps each accepted candidate ID to 1–20 entries verified at the merged commit. Use `{path, contentSha256}` for an eligible note and `{kind: "withdrawal", path, contentSha256}` when the merged commit withdrew the note at that path. The curator checks coverage, review and required run completion before resolution. See [the Office interface contract](docs/office-interfaces.md).
-- Retire advice with `status: retired`, or `superseded` plus `superseded_by`; the page stays as history and leaves lookup and hubs.
-- Preserve original bodies, provenance and disposition history. Never reject a backlog without individual review. Record actual resolution results, reconcile existing dispositions after interruptions and never resolve a capture twice. Original bodies remain unchanged; their embedded status is not the separate current disposition metadata.
+- Read the relevant hubs and notes first. Prefer extending an existing
+  page. Use [the page template](knowledge/_templates/page.md) and keep
+  versions, applicability, decisions, reasons, evidence and limits clear.
+  Separate documented facts, observations and proposals. Narrow an
+  unverified claim to a labeled observation or leave it out.
+- Publish only guidance another team can use from the technical conditions
+  and sources alone. Exclude client names, links, requirements, architecture
+  decisions, exceptions, inventories and outcomes even after anonymization.
+  Never turn an old version, keyword match, task result or unsupported
+  figure into a rule. Useful proposals need no new experiment. Never
+  relabel historical success as a proposal or imply it was reproduced.
+- Review each capture individually. Preserve bodies, provenance, disposition
+  history and private claim coverage. Similarity alone never decides an
+  outcome. Reject only fully reviewed material with no reusable guidance
+  or evidence. Never reject on age, length, filename, format or tags,
+  invent lessons or manufacture exclusions.
+- Run `curation hubs` and `check`. A merged note with `status: current` or
+  no status is published. Keep retired notes as history. Mark replacements
+  with `status: superseded` and `superseded_by`.
+- After merge, accept every fully accounted-for capture using the README’s
+  verified publication mapping. Nightly and manual reruns also require
+  successful final verification and completion. Keep unresolved material
+  pending. Record results, reconcile interrupted work and never resolve
+  a capture twice. The disposition can differ from the original body.
 
-## Package installation
+## Official references and maintenance
 
-Use pnpm only (`packageManager: pnpm@12.26.0`) at the repository root and in
+Follow [official references](README.md#documentation-lookup-and-official-references)
+and [maintenance](README.md#maintenance). Keep only the registry, lock and
+generated catalogs in `official/`. Validate downloads in memory. Never
+execute them or save vendor page bodies. Preserve last-good catalogs,
+unknown provenance, backoff and failure records. Quarantine unknown origins.
+A redirect or changed hash cannot verify a claim.
+
+- The Office alone dispatches scheduled maintenance. Follow [the local
+  schedule and recovery rules](README.md#setup-details). Claims share the
+  CLI mutation lock. Only run a manual rerun on explicit request. Preserve
+  receipts and reconcile original run and publication IDs. Record the
+  actual trigger, run ID, start, outcome and unresolved warnings.
+- Run refresh, bounded link sampling, curation, review and verification
+  locally. Never use `--hosted`, upload private state or dispatch or restore
+  reference-health or catalog-sync Actions. Sampling covers only the links
+  checked.
+- Follow the [nightly publication gate](README.md#nightly-publication-gate).
+  Use `nightly.mjs checkout` for isolated issue branches. After catalog
+  refresh and link checks, update clean primary `main` safely and run
+  `node scripts/brain.mjs curation stale --limit 12` even if nothing changed.
+  Revalidate claims against primary sources before [relationship review](README.md#nightly-relationship-review)
+  or captures. Record assessments or gaps. Suggestions are advisory.
+  Publish links through normal review. No capture is required.
+- Review up to 12 captures nightly, rotating domains. Review the harvested
+  backlog only on Joe’s request. Changed notes and authored hub prose need
+  a fresh separate [content review](scripts/nightly-content-review.md)
+  of sources, versions, overlap and privacy on the exact commit. Generated
+  hubs and catalogs can use the author’s second pass. Missing, uncertain
+  or rejected approval blocks publication. Keep those captures pending.
+- Repeat review and `prepare` after edits or a changed base. Preserve
+  the clean-head and baseline checks, private receipts, guarded merge and
+  passing Wiki integrity on the PR head. After merge, run `verify` on
+  current main and `complete` with the actual report and returned hashes.
+  Content review does not enable an implementation audit.
+- Check the [coverage watch list](README.md#coverage-watch-list) weekly.
+  Give new sources, hosts and domains separate registration PRs. For each
+  registry change run `official sync <id>` and `check`, document the change
+  and stop for review. Never register an unretrievable or third-party-only
+  source.
+
+## Projects and skills
+
+Using Brain from another project starts at `knowledge/INDEX.md` (or the `brain` skill) and follows only relevant hubs; that project's instructions win. Never merge sibling dependency sets or inject Brain instructions automatically. `skills suggest` is read-only; Brain never installs skills into projects. Installing a recommended skill is a separate, explicitly project-scoped step with the vendor's own method. Background jobs never write project repositories.
+
+## Development and verification
+
+Use only the pnpm version pinned by each `packageManager` at the root and in
 `web/brain`; retain the tracked `pnpm-lock.yaml` files. Use
 `pnpm install --frozen-lockfile` for root dependencies and
 `pnpm --dir web/brain install --frozen-lockfile` for the viewer. The root
@@ -38,23 +103,12 @@ the `noSymlinks` guards accept; keep it. Do not run npm/Yarn installs or overrid
 package-manager checks. Preserve and investigate unexpected lockfiles rather than
 ignoring or deleting them automatically. Keep nightly clean-checkout and managed-path guards enabled.
 
-## Official references and maintenance
-
-Follow README → "Documentation lookup and official references" and "Maintenance". `official/` holds only the registry, the lock and generated link catalogs; never add vendor page bodies.
-
-- Downloaded content is validated in memory and never executed; only catalogs are written. A failed source keeps its last good catalog; preserve failure records and unknown provenance. Unknown-origin material stays quarantined.
-- Never treat a redirect or changed hash as evidence that a technical claim is correct.
-- Registry changes to `official/sources.json` need a documented issue-linked PR: run `official sync <id>` for each affected source, then `check`. New sources, domains or hosts need their own registration change. Keep real unresolved warnings visible in the local run report and respect backoff.
-- Record publication start, completion or failure with the actual trigger and run ID; a configured schedule is not proof of execution. Link sampling is bounded coverage, never a full audit.
-- **Local nightly run.** The Office is the sole dispatcher. Its daily 5 p.m. America/New_York checkpoint invokes `node scripts/nightly.mjs claim --trigger scheduled-agent --author-id <actual-agent-id>` from the primary checkout; work becomes due once per New York day at 03:15. A completed date never repeats automatically. An explicitly requested `claim --trigger manual --author-id <actual-agent-id> --rerun <short-reason-code>` uses separate bounded manual bookkeeping and preserves the scheduled completion and receipts. Claims share the CLI mutation lock, missed dates coalesce, failures back off for an hour, and retries stop after three attempts per date. Reconcile interrupted original run/publication IDs rather than taking over or duplicating publication. The Mac must be awake and The Office running.
-- **Relationship review.** After the stale check, follow README → "Nightly relationship review" for the claim's suggestions and comparison. Record the assessment or gap with curation. Keep recommendations advisory and use the full knowledge publication process for any link. No capture is needed.
-- **Nightly catalog refresh.** Run local `official sync` and the bounded link checker on an isolated issue branch. Do not use `--hosted`, dispatch reference-maintenance Actions, or upload private operational state. Preserve last-good catalogs, backoff and actual failures. Only catalogs, the lock and hub official sections may enter the routine catalog-refresh PR (step 7). Preserve the existing Wiki integrity PR check and require its passing result before merging.
-- **Review and verify in the same run.** Create temporary nightly branches with `nightly.mjs checkout` and follow README → "Nightly publication gate". New/changed notes and edited hub prose require a fresh separate content reviewer using `scripts/nightly-content-review.md`; generated hub sections and catalogs may use the author's second pass. The reviewer checks sources, applicable versions, overlapping lessons and privacy on the exact committed diff. Missing, rejected or uncertain review blocks those additions; leave their captures pending. `prepare` executes `check`, `official check` and wiki integrity itself. The pre-push hook and guarded `merge` require fresh approval/checks for that exact clean head and baseline; edits or a changed main require another review and preparation. The merge also requires passing Wiki integrity on that PR head. After merge, run `verify` on current main and `complete` with the actual stage report and returned file hashes. Only successful completion verifies every merged byte and permits accepting captures. Preserve private receipts; no implementation audit is enabled.
-- **Weekly coverage review.** Once a week, check README → "Coverage watch list" for new official documentation indexes, skills or agent repositories and MCP servers in each domain. Register each finding in its own registration PR, verified with local `official sync <id>`, which stops for review. Never register a source you could not retrieve or that only a third party mentions.
-
-## Projects and skills
-
-Using Brain from another project starts at `knowledge/INDEX.md` (or the `brain` skill) and follows only relevant hubs; that project's instructions win. Never merge sibling dependency sets or inject Brain instructions automatically. `skills suggest` is read-only; Brain never installs skills into projects. Installing a recommended skill is a separate, explicitly project-scoped step with the vendor's own method. Background jobs never write project repositories.
+Use Node 24.14+ and run `pnpm run verify:ci` before delivering code.
+Keep focused `node:test` coverage of meaningful guards, decisions and
+contracts in `tests/`. Avoid trivial and snapshot tests. Fresh-session
+tests and dedicated QA stay out of scope. Keep ESLint, Prettier, architecture
+and runtime protections, GitHub Quality, Commit message lint and Wiki
+integrity enabled. Report actual results.
 
 ## Commit message standard
 
@@ -66,39 +120,48 @@ Avoid vague or ticket-only subjects.
 
 ## Git delivery flow
 
-For repository changes that include delivery:
+For Office assignments, follow the supplied instructions. The Office owns
+publication and closeout. For interactive delivery, use these steps.
 
-1. From a worktree that is safe to switch, check out `main` and run
-   `git pull --ff-only`. Preserve unrelated edits; never reset or discard work.
-2. Create one actionable GitHub issue with the repository's existing labels
-   using the `github-issue-creator` workflow (or reuse the issue the request
-   names), and read it back before creating anything downstream.
-3. Create `codex/<issue-number>-<short-slug>` from the updated `main`.
-4. Implement only the issue scope and run the applicable runtime and wiki
-   checks. Curated learning changes use the curation process above.
-5. Commit only the intended files with a conventional message and push the
-   issue branch. Keep the pre-commit privacy guard enabled; never bypass a
-   failed guard or push directly to `main`.
-6. Open a pull request with a conventional title and the canonical
-   `.github/pull_request_template.md` body. Keep its level-two headings exactly
-   once and in order; replace every placeholder with meaningful content,
-   include `Closes #<issue-number>`, record verification and risk/rollback,
-   and complete every required checkbox. Run `pnpm run lint:pr` before opening
-   the PR and read the saved PR back afterward.
-7. The Office harness merges every board-delivered PR once its applicable
-   checks pass and the saved PR and head are verified (Joe, 2026-10-31).
-   Outside the Office, routine Brain knowledge PRs, catalog-refresh PRs
-   (only `official/catalogs/`, `official/sources.lock.json` and regenerated
-   hubs) and wiki maintenance PRs merge automatically under the same checks;
-   dependency PRs from Pin Courier and retained Dependabot PRs merge only
-   through The Office after its current-head checks and review pass; other delivery stops at the verified PR unless the user
-   authorizes merging. Never merge failed content or bypass branch protections.
-8. Once a PR merges, by the Office, an agent or Joe, clean up what the
-   delivery created: delete the remote branch if GitHub kept it, the local
-   branch and any worktree used for it, and remove scratch or temporary files
-   the delivery left outside the repository. Delete only when the PR merged
-   and the branch tip is the merged head; ask before removing a worktree with
-   uncommitted changes. Never delete an unmerged branch.
+1. Start from current `main`. In a safe checkout, switch to `main` and run
+   `git pull --ff-only`. If the checkout is busy or has local work, fetch
+   `origin/main` and use a clean, isolated worktree. Preserve unrelated edits.
+2. Create one actionable issue with existing labels
+   using `github-issue-creator`, or reuse the issue the request names.
+   Read back the saved issue and labels before creating the branch.
+3. Create `codex/<issue-number>-<short-slug>` from the updated base.
+4. Implement only the issue scope. Run the applicable runtime and wiki
+   checks. For knowledge changes, use the curation procedure above.
+5. Review the staged diff. Keep the pre-commit privacy guard enabled.
+   Commit only intended files with a scoped
+   Conventional Commit and push the issue branch. Never bypass hooks,
+   failing checks or branch protection. Never push directly to `main`.
+6. Use a conventional title and the exact `.github/pull_request_template.md`
+   headings in order. Replace placeholders, include `Closes #<issue-number>`,
+   record checks, risks and rollback, and complete the checklist. Run
+   `pnpm run lint:pr` before opening the PR against `main`. Read back the
+   saved title, body, issue link and head.
+7. Resolve review findings and verify required checks on the current PR
+   head. Repeat after edits. The Office merges board-delivered PRs after
+   review and checks pass. Only The Office merges Pin Courier and retained
+   Dependabot PRs. Outside The Office, routine knowledge, catalog refresh
+   and wiki maintenance PRs merge automatically after the same checks.
+   Routine catalog PRs may contain only `official/catalogs/`,
+   `official/sources.lock.json` and regenerated hub sections. For other
+   work stop at the verified PR unless the user authorizes merging.
+8. Verify the merged PR, head, issue closure and board status. Remove only
+   this delivery’s local and remote branches whose tips match the merged
+   head, clean temporary worktrees and scratch files. Preserve dirty,
+   advanced, unmerged or unrelated work and retained evidence.
+
+The Office alone merges dependencies and automatically picks up eligible
+Pin Courier and Dependabot PRs. Use Office holds for recovery. Never
+restore Renovate automerge or add another merge path. Branch protection
+remains deferred.
+
+## Graphify repository workflow
+
+Use the [Graphify skill](skills/graphify/SKILL.md) for maintained code in scripts/, web/brain/. GitHub refreshes the shared code map after mapped source reaches main. The canonical map-only PR merges after its current-head checks pass.
 
 <!-- wiki-skill:start -->
 ## Context wiki
@@ -120,15 +183,3 @@ Use `wiki/` as this repository's durable record of executed plans, decisions, an
 
 This managed block was installed for Codex, Cursor, and Claude (via `@AGENTS.md` in `CLAUDE.md`).
 <!-- wiki-skill:end -->
-
-## Dependency merge ownership
-
-The Office is the sole dependency-merge owner, including retained Dependabot PRs.
-Joe or a maintainer places a Dependabot PR card in Ready for the existing board
-pickup path. Pin Courier retains its existing automatic-adoption policy. Use
-Office holds for recovery; never restore Renovate automerge or a competing merge
-path. Branch protection remains deferred.
-
-## Graphify repository workflow
-
-Use the [Graphify skill](skills/graphify/SKILL.md) for maintained code in scripts/, web/brain/. GitHub refreshes the shared code map after mapped source reaches main. The canonical map-only PR merges after its current-head checks pass.
