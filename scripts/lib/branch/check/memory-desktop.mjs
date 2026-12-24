@@ -80,6 +80,12 @@ function checkDashboard(support, app) {
     receipt.cdhash !== signedHash(app, dashboard)
   )
     throw Error('Unverified dashboard installation');
+  return receipt.cdhash;
+}
+
+function launcherHash(launcher) {
+  privateEntry(path.dirname(launcher), true);
+  return fileHash(launcher, true);
 }
 
 export function approvedDesktop({ checkout, home, tree, git, directories, hooks, app }) {
@@ -98,7 +104,8 @@ export function approvedDesktop({ checkout, home, tree, git, directories, hooks,
     return fs.readFileSync(pin);
   };
   const bytes = readPin();
-  const { runtime: name } = JSON.parse(bytes.toString('utf8'));
+  const { version, runtime: name } = JSON.parse(bytes.toString('utf8'));
+  if (version !== 1 && version !== 2) return false;
   if (typeof name !== 'string' || !/^desktop-[0-9a-f]{7,40}$/.test(name)) return false;
 
   const store = path.join(support, 'Project Memory');
@@ -119,13 +126,17 @@ export function approvedDesktop({ checkout, home, tree, git, directories, hooks,
   ])
     privateEntry(dir, true);
 
-  const layout = { checkout, tree, store, saved, runtime, node, engine };
-  const skills = desktopRegistration(layout, git, directories, hooks);
-  checkDashboard(support, app);
+  // Only the external approval can select the extended layout. Never read
+  // commands or executable paths from the checkout to make that choice.
+  const launcher = version === 2 ? path.join(contents, 'MacOS/ProjectMemory') : undefined;
+  const layout = { checkout, tree, store, saved, runtime, node, engine, launcher };
+  const { skills, registration } = desktopRegistration(layout, git, directories, hooks);
+  const executable = launcher && launcherHash(launcher);
+  const dashboardHash = checkDashboard(support, app);
   const bundle = fingerprint(runtime, path.join(reviewApp, 'Contents/MacOS/ProjectMemoryReview'));
   if (bundle.engine !== fingerprint(engine).full) return false;
   const expected = {
-    version: 1,
+    version,
     tree,
     checkout: worktreeKey(checkout),
     runtime: name,
@@ -138,6 +149,15 @@ export function approvedDesktop({ checkout, home, tree, git, directories, hooks,
     review: signedHash(reviewApp, review),
     skills,
   };
+  if (launcher) {
+    const current = desktopRegistration(layout, git, directories, hooks);
+    if (
+      JSON.stringify(skills) !== JSON.stringify(current.skills) ||
+      executable !== launcherHash(launcher)
+    )
+      return false;
+    expected.drafts = { registration, dashboard: dashboardHash, launcher: executable };
+  }
   return (
     bytes.equals(Buffer.from(JSON.stringify(expected, null, 2) + '\n')) && bytes.equals(readPin())
   );
