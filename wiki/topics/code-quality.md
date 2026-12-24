@@ -26,8 +26,15 @@ Code follows a Leaf → Branch → Tree → Root layout. Leaf modules are pure o
 
 The architecture check enforces layer direction, no import cycles and at most 200 lines per file, and blocks `verify:ci` since [the viewer split](../journal/2026-10-24-split-viewer.md). The executed plan is archived as [Brain cleanup: layered architecture, focused tests, quality gate](../plans/2026-10-23-brain-cleanup-layered-architecture-focused-tests-quality-gate-430c2a75f3.md).
 
-The [Graphify workflow](../../.github/workflows/graphify-refresh.yml) pins the mapper for maintained code. GitHub checks for changed inputs after merges and publishes updated artifacts through a map-only pull request after Quality, Commit message lint and Wiki integrity pass on the generated head. Local previews depend on [installing the optional hook](../../skills/graphify/SKILL.md). [Graphify delivery](../journal/2026-11-29-project-code-graph.md)
+The [Graphify workflow](../../.github/workflows/graphify-refresh.yml) pins the mapper for maintained code. GitHub checks for changed inputs after merges and publishes updated artifacts through a map-only pull request after Quality, Commit message lint and Wiki integrity pass on the generated head. [Graphify delivery](../journal/2026-11-29-project-code-graph.md)
 
 The map refresh verifies the recorded source revision after rebuilding. [Freshness check](../journal/2026-11-29-verified-graphify-source.md)
 
 The full-tree privacy scan collects every tracked Markdown file, pinned by a coverage regression. [Markdown coverage](../journal/2026-11-30-full-tree-markdown-coverage.md)
+
+## Shared code map
+
+GitHub publishes the six shared Graphify files through a checked pull request.
+Keep local previews isolated so ordinary Git operations leave the map clean.
+See the [Graphify skill](../../skills/graphify/SKILL.md) and the
+[publishing decision](../journal/2026-12-24-graphify-publishing.md).
