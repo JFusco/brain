@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "source": "contentstack-docs",
-  "revision": "a9723d3e48877ff69356a4c1d756f529a821627cdc0e7ee28e026b4d239347dc",
+  "revision": "2ff591997e6180fe18c23eb516e42a142288bf804a8338d19ab0f0777f7c82d9",
   "origin": "https://www.contentstack.com/sitemap.xml",
   "skills": [],
   "docs": [],
@@ -5072,19 +5072,9 @@
       "fetchUrl": "https://www.contentstack.com/docs/developers/automation-hub-guides/rename-trigger.md"
     },
     {
-      "title": "developers / build your own mcp tool tool definition api",
-      "url": "https://www.contentstack.com/docs/developers/build-your-own-mcp-tool-tool-definition-api",
-      "fetchUrl": "https://www.contentstack.com/docs/developers/build-your-own-mcp-tool-tool-definition-api.md"
-    },
-    {
       "title": "developers / configure regions for starter apps",
       "url": "https://www.contentstack.com/docs/developers/configure-regions-for-starter-apps",
       "fetchUrl": "https://www.contentstack.com/docs/developers/configure-regions-for-starter-apps.md"
-    },
-    {
-      "title": "developers / contentstack mcp server",
-      "url": "https://www.contentstack.com/docs/developers/contentstack-mcp-server",
-      "fetchUrl": "https://www.contentstack.com/docs/developers/contentstack-mcp-server.md"
     },
     {
       "title": "developers / customer support portal",
@@ -5137,9 +5127,84 @@
       "fetchUrl": "https://www.contentstack.com/docs/developers/how-to-guides/ways-to-back-up-your-stack-content.md"
     },
     {
+      "title": "developers / mcp analytics tools",
+      "url": "https://www.contentstack.com/docs/developers/mcp-analytics-tools",
+      "fetchUrl": "https://www.contentstack.com/docs/developers/mcp-analytics-tools.md"
+    },
+    {
       "title": "developers / mcp at contentstack",
       "url": "https://www.contentstack.com/docs/developers/mcp-at-contentstack",
       "fetchUrl": "https://www.contentstack.com/docs/developers/mcp-at-contentstack.md"
+    },
+    {
+      "title": "developers / mcp authenticate api requests",
+      "url": "https://www.contentstack.com/docs/developers/mcp-authenticate-api-requests",
+      "fetchUrl": "https://www.contentstack.com/docs/developers/mcp-authenticate-api-requests.md"
+    },
+    {
+      "title": "developers / mcp authentication",
+      "url": "https://www.contentstack.com/docs/developers/mcp-authentication",
+      "fetchUrl": "https://www.contentstack.com/docs/developers/mcp-authentication.md"
+    },
+    {
+      "title": "developers / mcp automations tools",
+      "url": "https://www.contentstack.com/docs/developers/mcp-automations-tools",
+      "fetchUrl": "https://www.contentstack.com/docs/developers/mcp-automations-tools.md"
+    },
+    {
+      "title": "developers / mcp brandkit tools",
+      "url": "https://www.contentstack.com/docs/developers/mcp-brandkit-tools",
+      "fetchUrl": "https://www.contentstack.com/docs/developers/mcp-brandkit-tools.md"
+    },
+    {
+      "title": "developers / mcp build the mcp server",
+      "url": "https://www.contentstack.com/docs/developers/mcp-build-the-mcp-server",
+      "fetchUrl": "https://www.contentstack.com/docs/developers/mcp-build-the-mcp-server.md"
+    },
+    {
+      "title": "developers / mcp cda tools",
+      "url": "https://www.contentstack.com/docs/developers/mcp-cda-tools",
+      "fetchUrl": "https://www.contentstack.com/docs/developers/mcp-cda-tools.md"
+    },
+    {
+      "title": "developers / mcp choose tool groups",
+      "url": "https://www.contentstack.com/docs/developers/mcp-choose-tool-groups",
+      "fetchUrl": "https://www.contentstack.com/docs/developers/mcp-choose-tool-groups.md"
+    },
+    {
+      "title": "developers / mcp cma tools",
+      "url": "https://www.contentstack.com/docs/developers/mcp-cma-tools",
+      "fetchUrl": "https://www.contentstack.com/docs/developers/mcp-cma-tools.md"
+    },
+    {
+      "title": "developers / mcp connect a client to the mcp server",
+      "url": "https://www.contentstack.com/docs/developers/mcp-connect-a-client-to-the-mcp-server",
+      "fetchUrl": "https://www.contentstack.com/docs/developers/mcp-connect-a-client-to-the-mcp-server.md"
+    },
+    {
+      "title": "developers / mcp developerhub tools",
+      "url": "https://www.contentstack.com/docs/developers/mcp-developerhub-tools",
+      "fetchUrl": "https://www.contentstack.com/docs/developers/mcp-developerhub-tools.md"
+    },
+    {
+      "title": "developers / mcp install and configure the mcp server",
+      "url": "https://www.contentstack.com/docs/developers/mcp-install-and-configure-the-mcp-server",
+      "fetchUrl": "https://www.contentstack.com/docs/developers/mcp-install-and-configure-the-mcp-server.md"
+    },
+    {
+      "title": "developers / mcp launch tools",
+      "url": "https://www.contentstack.com/docs/developers/mcp-launch-tools",
+      "fetchUrl": "https://www.contentstack.com/docs/developers/mcp-launch-tools.md"
+    },
+    {
+      "title": "developers / mcp lytics tools",
+      "url": "https://www.contentstack.com/docs/developers/mcp-lytics-tools",
+      "fetchUrl": "https://www.contentstack.com/docs/developers/mcp-lytics-tools.md"
+    },
+    {
+      "title": "developers / mcp personalize tools",
+      "url": "https://www.contentstack.com/docs/developers/mcp-personalize-tools",
+      "fetchUrl": "https://www.contentstack.com/docs/developers/mcp-personalize-tools.md"
     },
     {
       "title": "developers / mcp profile hub automations and agents",
@@ -5180,6 +5245,31 @@
       "title": "developers / mcp profile hub what is profile hub",
       "url": "https://www.contentstack.com/docs/developers/mcp-profile-hub-what-is-profile-hub",
       "fetchUrl": "https://www.contentstack.com/docs/developers/mcp-profile-hub-what-is-profile-hub.md"
+    },
+    {
+      "title": "developers / mcp regions and base urls",
+      "url": "https://www.contentstack.com/docs/developers/mcp-regions-and-base-urls",
+      "fetchUrl": "https://www.contentstack.com/docs/developers/mcp-regions-and-base-urls.md"
+    },
+    {
+      "title": "developers / mcp test and deploy to production",
+      "url": "https://www.contentstack.com/docs/developers/mcp-test-and-deploy-to-production",
+      "fetchUrl": "https://www.contentstack.com/docs/developers/mcp-test-and-deploy-to-production.md"
+    },
+    {
+      "title": "developers / mcp tool definitions api",
+      "url": "https://www.contentstack.com/docs/developers/mcp-tool-definitions-api",
+      "fetchUrl": "https://www.contentstack.com/docs/developers/mcp-tool-definitions-api.md"
+    },
+    {
+      "title": "developers / mcp what is the mcp server",
+      "url": "https://www.contentstack.com/docs/developers/mcp-what-is-the-mcp-server",
+      "fetchUrl": "https://www.contentstack.com/docs/developers/mcp-what-is-the-mcp-server.md"
+    },
+    {
+      "title": "developers / mcp when to build your own mcp",
+      "url": "https://www.contentstack.com/docs/developers/mcp-when-to-build-your-own-mcp",
+      "fetchUrl": "https://www.contentstack.com/docs/developers/mcp-when-to-build-your-own-mcp.md"
     },
     {
       "title": "python / use the sync api with python sdk",

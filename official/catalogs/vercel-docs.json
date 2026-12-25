@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "source": "vercel-docs",
-  "revision": "5fa5a09bd852aa41148ab9145513f6ef5d92cafe5b56b273b51e066fafd09e30",
+  "revision": "a365b3d6ea9e7fcda2b101cc6a5f9db2fab508a66009b462ece3bc8491efe913",
   "origin": "https://vercel.com/docs/sitemap.md",
   "skills": [],
   "docs": [],
@@ -1222,6 +1222,16 @@
       "fetchUrl": "https://vercel.com/docs/agent-resources/vercel-mcp/tools/observability/get_runtime_logs.md"
     },
     {
+      "title": "list_observability_metrics",
+      "url": "https://vercel.com/docs/agent-resources/vercel-mcp/tools/observability/list_observability_metrics",
+      "fetchUrl": "https://vercel.com/docs/agent-resources/vercel-mcp/tools/observability/list_observability_metrics.md"
+    },
+    {
+      "title": "query_observability_metrics",
+      "url": "https://vercel.com/docs/agent-resources/vercel-mcp/tools/observability/query_observability_metrics",
+      "fetchUrl": "https://vercel.com/docs/agent-resources/vercel-mcp/tools/observability/query_observability_metrics.md"
+    },
+    {
       "title": "Projects",
       "url": "https://vercel.com/docs/agent-resources/vercel-mcp/tools/projects",
       "fetchUrl": "https://vercel.com/docs/agent-resources/vercel-mcp/tools/projects.md"
@@ -2392,6 +2402,11 @@
       "fetchUrl": "https://vercel.com/docs/ai-gateway/models-and-providers.md"
     },
     {
+      "title": "AI Gateway Auto Routing",
+      "url": "https://vercel.com/docs/ai-gateway/models-and-providers/auto-routing",
+      "fetchUrl": "https://vercel.com/docs/ai-gateway/models-and-providers/auto-routing.md"
+    },
+    {
       "title": "AI Gateway Caching: Prompt Caching and Response Caching",
       "url": "https://vercel.com/docs/ai-gateway/models-and-providers/automatic-caching",
       "fetchUrl": "https://vercel.com/docs/ai-gateway/models-and-providers/automatic-caching.md"
@@ -2527,9 +2542,14 @@
       "fetchUrl": "https://vercel.com/docs/ai-gateway/observability-and-spend/logs.md"
     },
     {
-      "title": "AI Gateway Observability",
+      "title": "AI Gateway Observability Dashboard",
       "url": "https://vercel.com/docs/ai-gateway/observability-and-spend/observability",
       "fetchUrl": "https://vercel.com/docs/ai-gateway/observability-and-spend/observability.md"
+    },
+    {
+      "title": "AI Gateway Response Metadata",
+      "url": "https://vercel.com/docs/ai-gateway/observability-and-spend/response-metadata",
+      "fetchUrl": "https://vercel.com/docs/ai-gateway/observability-and-spend/response-metadata.md"
     },
     {
       "title": "AI Gateway Trace Drains",
@@ -5022,6 +5042,11 @@
       "fetchUrl": "https://vercel.com/docs/drives/cli-reference.md"
     },
     {
+      "title": "Read and Write Drive Files",
+      "url": "https://vercel.com/docs/drives/files",
+      "fetchUrl": "https://vercel.com/docs/drives/files.md"
+    },
+    {
       "title": "Vercel Drives Pricing and Limits",
       "url": "https://vercel.com/docs/drives/pricing",
       "fetchUrl": "https://vercel.com/docs/drives/pricing.md"
@@ -6182,11 +6207,6 @@
       "fetchUrl": "https://vercel.com/docs/image-optimization/quickstart.md"
     },
     {
-      "title": "Incremental Migration to Vercel",
-      "url": "https://vercel.com/docs/incremental-migration",
-      "fetchUrl": "https://vercel.com/docs/incremental-migration.md"
-    },
-    {
       "title": "Incremental Static Regeneration (ISR)",
       "url": "https://vercel.com/docs/incremental-static-regeneration",
       "fetchUrl": "https://vercel.com/docs/incremental-static-regeneration.md"
@@ -6890,6 +6910,31 @@
       "title": "Migrate to Vercel",
       "url": "https://vercel.com/docs/migrate",
       "fetchUrl": "https://vercel.com/docs/migrate.md"
+    },
+    {
+      "title": "Migrate CDN and Routing Rules to Vercel",
+      "url": "https://vercel.com/docs/migrate/cdn-and-routing",
+      "fetchUrl": "https://vercel.com/docs/migrate/cdn-and-routing.md"
+    },
+    {
+      "title": "Migrate a Live Site to Vercel Incrementally",
+      "url": "https://vercel.com/docs/migrate/incremental",
+      "fetchUrl": "https://vercel.com/docs/migrate/incremental.md"
+    },
+    {
+      "title": "Prepare Your Project for Migration to Vercel",
+      "url": "https://vercel.com/docs/migrate/preparation",
+      "fetchUrl": "https://vercel.com/docs/migrate/preparation.md"
+    },
+    {
+      "title": "Migrate Application Workloads to Vercel",
+      "url": "https://vercel.com/docs/migrate/workloads",
+      "fetchUrl": "https://vercel.com/docs/migrate/workloads.md"
+    },
+    {
+      "title": "Migrate a Live Domain to Vercel Without Downtime",
+      "url": "https://vercel.com/docs/migrate/zero-downtime",
+      "fetchUrl": "https://vercel.com/docs/migrate/zero-downtime.md"
     },
     {
       "title": "Using Monorepos",
@@ -8875,6 +8920,11 @@
       "title": "List products for integration configuration",
       "url": "https://vercel.com/docs/rest-api/integrations/list-products-for-integration-configuration",
       "fetchUrl": "https://vercel.com/docs/rest-api/integrations/list-products-for-integration-configuration.md"
+    },
+    {
+      "title": "Mint an integration resource token",
+      "url": "https://vercel.com/docs/rest-api/integrations/mint-an-integration-resource-token",
+      "fetchUrl": "https://vercel.com/docs/rest-api/integrations/mint-an-integration-resource-token.md"
     },
     {
       "title": "Resolve the installation of an access token",
@@ -11282,9 +11332,39 @@
       "fetchUrl": "https://vercel.com/docs/rest-api/sdk/networking/update-a-secure-compute-network-privatelink-endpoint.md"
     },
     {
+      "title": "Delete custom metric metadata",
+      "url": "https://vercel.com/docs/rest-api/sdk/observability/delete-custom-metric-metadata",
+      "fetchUrl": "https://vercel.com/docs/rest-api/sdk/observability/delete-custom-metric-metadata.md"
+    },
+    {
+      "title": "Get custom metric metadata",
+      "url": "https://vercel.com/docs/rest-api/sdk/observability/get-custom-metric-metadata",
+      "fetchUrl": "https://vercel.com/docs/rest-api/sdk/observability/get-custom-metric-metadata.md"
+    },
+    {
+      "title": "List custom metric attributes",
+      "url": "https://vercel.com/docs/rest-api/sdk/observability/list-custom-metric-attributes",
+      "fetchUrl": "https://vercel.com/docs/rest-api/sdk/observability/list-custom-metric-attributes.md"
+    },
+    {
+      "title": "List metrics",
+      "url": "https://vercel.com/docs/rest-api/sdk/observability/list-metrics",
+      "fetchUrl": "https://vercel.com/docs/rest-api/sdk/observability/list-metrics.md"
+    },
+    {
       "title": "Lists disabled Observability Plus projects",
       "url": "https://vercel.com/docs/rest-api/sdk/observability/lists-disabled-observability-plus-projects",
       "fetchUrl": "https://vercel.com/docs/rest-api/sdk/observability/lists-disabled-observability-plus-projects.md"
+    },
+    {
+      "title": "Query metrics",
+      "url": "https://vercel.com/docs/rest-api/sdk/observability/query-metrics",
+      "fetchUrl": "https://vercel.com/docs/rest-api/sdk/observability/query-metrics.md"
+    },
+    {
+      "title": "Set custom metric metadata",
+      "url": "https://vercel.com/docs/rest-api/sdk/observability/set-custom-metric-metadata",
+      "fetchUrl": "https://vercel.com/docs/rest-api/sdk/observability/set-custom-metric-metadata.md"
     },
     {
       "title": "Updates a disabled Observability Plus project setting",
@@ -11522,6 +11602,11 @@
       "fetchUrl": "https://vercel.com/docs/rest-api/sdk/projects/get-a-project-trace-by-request-id.md"
     },
     {
+      "title": "Get Trusted Sources",
+      "url": "https://vercel.com/docs/rest-api/sdk/projects/get-trusted-sources",
+      "fetchUrl": "https://vercel.com/docs/rest-api/sdk/projects/get-trusted-sources.md"
+    },
+    {
       "title": "Gets a list of aliases with status for the current promote",
       "url": "https://vercel.com/docs/rest-api/sdk/projects/gets-a-list-of-aliases-with-status-for-the-current-promote",
       "fetchUrl": "https://vercel.com/docs/rest-api/sdk/projects/gets-a-list-of-aliases-with-status-for-the-current-promote.md"
@@ -11600,6 +11685,11 @@
       "title": "Update the microfrontends settings",
       "url": "https://vercel.com/docs/rest-api/sdk/projects/update-the-microfrontends-settings",
       "fetchUrl": "https://vercel.com/docs/rest-api/sdk/projects/update-the-microfrontends-settings.md"
+    },
+    {
+      "title": "Update Trusted Sources",
+      "url": "https://vercel.com/docs/rest-api/sdk/projects/update-trusted-sources",
+      "fetchUrl": "https://vercel.com/docs/rest-api/sdk/projects/update-trusted-sources.md"
     },
     {
       "title": "Updates the description for a rollback",
@@ -12082,11 +12172,6 @@
       "fetchUrl": "https://vercel.com/docs/rest-api/sdk/untagged/createapikeys.md"
     },
     {
-      "title": "POST /v2/observability/query",
-      "url": "https://vercel.com/docs/rest-api/sdk/untagged/createobservabilityquery",
-      "fetchUrl": "https://vercel.com/docs/rest-api/sdk/untagged/createobservabilityquery.md"
-    },
-    {
       "title": "POST /speed-insights/toggle",
       "url": "https://vercel.com/docs/rest-api/sdk/untagged/createspeedinsightstoggle",
       "fetchUrl": "https://vercel.com/docs/rest-api/sdk/untagged/createspeedinsightstoggle.md"
@@ -12100,16 +12185,6 @@
       "title": "GET /domains/records/{recordId}",
       "url": "https://vercel.com/docs/rest-api/sdk/untagged/getdomainsrecordsbyrecordid",
       "fetchUrl": "https://vercel.com/docs/rest-api/sdk/untagged/getdomainsrecordsbyrecordid.md"
-    },
-    {
-      "title": "GET /v2/observability/schema",
-      "url": "https://vercel.com/docs/rest-api/sdk/untagged/getobservabilityschema",
-      "fetchUrl": "https://vercel.com/docs/rest-api/sdk/untagged/getobservabilityschema.md"
-    },
-    {
-      "title": "GET /v2/observability/schema/{metricId}",
-      "url": "https://vercel.com/docs/rest-api/sdk/untagged/getobservabilityschemabymetricid",
-      "fetchUrl": "https://vercel.com/docs/rest-api/sdk/untagged/getobservabilityschemabymetricid.md"
     },
     {
       "title": "PUT /domains/{domain}/records",
@@ -12877,6 +12952,11 @@
       "fetchUrl": "https://vercel.com/docs/rest-api/vcr/upload-a-blob-chunk.md"
     },
     {
+      "title": "Cancel an in-progress Vercel CI invocation attempt",
+      "url": "https://vercel.com/docs/rest-api/vercel-ci/cancel-an-in-progress-vercel-ci-invocation-attempt",
+      "fetchUrl": "https://vercel.com/docs/rest-api/vercel-ci/cancel-an-in-progress-vercel-ci-invocation-attempt.md"
+    },
+    {
       "title": "Create a GitHub pull request that adds Vercel CI tags for the completed analysis",
       "url": "https://vercel.com/docs/rest-api/vercel-ci/create-a-github-pull-request-that-adds-vercel-ci-tags-for-the-completed-analysis",
       "fetchUrl": "https://vercel.com/docs/rest-api/vercel-ci/create-a-github-pull-request-that-adds-vercel-ci-tags-for-the-completed-analysis.md"
@@ -12990,6 +13070,11 @@
       "title": "Start an asynchronous Vercel CI task analysis",
       "url": "https://vercel.com/docs/rest-api/vercel-ci/start-an-asynchronous-vercel-ci-task-analysis",
       "fetchUrl": "https://vercel.com/docs/rest-api/vercel-ci/start-an-asynchronous-vercel-ci-task-analysis.md"
+    },
+    {
+      "title": "Stop an in-progress Vercel CI invocation attempt",
+      "url": "https://vercel.com/docs/rest-api/vercel-ci/stop-an-in-progress-vercel-ci-invocation-attempt",
+      "fetchUrl": "https://vercel.com/docs/rest-api/vercel-ci/stop-an-in-progress-vercel-ci-invocation-attempt.md"
     },
     {
       "title": "Aggregates custom events",

@@ -14,49 +14,49 @@ No curated notes yet.
 <!-- brain:official:start -->
 ## Official sources
 
-- **vercel-plugin** — 41 skills and 259 docs at a pinned commit; default-branch; revision `42bd25624984d83ad52a6d8d085dc2dd41a06d03`; fetched 2026-12-18.
-  - [access-protected-vercel-deployment](https://github.com/vercel/vercel-plugin/blob/42bd25624984d83ad52a6d8d085dc2dd41a06d03/skills/access-protected-vercel-deployment/SKILL.md) — reference only.
-  - [ai-gateway](https://github.com/vercel/vercel-plugin/blob/42bd25624984d83ad52a6d8d085dc2dd41a06d03/skills/ai-gateway/SKILL.md) — reference only.
-  - [ai-sdk](https://github.com/vercel/vercel-plugin/blob/42bd25624984d83ad52a6d8d085dc2dd41a06d03/skills/ai-sdk/SKILL.md) — reference only.
-  - [auth](https://github.com/vercel/vercel-plugin/blob/42bd25624984d83ad52a6d8d085dc2dd41a06d03/skills/auth/SKILL.md) — reference only.
-  - [bootstrap](https://github.com/vercel/vercel-plugin/blob/42bd25624984d83ad52a6d8d085dc2dd41a06d03/skills/bootstrap/SKILL.md) — reference only.
-  - [botid](https://github.com/vercel/vercel-plugin/blob/42bd25624984d83ad52a6d8d085dc2dd41a06d03/skills/botid/SKILL.md) — reference only.
-  - [build-agents](https://github.com/vercel/vercel-plugin/blob/42bd25624984d83ad52a6d8d085dc2dd41a06d03/skills/build-agents/SKILL.md) — reference only.
-  - [cdn-caching](https://github.com/vercel/vercel-plugin/blob/42bd25624984d83ad52a6d8d085dc2dd41a06d03/skills/cdn-caching/SKILL.md) — reference only.
-  - [chat-sdk](https://github.com/vercel/vercel-plugin/blob/42bd25624984d83ad52a6d8d085dc2dd41a06d03/skills/chat-sdk/SKILL.md) — reference only.
-  - [client-side-security](https://github.com/vercel/vercel-plugin/blob/42bd25624984d83ad52a6d8d085dc2dd41a06d03/skills/client-side-security/SKILL.md) — reference only.
-  - [create-a-backend](https://github.com/vercel/vercel-plugin/blob/42bd25624984d83ad52a6d8d085dc2dd41a06d03/skills/create-a-backend/SKILL.md) — reference only.
-  - [custom-metrics](https://github.com/vercel/vercel-plugin/blob/42bd25624984d83ad52a6d8d085dc2dd41a06d03/skills/custom-metrics/SKILL.md) — reference only.
-  - [daemons](https://github.com/vercel/vercel-plugin/blob/42bd25624984d83ad52a6d8d085dc2dd41a06d03/skills/daemons/SKILL.md) — reference only.
-  - [deployments-cicd](https://github.com/vercel/vercel-plugin/blob/42bd25624984d83ad52a6d8d085dc2dd41a06d03/skills/deployments-cicd/SKILL.md) — reference only.
-  - [domains](https://github.com/vercel/vercel-plugin/blob/42bd25624984d83ad52a6d8d085dc2dd41a06d03/skills/domains/SKILL.md) — reference only.
-  - [env-vars](https://github.com/vercel/vercel-plugin/blob/42bd25624984d83ad52a6d8d085dc2dd41a06d03/skills/env-vars/SKILL.md) — reference only.
-  - [eve](https://github.com/vercel/vercel-plugin/blob/42bd25624984d83ad52a6d8d085dc2dd41a06d03/skills/eve/SKILL.md) — reference only.
-  - [flags-sdk](https://github.com/vercel/vercel-plugin/blob/42bd25624984d83ad52a6d8d085dc2dd41a06d03/skills/flags-sdk/SKILL.md) — reference only.
-  - [is-agentic](https://github.com/vercel/vercel-plugin/blob/42bd25624984d83ad52a6d8d085dc2dd41a06d03/skills/is-agentic/SKILL.md) — reference only.
-  - [knowledge-update](https://github.com/vercel/vercel-plugin/blob/42bd25624984d83ad52a6d8d085dc2dd41a06d03/skills/knowledge-update/SKILL.md) — reference only.
-  - [marketplace](https://github.com/vercel/vercel-plugin/blob/42bd25624984d83ad52a6d8d085dc2dd41a06d03/skills/marketplace/SKILL.md) — reference only.
-  - [microfrontends](https://github.com/vercel/vercel-plugin/blob/42bd25624984d83ad52a6d8d085dc2dd41a06d03/skills/microfrontends/SKILL.md) — reference only.
-  - [offload-to-sandbox](https://github.com/vercel/vercel-plugin/blob/42bd25624984d83ad52a6d8d085dc2dd41a06d03/skills/offload-to-sandbox/SKILL.md) — reference only.
-  - [queues](https://github.com/vercel/vercel-plugin/blob/42bd25624984d83ad52a6d8d085dc2dd41a06d03/skills/queues/SKILL.md) — reference only.
-  - [react-best-practices](https://github.com/vercel/vercel-plugin/blob/42bd25624984d83ad52a6d8d085dc2dd41a06d03/skills/react-best-practices/SKILL.md).
-  - [routing-middleware](https://github.com/vercel/vercel-plugin/blob/42bd25624984d83ad52a6d8d085dc2dd41a06d03/skills/routing-middleware/SKILL.md) — reference only.
-  - [runtime-cache](https://github.com/vercel/vercel-plugin/blob/42bd25624984d83ad52a6d8d085dc2dd41a06d03/skills/runtime-cache/SKILL.md) — reference only.
-  - [vercel-agent](https://github.com/vercel/vercel-plugin/blob/42bd25624984d83ad52a6d8d085dc2dd41a06d03/skills/vercel-agent/SKILL.md) — reference only.
-  - [vercel-ci](https://github.com/vercel/vercel-plugin/blob/42bd25624984d83ad52a6d8d085dc2dd41a06d03/skills/vercel-ci/SKILL.md) — reference only.
-  - [vercel-cli](https://github.com/vercel/vercel-plugin/blob/42bd25624984d83ad52a6d8d085dc2dd41a06d03/skills/vercel-cli/SKILL.md) — reference only.
-  - [vercel-connect](https://github.com/vercel/vercel-plugin/blob/42bd25624984d83ad52a6d8d085dc2dd41a06d03/skills/vercel-connect/SKILL.md) — reference only.
-  - [vercel-firewall](https://github.com/vercel/vercel-plugin/blob/42bd25624984d83ad52a6d8d085dc2dd41a06d03/skills/vercel-firewall/SKILL.md) — reference only.
-  - [vercel-flags](https://github.com/vercel/vercel-plugin/blob/42bd25624984d83ad52a6d8d085dc2dd41a06d03/skills/vercel-flags/SKILL.md) — reference only.
-  - [vercel-functions](https://github.com/vercel/vercel-plugin/blob/42bd25624984d83ad52a6d8d085dc2dd41a06d03/skills/vercel-functions/SKILL.md) — reference only.
-  - [vercel-sandbox](https://github.com/vercel/vercel-plugin/blob/42bd25624984d83ad52a6d8d085dc2dd41a06d03/skills/vercel-sandbox/SKILL.md) — reference only.
-  - [vercel-schedules](https://github.com/vercel/vercel-plugin/blob/42bd25624984d83ad52a6d8d085dc2dd41a06d03/skills/vercel-schedules/SKILL.md) — reference only.
-  - [vercel-services](https://github.com/vercel/vercel-plugin/blob/42bd25624984d83ad52a6d8d085dc2dd41a06d03/skills/vercel-services/SKILL.md) — reference only.
-  - [vercel-storage](https://github.com/vercel/vercel-plugin/blob/42bd25624984d83ad52a6d8d085dc2dd41a06d03/skills/vercel-storage/SKILL.md) — reference only.
-  - [vercel-tracing](https://github.com/vercel/vercel-plugin/blob/42bd25624984d83ad52a6d8d085dc2dd41a06d03/skills/vercel-tracing/SKILL.md) — reference only.
-  - [verification](https://github.com/vercel/vercel-plugin/blob/42bd25624984d83ad52a6d8d085dc2dd41a06d03/skills/verification/SKILL.md) — reference only.
-  - [workflow](https://github.com/vercel/vercel-plugin/blob/42bd25624984d83ad52a6d8d085dc2dd41a06d03/skills/workflow/SKILL.md) — reference only.
-- **vercel-docs** — link catalog of 2806 pages; rolling-url; revision `5fa5a09bd852aa41148ab9145513f6ef5d92cafe5b56b273b51e066fafd09e30`; fetched 2026-12-21.
+- **vercel-plugin** — 41 skills and 259 docs at a pinned commit; default-branch; revision `7f509c81e0de4819345313a8e216f57ad2e447a1`; fetched 2026-12-25.
+  - [access-protected-vercel-deployment](https://github.com/vercel/vercel-plugin/blob/7f509c81e0de4819345313a8e216f57ad2e447a1/skills/access-protected-vercel-deployment/SKILL.md) — reference only.
+  - [ai-gateway](https://github.com/vercel/vercel-plugin/blob/7f509c81e0de4819345313a8e216f57ad2e447a1/skills/ai-gateway/SKILL.md) — reference only.
+  - [ai-sdk](https://github.com/vercel/vercel-plugin/blob/7f509c81e0de4819345313a8e216f57ad2e447a1/skills/ai-sdk/SKILL.md) — reference only.
+  - [auth](https://github.com/vercel/vercel-plugin/blob/7f509c81e0de4819345313a8e216f57ad2e447a1/skills/auth/SKILL.md) — reference only.
+  - [bootstrap](https://github.com/vercel/vercel-plugin/blob/7f509c81e0de4819345313a8e216f57ad2e447a1/skills/bootstrap/SKILL.md) — reference only.
+  - [botid](https://github.com/vercel/vercel-plugin/blob/7f509c81e0de4819345313a8e216f57ad2e447a1/skills/botid/SKILL.md) — reference only.
+  - [build-agents](https://github.com/vercel/vercel-plugin/blob/7f509c81e0de4819345313a8e216f57ad2e447a1/skills/build-agents/SKILL.md) — reference only.
+  - [cdn-caching](https://github.com/vercel/vercel-plugin/blob/7f509c81e0de4819345313a8e216f57ad2e447a1/skills/cdn-caching/SKILL.md) — reference only.
+  - [chat-sdk](https://github.com/vercel/vercel-plugin/blob/7f509c81e0de4819345313a8e216f57ad2e447a1/skills/chat-sdk/SKILL.md) — reference only.
+  - [client-side-security](https://github.com/vercel/vercel-plugin/blob/7f509c81e0de4819345313a8e216f57ad2e447a1/skills/client-side-security/SKILL.md) — reference only.
+  - [create-a-backend](https://github.com/vercel/vercel-plugin/blob/7f509c81e0de4819345313a8e216f57ad2e447a1/skills/create-a-backend/SKILL.md) — reference only.
+  - [custom-metrics](https://github.com/vercel/vercel-plugin/blob/7f509c81e0de4819345313a8e216f57ad2e447a1/skills/custom-metrics/SKILL.md) — reference only.
+  - [daemons](https://github.com/vercel/vercel-plugin/blob/7f509c81e0de4819345313a8e216f57ad2e447a1/skills/daemons/SKILL.md) — reference only.
+  - [deployments-cicd](https://github.com/vercel/vercel-plugin/blob/7f509c81e0de4819345313a8e216f57ad2e447a1/skills/deployments-cicd/SKILL.md) — reference only.
+  - [domains](https://github.com/vercel/vercel-plugin/blob/7f509c81e0de4819345313a8e216f57ad2e447a1/skills/domains/SKILL.md) — reference only.
+  - [env-vars](https://github.com/vercel/vercel-plugin/blob/7f509c81e0de4819345313a8e216f57ad2e447a1/skills/env-vars/SKILL.md) — reference only.
+  - [eve](https://github.com/vercel/vercel-plugin/blob/7f509c81e0de4819345313a8e216f57ad2e447a1/skills/eve/SKILL.md) — reference only.
+  - [flags-sdk](https://github.com/vercel/vercel-plugin/blob/7f509c81e0de4819345313a8e216f57ad2e447a1/skills/flags-sdk/SKILL.md) — reference only.
+  - [is-agentic](https://github.com/vercel/vercel-plugin/blob/7f509c81e0de4819345313a8e216f57ad2e447a1/skills/is-agentic/SKILL.md) — reference only.
+  - [knowledge-update](https://github.com/vercel/vercel-plugin/blob/7f509c81e0de4819345313a8e216f57ad2e447a1/skills/knowledge-update/SKILL.md) — reference only.
+  - [marketplace](https://github.com/vercel/vercel-plugin/blob/7f509c81e0de4819345313a8e216f57ad2e447a1/skills/marketplace/SKILL.md) — reference only.
+  - [microfrontends](https://github.com/vercel/vercel-plugin/blob/7f509c81e0de4819345313a8e216f57ad2e447a1/skills/microfrontends/SKILL.md) — reference only.
+  - [offload-to-sandbox](https://github.com/vercel/vercel-plugin/blob/7f509c81e0de4819345313a8e216f57ad2e447a1/skills/offload-to-sandbox/SKILL.md) — reference only.
+  - [queues](https://github.com/vercel/vercel-plugin/blob/7f509c81e0de4819345313a8e216f57ad2e447a1/skills/queues/SKILL.md) — reference only.
+  - [react-best-practices](https://github.com/vercel/vercel-plugin/blob/7f509c81e0de4819345313a8e216f57ad2e447a1/skills/react-best-practices/SKILL.md).
+  - [routing-middleware](https://github.com/vercel/vercel-plugin/blob/7f509c81e0de4819345313a8e216f57ad2e447a1/skills/routing-middleware/SKILL.md) — reference only.
+  - [runtime-cache](https://github.com/vercel/vercel-plugin/blob/7f509c81e0de4819345313a8e216f57ad2e447a1/skills/runtime-cache/SKILL.md) — reference only.
+  - [vercel-agent](https://github.com/vercel/vercel-plugin/blob/7f509c81e0de4819345313a8e216f57ad2e447a1/skills/vercel-agent/SKILL.md) — reference only.
+  - [vercel-ci](https://github.com/vercel/vercel-plugin/blob/7f509c81e0de4819345313a8e216f57ad2e447a1/skills/vercel-ci/SKILL.md) — reference only.
+  - [vercel-cli](https://github.com/vercel/vercel-plugin/blob/7f509c81e0de4819345313a8e216f57ad2e447a1/skills/vercel-cli/SKILL.md) — reference only.
+  - [vercel-connect](https://github.com/vercel/vercel-plugin/blob/7f509c81e0de4819345313a8e216f57ad2e447a1/skills/vercel-connect/SKILL.md) — reference only.
+  - [vercel-firewall](https://github.com/vercel/vercel-plugin/blob/7f509c81e0de4819345313a8e216f57ad2e447a1/skills/vercel-firewall/SKILL.md) — reference only.
+  - [vercel-flags](https://github.com/vercel/vercel-plugin/blob/7f509c81e0de4819345313a8e216f57ad2e447a1/skills/vercel-flags/SKILL.md) — reference only.
+  - [vercel-functions](https://github.com/vercel/vercel-plugin/blob/7f509c81e0de4819345313a8e216f57ad2e447a1/skills/vercel-functions/SKILL.md) — reference only.
+  - [vercel-sandbox](https://github.com/vercel/vercel-plugin/blob/7f509c81e0de4819345313a8e216f57ad2e447a1/skills/vercel-sandbox/SKILL.md) — reference only.
+  - [vercel-schedules](https://github.com/vercel/vercel-plugin/blob/7f509c81e0de4819345313a8e216f57ad2e447a1/skills/vercel-schedules/SKILL.md) — reference only.
+  - [vercel-services](https://github.com/vercel/vercel-plugin/blob/7f509c81e0de4819345313a8e216f57ad2e447a1/skills/vercel-services/SKILL.md) — reference only.
+  - [vercel-storage](https://github.com/vercel/vercel-plugin/blob/7f509c81e0de4819345313a8e216f57ad2e447a1/skills/vercel-storage/SKILL.md) — reference only.
+  - [vercel-tracing](https://github.com/vercel/vercel-plugin/blob/7f509c81e0de4819345313a8e216f57ad2e447a1/skills/vercel-tracing/SKILL.md) — reference only.
+  - [verification](https://github.com/vercel/vercel-plugin/blob/7f509c81e0de4819345313a8e216f57ad2e447a1/skills/verification/SKILL.md) — reference only.
+  - [workflow](https://github.com/vercel/vercel-plugin/blob/7f509c81e0de4819345313a8e216f57ad2e447a1/skills/workflow/SKILL.md) — reference only.
+- **vercel-docs** — link catalog of 2823 pages; rolling-url; revision `a365b3d6ea9e7fcda2b101cc6a5f9db2fab508a66009b462ece3bc8491efe913`; fetched 2026-12-25.
   - [Catalog source](https://vercel.com/docs/sitemap.md); search it with `lookup --domain vercel`.
 - [Official website](https://vercel.com/llms.txt) — pointer only: Machine-readable index retrieved; mirroring terms remain unverified.
 <!-- brain:official:end -->

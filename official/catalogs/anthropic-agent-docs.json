@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "source": "anthropic-agent-docs",
-  "revision": "af63dac08fbfb69a2925ed53923422c9d7a1d82782923c2ae93e7f5f276fa9b3",
+  "revision": "7548cf41cbc43f113300b8d4011150fc325f56006d28c81fb7ee653e51a5ade1",
   "origin": "https://platform.claude.com/llms.txt",
   "skills": [],
   "docs": [],
@@ -642,6 +642,41 @@
       "fetchUrl": "https://platform.claude.com/docs/en/build-with-claude/refusals-and-fallback/troubleshooting.md"
     },
     {
+      "title": "Overview",
+      "url": "https://platform.claude.com/docs/en/build-with-claude/resumption",
+      "fetchUrl": "https://platform.claude.com/docs/en/build-with-claude/resumption.md"
+    },
+    {
+      "title": "Pricing",
+      "url": "https://platform.claude.com/docs/en/build-with-claude/resumption-pricing",
+      "fetchUrl": "https://platform.claude.com/docs/en/build-with-claude/resumption-pricing.md"
+    },
+    {
+      "title": "Resuming after a refusal",
+      "url": "https://platform.claude.com/docs/en/build-with-claude/resumption-refusals",
+      "fetchUrl": "https://platform.claude.com/docs/en/build-with-claude/resumption-refusals.md"
+    },
+    {
+      "title": "Requests and limits",
+      "url": "https://platform.claude.com/docs/en/build-with-claude/resumption-requests",
+      "fetchUrl": "https://platform.claude.com/docs/en/build-with-claude/resumption-requests.md"
+    },
+    {
+      "title": "Responses and streams",
+      "url": "https://platform.claude.com/docs/en/build-with-claude/resumption-responses",
+      "fetchUrl": "https://platform.claude.com/docs/en/build-with-claude/resumption-responses.md"
+    },
+    {
+      "title": "Other features",
+      "url": "https://platform.claude.com/docs/en/build-with-claude/resumption-special-cases",
+      "fetchUrl": "https://platform.claude.com/docs/en/build-with-claude/resumption-special-cases.md"
+    },
+    {
+      "title": "Troubleshooting",
+      "url": "https://platform.claude.com/docs/en/build-with-claude/resumption-troubleshooting",
+      "fetchUrl": "https://platform.claude.com/docs/en/build-with-claude/resumption-troubleshooting.md"
+    },
+    {
       "title": "Search results",
       "url": "https://platform.claude.com/docs/en/build-with-claude/search-results",
       "fetchUrl": "https://platform.claude.com/docs/en/build-with-claude/search-results.md"
@@ -667,9 +702,9 @@
       "fetchUrl": "https://platform.claude.com/docs/en/build-with-claude/structured-outputs/classify-content.md"
     },
     {
-      "title": "With strict tool use",
-      "url": "https://platform.claude.com/docs/en/build-with-claude/structured-outputs/combine-with-strict-tool-use",
-      "fetchUrl": "https://platform.claude.com/docs/en/build-with-claude/structured-outputs/combine-with-strict-tool-use.md"
+      "title": "Claude 5.5 and earlier",
+      "url": "https://platform.claude.com/docs/en/build-with-claude/structured-outputs/earlier-models",
+      "fetchUrl": "https://platform.claude.com/docs/en/build-with-claude/structured-outputs/earlier-models.md"
     },
     {
       "title": "Extract data",
@@ -680,16 +715,6 @@
       "title": "Format API responses",
       "url": "https://platform.claude.com/docs/en/build-with-claude/structured-outputs/format-api-responses",
       "fetchUrl": "https://platform.claude.com/docs/en/build-with-claude/structured-outputs/format-api-responses.md"
-    },
-    {
-      "title": "Later models",
-      "url": "https://platform.claude.com/docs/en/build-with-claude/structured-outputs/later-models",
-      "fetchUrl": "https://platform.claude.com/docs/en/build-with-claude/structured-outputs/later-models.md"
-    },
-    {
-      "title": "Output that never matches",
-      "url": "https://platform.claude.com/docs/en/build-with-claude/structured-outputs/output-that-never-matches",
-      "fetchUrl": "https://platform.claude.com/docs/en/build-with-claude/structured-outputs/output-that-never-matches.md"
     },
     {
       "title": "Raw JSON schema",
