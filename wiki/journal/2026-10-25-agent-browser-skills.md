@@ -1,6 +1,7 @@
 ---
 title: "Register agent-browser skills"
 topics: [official-reference-expansion]
+plans: ["2026-10-25-register-agent-browser-skills-0df77cd7ce.md"]
 ---
 
 # Register agent-browser skills

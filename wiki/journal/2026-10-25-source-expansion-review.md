@@ -1,6 +1,7 @@
 ---
 title: "Review source expansion usefulness"
 topics: [official-reference-expansion]
+plans: ["2026-10-25-review-source-expansion-data-53b0ee2df3.md"]
 ---
 
 # Review source expansion usefulness

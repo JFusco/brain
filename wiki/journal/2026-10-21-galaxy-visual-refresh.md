@@ -1,6 +1,7 @@
 ---
 title: "Replace the anatomical Brain with a galaxy"
 topics: [visual-brain]
+plans: ["2026-10-21-brain-activity-reactions-and-pending-teachings-a7da4c0d6d.md", "2026-10-21-galaxy-visual-refresh-2bf4f37b3f.md"]
 ---
 
 # Replace the anatomical Brain with a galaxy

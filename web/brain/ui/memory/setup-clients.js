@@ -4,20 +4,26 @@ import { withdrawalSummary } from './withdrawal.js';
 import { element } from '../../lib/dom.js';
 import { actionRow, button } from '../../lib/controls.js';
 
-const clientNames = {
+export const clientNames = Object.freeze({
+  __proto__: null,
   codex: 'Codex CLI',
-  'codex-desktop': 'Codex desktop',
+  'codex-desktop': 'Codex Desktop',
   claude: 'Claude Code',
   cursor: 'Cursor',
-  grok: 'Grok terminal',
-  'grok-build': 'Grok Build Agents Window',
-};
+  grok: 'Grok CLI',
+  'grok-build': 'Grok Build',
+});
+
+// A Codex activity record can come from either app. A grant names a specific app.
+export function activityClientName(agent) {
+  return agent === 'codex' ? 'Codex' : (clientNames[agent] ?? agent);
+}
 
 export function clientSelections(form, target) {
   const clients = [];
   for (const surface of target.surfaces) {
     const group = element('fieldset', '');
-    group.append(element('legend', clientNames[surface]));
+    group.append(element('legend', clientNames[surface] ?? surface));
     const rights = {};
     for (const [key, label] of [
       ['selected', 'Connect'],

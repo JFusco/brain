@@ -4,6 +4,7 @@ date: "2026-10-18"
 topics: ["hosted-maintenance", "automatic-knowledge-maintenance"]
 issue: 'https://github.com/jfusco/brain/issues/45'
 issues: ['https://github.com/jfusco/brain/issues/45']
+plans: ["2026-10-18-preserve-preparation-observations-across-hosted-publication-aeccc4bdca.md"]
 ---
 
 # Preserve hosted preparation state in publication

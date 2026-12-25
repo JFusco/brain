@@ -1,6 +1,7 @@
 ---
 title: "Clarify hydration storage scope"
 topics: ["automatic-knowledge-maintenance"]
+plans: ["2026-12-11-clarify-hydration-storage-scope-fd5d7620c1.md"]
 ---
 
 # Clarify hydration storage scope

@@ -1,3 +1,4 @@
+import { lessonPanel, supportsLessons } from './lessons.js';
 import { viewButtons } from './view-buttons.js';
 import { officePanel } from './office.js';
 import { relationshipView } from './outcome-graph.js';
@@ -11,6 +12,14 @@ import { button } from '../../lib/controls.js';
 import { notice, disableButton } from './panel.js';
 import { skipped } from './skipped.js';
 import { timeline } from './timeline.js';
+
+function taskCoverage(coverage, events) {
+  if (typeof coverage === 'string' && coverage.trim()) return coverage;
+  if (events === true || events === 1)
+    return 'This repository allows filtered events. Check your coding app for approval and the timeline for received events.';
+  if (events === false || events === 0) return 'This repository allows checkpoints only.';
+  return 'Repository permissions are unknown.';
+}
 
 export async function workspace({
   state,
@@ -52,6 +61,23 @@ export async function workspace({
   const relationships =
     !task && ((state.view === 'map' && hasMap) || (state.view === 'outcomes' && hasOutcomes));
   const hasOffice = current.officeAvailable === true;
+  const lessons = supportsLessons(current);
+  if (
+    !task &&
+    (hasOutcomes || hasMap || hasOffice || lessons || state.view === 'lessons' || state.focusView)
+  ) {
+    viewButtons(controls, state, update, {
+      activity: true,
+      lessons,
+      outcomes: hasOutcomes,
+      map: hasMap,
+      office: hasOffice,
+    });
+    if (state.view === 'lessons') {
+      if (!lessons) state.view = 'activity';
+      return lessonPanel(content, current, fetchData, signal);
+    }
+  }
   const overview = {
     state,
     signal,
@@ -82,20 +108,7 @@ export async function workspace({
   const disable = disableButton(mutate);
   disable.disabled = records.disabling;
   controls.append(disable);
-  if (!task && !canReview)
-    controls.append(
-      element(
-        'small',
-        'Upgrade the paired runtime to review continuations, decisions and baseline changes.',
-      ),
-    );
   if (!task && (hasOutcomes || hasMap || hasOffice)) {
-    viewButtons(container, controls, state, update, {
-      activity: true,
-      outcomes: hasOutcomes,
-      map: hasMap,
-      office: hasOffice,
-    });
     if (office)
       return officePanel(content, {
         project,
@@ -137,7 +150,7 @@ export async function workspace({
     return notice(
       tasks.length
         ? 'Select a worktree and task.'
-        : 'Send a prompt in an approved chat or bind a task, then select Refresh.',
+        : 'No tasks to browse here. Check Saved tasks in the Project Memory app, or select Refresh to check for new activity.',
     );
   const daily =
     chosen.activityAvailable === true
@@ -165,10 +178,7 @@ export async function workspace({
   const items = await readHistory();
   const line = element(
     'small',
-    chosen.root.split('/').at(-1) +
-      ' · ' +
-      (chosen.coverage ||
-        (current.events ? 'Repository: filtered events on' : 'Repository: checkpoints only')),
+    chosen.root.split('/').at(-1) + ' · ' + taskCoverage(chosen.coverage, current.events),
   );
   line.title = chosen.root;
   content.replaceChildren(

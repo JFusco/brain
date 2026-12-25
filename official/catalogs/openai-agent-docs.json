@@ -1,13 +1,13 @@
 {
   "schemaVersion": 1,
   "source": "openai-agent-docs",
-  "revision": "61b2f9f83ea20f5bd8f5f4323bbe0462aba29725c3af4330db03344f6d94a34d",
+  "revision": "173b9e551f68280bddbe67048269efcf4b4216c0c61cc9db83239221ac918a2f",
   "origin": "https://developers.openai.com/api/docs/llms.txt",
   "skills": [],
   "docs": [],
   "pages": [
     {
-      "title": "API changelog",
+      "title": "Changelog",
       "url": "https://developers.openai.com/api/docs/changelog",
       "fetchUrl": "https://developers.openai.com/api/docs/changelog.md"
     },
@@ -770,6 +770,31 @@
       "title": "Get started with Promptfoo",
       "url": "https://developers.openai.com/api/docs/guides/promptfoo-codex",
       "fetchUrl": "https://developers.openai.com/api/docs/guides/promptfoo-codex.md"
+    },
+    {
+      "title": "Set up OpenAI-hosted Promptfoo",
+      "url": "https://developers.openai.com/api/docs/guides/promptfoo-enterprise",
+      "fetchUrl": "https://developers.openai.com/api/docs/guides/promptfoo-enterprise.md"
+    },
+    {
+      "title": "Run and compare Promptfoo evals",
+      "url": "https://developers.openai.com/api/docs/guides/promptfoo-evals",
+      "fetchUrl": "https://developers.openai.com/api/docs/guides/promptfoo-evals.md"
+    },
+    {
+      "title": "Run a red team scan with Promptfoo",
+      "url": "https://developers.openai.com/api/docs/guides/promptfoo-red-teaming",
+      "fetchUrl": "https://developers.openai.com/api/docs/guides/promptfoo-red-teaming.md"
+    },
+    {
+      "title": "Review Promptfoo findings and verify fixes",
+      "url": "https://developers.openai.com/api/docs/guides/promptfoo-reports",
+      "fetchUrl": "https://developers.openai.com/api/docs/guides/promptfoo-reports.md"
+    },
+    {
+      "title": "Connect a target to Promptfoo",
+      "url": "https://developers.openai.com/api/docs/guides/promptfoo-targets",
+      "fetchUrl": "https://developers.openai.com/api/docs/guides/promptfoo-targets.md"
     },
     {
       "title": "Prompting",

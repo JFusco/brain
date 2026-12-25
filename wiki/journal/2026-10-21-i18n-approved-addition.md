@@ -1,6 +1,7 @@
 ---
 title: "Register W3C internationalization references"
 topics: [official-reference-expansion]
+plans: ["2026-10-22-register-w3c-internationalization-references-23dc3abe81.md"]
 ---
 
 # Register W3C internationalization references

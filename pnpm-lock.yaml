@@ -189,11 +189,11 @@ importers:
   .:
     dependencies:
       cms-field-vocabulary:
-        specifier: 1.18.2
-        version: 1.18.2
+        specifier: 1.19.0
+        version: 1.19.0
       ui-design-brain:
-        specifier: 1.18.13
-        version: 1.18.13
+        specifier: 1.18.14
+        version: 1.18.14
     devDependencies:
       '@commitlint/cli':
         specifier: 21.3.0
@@ -450,8 +450,8 @@ packages:
     resolution: {integrity: sha512-k7ndgKhwoQveBL+/1tqGJYNz097I7WOvwbmmU2AR5+magtbjPWQTS1C5vzGkBC8Ym8UWRzfKUzUUqFLypY4Q+w==}
     engines: {node: '>=20'}
 
-  cms-field-vocabulary@1.18.2:
-    resolution: {integrity: sha512-9jwgA5qQXbdMEcqKS0ESmUST6xgVFq/n5SIlGiJSUOzCPFNlI5LuevyY8nhGjxle3WMmkrJDPum7Ekf939HoAQ==}
+  cms-field-vocabulary@1.19.0:
+    resolution: {integrity: sha512-UmgUxd9Fy1WbiW9xdR0YxNqgiNysbfOpi5etns75aM7Vhay+uQ25cG++qP60BYsljrN+r8CfJn9cJvl4lsAkJg==}
     engines: {node: '>=24.14.0'}
     hasBin: true
 
@@ -781,8 +781,8 @@ packages:
     resolution: {integrity: sha512-XleUoc9uwGXqjWwXaUTZAmzMcFZ5858QA2vvx1Ur5xIcixXIP+8LnFDgRplU30us6teqdlskFfu+ae4K79Ooew==}
     engines: {node: '>= 0.8.0'}
 
-  ui-design-brain@1.18.13:
-    resolution: {integrity: sha512-H1gd5W9RKYXDtZvlkVSX4pS7xbr/Cx0ay2xCW3K4PWwTLWTNxCgQUONalzyp7W4WEeqRZ/obqrjSdqUmStNZdw==}
+  ui-design-brain@1.18.14:
+    resolution: {integrity: sha512-nqy7BVizku+gF5joHZhYDStM+mvc/FcqMnbua36bsQ6iVA6An46sSWdhco2x+IqdYt+1XmFbbYO+ZEIGxVUB/g==}
     engines: {node: '>=24.14.0'}
     hasBin: true
 
@@ -1081,7 +1081,7 @@ snapshots:
       strip-ansi: 7.2.0
       wrap-ansi: 9.0.2
 
-  cms-field-vocabulary@1.18.2: {}
+  cms-field-vocabulary@1.19.0: {}
 
   conventional-changelog-angular@9.4.0:
     dependencies:
@@ -1378,7 +1378,7 @@ snapshots:
     dependencies:
       prelude-ls: 1.2.1
 
-  ui-design-brain@1.18.13: {}
+  ui-design-brain@1.18.14: {}
 
   uri-js@4.4.1:
     dependencies:

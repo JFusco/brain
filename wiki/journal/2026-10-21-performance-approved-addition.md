@@ -1,6 +1,7 @@
 ---
 title: "Expand web.dev performance course coverage"
 topics: [official-reference-expansion]
+plans: ["2026-10-22-expand-web-dev-performance-course-coverage-4edcf87b8a.md"]
 ---
 
 # Expand web.dev performance course coverage

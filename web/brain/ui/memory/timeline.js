@@ -1,6 +1,7 @@
 import { element } from '../../lib/dom.js';
 import { button, picker, submitButton } from '../../lib/controls.js';
 import { detail, recordStatus } from './record.js';
+import { activityClientName } from './setup-clients.js';
 import { recordKey } from './mutation.js';
 
 export function timeline(items, state, update, change, consult, records, readHistory) {
@@ -84,11 +85,12 @@ function renderHistory(history, items, state, focused, select, update) {
   graph.append(element('strong', state.task));
   for (const agent of new Set(items.map(item => item.agent))) {
     const row = element('div', '');
-    row.append(element('span', agent));
+    const name = activityClientName(agent);
+    row.append(element('span', name));
     for (const item of items.filter(i => i.agent === agent)) {
       const node = button(item.kind === 'checkpoint' ? '◆' : '●', () => select(item));
       node.title = item.kind + ' · ' + new Date(item.created).toLocaleString();
-      node.setAttribute('aria-label', agent + ' · ' + node.title);
+      node.setAttribute('aria-label', name + ' · ' + node.title);
       node.setAttribute('aria-pressed', String(item.id === focused.id));
       row.append(node);
     }
@@ -102,7 +104,7 @@ function renderHistory(history, items, state, focused, select, update) {
     entry.append(
       element(
         'small',
-        item.agent +
+        activityClientName(item.agent) +
           ' · ' +
           new Date(item.created).toLocaleDateString() +
           ' · ' +

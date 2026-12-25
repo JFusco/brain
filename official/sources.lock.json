@@ -50,10 +50,10 @@
       "catalogSha256": "a03215f816e8ed573114594350555ac0c8c41d8e8aabe4282e355d5cf44a7c74"
     },
     "vercel-docs": {
-      "revision": "bfd1b7aaaa2208b8c551989a993936af53ec2283641bc6ed6885209ff841213a",
-      "fetchedAt": "2026-12-20T22:05:48.146Z",
+      "revision": "5fa5a09bd852aa41148ab9145513f6ef5d92cafe5b56b273b51e066fafd09e30",
+      "fetchedAt": "2026-12-21T22:05:17.130Z",
       "track": "rolling-url",
-      "catalogSha256": "c03d2e7dccccf9ae49c70348896fdf28b0da53d4fbd56a8d1e1133f6ea77612b"
+      "catalogSha256": "ff0b534f6ef7785d4af5b05fffb3af800493e1612ede736af73661208408372f"
     },
     "contentstack-docs": {
       "revision": "a9723d3e48877ff69356a4c1d756f529a821627cdc0e7ee28e026b4d239347dc",
@@ -128,10 +128,10 @@
       "catalogSha256": "586caf041080da9b201ed3764ea1280b38365fd501b61281c3ebc485aa974004"
     },
     "wordpress-docs": {
-      "revision": "6dc9ca2dec88dc9324e9d530fc7e42f9c75f9b383c6d0dcb307e6cec598785ff",
-      "fetchedAt": "2026-12-18T22:07:55.957Z",
+      "revision": "818cd7f28a3e403d6d0329422680892143e8103eaa956978e7160e6484d111dd",
+      "fetchedAt": "2026-12-21T22:05:59.586Z",
       "track": "rolling-url",
-      "catalogSha256": "2fe94de85b54822399704a0a3ac7dbbdbbce3dac9cfd32a2d090cb79aa939fe6"
+      "catalogSha256": "986c5af609674d8835e45c4f97f966ac23a68357371286a57f8f413e59281120"
     },
     "wordpress-agent-skills": {
       "revision": "e6d9f2b65f9d18c991c697423268418bf73cd498",
@@ -296,10 +296,10 @@
       "catalogSha256": "335aa5dedc1c553d3b68bcead3f1f71964959334a8b6a2b0ab58b0a8db0bad1e"
     },
     "chrome-devtools-skills": {
-      "revision": "a14ac44b81cbfbdd98be13913bcfa86859a15a2c",
-      "fetchedAt": "2026-12-18T22:08:30.893Z",
+      "revision": "db3c3b2d1782632410a174621f7a3b146d3ce263",
+      "fetchedAt": "2026-12-21T22:06:46.085Z",
       "track": "default-branch",
-      "catalogSha256": "e889a1d94d6af0fdc523ef405406d56a7d2034eb70eae4c3f0de966d7ebf30ed"
+      "catalogSha256": "4d5776583cb3a9f84f00e8949bd2d32d9608d39abaf72e82c30c7f9b6e2997c7"
     },
     "ai-startup-skill": {
       "revision": "d36ea47175f5c200ef0fccd4687c1acd00d1d894",
@@ -308,10 +308,10 @@
       "catalogSha256": "f02c0806bfb5757a5c443c848354d3efca489136a2b46047a1fba8de2c125dfb"
     },
     "agent-browser-skills": {
-      "revision": "bd5d91b1a0c56ea784a2198fb2e55b228d1c2559",
-      "fetchedAt": "2026-12-20T22:06:48.627Z",
+      "revision": "04a1760c08d130cb8d2da1073d1f9cb5a7b6503d",
+      "fetchedAt": "2026-12-21T22:06:48.771Z",
       "track": "default-branch",
-      "catalogSha256": "931b038e2d292d3f934629ab4b789e631e6cff77d87b36d804eaf5645c1b3691"
+      "catalogSha256": "a63f21886a78b687ae7fa65beaf1e00366d07e5868124737a568aeb11d7adbcf"
     },
     "agent-skills-docs": {
       "revision": "c559c83aa7aab907d45f60db66e0656c40ad908ea412d9bb9647b2bda197e798",
@@ -332,16 +332,16 @@
       "catalogSha256": "246e0ad3e9ca0889f7d0ea12f11957277ce0bbf570c83eeb84f1e5f1f9769c38"
     },
     "anthropic-agent-docs": {
-      "revision": "4ac58082056f32ca2d559b2452e67f9f185f48fb477fdac3bb1e517e9890358b",
-      "fetchedAt": "2026-12-20T22:06:51.629Z",
+      "revision": "af63dac08fbfb69a2925ed53923422c9d7a1d82782923c2ae93e7f5f276fa9b3",
+      "fetchedAt": "2026-12-21T22:06:52.385Z",
       "track": "rolling-url",
-      "catalogSha256": "735dcb71fd37b89399e9ea0c38a631e108c71cc139c40122952289c0e8719299"
+      "catalogSha256": "1c28a9418fa5a45d884311294970f8899424fa49aa514836ffbb170b6d0eb837"
     },
     "openai-agent-docs": {
-      "revision": "61b2f9f83ea20f5bd8f5f4323bbe0462aba29725c3af4330db03344f6d94a34d",
-      "fetchedAt": "2026-12-18T22:08:42.415Z",
+      "revision": "173b9e551f68280bddbe67048269efcf4b4216c0c61cc9db83239221ac918a2f",
+      "fetchedAt": "2026-12-21T22:06:53.358Z",
       "track": "rolling-url",
-      "catalogSha256": "af419e6b49bb9fe0e811c98f54dc4bd90fdc7c57ad293cfd4e4472b10ea3d0b3"
+      "catalogSha256": "c9b9db58fb9be0f4ef280fe961feb66917e2e43c1c3553491f0d9adcf4b2bcca"
     },
     "postgresql-18-docs": {
       "revision": "47a8f7958b6b19e6607b2b546a5f043d0afc84dbf0d1e4ccbad18362331c957d",

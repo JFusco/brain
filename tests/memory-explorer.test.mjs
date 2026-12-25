@@ -163,3 +163,48 @@ test('review confirms the edited note only and preserves the pinned section and 
   }
   assert.equal(reloads, 1);
 });
+
+test('activity names preserve client identities and literal task and folder labels', () => {
+  const names = [
+    ['codex', 'Codex'],
+    ['Codex', 'Codex'],
+    ['codex-desktop', 'Codex Desktop'],
+    ['claude', 'Claude Code'],
+    ['cursor', 'Cursor'],
+    ['grok', 'Grok CLI'],
+    ['grok-build', 'Grok Build'],
+    ['constructor', 'constructor'],
+    ['toString', 'toString'],
+    ['__proto__', '__proto__'],
+    ['custom-client', 'custom-client'],
+  ];
+  const links = names.map(([agent], i) => ({
+    agent,
+    tree: 'tree',
+    worktree: 'codex',
+    task: 'codex',
+    records: 1,
+    treeTotal: names.length,
+    agentTotal: i + 1,
+  }));
+  const {
+    columns: [[tree], [task], agents],
+    paths,
+  } = connections(links);
+  assert.equal(tree.label, 'codex');
+  assert.equal(task.label, 'codex');
+  assert.equal(tree.count, links.length);
+  assert.equal(task.count, links.length);
+  assert.equal(agents.length, names.length);
+  for (const [i, [agent, label]] of names.entries()) {
+    const node = agents[i];
+    assert.equal(node.label, label);
+    assert.deepEqual(node.filter, { agent });
+    assert.equal(node.count, i + 1);
+    const active = edges(paths, node).filter(edge => edge.active);
+    assert.deepEqual(
+      active.map(edge => edge.to),
+      [task, node],
+    );
+  }
+});

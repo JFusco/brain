@@ -1,5 +1,6 @@
 import { element } from '../../lib/dom.js';
 import { button } from '../../lib/controls.js';
+import { activityClientName } from './setup-clients.js';
 import { recordStatus } from './record.js';
 
 const kinds = { prompt: 'Prompt topics', tool: 'Tool', stop: 'Turn end', checkpoint: 'Checkpoint' };
@@ -23,7 +24,11 @@ export function projectList({ items, more }, offset, selection, change, open, re
     row.append(
       element(
         'small',
-        new Date(item.created).toLocaleString() + ' · ' + item.agent + ' · ' + kinds[item.kind],
+        new Date(item.created).toLocaleString() +
+          ' · ' +
+          activityClientName(item.agent) +
+          ' · ' +
+          kinds[item.kind],
       ),
       element('strong', item.details.next || item.details.summary),
       recordStatus(

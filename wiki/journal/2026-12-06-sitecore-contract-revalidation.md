@@ -1,6 +1,7 @@
 ---
 title: "SitecoreAI transfer and REST contract revalidation"
 topics: [automatic-knowledge-maintenance]
+plans: ["2026-12-06-revalidate-sitecoreai-transfer-and-rest-guidance-a86cd4c045.md"]
 ---
 
 # SitecoreAI transfer and REST contract revalidation

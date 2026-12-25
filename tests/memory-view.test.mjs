@@ -225,7 +225,29 @@ test('correction rejection retains pairing and connection failures require fresh
   await pair('a'.repeat(16));
   await select('Choose a project', project);
   await select('Choose worktree and task', '0');
-  get('textContent', 'example · Repository: filtered events on');
+  const allowed =
+    'This repository allows filtered events. Check your coding app for approval and the timeline for received events.';
+  const checkpoints = 'This repository allows checkpoints only.';
+  const unknown = 'Repository permissions are unknown.';
+  get('textContent', 'example · ' + allowed);
+  get('textContent', 'example-task · checkpoint · ready');
+  for (const [events, coverage, expected] of [
+    [true, undefined, allowed],
+    [false, undefined, checkpoints],
+    [0, undefined, checkpoints],
+    [undefined, undefined, unknown],
+    ['0', undefined, unknown],
+    ['1', undefined, unknown],
+    [true, '   ', allowed],
+    [0, true, checkpoints],
+  ]) {
+    if (events === undefined) delete responses.projects[0].events;
+    else responses.projects[0].events = events;
+    responses.tasks[0].coverage = coverage;
+    await refresh();
+    get('textContent', 'example · ' + expected);
+  }
+  responses.projects[0].events = 1;
   responses.tasks[0].coverage = 'Checkout reporting off';
   await refresh();
   get('textContent', 'example · Checkout reporting off');
@@ -3378,4 +3400,70 @@ test('Office previews confirm only the latest checkout and Cancel preserves the 
       repository: preview.repository,
     },
   });
+});
+
+test('project records and task history display client names while selection keeps the record ID', async t => {
+  const project = { key: 'a'.repeat(64), name: 'Sample', explorerAvailable: true };
+  const task = { tree: identity.tree, root: '/sample', task: 'codex', skipped: 0 };
+  const labels = ['Codex', 'Codex Desktop', 'Codex'];
+  const items = [firstId, secondId, relatedId].map((id, i) => ({
+    ...checkpoint(id),
+    agent: ['codex', 'codex-desktop', 'Codex'][i],
+    tree: task.tree,
+    task: task.task,
+    worktree: 'sample',
+    details: { next: 'Check ' + i },
+  }));
+  const viewer = pairedViewer(t, request => {
+    if (request.action === 'projects') return { data: [project] };
+    if (request.action === 'tasks') return { data: [task] };
+    if (request.action === 'explorer') return { data: explorer };
+    if (request.action === 'records') return { data: { items, more: false } };
+    assert.equal(request.action, 'history');
+    return { data: items.filter(item => !request.id || request.id === item.id) };
+  });
+  await viewer.pair();
+  await viewer.select('Choose a project', project.key);
+  await viewer.click('Timeline');
+  for (const [i, name] of labels.entries()) {
+    const row = viewer.get(items[i].details.next).parent;
+    assert.ok(row.querySelector('small').textContent.endsWith(' · ' + name + ' · Checkpoint'));
+  }
+  await viewer.get('Check 1').parent.click();
+  await nextTurn();
+  const history = {
+    action: 'history',
+    project: project.key,
+    tree: task.tree,
+    task: 'codex',
+    query: '',
+    kind: '',
+    offset: 0,
+  };
+  assert.deepEqual(viewer.calls.at(-1).request, { ...history, id: secondId });
+  const detail = () => viewer.get('pm-card', 'className').querySelector('small').textContent;
+  assert.ok(detail().startsWith('Codex Desktop · codex · '));
+  await viewer.click('Show full task');
+  assert.deepEqual(viewer.calls.at(-1).request, history);
+  const map = viewer.get('pm-map', 'className');
+  assert.equal(map.firstElementChild.textContent, 'codex');
+  const rows = map.children.slice(1);
+  assert.deepEqual(
+    rows.map(row => row.querySelector('span').textContent),
+    labels,
+  );
+  for (const [i, name] of labels.entries()) {
+    const marker = rows[i].querySelector('button');
+    assert.ok(marker['aria-label'].startsWith(name + ' · checkpoint · '));
+    assert.equal(marker['aria-pressed'], String(i === 1));
+    const row = viewer.get(items[i].details.next).parent;
+    assert.ok(row.querySelector('small').textContent.startsWith(name + ' · '));
+  }
+  await rows[0].querySelector('button').click();
+  await nextTurn();
+  viewer.get('Record ' + firstId);
+  assert.ok(detail().startsWith('Codex · codex · '));
+  assert.equal(viewer.get('Check 0').parent['aria-pressed'], 'true');
+  assert.equal(viewer.get('Check 2').parent['aria-pressed'], 'false');
+  assert.deepEqual(viewer.calls.at(-1).request, history);
 });

@@ -1,6 +1,7 @@
 ---
 title: "Scheduled React and CMS claim revalidation"
 topics: [automatic-knowledge-maintenance]
+plans: ["2026-10-20-revalidate-four-source-changed-notes-91a4dfc7d4.md"]
 ---
 
 # Scheduled React and CMS claim revalidation

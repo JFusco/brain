@@ -37,6 +37,18 @@ export function notice(message) {
   $('pm-content').replaceChildren(text);
 }
 
+export function missingProject(view, count) {
+  if (view === 'lessons' && count)
+    return notice(
+      'Task reports unavailable. Check access in the companion or choose an enabled project if listed.',
+    );
+  return notice(
+    count
+      ? 'Select an enabled project to browse its memory.'
+      : 'No enabled projects. Enable a permitted repository in the companion first.',
+  );
+}
+
 export function reviewError(panel, active, fail, operation) {
   let message;
   return error => {

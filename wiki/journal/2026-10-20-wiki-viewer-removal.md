@@ -1,6 +1,7 @@
 ---
 title: "Remove the optional wiki viewer"
 topics: [wiki-navigation]
+plans: ["2026-10-20-remove-the-wiki-viewer-edb371cc2c.md"]
 ---
 
 # Remove the optional wiki viewer

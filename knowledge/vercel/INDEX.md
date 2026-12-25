@@ -56,7 +56,7 @@ No curated notes yet.
   - [vercel-tracing](https://github.com/vercel/vercel-plugin/blob/42bd25624984d83ad52a6d8d085dc2dd41a06d03/skills/vercel-tracing/SKILL.md) — reference only.
   - [verification](https://github.com/vercel/vercel-plugin/blob/42bd25624984d83ad52a6d8d085dc2dd41a06d03/skills/verification/SKILL.md) — reference only.
   - [workflow](https://github.com/vercel/vercel-plugin/blob/42bd25624984d83ad52a6d8d085dc2dd41a06d03/skills/workflow/SKILL.md) — reference only.
-- **vercel-docs** — link catalog of 2001 pages; rolling-url; revision `bfd1b7aaaa2208b8c551989a993936af53ec2283641bc6ed6885209ff841213a`; fetched 2026-12-20.
+- **vercel-docs** — link catalog of 2806 pages; rolling-url; revision `5fa5a09bd852aa41148ab9145513f6ef5d92cafe5b56b273b51e066fafd09e30`; fetched 2026-12-21.
   - [Catalog source](https://vercel.com/docs/sitemap.md); search it with `lookup --domain vercel`.
 - [Official website](https://vercel.com/llms.txt) — pointer only: Machine-readable index retrieved; mirroring terms remain unverified.
 <!-- brain:official:end -->

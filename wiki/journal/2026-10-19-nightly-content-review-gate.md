@@ -28,9 +28,7 @@ Final checks and immutable merged-byte verification precede capture acceptance.
 The existing automation adopts this sequence; the primary checkout stays on main
 and merged publishing branches/worktrees are temporary.
 
-Evidence: `scripts/lib/nightly-publication.mjs`, `scripts/nightly.mjs`,
-`.githooks/pre-push`, `scripts/nightly-content-review.md`, and README's nightly
-publication commands. The separate Wiki integrity workflow is unchanged, and
+The original `scripts/lib/nightly-publication.mjs` was split into [review validation](../../scripts/lib/branch/nightly/review.mjs), [preparation](../../scripts/lib/tree/nightly/prepare.mjs), [guarded merge](../../scripts/lib/tree/nightly/merge.mjs) and [verification](../../scripts/lib/tree/nightly/verify.mjs). See the [nightly CLI](../../scripts/nightly.mjs), [pre-push guard](../../.githooks/pre-push), [review instructions](../../scripts/nightly-content-review.md) and [publication procedure](../../README.md#nightly-publication-gate). The separate Wiki integrity workflow is unchanged, and
 reference-maintenance Actions remain disabled. Local syntax, runtime/privacy,
 official integrity and wiki command outcomes are recorded in the delivery PR.
 

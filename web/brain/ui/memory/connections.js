@@ -1,3 +1,5 @@
+import { activityClientName } from './setup-clients.js';
+
 // Opaque keys keep same-named tasks in separate worktrees distinct.
 export function connections(links) {
   const trees = new Map(),
@@ -16,8 +18,7 @@ export function connections(links) {
       });
     if (!agents.has(agent))
       agents.set(agent, {
-        label: agent,
-        caption: agentTotal + ' saved',
+        label: activityClientName(agent),
         filter: { agent },
         count: agentTotal,
       });

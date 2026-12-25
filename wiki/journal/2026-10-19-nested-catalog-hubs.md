@@ -1,6 +1,7 @@
 ---
 title: "Generated nested CMS hubs in catalog preparation"
 topics: [automatic-knowledge-maintenance]
+plans: ["2026-10-19-recognize-nested-cms-hubs-53fa9562fc.md"]
 ---
 
 # Generated nested CMS hubs in catalog preparation

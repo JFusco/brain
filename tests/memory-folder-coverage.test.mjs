@@ -52,7 +52,12 @@ test('coverage uses only the selected setup form and does not apply draft permis
   await viewer.select('Choose a project', candidate.key);
   viewer.get('Allowed');
   viewer.get('No permission');
-  const group = viewer.all('Codex desktop').find(n => n.tag === 'legend').parent;
+  const coverage = viewer.get('pm-folder-coverage', 'className').querySelector('div');
+  assert.deepEqual(
+    coverage.children.map(row => row.firstElementChild.textContent),
+    ['Codex Desktop', 'Codex CLI'],
+  );
+  const group = viewer.all('Codex Desktop').find(n => n.tag === 'legend').parent;
   const [connect, observe] = [...group.descendants()].filter(n => n.tag === 'input');
   assert.equal(connect.checked, false);
   connect.checked = true;
@@ -63,10 +68,20 @@ test('coverage uses only the selected setup form and does not apply draft permis
   assert.equal(viewer.count('setup_activate'), 0);
 });
 
-for (const total of [0, 4]) {
-  test('activity help opens only for an empty project, total ' + total, async t => {
+for (const [total, setup] of [
+  [0, false],
+  [4, true],
+  [4, false],
+]) {
+  test(`activity help reflects project total ${total} and setup availability ${setup}`, async t => {
     const viewer = pairedViewer(t, ({ action }) => {
-      if (action === 'projects') return { data: [{ key, name: 'Demo', explorerAvailable: true }] };
+      if (action === 'projects') {
+        const projects = [
+          { key, name: 'Demo', events: false, explorerAvailable: true, baselineAvailable: true },
+        ];
+        return { data: setup ? { kind: 'setup-v1', projects, candidates: [candidate] } : projects };
+      }
+      if (action === 'baseline') return { data: [] };
       if (action === 'tasks') return { data: [] };
       assert.equal(action, 'explorer');
       const totals = { total, prompt: total, tool: 0, stop: 0, checkpoint: 0 };
@@ -74,7 +89,26 @@ for (const total of [0, 4]) {
     });
     await viewer.pair();
     await viewer.select('Choose a project', key);
-    assert.equal(viewer.get('Missing a Codex chat?').parent.open, total === 0);
+    viewer.get('Recorded activity');
+    viewer.get(
+      'All worktrees · ' + total + ' records · Saved tasks are separate in the Project Memory app.',
+    );
+    if (!total) viewer.get('No recorded activity on this page.');
+    const help = viewer.get('Why is a saved chat missing?').parent;
+    assert.equal(help.open, total === 0);
+    assert.equal(
+      [...help.descendants()].some(row => row.textContent?.includes('Choose Set up')),
+      setup,
+    );
+    viewer.get('Graph');
+    viewer.get('Timeline');
+    viewer.get('No approved baseline for this project.');
+    for (const label of [
+      'Outcomes',
+      'How it works',
+      'Upgrade the paired runtime to review continuations, decisions and baseline changes.',
+    ])
+      assert.equal(viewer.find(label), undefined);
     assert.equal(viewer.count('setup_target'), 0);
   });
 }

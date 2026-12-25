@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "source": "wordpress-docs",
-  "revision": "6dc9ca2dec88dc9324e9d530fc7e42f9c75f9b383c6d0dcb307e6cec598785ff",
+  "revision": "818cd7f28a3e403d6d0329422680892143e8103eaa956978e7160e6484d111dd",
   "origin": "https://developer.wordpress.org/sitemap.xml",
   "skills": [],
   "docs": [],
@@ -2140,6 +2140,21 @@
       "title": "core blocks text / core block code",
       "url": "https://developer.wordpress.org/block-editor/reference-guides/core-blocks/core-blocks-text/core-block-code/",
       "fetchUrl": "https://developer.wordpress.org/block-editor/reference-guides/core-blocks/core-blocks-text/core-block-code/"
+    },
+    {
+      "title": "core blocks text / core block description detail",
+      "url": "https://developer.wordpress.org/block-editor/reference-guides/core-blocks/core-blocks-text/core-block-description-detail/",
+      "fetchUrl": "https://developer.wordpress.org/block-editor/reference-guides/core-blocks/core-blocks-text/core-block-description-detail/"
+    },
+    {
+      "title": "core blocks text / core block description list",
+      "url": "https://developer.wordpress.org/block-editor/reference-guides/core-blocks/core-blocks-text/core-block-description-list/",
+      "fetchUrl": "https://developer.wordpress.org/block-editor/reference-guides/core-blocks/core-blocks-text/core-block-description-list/"
+    },
+    {
+      "title": "core blocks text / core block description term",
+      "url": "https://developer.wordpress.org/block-editor/reference-guides/core-blocks/core-blocks-text/core-block-description-term/",
+      "fetchUrl": "https://developer.wordpress.org/block-editor/reference-guides/core-blocks/core-blocks-text/core-block-description-term/"
     },
     {
       "title": "core blocks text / core block details",

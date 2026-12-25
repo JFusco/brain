@@ -2,6 +2,7 @@
 title: "Guarded UI capture and request budgets"
 date: "2026-11-01"
 topics: [automatic-knowledge-maintenance]
+plans: ["2026-11-01-publish-guarded-ui-capture-and-request-budget-guidance-350db872e6.md"]
 ---
 
 # Guarded UI capture and request budgets

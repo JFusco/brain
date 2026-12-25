@@ -3,11 +3,11 @@ title: "Choose Claude models and effort by task"
 format: "playbook"
 domain: "tooling"
 aliases: ["Anthropic models", "Claude strengths and weaknesses", "Opus Sonnet Haiku Fable", "Claude effort"]
-evidence_date: "2026-12-20"
-reviewed_at: "2026-12-20"
-review_after: "2026-12-27"
+evidence_date: "2026-12-21"
+reviewed_at: "2026-12-21"
+review_after: "2026-12-28"
 applicability: "Claude API current general-purpose lineup as documented on the evidence date; product availability and provider IDs require separate checks"
-provenance: "anthropic-agent-docs@4ac58082056f32ca2d559b2452e67f9f185f48fb477fdac3bb1e517e9890358b; prior anthropic-agent-docs revision ca4b796f7347641927bb83a5175d28cec9a8bfe1297e5715edddda4615f7f0ba; official model overview, selection and Opus prompting pages compared claim by claim 2026-12-04; model overview, selection, effort, pricing and Opus 5.5 prompting checked 2026-12-20"
+provenance: "anthropic-agent-docs@af63dac08fbfb69a2925ed53923422c9d7a1d82782923c2ae93e7f5f276fa9b3; prior anthropic-agent-docs revision ca4b796f7347641927bb83a5175d28cec9a8bfe1297e5715edddda4615f7f0ba; official model overview, selection and Opus prompting pages compared claim by claim 2026-12-04; model overview, selection, effort, pricing and Opus 5.6 prompting checked 2026-12-21; prior Opus 5.5 review retained below"
 status: "current"
 versions: []
 ---
@@ -25,12 +25,12 @@ Use the [model overview](https://platform.claude.com/docs/en/models/overview) fo
 | Model / API ID | Default effort | Documented strength | Selection tradeoff |
 | --- | --- | --- | --- |
 | Fable 5.2 / `claude-fable-5-2` | `high` | Demanding reasoning and long-horizon agent work | Moderate vendor-listed latency and higher token pricing than Opus; consider when Opus at higher effort misses the quality target. |
-| Opus 5.5 / `claude-opus-5-5` | `medium` | Long-running coding and knowledge work; Anthropic's general starting recommendation | Moderate latency and higher token pricing than Sonnet; verify whether its quality benefit matters for this task. |
-| Sonnet 5.5 / `claude-sonnet-5-5` | `high` | Speed and intelligence balance | Faster and lower token pricing than Opus; its fit for difficult work needs task-specific evaluation. |
+| Opus 5.6 / `claude-opus-5-6` | `medium` | Long-running coding and knowledge work; Anthropic's general starting recommendation | Moderate latency and higher token pricing than Sonnet; verify whether its quality benefit matters for this task. |
+| Sonnet 5.6 / `claude-sonnet-5-6` | `medium` | Speed and intelligence balance | Faster and lower token pricing than Opus; its fit for difficult work needs task-specific evaluation. |
 | Haiku 5.5 / `claude-haiku-5-5` | `medium` | High-volume, latency-sensitive classification, extraction and routing | Fastest tier; low price does not establish sufficient quality on complex reasoning. |
 
-1. **Documented:** [Opus 5.5 prompting guidance](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-opus-5-5) starts at explicit `medium` effort. Thinking is always on. Equal effort names across model generations do not imply equal work. Thinking counts toward `max_tokens` even when hidden. **Proposed:** Increase effort only when the measured quality gain justifies time and tokens. Before treating a short answer as a model failure, check for truncation and compare completed answers under an adequate budget.
-2. **Proposed practice:** compare candidate models on the same representative tasks, required tools, acceptance criteria and output constraints. Record exact model ID, product/provider, effort, prompt, correctness, latency and total task cost. Check the provider column before sending a request. **Documented:** the overview lists `anthropic.claude-opus-5-5` for Amazon Bedrock and `claude-opus-5-5` for the direct API. **Proposed:** escalate on demonstrated quality gaps; an authentication or transport failure is not evidence that a stronger model is needed.
+1. **Documented:** [Opus 5.6 prompting guidance](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-opus-5-6) starts at explicit `medium` effort. Thinking is always on. Equal effort names across model generations do not imply equal work. Thinking counts toward `max_tokens` even when hidden. **Proposed:** Increase effort only when the measured quality gain justifies time and tokens. Before treating a short answer as a model failure, check for truncation and compare completed answers under an adequate budget.
+2. **Proposed practice:** compare candidate models on the same representative tasks, required tools, acceptance criteria and output constraints. Record exact model ID, product/provider, effort, prompt, correctness, latency and total task cost. Check the provider column before sending a request. **Documented:** the overview lists `global.anthropic.claude-opus-5-6` for Amazon Bedrock and `claude-opus-5-6` for the direct API. **Proposed:** escalate on demonstrated quality gaps; an authentication or transport failure is not evidence that a stronger model is needed.
 3. **Proposed practice:** treat weaknesses as specific failure cases in that evaluation. Do not infer unsupported personality claims such as one model being inherently careless or universally best at design. Check specialized and legacy model pages separately when the task requires them.
 
 ## Where guidance differs
@@ -46,3 +46,8 @@ The overview establishes vendor positioning and comparative latency/token pricin
 **Revalidated November 12, 2026:** The current overview now lists Fable 5.2 (`claude-fable-5-2`) where the November 3 table listed Fable 5.1. It classifies both current Fable and Opus latency as moderate; that category does not establish equal measured latency. The documented default efforts and efficiency-first/capability-first selection paths remain supported. The Opus 5.5 guide still recommends explicit `medium`, evaluation-driven changes and enough output budget for thinking. This updates current selection guidance, not the status of any existing Fable 5.1 deployment; check lifecycle documentation before migrating. No model was run.
 
 **Revalidated December 4, 2026:** The three linked official pages still support the current lineup, API IDs, relative latency/pricing, effort defaults and the two selection paths above. The selection guide specifically places escalation from Opus to Fable after evaluations at `xhigh` or `max` still fall short. Keep that capability gap distinct from a transport error or an unavailable provider model. The prompting guide continues to recommend starting Opus 5.5 at explicit `medium`, with thinking always on and sufficient output budget. These are documentation checks; no model comparison or runtime benchmark was performed.
+
+
+## Corrections
+
+**2026-12-21** — The [current model overview](https://platform.claude.com/docs/en/models/overview) now lists Opus 5.6 and Sonnet 5.6. Updated the selection table and Bedrock ID accordingly. The [effort reference](https://platform.claude.com/docs/en/build-with-claude/effort) gives Sonnet 5.6 a `medium` default; the historical Sonnet 5.5 default remains `high`. Rechecked the selection paths, relative pricing and [Opus 5.6 prompting guidance](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-opus-5-6), including hidden thinking consuming the output budget. These documentation changes do not establish a measured improvement or authorize switching an existing workflow. Earlier dated reviews above retain their original model scope.

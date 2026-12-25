@@ -2,6 +2,7 @@
 title: "Image contracts and model selection"
 date: "2026-11-12"
 topics: ["automatic-knowledge-maintenance"]
+plans: ["2026-11-12-clarify-image-contracts-and-model-selection-62b3aee0c5.md"]
 ---
 
 # Image contracts and model selection

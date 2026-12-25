@@ -55,6 +55,9 @@ export function relationships(day = dueDate(), graph = snapshot()) {
   };
 }
 
+const shortlist =
+  'After catalog refresh and link checks, bring clean primary main up to date and run node scripts/brain.mjs curation stale --limit 12 before reviewing suggestions or captures.';
+
 // Only the claim gets a private receipt. Refusals and read-only previews write nothing.
 export function advisory(attempt, build = relationships, save = writeJSON) {
   try {
@@ -70,13 +73,12 @@ export function advisory(attempt, build = relationships, save = writeJSON) {
       suggestions,
       primaryRank: scores.counts,
       comparison: pair,
-      notice:
-        'Advisory only. After stale review, inspect both notes and sources. See README for comparison and publication rules.',
+      notice: `Advisory only. ${shortlist} Check both notes and sources per README.`,
     };
   } catch {
     return {
       ok: false,
-      notice: 'Relationship analysis unavailable. Continue normal curation and report the gap.',
+      notice: `Relationship analysis unavailable. Report the gap. ${shortlist}`,
     };
   }
 }

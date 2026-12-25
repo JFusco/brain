@@ -4,6 +4,7 @@ date: "2026-10-18"
 topics: ["automatic-knowledge-maintenance", "link-warning-investigation"]
 issue: 'https://github.com/jfusco/brain/issues/43'
 issues: ['https://github.com/jfusco/brain/issues/43']
+plans: ["2026-10-18-add-daily-investigation-of-official-link-warnings-cf4f891d83.md"]
 ---
 
 # Daily official-link warning investigation

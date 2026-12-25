@@ -4,6 +4,7 @@ date: "2026-10-18"
 topics: ["automatic-knowledge-maintenance", "hosted-maintenance", "link-warning-investigation"]
 issue: 'https://github.com/jfusco/brain/issues/45'
 issues: ['https://github.com/jfusco/brain/issues/45']
+plans: ["2026-10-18-move-official-maintenance-and-verification-to-github-hosted-runners-c1910d2449.md"]
 ---
 
 # GitHub-hosted official maintenance and verification

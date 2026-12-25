@@ -2,6 +2,7 @@
 title: "Design handoff and model guidance"
 date: "2026-12-05"
 topics: [automatic-knowledge-maintenance]
+plans: ["2026-12-05-verify-design-handoff-and-model-guidance-a103f110cc.md"]
 ---
 
 # Design handoff and model guidance

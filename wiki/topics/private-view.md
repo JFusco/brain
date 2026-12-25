@@ -1,27 +1,19 @@
 # Private viewer boundary
 
-The default tab browses published guidance. Aliases, note sections and explicit relationships improve ranking without adding content to the versioned search response. Search still excludes incompatible versions and retired material.
+The default **Knowledge** tab searches published guidance. Aliases, note sections and explicit relationships improve ranking. Retired notes and incompatible versions stay out of results. The [Project Memory tab](../journal/2026-12-13-private-view.md) requires explicit [pairing with a local companion](../../docs/project-memory-viewer.md#connect-to-an-enabled-project). Its private socket supports a bounded set of requests.
 
-The separate Project Memory tab requires explicit pairing with a local companion. It offers bounded requests through a private socket. A tab selection never changes the published CLI, activity, curation, agent permissions or capture settings. The only transition into a knowledge search starts a general editable question. No project text is sent automatically.
+## What the activity view shows
 
-See [the implementation journal](../journal/2026-12-13-private-view.md).
+- [Recorded activity](../../docs/project-memory-viewer.md#recorded-activity-and-saved-tasks) counts retained events. One task can have several records. A chat in the Mac app’s **Saved tasks** can have none. A timestamp or [client label](../journal/2026-12-21-activity-client-names.md) cannot establish a live connection.
+- [Refresh and skipped events](../journal/2026-12-13-private-view-skip-reasons.md) explain gaps without running a Knowledge search. Unknown counts remain unattributed. [Capture activity](../journal/2026-12-13-private-capture-activity.md) covers 30 local dates where that detail exists.
+- The [project explorer](../journal/2026-12-13-project-explorer.md) keeps activity, [baseline evidence](../journal/2026-12-13-project-baseline.md) and [checkout revisions](project-memory-checkouts.md) separate from the published graph. [Pause motion](../../web/brain/ui/memory/graph.js) stops the activity animation. [Reduced motion](../journal/2026-12-17-viewer-motion.md) settles transitions immediately.
 
-The private tab presents fixed, human-readable reasons for skipped events. Unknown counts remain unattributed. The tab can refresh without using a knowledge query. See [the decision record](../journal/2026-12-13-private-view-skip-reasons.md).
+## What requires consent
 
-The local checker verifies Project Memory settings using an external approval tied to the worktree. This limited exception never allows staged discovery files. See [capture settings](../../README.md#knowledge-and-project-memory).
+The [Task reports](../journal/2026-12-23-task-reports.md) view keeps the [explicit selection flow](../journal/2026-12-22-report-access.md) in Activity. Opening the view requests checkout choices. Selecting one requests metadata for its recent reports from saved tasks. The [Mac reader](../../docs/project-memory-viewer.md#inspect-task-reports) shows the full report under **Lessons → Reports**. Suggestions and privately saved lessons have separate lists on the Mac. Brain cannot count them.
 
-See [Inspect recent private capture activity](../journal/2026-12-13-private-capture-activity.md) for the 30-day activity window and the limits of historical counts.
+The [paired companion](../journal/2026-12-21-viewer-capabilities.md) determines which controls are available. Pairing does not enable capture. [Local capture settings](../../README.md#knowledge-and-project-memory) need [separate approval](project-memory-hook-verification.md) for this checkout. The **Consult Brain** action prepares a general, editable question. Only an explicit search sends it to Knowledge.
 
-See [Inspect private project baselines](../journal/2026-12-13-project-baseline.md) for source freshness and private agent context.
+The [communication map](../../web/brain/ui/memory/flow-routes.js) separates contextual recall from retrieval by a confirmed handoff recipient. The [Office results view](../../web/brain/ui/memory/office-state.js) ties access to the reviewed repository, project, checkout and task restriction from the first preview. If the issue changes or disappears, refresh and review the connection again.
 
-The [project explorer](../journal/2026-12-13-project-explorer.md) keeps baseline review and retained activity in the paired tab. The graph uses recorded relationships and has no link to the published graph.
-
-[Review private outcomes](../journal/2026-12-14-private-view-outcomes.md) explains the evidence boundary. Permission to view an Office result never makes it an agent instruction or a verified resolution.
-
-The viewer checks each review against the [supporting evidence](../../web/brain/ui/memory/review-support.js) still available in the paired view. Forgetting a source closes dependent reviews, including ones waiting for a response. A rejected request leaves the review available.
-
-The [communication map](../../web/brain/ui/memory/flow-routes.js) shows separate controls for contextual recall and retrieval by the confirmed handoff recipient. The [Office results view](../../web/brain/ui/memory/office-state.js) keeps each connection tied to the repository, project, checkout and any task restriction that the user reviewed.
-
-An issue restriction applies from the [first connection preview](../../web/brain/ui/memory/office-state.js). If the issue reference changes or disappears, refresh and review the connection again before reading results.
-
-[Viewer motion and dismissal](../journal/2026-12-17-viewer-motion.md) keeps navigation responsive across the two tabs. Reduced motion settles active interactions immediately. Dismissing a private confirmation never submits its action.
+Permission to view a [private outcome](../journal/2026-12-14-private-view-outcomes.md) does not authorize an instruction or prove resolution. Reviews depend on [available evidence](../../web/brain/ui/memory/review-support.js). Forgetting a source closes dependent reviews, including pending requests. Rejected requests leave reviews available. Dismissing a confirmation never submits it.

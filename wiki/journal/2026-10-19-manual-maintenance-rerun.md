@@ -1,6 +1,7 @@
 ---
 title: "Explicit manual maintenance reruns"
 topics: [automatic-knowledge-maintenance]
+plans: ["2026-10-19-allow-explicit-manual-maintenance-reruns-83a5a9fe7a.md"]
 ---
 
 # Explicit manual maintenance reruns

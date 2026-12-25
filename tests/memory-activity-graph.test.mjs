@@ -37,7 +37,11 @@ test('Activity keeps the graph before its live details and opens records for the
     agentTotal: 2,
   };
   const pending = [];
-  const fetchData = () => new Promise(resolve => pending.push(resolve));
+  const requests = [];
+  const fetchData = (action, input) => {
+    requests.push({ action, ...input });
+    return new Promise(resolve => pending.push(resolve));
+  };
   let opened;
   const view = node => (opened = node.filter);
   const { group, dispose } = graph([link], {}, view, fetchData, assert.fail);
@@ -48,7 +52,12 @@ test('Activity keeps the graph before its live details and opens records for the
   assert.equal(details['aria-live'], 'polite');
   assert.equal(details.querySelector('h3').textContent, link.task);
   const agent = [...field.descendants()].find(n => n['aria-label']?.startsWith('Agents'));
+  assert.equal(agent.querySelector('strong').textContent, 'Codex');
+  assert.equal(agent['aria-label'], 'Agents · Codex · 2 records');
+  assert.equal(agent.querySelector('small').textContent, '2 records');
   const change = agent.click();
+  assert.equal(requests[1].action, 'records');
+  assert.deepEqual(requests[1].details, { agent: 'codex' });
   const response = summary => ({
     items: [{ kind: 'prompt', details: { summary }, created: 0, agent: 'codex' }],
   });
@@ -56,8 +65,12 @@ test('Activity keeps the graph before its live details and opens records for the
   await change;
   pending[0](response('Earlier selection'));
   await Promise.resolve();
-  assert.equal(details.querySelector('h3').textContent, link.agent);
+  assert.equal(details.querySelector('h3').textContent, 'Codex');
   assert.equal(details.querySelector('p').textContent, 'Prompt topics · Latest selection');
+  const footer = [...details.descendants()].find(n =>
+    n.textContent?.startsWith('Last recorded activity · '),
+  );
+  assert.ok(footer.textContent.endsWith(' · Codex'));
   details.querySelector('button').click();
   assert.deepEqual(opened, { agent: link.agent });
 });

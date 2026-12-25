@@ -1,6 +1,7 @@
 ---
 title: "Register Chrome DevTools skills"
 topics: [official-reference-expansion]
+plans: ["2026-10-25-register-chrome-devtools-skills-49a840b654.md"]
 ---
 
 # Register Chrome DevTools skills

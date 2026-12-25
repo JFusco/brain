@@ -4,6 +4,7 @@ date: "2026-10-15"
 topics: ["automatic-knowledge-maintenance"]
 issue: 'https://github.com/jfusco/brain/issues/1'
 issues: ['https://github.com/jfusco/brain/issues/1']
+plans: ["2026-10-16-complete-automatic-knowledge-maintenance-delivery-2dd5febefd.md", "2026-10-16-automatic-knowledge-maintenance-and-documentation-coverage-683e6d04bb.md"]
 ---
 
 # Automatic curation, official references, and wiki setup
