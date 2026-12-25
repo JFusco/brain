@@ -1,5 +1,5 @@
 ---
-title: "Avoid Tailwind spacing and container token collisions"
+title: "Avoid Tailwind utility-name collisions"
 format: "playbook"
 domain: "tailwind"
 aliases: ["max-w-3xl collision", "spacing namespace precedence", "container size tokens"]
@@ -11,11 +11,11 @@ status: "current"
 versions: ["tailwindcss@4"]
 ---
 
-# Avoid Tailwind spacing and container token collisions
+# Avoid Tailwind utility-name collisions
 
 ## When to use this
 
-Use when a Tailwind 4 theme adds named spacing tokens and components also use named widths. This complements [token ownership](responsibility-based-tokens.md) and [application/Storybook parity review](application-storybook-review.md).
+Use when a Tailwind 4 theme adds named spacing tokens used for widths, or font-size and foreground-color names that produce the same text utility. This complements [token ownership](responsibility-based-tokens.md) and [application/Storybook parity review](application-storybook-review.md).
 
 ## What to do
 
@@ -32,3 +32,11 @@ Use when a Tailwind 4 theme adds named spacing tokens and components also use na
 ## Evidence and limits
 
 Official documentation and versioned source were inspected; no compiler, application, browser or accessibility suite was run for this lesson. Recheck lookup behavior for the installed release, project overrides and theme imports before applying the proposed procedure.
+
+## Check the complete text utility name
+
+**Documented, December 25, 2026:** the [theme namespace reference](https://tailwindcss.com/docs/theme#theme-variable-namespaces) maps both font-size and foreground-color tokens to `text-*` utilities. **Proposed:** trace token names to their complete utility names before accepting a theme. Distinct variable prefixes alone do not establish distinct generated utilities.
+
+For example, use `--text-control` for size and `--color-ink` for foreground, then compile a small consumer of `@apply text-control text-ink`. Inspect the resulting rule for both font size and color and verify computed values on a rendered control. A successful stylesheet build or the presence of both variables does not prove both declarations reached the consumer.
+
+This is a proposed collision check, not a claim that all Tailwind releases resolve an ambiguous `text-control` in the same order. The earlier v4.3.3 spacing/container source observation remains separate. No compiler or browser experiment was reproduced for this addition.

@@ -39,3 +39,9 @@ Official documentation was read; no skill was installed, triggered or executed. 
 **2026-12-20** — The earlier statement that direct `AGENTS.md` loading never emits a hook event no longer applies from v2.1.346. The [Claude Code hook reference](https://code.claude.com/docs/en/hooks#instructionsloaded) now covers direct loads. Distinguish this event threshold from the earlier versions that introduced file discovery.
 
 **December 9, 2026:** Qualified the earlier persistence statement with the [documented compaction limits](https://code.claude.com/docs/en/skills#skill-content-lifecycle). Retained text is bounded; its lifetime differs from temporary main-conversation grants. These are dated documentation claims, not reproduced behavior.
+
+## Budget the entry file and its imports together
+
+**Documented, December 25, 2026:** [Claude Code memory guidance](https://code.claude.com/docs/en/memory#write-effective-instructions) recommends fewer than 200 lines per `CLAUDE.md`. This is an authoring target, not an enforced 200-line limit or a budget for every client. Imported instructions load with their parent and consume context too.
+
+**Proposed:** review the entry file and imports as one loading set. Keep recurring constraints and verification commands visible; put occasional procedures behind explicit on-demand links or use path-scoped rules for specialized work. Check what a fresh session loads at the root and a relevant subdirectory before relying on the split. A short entry file importing a long manual does not establish a context saving. No client loader experiment was performed. This addition revalidates the memory guidance only; the earlier skill/PDF and permission evidence retains its own dates.
