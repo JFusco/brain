@@ -3,11 +3,11 @@ title: "Choose Claude models and effort by task"
 format: "playbook"
 domain: "tooling"
 aliases: ["Anthropic models", "Claude strengths and weaknesses", "Opus Sonnet Haiku Fable", "Claude effort"]
-evidence_date: "2026-12-21"
-reviewed_at: "2026-12-21"
-review_after: "2026-12-28"
+evidence_date: "2026-12-25"
+reviewed_at: "2026-12-25"
+review_after: "2027-01-01"
 applicability: "Claude API current general-purpose lineup as documented on the evidence date; product availability and provider IDs require separate checks"
-provenance: "anthropic-agent-docs@af63dac08fbfb69a2925ed53923422c9d7a1d82782923c2ae93e7f5f276fa9b3; prior anthropic-agent-docs revision ca4b796f7347641927bb83a5175d28cec9a8bfe1297e5715edddda4615f7f0ba; official model overview, selection and Opus prompting pages compared claim by claim 2026-12-04; model overview, selection, effort, pricing and Opus 5.6 prompting checked 2026-12-21; prior Opus 5.5 review retained below"
+provenance: "anthropic-agent-docs@7548cf41cbc43f113300b8d4011150fc325f56006d28c81fb7ee653e51a5ade1; prior anthropic-agent-docs revision ca4b796f7347641927bb83a5175d28cec9a8bfe1297e5715edddda4615f7f0ba; official model overview, selection and Opus prompting pages compared claim by claim 2026-12-04; model overview, selection, effort, pricing and Opus 5.6 prompting checked 2026-12-21; prior Opus 5.5 review retained below; current overview, effort, selection and Opus 5.6 prompting rechecked 2026-12-25"
 status: "current"
 versions: []
 ---
@@ -51,3 +51,5 @@ The overview establishes vendor positioning and comparative latency/token pricin
 ## Corrections
 
 **2026-12-21** — The [current model overview](https://platform.claude.com/docs/en/models/overview) now lists Opus 5.6 and Sonnet 5.6. Updated the selection table and Bedrock ID accordingly. The [effort reference](https://platform.claude.com/docs/en/build-with-claude/effort) gives Sonnet 5.6 a `medium` default; the historical Sonnet 5.5 default remains `high`. Rechecked the selection paths, relative pricing and [Opus 5.6 prompting guidance](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-opus-5-6), including hidden thinking consuming the output budget. These documentation changes do not establish a measured improvement or authorize switching an existing workflow. Earlier dated reviews above retain their original model scope.
+
+**Revalidated December 25, 2026:** The linked overview, effort, selection and Opus 5.6 prompting references continue to support the current IDs, defaults, comparative tiers and selection alternatives. The overview's pricing columns agree with the qualitative cost comparisons above. This revalidation does not establish measured latency, quality or a migration result.

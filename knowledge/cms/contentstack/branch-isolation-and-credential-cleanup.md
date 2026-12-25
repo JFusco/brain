@@ -2,12 +2,12 @@
 title: "Verify branch isolation and credential cleanup separately"
 domain: "cms/contentstack"
 aliases: ["branch pilot", "credential rollback"]
-evidence_date: "2026-12-20"
-reviewed_at: "2026-12-20"
+evidence_date: "2026-12-25"
+reviewed_at: "2026-12-25"
 status: "current"
 versions: []
 applicability: "Contentstack CMA v3 branch planning and cleanup; entry-migration guidance for CLI 2.0.0 and above; account scope and installed versions unverified"
-provenance: "contentstack-docs@a9723d3e48877ff69356a4c1d756f529a821627cdc0e7ee28e026b4d239347dc; prior Contentstack index 04d99e648a9c0c9cb6b94146945a2a6743a551a41d2a617bc8a758eb9e3d6291; official branch, merge, entry-migration, token and asset pages re-read 2026-11-21 and 2026-12-20; proposed acceptance procedure"
+provenance: "contentstack-docs@2ff591997e6180fe18c23eb516e42a142288bf804a8338d19ab0f0777f7c82d9; prior Contentstack index 04d99e648a9c0c9cb6b94146945a2a6743a551a41d2a617bc8a758eb9e3d6291; official branch, merge, entry-migration, token and asset pages re-read 2026-11-21 and 2026-12-20; proposed acceptance procedure; branch, token, merge, entry migration and asset scope references checked 2026-12-25"
 ---
 
 # Verify branch isolation and credential cleanup separately
@@ -48,3 +48,7 @@ Branch isolation does not establish isolation for every account-wide resource, e
 **Revalidated November 8, 2026:** The three linked official pages still support branch inheritance, parent isolation, branch-scoped asset requests and midnight-UTC token expiry. Branch creation can select which environments to clone, so record that choice separately from inherited content. Token rate limits, when available on the plan, remain bounded by organization limits; they are not another isolation boundary. No credentials or CMS state were changed.
 
 **Revalidated November 21, 2026:** Current official pages confirm branch inheritance and environment selection, branch-scoped asset requests, token branch/alias permissions and midnight-UTC expiry. Schema merge, separate entry migration and backup recovery now have explicit boundaries. The cleanup procedure still requires verification in the target environment.
+
+## Keep CLI configuration forms distinct
+
+**Documented, December 25, 2026:** the [CLI 2.x entry-migration guide](https://www.contentstack.com/docs/headless-cms/cli-entry-migration) uses `--inline-config` for values such as `compare-branch:<value>` and `file-path:<folder>`. Its `--config` option expects a JSON file path; supplying an inline value there causes a file-not-found error. Without the inline `file-path`, the generated scripts use the working directory. **Proposed:** verify both the configuration form and the script data directory before execution. A corrected invocation does not prove that the entry migration completed.
