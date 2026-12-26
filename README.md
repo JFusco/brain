@@ -354,6 +354,8 @@ Each lesson must fit `capture.candidateBytes` (16 KiB). An explicit `--domain` m
 
 To test a structured proposal locally, use [candidate validation](docs/office-interfaces.md#validate-a-lesson-candidate). It checks a small vocabulary and the current scanner policy without saving or submitting anything. A successful check grants no permission to share.
 
+[Signed automatic delivery](docs/automatic-capture.md) is off by default. An explicitly enrolled sender can exercise shadow mode and reconcile a private receipt. Live intake is disabled. Shadow requests never enter the curation queue.
+
 For an authorized capture, automation can supply a stable UUID and an explicit domain:
 
 ```sh

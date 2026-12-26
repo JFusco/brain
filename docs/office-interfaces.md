@@ -29,6 +29,8 @@ The [profile definitions](../scripts/lib/branch/capture/candidate.mjs) restrict 
 
 Success returns `{"version":1,"ok":true}` with exit code zero. A refused input or unavailable scanner returns `{"version":1,"ok":false}` with exit code one. Brain checks both the input and the rendered proposal against client terms and the pinned scanner. Temporary scan files are removed after the check. Validation creates no inbox entry, quarantine body, activity event or receipt. It gives no authority to submit or publish. All proposed guidance remains unverified.
 
+For an enrolled producer, [automatic delivery](automatic-capture.md) has separate signed submission and read-back commands. Shadow mode records only a private receipt. Do not send a proposal through the free-text command as a fallback.
+
 ## Scan acquired text
 
 `node scripts/brain.mjs scan --stdin --secrets-only`
