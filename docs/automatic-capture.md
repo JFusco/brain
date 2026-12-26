@@ -40,6 +40,12 @@ Use an atomic file replacement under the same mutation lock as intake when
 changing grants. Use fresh IDs and keys for a new enrollment. Never promote
 shadow receipts into the live inbox.
 
+Version 1 signatures have no independent expiry. A recorded request remains
+valid while its original grant is active. A pause suspends that authority.
+Removing an enrollment and permanently retiring its key and ID ends it.
+Restoring the exact old grant would also restore its signed requests. Rotate
+grants at the end of each approved window and never reuse a retired grant.
+
 ## Wire format
 
 Use `node scripts/brain.mjs capture submit --stdin` to deliver and
@@ -105,3 +111,20 @@ manual capture keeps manual priority in either arrival order. Existing
 [review and publication rules](../README.md#curation-and-publication)
 apply to every candidate. A validated signature gives no permission to
 treat a proposal as verified guidance.
+
+## Capacity and rollback
+
+Each grant can record 256 intents. The whole private index can hold 4,096
+automatic receipts across all grants. Both limits include shadow and live
+submissions, duplicate aliases, resolved lessons and retired grants. The
+receiver refuses new intents before scanning when either limit is reached.
+Existing authorized status queries and exact replays still work. No limit
+prunes history or changes ordinary manual captures.
+
+Monitor aggregate counts privately and alert before a limit is reached.
+Pause new sends, reconcile outstanding work and rotate a full grant under
+a fresh authorization. Rotation never frees global capacity. At the global
+limit, leave automatic delivery paused pending a reviewed capacity change
+or history-preserving migration. Never erase receipts to resume delivery.
+For rollback, stop senders and pause grants before reverting code. Retain
+the private index for recovery.

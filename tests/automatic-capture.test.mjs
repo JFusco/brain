@@ -370,3 +370,37 @@ test('revocation during validation prevents storage', async t => {
   assert.equal(fs.existsSync(f.index), false);
   assert.equal(fs.existsSync(f.at('inbox')), false);
 });
+
+test('receipt limits preserve read-back and reject new shadow and duplicate intents before scanning', async t => {
+  const f = await fixture(t, { scan: ': > "$(dirname "$0")/scanned"' });
+  const a = sender(f.root),
+    b = sender(f.root, inventory, 'live');
+  f.save(a, b);
+  const shadow = a.message(),
+    live = b.message();
+  assert.deepEqual(f.submit(shadow.submit), shadow.reply('shadow'));
+  assert.deepEqual(f.submit(live.submit), live.reply('pending'));
+  const state = f.read();
+  const receipts = state.automaticRequests;
+  const seed = (count, source) => {
+    for (let i = 0; i < count; i++) receipts[randomUUID()] = receipts[source.requestId];
+    fs.writeFileSync(f.index, encode(state));
+  };
+  seed(255, shadow);
+  fs.unlinkSync(f.at('scanned'));
+  assert.deepEqual(f.submit(a.message().submit), refusal);
+  assert.deepEqual(f.submit(shadow.submit), shadow.reply('shadow'));
+  assert.equal(fs.existsSync(f.at('scanned')), false);
+  const alias = b.message();
+  assert.deepEqual(f.submit(alias.submit), alias.reply('pending'));
+  const updated = f.read();
+  receipts[alias.requestId] = updated.automaticRequests[alias.requestId];
+  seed(4096 - Object.keys(receipts).length, shadow);
+  fs.unlinkSync(f.at('scanned'));
+  assert.deepEqual(f.submit(b.message().submit), refusal);
+  assert.deepEqual(f.status(live.status), live.reply('pending'));
+  assert.deepEqual(f.submit(alias.submit), alias.reply('pending'));
+  assert.deepEqual(f.status(shadow.status), shadow.reply('shadow'));
+  assert.equal(fs.existsSync(f.at('scanned')), false);
+  assert.deepEqual(f.read(), state);
+});

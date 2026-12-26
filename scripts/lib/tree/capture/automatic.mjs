@@ -46,6 +46,12 @@ function processRequest(command, bytes, liveAdmission) {
   if (command === 'status' || previous) return reply(statusOf(index, previous, binding));
   if (mode === 'live' && !liveAdmission) throw Error('Live admission paused');
 
+  // Count every receipt, even shadow traffic and aliases of a single live
+  // candidate. Admit replays and status queries above even when full.
+  const receipts = Object.values(index.automaticRequests || {});
+  if (receipts.length >= 4096 || receipts.filter(r => r.grantSha256 === grantSha256).length >= 256)
+    throw Error('Automatic receipt capacity reached');
+
   const accepted = validateCandidate(lesson);
   if (!accepted || Buffer.byteLength(accepted.content) > config().capture.candidateBytes)
     throw Error('Invalid lesson');
