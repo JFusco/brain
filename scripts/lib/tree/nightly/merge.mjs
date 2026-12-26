@@ -70,6 +70,8 @@ export function merge({ runId, worktree, pr }) {
       headSha: head,
       baseSha: entry.baseSha,
       preparedAt: receipt.preparedAt,
+      automaticReads: receipt.automaticReads ?? [],
+      automaticScope: receipt.automaticScope ?? [],
       checkedAt: now(),
       wikiRun: { id: latest.id, headSha: latest.head_sha, conclusion: latest.conclusion },
     },

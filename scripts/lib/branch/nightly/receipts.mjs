@@ -2,7 +2,8 @@ import { readJSON } from '../../leaf/json.mjs';
 import { HOUR } from '../../leaf/time.mjs';
 import { git, coordinator } from '../platform/git.mjs';
 import { privateFile, approvalFile } from './paths.mjs';
-import { registered, cleanHead, remoteBase } from './run.mjs';
+import { approvedCaptures } from './capture-approval.mjs';
+import { activeRun, registered, cleanHead, remoteBase } from './run.mjs';
 import { publicationScope } from './scope.mjs';
 import { CHECKS } from './checks.mjs';
 
@@ -24,12 +25,25 @@ export function approved(worktree, runId, head) {
     throw new Error('Main changed; fresh review and checks are required');
   if (JSON.stringify(publicationScope(entry, head).files) !== JSON.stringify(receipt.files))
     throw new Error('Approved file scope differs from the publication');
+  if (entry.kind === 'knowledge') {
+    const viewed = approvedCaptures(
+      activeRun(runId),
+      coordinator(),
+      receipt.automaticScope,
+      receipt.review?.reviewedAt,
+    );
+    if (JSON.stringify(viewed) !== JSON.stringify(receipt.automaticReads ?? []))
+      throw Error('Automatic review scope changed. Repeat review and prepare.');
+  }
   return receipt;
 }
 export function verifyApproval(runId, item, pr) {
   const receipt = readJSON(approvalFile(runId, item.headSha), null),
-    intent = readJSON(privateFile(`merges/${runId}/${item.number}.json`), null),
-    mergedAt = Date.parse(pr.merged_at);
+    intent = readJSON(privateFile(`merges/${runId}/${item.number}.json`), null);
+  return verifyRecordedApproval(receipt, intent, item, pr);
+}
+export function verifyRecordedApproval(receipt, intent, item, pr) {
+  const mergedAt = Date.parse(pr.merged_at);
   // GitHub's merge timestamp has second precision; compare start times at that precision.
   const second = value => Math.floor(Date.parse(value) / 1000);
   if (
@@ -47,6 +61,8 @@ export function verifyApproval(runId, item, pr) {
   if (
     intent?.headSha !== receipt.headSha ||
     intent.preparedAt !== receipt.preparedAt ||
+    JSON.stringify(intent.automaticScope ?? []) !== JSON.stringify(receipt.automaticScope ?? []) ||
+    JSON.stringify(intent.automaticReads ?? []) !== JSON.stringify(receipt.automaticReads ?? []) ||
     intent.wikiRun?.conclusion !== 'success' ||
     intent.wikiRun.headSha !== receipt.headSha ||
     second(intent.checkedAt) > second(pr.merged_at)

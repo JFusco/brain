@@ -12,7 +12,7 @@ function git(...argv) {
 }
 export async function verifyMerged(item, attempt) {
   const pr = await mergedBrainPR(item.number);
-  if (attempt.protocolVersion === 2) verifyApproval(attempt.id, item, pr);
+  const receipt = attempt.protocolVersion === 2 ? verifyApproval(attempt.id, item, pr) : null;
   if (pr.head.sha !== item.headSha || !Array.isArray(item.files) || !item.files.length)
     throw new Error('Review must identify the exact PR head and every changed file');
   git('merge-base', '--is-ancestor', pr.merge_commit_sha, 'origin/main');
@@ -56,5 +56,9 @@ export async function verifyMerged(item, attempt) {
     headSha: item.headSha,
     mergeCommit: pr.merge_commit_sha,
     files: item.files,
+    // Only pre-merge approval, never a later read or a field from the run report.
+    ...(receipt?.kind === 'knowledge' && receipt.automaticReads?.length
+      ? { automaticReads: receipt.automaticReads }
+      : {}),
   };
 }

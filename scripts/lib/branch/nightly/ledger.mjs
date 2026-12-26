@@ -12,10 +12,23 @@ export function saveLedger(state, attempt) {
   writeJSON(LEDGER, state, 0o600);
 }
 
+// Automatic read and approval records stay in private storage. Never emit
+// them in routine status, claim, failure or completion responses.
+export function attemptSummary(attempt) {
+  if (!attempt) return null;
+  const { automaticReads, ...summary } = attempt;
+  if (summary.prs) summary.prs = summary.prs.map(({ automaticReads, ...pr }) => pr);
+  return summary;
+}
+
 // Why a claim must not start now, or null when it may. `ledger` is the scheduled or manual ledger.
 export function claimRefusal(state, ledger, slotDate, { rerun = false, now = Date.now() } = {}) {
   if (state.active)
-    return { claimed: false, reason: 'active-run-needs-reconciliation', active: state.active };
+    return {
+      claimed: false,
+      reason: 'active-run-needs-reconciliation',
+      active: attemptSummary(state.active),
+    };
   if (!rerun && state.completed[slotDate]) return { claimed: false, reason: 'completed', slotDate };
   if ((ledger.attempts[slotDate] || 0) >= MAX_ATTEMPTS)
     return {

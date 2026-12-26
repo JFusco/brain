@@ -1,10 +1,9 @@
 # Automatic lesson delivery
 
-A producer can test delivery with a signed request. **Shadow mode only** is
-available in this release. It saves a private receipt without creating a
-candidate, a quarantine file, a viewer activity event or a publication.
-A live request cannot create a capture until review can enforce current
-grants. Manual capture and its receipts remain available independently.
+A signed shadow request saves a private validation receipt. An explicit
+live grant allows a producer to send a lesson to the private capture queue.
+Neither mode publishes a note. Manual capture and its receipts remain
+available independently.
 
 ## Permission
 
@@ -105,8 +104,8 @@ resend an uncertain write. Identical requests replay their current status.
 Changing the grant, mode, key, producer, lesson or domain under an existing
 request ID fails. Automatic receipts stay separate from manual aliases.
 
-The live writer caps pending automatic-only captures at twelve. It can
-record a matching duplicate without consuming another slot. A corresponding
+Live admission pauses at twelve eligible automatic candidates. An alias
+of an eligible item consumes no additional slot. A corresponding
 manual capture keeps manual priority in either arrival order. Existing
 [review and publication rules](../README.md#curation-and-publication)
 apply to every candidate. A validated signature gives no permission to
@@ -128,3 +127,90 @@ limit, leave automatic delivery paused pending a reviewed capacity change
 or history-preserving migration. Never erase receipts to resume delivery.
 For rollback, stop senders and pause grants before reverting code. Retain
 the private index for recovery.
+
+## Scheduled review
+
+The existing Office dispatch owns this work. Once reference refresh, stale
+note review and relationship review finish, the scheduled agent uses the
+active run ID in the primary checkout. As with other nightly gates, the
+trusted local agent reports the trigger. A scheduled claim records that
+assertion and provides no independent proof of dispatcher identity. Never
+claim a scheduled run for a manual invocation.
+
+```sh
+node scripts/nightly.mjs captures --run-id <id>
+node scripts/nightly.mjs captures --run-id <id> --candidate <selected-id>
+```
+
+The first command returns private queue totals and selected metadata.
+Each scheduled date has at most twelve slots. Up to four go to eligible
+automatic items, rotating producers and domains. Manual work fills the
+remaining slots. A retry keeps that date's original selection. A revoked,
+changed, resolved, quarantined or stale-policy record cannot be read.
+Handle older policies with the existing privacy rescan. Keep all capture
+IDs and content out of logs, review requests, public commits and PRs.
+Manual review and manual reruns use the ordinary inbox commands. Those
+commands exclude automatic submissions from listing and display.
+
+If the scheduled agent reads any automatic items, the author supplies a
+separate owner-only file (0600) with a JSON array. Pass its path as
+`--automatic-captures <private-file>` to knowledge `nightly.mjs prepare`.
+Keep this file private. The independent content reviewer sees only the
+public change. Account for **each** automatic read exactly once.
+
+- Use `{"id":"<id>","action":"used"}` when the publication accounts for
+  the item, including overlap with existing guidance and supported
+  exclusions under the [coverage rules](../README.md#curation-and-publication).
+- For an item outside the publication use
+  `{"id":"<id>","action":"excluded","reason":"withheld"}`. Choose the
+  actual reason from `withheld`, `incomplete`, `unrelated`, `rejected` or
+  `superseded`. Keep the specific justification in private coverage records.
+  An exclusion here leaves disposition unchanged.
+
+Every read must precede the review. Preparation, the push gate, guarded
+merge and acceptance recheck permissions, policy and pending bytes for used
+items in the primary checkout. If permission lapses, remove affected
+material and repeat review before preparing a narrower change. Only items
+used in that knowledge PR's approval and guarded merge qualify for
+acceptance after successful verification and completion for its exact head
+and merge commit. Later reads cannot qualify. Use the usual publication
+mappings. Keep unresolved items pending. For a fully reviewed rejection
+or replacement, record its disposition during the active scheduled review.
+
+For an interrupted guarded merge, preserve the original claim. Reconcile
+and complete that same run with the original merge evidence and fresh
+final verification. A completed merge needs no new prepublication
+approval. An open or uncertain automatic merge prevents clearing the
+claim with `failed` or omitting the PR during completion. A confirmed
+closure without merging allows failure recovery. If permission lapses
+after merge, leave the item pending and retain its publication receipt.
+
+## Private queue limits
+
+The private `queue` report gives total automatic pending, eligible and
+withheld counts. `oldestDays` measures whole days since the oldest eligible
+pending item was created. `paused` blocks new admissions at seven days or
+when `full` reaches twelve eligible items. Revoked grants, missing request
+bindings and stale privacy policies withhold items from selection and
+exclude them from both thresholds. Receipts remain subject to the
+[separate storage limits](#capacity-and-rollback).
+
+Scheduled review continues to drain eligible items. A temporary suspension
+can end under the original authorization. A fresh authorized submission
+of identical content may restore a withheld item under a new receipt if
+capacity permits. Preserve the original receipt. Never restore a retired
+grant, invent a missing mapping or replay an uncertain write. If restored
+permissions put the queue above capacity, new admissions pause while
+eligible items drain. Manual capture remains available. No limit deletes
+items or changes dispositions.
+
+Use `inbox rescan` for older policies. A record without current permission
+stays withheld and contributes to the rescan's `withheld` count. Quarantined
+records stay unread, including during manual display and disposition.
+Earlier commands could read a quarantined file before refusing display
+or recording a rejection. Both operations now refuse before body access.
+
+On a privacy incident disable enrollment immediately, preserve receipts and
+reconcile in-flight work. A pause or grant removal also withholds pending
+items from scheduled review and blocks affected publication approvals.
+Reconcile prior publications through the existing correction process.
