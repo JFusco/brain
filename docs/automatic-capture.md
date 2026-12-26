@@ -47,7 +47,8 @@ grants at the end of each approved window and never reuse a retired grant.
 
 ## Wire format
 
-Use `node scripts/brain.mjs capture submit --stdin` to deliver and
+Automated producers use a [pinned receiver](receiver-installation.md).
+For local tests, use `node scripts/brain.mjs capture submit --stdin` to deliver and
 `node scripts/brain.mjs capture status --stdin` to reconcile. Supply the
 envelope on standard input only. Use compact UTF-8 `JSON.stringify` with
 keys in the order shown below and no trailing newline. Maximum envelope
@@ -78,7 +79,7 @@ const input = JSON.stringify(command === 'submit'
   : { ...envelope, lessonSha256 });
 ```
 
-The [synthetic sender](../tests/automatic-capture.test.mjs) uses Node's
+The [synthetic sender](../tests/automatic-sender.mjs) uses Node's
 `node:crypto` API. Each command requires its own signature. Never send
 signed requests to the manual capture command. Keep signatures, grant
 identifiers, request IDs and evidence out of public logs and notes.
