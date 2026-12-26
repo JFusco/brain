@@ -78,8 +78,7 @@ function processRequest(command, bytes, liveAdmission) {
   return reply(status);
 }
 
-// Live admission remains code-disabled until nightly selection can enforce
-// current grants. Only isolated tests exercise the live writer at this stage.
+// The CLI opts in only on the authenticated delivery route.
 export function automaticCapture(command, bytes, { liveAdmission = false } = {}) {
   try {
     return processRequest(command, bytes, liveAdmission);

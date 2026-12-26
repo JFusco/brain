@@ -1,3 +1,5 @@
+import { liveAuthority } from '../../branch/capture/automatic-grants.mjs';
+import { pendingCapture, queueHealth } from '../../branch/capture/automatic-queue.mjs';
 import { writeJSON, atomic } from '../../leaf/fs-safe.mjs';
 import { sha } from '../../leaf/hash.mjs';
 import { at } from '../../leaf/paths.mjs';
@@ -20,9 +22,16 @@ export function storeCandidate(index, content, domain, { explicit, rules, automa
   const policy = policyHash(),
     legacyId = sha(policy + '\0capture\0' + content).slice(0, 24),
     domainId = sha(policy + '\0capture\0' + domain + '\0' + content).slice(0, 24);
+  const live = automatic && liveAuthority(index);
+  const active = c => c.policy === policy && live(c);
+  const paused = () => queueHealth(index, active).paused;
   for (const id of [legacyId, domainId]) {
     const c = index.candidates[id];
     if (c?.domain !== domain) continue;
+    // A fresh authorization can restore a withheld candidate. Rejoining
+    // the eligible queue costs a slot, unlike a duplicate active receipt.
+    if (automatic && c.automatic && pendingCapture(c) && !active(c) && paused())
+      throw Error('Automatic intake paused');
     const promoted = !automatic && c.automatic === true;
     if (promoted) delete c.automatic;
     return {
@@ -34,13 +43,7 @@ export function storeCandidate(index, content, domain, { explicit, rules, automa
   const id = explicit ? domainId : legacyId;
   if (index.candidates[id])
     throw new Error('Existing capture domain differs; use an explicit domain');
-  if (
-    automatic &&
-    Object.values(index.candidates).filter(
-      c => c.automatic === true && !c.disposition && c.status === 'pending',
-    ).length >= 12
-  )
-    throw Error('Automatic intake full');
+  if (automatic && paused()) throw Error('Automatic intake paused');
   const status = rules.length ? 'quarantined' : 'pending',
     file = `inbox/${now().slice(0, 10)}/${id}.md`,
     body = `---\nid: ${JSON.stringify(id)}\ndomain: ${JSON.stringify(domain)}\nclass: "capture"\nstatus: ${JSON.stringify(status)}\n---\n\n${content}\n`;

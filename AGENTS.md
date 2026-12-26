@@ -71,8 +71,11 @@ A redirect or changed hash cannot verify a claim.
   Revalidate claims against primary sources before [relationship review](README.md#nightly-relationship-review)
   or captures. Record assessments or gaps. Suggestions are advisory.
   Publish links through normal review. No capture is required.
-- Review up to 12 captures nightly, rotating domains. Review the harvested
-  backlog only on Joe’s request. Changed notes and authored hub prose need
+- Review up to 12 captures nightly, rotating domains. Scheduled runs use
+  `node scripts/nightly.mjs captures --run-id <id>` and add `--candidate <id>`
+  to read one selection. Follow the [private automatic capture procedure](docs/automatic-capture.md#scheduled-review)
+  for preparation. Review the harvested backlog only on Joe’s request.
+  Changed notes and authored hub prose need
   a fresh separate [content review](scripts/nightly-content-review.md)
   of sources, versions, overlap and privacy on the exact commit. Generated
   hubs and catalogs can use the author’s second pass. Missing, uncertain

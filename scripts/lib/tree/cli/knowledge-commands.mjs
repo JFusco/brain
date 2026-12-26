@@ -104,7 +104,9 @@ export const knowledgeCommands = {
         if (!flags.stdin || Object.keys(flags).length !== 1 || rest.length)
           throw new Error('Use capture submit or status with --stdin only');
         try {
-          return automaticCapture(subcommand, boundedStdin(MAX_REQUEST_BYTES));
+          return automaticCapture(subcommand, boundedStdin(MAX_REQUEST_BYTES), {
+            liveAdmission: true,
+          });
         } catch {
           return { version: 1, ok: false };
         }

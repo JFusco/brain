@@ -1,3 +1,4 @@
+import { attemptSummary } from '../../branch/nightly/ledger.mjs';
 import { WINDOW, ZONE } from '../../branch/nightly/schedule.mjs';
 
 export function status(state, slotDate) {
@@ -5,8 +6,8 @@ export function status(state, slotDate) {
     timezone: ZONE,
     window: WINDOW,
     slotDate,
-    completed: state.completed[slotDate] || null,
-    active: state.active || null,
+    completed: attemptSummary(state.completed[slotDate]),
+    active: attemptSummary(state.active),
     attempts: state.attempts[slotDate] || 0,
     retryAfter: state.retryAfter || null,
     lastFailure: state.lastFailure || null,

@@ -1,3 +1,4 @@
+import { attemptSummary } from '../../branch/nightly/ledger.mjs';
 import { readJSON } from '../../leaf/json.mjs';
 import { at } from '../../leaf/paths.mjs';
 import { now, overdue } from '../../leaf/time.mjs';
@@ -64,7 +65,7 @@ export function maintenanceStatus() {
         'The local nightly automation refreshes catalogs, samples links, curates and reviews additions, and verifies publication. Reference-maintenance Actions are disabled; the Wiki integrity PR check remains enabled.',
     },
     nightly: {
-      active: nightly.active || null,
+      active: attemptSummary(nightly.active),
       lastFailure: nightly.lastFailure || null,
       completedDates: Object.keys(nightly.completed || {}).sort(),
       retryAfter: nightly.retryAfter || null,
