@@ -1,4 +1,6 @@
 import fs from 'node:fs';
+import { boundedStdin } from '../../leaf/bounded-stdin.mjs';
+import { MAX_CANDIDATE_BYTES, validateCandidate } from '../../branch/capture/candidate.mjs';
 import {
   checkUiPatternsRelease,
   uiPatterns,
@@ -90,9 +92,19 @@ export const knowledgeCommands = {
       `${B} capture --stdin [--domain tailwind]`,
       `${B} capture --stdin --request-id <uuid> --domain <domain>`,
       `${B} capture receipt --request-id <uuid> [--cursor <next-cursor>]`,
+      `${B} capture validate --stdin`,
     ],
-    mutating: subcommand => subcommand !== 'receipt',
+    mutating: subcommand => !['receipt', 'validate'].includes(subcommand),
     run: async (flags, rest, subcommand) => {
+      if (subcommand === 'validate') {
+        if (!flags.stdin || Object.keys(flags).length !== 1 || rest.length)
+          throw new Error('Use capture validate --stdin');
+        try {
+          return { version: 1, ok: !!validateCandidate(boundedStdin(MAX_CANDIDATE_BYTES)) };
+        } catch {
+          return { version: 1, ok: false };
+        }
+      }
       if (subcommand === 'receipt') {
         if (flags.stdin || flags.domain || rest.length)
           throw new Error('Use capture receipt --request-id <uuid>');

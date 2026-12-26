@@ -352,7 +352,9 @@ LESSON
 
 Each lesson must fit `capture.candidateBytes` (16 KiB). An explicit `--domain` must be one of the configured domains; without it, keywords pick one. Identical captures are suppressed. Every capture is secret-scanned and client terms are redacted: `pending` means saved to the private inbox, not published, and `quarantined` means the scanner found restricted material, which stays private and unread. Turning captures into notes happens later in a Brain session, through an ordinary knowledge PR.
 
-Automation can supply a stable UUID and an explicit domain:
+To test a structured proposal locally, use [candidate validation](docs/office-interfaces.md#validate-a-lesson-candidate). It checks a small vocabulary and the current scanner policy without saving or submitting anything. A successful check grants no permission to share.
+
+For an authorized capture, automation can supply a stable UUID and an explicit domain:
 
 ```sh
 node scripts/brain.mjs capture --stdin --domain tooling --request-id UUID
