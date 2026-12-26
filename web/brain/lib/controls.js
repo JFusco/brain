@@ -29,3 +29,11 @@ export function picker(label, items, value, change) {
   select.onchange = () => change(select.value);
   return select;
 }
+
+export function switchInput() {
+  const input = element('input', '');
+  input.type = 'checkbox';
+  input.className = 'bui-switch';
+  input.setAttribute('role', 'switch');
+  return input;
+}

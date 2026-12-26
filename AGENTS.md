@@ -92,6 +92,20 @@ A redirect or changed hash cannot verify a claim.
 
 Using Brain from another project starts at `knowledge/INDEX.md` (or the `brain` skill) and follows only relevant hubs; that project's instructions win. Never merge sibling dependency sets or inject Brain instructions automatically. `skills suggest` is read-only; Brain never installs skills into projects. Installing a recommended skill is a separate, explicitly project-scoped step with the vendor's own method. Background jobs never write project repositories.
 
+## Shared viewer controls
+
+Use [Brain UI](https://github.com/JFusco/brain-ui) for shared visual decisions.
+Before adding a control, check its Storybook examples and the pinned
+`vendor/brain-ui` files beside the viewer stylesheet. Reuse the
+`bui-*` recipes, classes and theme tokens. Keep actions, navigation,
+accessibility labels, private data and permissions in this app. Use synthetic
+fixtures to check keyboard, disabled, compact, forced colors and reduced motion.
+
+Change shared styles upstream first. Adopt a reviewed commit in a separate
+consumer PR by copying the four CSS files from `src/` unchanged and updating
+the commit and SHA-256 entries in `manifest.json`. Verify the pin and build
+offline. Never fetch styles at runtime or edit a vendored file in isolation.
+
 ## Development and verification
 
 Use only the pnpm version pinned by each `packageManager` at the root and in

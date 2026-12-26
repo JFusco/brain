@@ -1,6 +1,7 @@
 /* Keep the viewer's native forms and document typography. No global reset. */
 @layer theme, base, components, utilities;
 @import 'tailwindcss/theme.css' layer(theme);
+@import './vendor/brain-ui/index.css';
 @import './tokens/colors.css';
 @import './tokens/typography.css';
 @import './tokens/spacing.css';

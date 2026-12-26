@@ -1,0 +1,67 @@
+@theme static {
+  --color-bui-canvas: #02050c;
+  --color-bui-field: #0f2131;
+  --color-bui-ink: #dbf5ff;
+  --color-bui-muted: #a5bdcc;
+  --color-bui-accent: #9deaca;
+  --color-bui-warning: #ffd590;
+  --color-bui-selected: #15364b;
+  --color-bui-action: #152d3f;
+  --color-bui-action-hover: #25485b;
+  --color-bui-action-edge: #345060;
+  --color-bui-action-ink: #063328;
+  --color-bui-action-highlight: #a3ffdd;
+  --color-bui-action-focus: #98e6ff;
+  --radius-bui-control: 8px;
+  --radius-bui-action: 9px;
+  --spacing-bui-control-height: 38px;
+  --spacing-bui-control-inset: 10px;
+  --spacing-bui-control-end: 32px;
+  --spacing-bui-control-icon: 18px;
+  --spacing-bui-chevron-inset: calc(
+    (var(--spacing-bui-control-end) - var(--spacing-bui-control-icon)) / 2
+  );
+  --spacing-bui-action-x: 13px;
+  --spacing-bui-action-y: 9px;
+  --text-bui-control: 14px;
+  --text-bui-label: 13px;
+  --font-weight-bui-label: 550;
+  --color-bui-highlight: Highlight;
+  --color-bui-system-ink: CanvasText;
+  --bui-glide: 180ms;
+  --ease-bui-action: cubic-bezier(0.16, 1, 0.3, 1);
+}
+@theme {
+  --animate-bui-enter: bui-enter 210ms var(--ease-bui-action);
+  --animate-bui-progress: bui-progress 1.6s ease-out infinite;
+  --animate-bui-pulse: bui-pulse 1.5s ease-in-out infinite;
+  @keyframes bui-enter {
+    from {
+      opacity: 0;
+    }
+    to {
+      opacity: 1;
+    }
+  }
+  @keyframes bui-progress {
+    from {
+      transform: scaleX(0);
+    }
+    70% {
+      opacity: 0.85;
+    }
+    to {
+      transform: scaleX(1);
+      opacity: 0;
+    }
+  }
+  @keyframes bui-pulse {
+    0%,
+    100% {
+      opacity: 0.45;
+    }
+    50% {
+      opacity: 1;
+    }
+  }
+}
