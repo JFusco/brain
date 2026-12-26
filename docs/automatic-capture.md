@@ -1,0 +1,130 @@
+# Automatic lesson delivery
+
+A producer can test delivery with a signed request. **Shadow mode only** is
+available in this release. It saves a private receipt without creating a
+candidate, a quarantine file, a viewer activity event or a publication.
+A live request cannot create a capture until review can enforce current
+grants. Manual capture and its receipts remain available independently.
+
+## Permission
+
+The default is off. For each authorized project and producer, use a distinct
+Ed25519 signing key held by the producer, a fresh random lowercase UUID v4
+as the grant ID, and an explicit destination and mode. A lesson draft,
+receipt, private save or approval to read Brain grants no delivery access.
+
+The local operator controls `.state/automatic-capture/grants.json` in the
+destination checkout. Both directories must be owner-only (0700). Use a
+regular owner-only file (0600) with no other links. The root object has
+exactly these fields.
+
+| Field | Required value |
+| --- | --- |
+| `version` | Number `1` |
+| `enabled` | Boolean `true` while automatic delivery is enabled |
+| `destinationSha256` | SHA-256 of the UTF-8 real path of the destination checkout |
+| `grants` | Object keyed by distinct grant IDs. Each value has only `producer`, `mode`, `publicKey`. |
+
+The producer is `harper` or `project-memory`. The mode is `shadow` or
+`live`. Encode the public key as unpadded base64url of its SPKI DER bytes.
+A key can belong to only one grant. Brain never needs the private key.
+Keep grants out of source control and separate from the local scanner
+settings copied to nightly worktrees. The producer must bind its key to
+the approved project and recheck source eligibility before transmission.
+Brain verifies the signature. It cannot verify the source event itself.
+
+Set `enabled` to false to pause all grants, or remove one entry to revoke
+that sender. Revocation blocks new submissions and receipt queries. It
+preserves the private audit history and cannot retract published material.
+Use an atomic file replacement under the same mutation lock as intake when
+changing grants. Use fresh IDs and keys for a new enrollment. Never promote
+shadow receipts into the live inbox.
+
+Version 1 signatures have no independent expiry. A recorded request remains
+valid while its original grant is active. A pause suspends that authority.
+Removing an enrollment and permanently retiring its key and ID ends it.
+Restoring the exact old grant would also restore its signed requests. Rotate
+grants at the end of each approved window and never reuse a retired grant.
+
+## Wire format
+
+Use `node scripts/brain.mjs capture submit --stdin` to deliver and
+`node scripts/brain.mjs capture status --stdin` to reconcile. Supply the
+envelope on standard input only. Use compact UTF-8 `JSON.stringify` with
+keys in the order shown below and no trailing newline. Maximum envelope
+size is 2,560 bytes. Use lowercase hexadecimal SHA-256 digests throughout.
+
+The `lesson` object must match [candidate validation](office-interfaces.md#validate-a-lesson-candidate).
+Its producer must match the grant. Compute `lessonSha256` over the compact
+encoding of the lesson. Generate a fresh random lowercase UUID v4 for
+`requestId` once per intent. The caller signs the following object with
+Ed25519. Set `command` to `submit` or `status` for the corresponding command.
+
+```js
+const message = JSON.stringify({
+  purpose: 'brain-automatic-capture',
+  version: 1,
+  command,
+  producer,
+  grantId,
+  requestId,
+  mode,
+  lessonSha256,
+  destinationSha256,
+});
+const signature = sign(null, Buffer.from(message), privateKey).toString('base64url');
+const envelope = { version: 1, producer, grantId, signature, requestId, mode };
+const input = JSON.stringify(command === 'submit'
+  ? { ...envelope, lesson }
+  : { ...envelope, lessonSha256 });
+```
+
+The [synthetic sender](../tests/automatic-capture.test.mjs) uses Node's
+`node:crypto` API. Each command requires its own signature. Never send
+signed requests to the manual capture command. Keep signatures, grant
+identifiers, request IDs and evidence out of public logs and notes.
+
+## Receipts and recovery
+
+A successful response has `version: 1`, `requestId`, `mode`, `lessonSha256`
+and `status`. Match the request ID, mode and digest before applying it.
+No response contains a candidate body, source details, aliases or review
+rationale. A nonzero exit or missing response leaves the outcome uncertain.
+An invalid envelope or failed authorization returns a generic refusal.
+
+| Status | Meaning |
+| --- | --- |
+| `absent` | No matching receipt at read time. Only a status query can return this. |
+| `shadow` | A private validation receipt exists. There is no candidate. |
+| `pending` or `quarantined` | A live candidate has the indicated privacy status and no disposition. |
+| `accepted`, `rejected` or `superseded` | The current recorded disposition of a live candidate. |
+
+After an interrupted dispatch, read back the same intent. An absent receipt
+cannot prove the original process never dispatched. Never automatically
+resend an uncertain write. Identical requests replay their current status.
+Changing the grant, mode, key, producer, lesson or domain under an existing
+request ID fails. Automatic receipts stay separate from manual aliases.
+
+The live writer caps pending automatic-only captures at twelve. It can
+record a matching duplicate without consuming another slot. A corresponding
+manual capture keeps manual priority in either arrival order. Existing
+[review and publication rules](../README.md#curation-and-publication)
+apply to every candidate. A validated signature gives no permission to
+treat a proposal as verified guidance.
+
+## Capacity and rollback
+
+Each grant can record 256 intents. The whole private index can hold 4,096
+automatic receipts across all grants. Both limits include shadow and live
+submissions, duplicate aliases, resolved lessons and retired grants. The
+receiver refuses new intents before scanning when either limit is reached.
+Existing authorized status queries and exact replays still work. No limit
+prunes history or changes ordinary manual captures.
+
+Monitor aggregate counts privately and alert before a limit is reached.
+Pause new sends, reconcile outstanding work and rotate a full grant under
+a fresh authorization. Rotation never frees global capacity. At the global
+limit, leave automatic delivery paused pending a reviewed capacity change
+or history-preserving migration. Never erase receipts to resume delivery.
+For rollback, stop senders and pause grants before reverting code. Retain
+the private index for recovery.
