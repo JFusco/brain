@@ -21,6 +21,8 @@ The [local setup](../journal/2026-10-19-local-nightly-maintenance.md) and [revie
 
 ## Curation and publication
 
+[Candidate validation](../journal/2026-12-26-lesson-validation.md) checks structured proposals locally without retaining them. It grants no permission to submit or publish.
+
 Lessons enter the private inbox through [explicit capture](../../README.md#capture-lessons-from-working-chats). Use [capture receipts](incremental-collection.md) to reconcile retries. A receipt establishes intake. Publication happens when a note marked `current` or with no status merges into main.
 
 - Read the relevant hubs and notes before editing. Extend existing coverage when scope, versions and evidence agree. Keep project history private. A public recommendation must stand on its technical conditions and sources alone.

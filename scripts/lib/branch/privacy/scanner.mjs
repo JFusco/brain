@@ -87,6 +87,8 @@ export function scan(entries) {
     if (result.error || ![0, 42].includes(result.status))
       throw new Error('Gitleaks scan failed; refusing unscanned content');
     const reports = fs.existsSync(report) ? parseJSON(fs.readFileSync(report, 'utf8')) : [];
+    if (result.status === 42 && (!Array.isArray(reports) || !reports.length))
+      throw new Error('Gitleaks reported a finding without evidence');
     for (const item of reports) {
       const id = names.get(path.basename(item.File));
       if (!id) throw new Error('Unexpected scanner report path');

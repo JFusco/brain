@@ -2,6 +2,33 @@
 
 The Office uses supported CLI contracts rather than the viewer HTTP server or private module imports. All new responses have `version: 1`. These interfaces do not authorize publication or reveal pending inbox captures as guidance.
 
+## Validate a lesson candidate
+
+`node scripts/brain.mjs capture validate --stdin`
+
+Use this local check with synthetic proposals. Send a single compact UTF-8 JSON object of at most 2,048 bytes with exactly the fields in the order shown. Use the literal encoding produced by `JSON.stringify` without indentation or a trailing newline. Duplicate keys, extra fields and alternative escapes fail. These two examples are independent inputs.
+
+```json
+{"version":1,"producer":"harper","domain":"tooling","evidence":"delivery-check","when":"filtered-tests","practice":"compare selected tests with expected tests","why":"avoid missing regression cases","check":"compare-inventory","limits":"proposed-only"}
+```
+
+```json
+{"version":1,"producer":"project-memory","domain":"tooling","evidence":"inventory-comparison","when":"nested-tests","practice":"compare recursive test selection with tracked test files","why":"avoid missing nested test files","check":"compare-inventory","limits":"node-test-files-only"}
+```
+
+Project Memory supports exactly the second combination. Harper uses the first combination's producer, evidence and limits with these choices. Each bracketed group represents one choice. The domain must also be configured.
+
+| Domain | When | Check | Practice | Why |
+| --- | --- | --- | --- | --- |
+| tooling | filtered-tests | compare-inventory | compare [selected tests or executed tests] with [expected tests or required regression tests] | avoid missing [regression cases or nested tests] |
+| tooling | pagination | page-boundaries | compare collected records with expected records, or the same phrase with both occurrences of records replaced by keys | avoid [missing or duplicate] records |
+| tooling | uncertain-write | reconcile-state | reconcile [uncertain or interrupted] writes against [stored receipts or remote state] | avoid duplicate writes, or avoid reporting an unknown result as final |
+| accessibility | dialog-close | keyboard-navigation | return focus to [the invoking control or a logical fallback] | preserve keyboard navigation, or avoid losing focus |
+
+The [profile definitions](../scripts/lib/branch/capture/candidate.mjs) restrict all fields to technical choices. Leave unsupported guidance private. Never substitute a nearby practice to make a submission fit. A producer must separately establish eligibility, scope, permission and evidence before sending any data. The check cannot authenticate a caller or verify an observation.
+
+Success returns `{"version":1,"ok":true}` with exit code zero. A refused input or unavailable scanner returns `{"version":1,"ok":false}` with exit code one. Brain checks both the input and the rendered proposal against client terms and the pinned scanner. Temporary scan files are removed after the check. Validation creates no inbox entry, quarantine body, activity event or receipt. It gives no authority to submit or publish. All proposed guidance remains unverified.
+
 ## Scan acquired text
 
 `node scripts/brain.mjs scan --stdin --secrets-only`
