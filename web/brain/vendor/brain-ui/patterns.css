@@ -1,0 +1,178 @@
+@utility bui-enter-style {
+  @variant motion-safe {
+    @apply animate-bui-enter;
+  }
+}
+@utility bui-actions-style {
+  @apply flex flex-wrap items-center gap-bui-control-inset;
+}
+@utility bui-progress-style {
+  @apply block w-full h-0.5 bg-bui-accent origin-left;
+  @variant motion-safe {
+    @apply animate-bui-progress;
+  }
+  @variant forced-colors {
+    @apply forced-color-adjust-none bg-bui-system-ink animate-none;
+  }
+}
+@utility bui-indicator-style {
+  @apply absolute box-border border border-solid border-bui-accent inset-0 pointer-events-none origin-top-left -z-1 rounded-bui-control bg-bui-selected;
+  @variant forced-colors {
+    @apply border-2 border-solid border-bui-highlight bg-transparent forced-color-adjust-none;
+  }
+}
+@layer components {
+  .bui-enter {
+    @apply bui-enter-style;
+  }
+  .bui-actions {
+    @apply bui-actions-style;
+  }
+  .bui-actions[data-align="end"] {
+    @apply justify-end;
+  }
+  .bui-progress {
+    @apply bui-progress-style;
+  }
+  .bui-placeholder {
+    @apply block box-border h-3 rounded-bui-control bg-bui-muted/25 motion-safe:animate-bui-pulse forced-colors:animate-none forced-colors:border forced-colors:border-solid forced-colors:border-bui-system-ink;
+  }
+  .bui-status:where(:not([hidden])) {
+    @apply inline-flex items-center gap-2 text-bui-label font-bui-label text-bui-muted;
+  }
+  .bui-status[data-tone="good"] {
+    @apply text-bui-accent;
+  }
+  .bui-status[data-tone="warning"] {
+    @apply text-bui-warning;
+  }
+  .bui-segments {
+    @apply isolate box-border inline-flex flex-wrap gap-0.5 rounded-bui-action border border-solid border-bui-action-edge p-0.75;
+  }
+  .bui-segments .bui-button {
+    @apply relative border-0 bg-transparent text-bui-muted hover:text-bui-ink;
+  }
+  .bui-segments .bui-button[aria-pressed="false"]:hover {
+    @apply bg-bui-selected/38;
+  }
+  .bui-segments .bui-button[aria-pressed="true"] {
+    @apply text-bui-accent;
+  }
+  .bui-indicator {
+    @apply bui-indicator-style;
+  }
+  .bui-switch {
+    @apply m-0 inline-flex box-border h-7 w-12 shrink-0 cursor-pointer appearance-none items-center rounded-full border-0 bg-bui-muted/65 p-1 align-middle;
+    @variant checked {
+      @apply bg-bui-accent;
+    }
+    @variant focus-visible {
+      @apply outline-2 outline-offset-2 outline-bui-action-focus;
+    }
+    @variant disabled {
+      @apply cursor-default opacity-45;
+    }
+    @variant motion-safe {
+      @apply transition-colors duration-200 ease-bui-action;
+    }
+    @variant forced-colors {
+      @apply appearance-auto disabled:opacity-100;
+    }
+  }
+  .bui-switch::before {
+    @apply block ms-0 size-5 rounded-full bg-bui-ink shadow-sm;
+    /* Generate a decorative thumb without requiring label markup. */
+    content: "";
+    @variant motion-safe {
+      @apply transition-all duration-200 ease-bui-action;
+    }
+    @variant forced-colors {
+      @apply hidden;
+    }
+  }
+  .bui-switch:checked::before {
+    @apply ms-5 bg-bui-action-ink;
+  }
+}
+
+@utility bui-chevron {
+  @apply pointer-events-none absolute top-1/2 -translate-y-1/2 end-bui-chevron-inset size-bui-control-icon text-bui-muted;
+}
+@utility bui-select-face {
+  @apply w-full appearance-none pe-bui-control-end text-ellipsis forced-colors:appearance-auto forced-colors:pe-bui-control-inset;
+}
+@utility bui-field {
+  @apply box-border min-w-0 max-w-full h-bui-control-height rounded-bui-control border border-solid border-bui-muted bg-bui-field px-bui-control-inset text-bui-control font-medium text-bui-ink;
+  @variant focus-visible {
+    @apply outline-2 outline-solid outline-offset-2 outline-bui-accent;
+  }
+  @variant disabled {
+    @apply cursor-default opacity-60 forced-colors:opacity-100;
+  }
+  @variant motion-safe {
+    @apply transition-colors duration-150 ease-bui-action;
+  }
+}
+@utility bui-text-action {
+  @apply text-bui-accent cursor-pointer text-bui-label;
+  @variant focus-visible {
+    @apply outline-2 outline-solid outline-bui-action-focus outline-offset-2;
+  }
+  @variant motion-safe {
+    @apply transition-colors duration-150 ease-bui-action;
+  }
+}
+@layer components {
+  .bui-select-wrap {
+    @apply relative block min-w-0 max-w-full;
+  }
+  .bui-select-wrap > svg {
+    @apply bui-chevron forced-colors:hidden;
+  }
+  .bui-select-wrap > .bui-select {
+    @apply bui-select-face;
+  }
+  .bui-select {
+    @apply bui-field scheme-dark;
+  }
+  .bui-select[aria-invalid="true"] {
+    @apply border-bui-warning;
+  }
+  .bui-link {
+    @apply bui-text-action underline underline-offset-4 hover:text-bui-ink;
+  }
+  .bui-disclosure > summary {
+    @apply bui-text-action py-2 hover:text-bui-ink;
+  }
+  .bui-disclosure[open] > :not(summary),
+  .bui-dropdown[open] > :not(summary) {
+    @apply bui-enter-style;
+  }
+  .bui-dropdown {
+    @apply relative w-fit max-w-full;
+  }
+  .bui-dropdown > summary {
+    @apply bui-action list-none;
+  }
+  .bui-dropdown > summary::-webkit-details-marker {
+    @apply hidden;
+  }
+  .bui-dropdown > summary svg {
+    @apply size-4 motion-safe:transition-transform motion-safe:duration-150;
+  }
+  .bui-dropdown[open] > summary svg {
+    @apply rotate-180;
+  }
+  .bui-dropdown:not([open]) > div {
+    @apply hidden;
+  }
+  .bui-dropdown[open] > div {
+    @apply box-border absolute top-full start-0 z-10 mt-1 grid min-w-full w-max gap-1 rounded-bui-control border border-solid border-bui-muted bg-bui-field p-1 shadow-md;
+  }
+  .bui-dropdown .bui-button {
+    @apply justify-start border-0 bg-transparent hover:bg-bui-selected;
+  }
+  .bui-spinner {
+    @apply inline-block box-border shrink-0 size-4 rounded-full border-2 border-solid border-current border-e-transparent motion-safe:animate-spin forced-colors:forced-color-adjust-none forced-colors:border-bui-system-ink forced-colors:border-e-transparent;
+  }
+}

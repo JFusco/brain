@@ -17,3 +17,6 @@ brain.config*.json
 commitlint.config.cjs
 scripts/validate_pr_body.cjs
 /graphify-out/
+
+# Brain UI is verified byte for byte against the upstream manifest.
+/web/brain/vendor/brain-ui/*.css

@@ -1,6 +1,6 @@
 import { element } from '../../lib/dom.js';
 import { editedNote, validNote } from './review-context.js';
-import { button, submitButton } from '../../lib/controls.js';
+import { button, submitButton, switchInput } from '../../lib/controls.js';
 
 export function reviewButton(
   panel,
@@ -83,8 +83,7 @@ export function reviewButton(
         label.append(input);
         const confirm = element('label', '');
         confirm.className = 'pm-confirm';
-        const check = element('input', '');
-        check.type = 'checkbox';
+        const check = switchInput();
         check.required = true;
         confirm.append(
           check,

@@ -2,7 +2,7 @@ import { hasPlan, sameParent } from './permission-contract.js';
 import { permissionReview } from './permission-review.js';
 import { withdrawalSummary } from './withdrawal.js';
 import { element } from '../../lib/dom.js';
-import { actionRow, button } from '../../lib/controls.js';
+import { actionRow, button, switchInput } from '../../lib/controls.js';
 
 export const clientNames = Object.freeze({
   __proto__: null,
@@ -32,8 +32,7 @@ export function clientSelections(form, target) {
       ['reporting', 'Report and recall'],
     ]) {
       const wrap = element('label', ''),
-        check = element('input', '');
-      check.type = 'checkbox';
+        check = switchInput();
       wrap.append(check, element('span', label));
       group.append(wrap);
       rights[key] = check;
@@ -125,8 +124,7 @@ export function setupReviewPanel(target, review, choices) {
 }
 
 export function futureSelection(form, target) {
-  const include = element('input', '');
-  include.type = 'checkbox';
+  const include = switchInput();
   if (typeof target.interactiveParent === 'string' && target.interactiveParent.trim()) {
     const label = element('label', '');
     label.className = 'pm-future';

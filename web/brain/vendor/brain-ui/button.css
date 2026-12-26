@@ -1,0 +1,32 @@
+@utility bui-action {
+  @apply inline-flex box-border font-sans leading-normal cursor-pointer items-center justify-center gap-bui-control-inset whitespace-nowrap rounded-bui-action border border-solid border-bui-action-edge bg-bui-action px-bui-action-x py-bui-action-y text-bui-label font-bui-label text-bui-ink;
+  @variant hover {
+    @apply bg-bui-action-hover;
+  }
+  @variant focus-visible {
+    @apply outline-2 outline-offset-2 outline-bui-action-focus;
+  }
+  @variant disabled {
+    @apply pointer-events-none opacity-45;
+  }
+  @variant forced-colors {
+    @apply disabled:opacity-100;
+  }
+  @variant motion-safe {
+    @apply transition-colors duration-150 ease-bui-action;
+  }
+}
+@utility bui-primary {
+  @apply border-bui-accent bg-bui-accent text-bui-action-ink;
+  @variant hover {
+    @apply bg-bui-action-highlight;
+  }
+}
+@layer components {
+  .bui-button {
+    @apply bui-action;
+  }
+  .bui-button[data-variant="primary"] {
+    @apply bui-primary;
+  }
+}

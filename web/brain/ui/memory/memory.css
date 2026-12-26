@@ -34,7 +34,7 @@
   font-size: var(--text-heading);
   font-weight: 530;
 }
-#memory-panel small,
+#memory-panel small:where(:not([hidden])),
 #memory-panel p {
   color: var(--color-muted);
   display: block;
@@ -68,7 +68,9 @@
 .pm-controls {
   @apply flex flex-wrap items-center gap-row my-4.5;
 }
-.pm-controls select,
+.pm-controls select {
+  @apply bui-field pr-bui-control-end;
+}
 .pm-controls input {
   max-width: 100%;
 }
@@ -100,11 +102,11 @@
   font-size: 16px;
 }
 .pm-card label,
-.pm-card input {
+.pm-card input:not(.bui-switch) {
   display: block;
   width: 100%;
 }
-.pm-card input {
+.pm-card input:not(.bui-switch) {
   margin: 4px 0 10px;
 }
 .pm-list > button {

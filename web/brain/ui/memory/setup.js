@@ -8,7 +8,7 @@ import { activated, pendingJob } from './ack.js';
 import { folderCoverage } from './folder-coverage.js';
 import { mountCheckout, pollSetup, reviewSetup } from './setup-state.js';
 import { element } from '../../lib/dom.js';
-import { actionRow, button, submitButton } from '../../lib/controls.js';
+import { actionRow, button, submitButton, switchInput } from '../../lib/controls.js';
 
 export async function setupPanel(
   content,
@@ -92,11 +92,11 @@ export async function setupPanel(
   const selections = clientSelections(form, target);
   const include = futureSelection(form, target);
   const wider = element('details', '');
+  wider.className = 'bui-disclosure';
   wider.append(element('summary', 'Share recall with another task'));
   const retained = (target.current?.sharing ?? []).map(row => {
     const label = element('label', ''),
-      check = element('input', '');
-    check.type = 'checkbox';
+      check = switchInput();
     check.checked = true;
     label.append(
       check,
