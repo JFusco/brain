@@ -1,6 +1,5 @@
 {
   "2": "styleguide.js",
-  "6": "plans.cjs",
   "7": "refresh-issue-state.cjs",
   "8": "archive-plan.cjs",
   "9": "plans.cjs",
@@ -12,7 +11,6 @@
   "34": "submitButton",
   "35": "memory/activity.js",
   "36": "reconcile-merges.cjs",
-  "38": "wiki-graph.cjs",
   "41": "retired-links.cjs",
   "43": "validate_pr_body.cjs",
   "45": "revision-contract.js",
