@@ -198,9 +198,15 @@ importers:
         specifier: 0.187.0
         version: 0.187.0
     devDependencies:
+      '@jfusco/brain-ui':
+        specifier: 0.2.0
+        version: 0.2.0(tailwindcss@4.3.5)
       '@tailwindcss/vite':
         specifier: 4.3.5
         version: 4.3.5(vite@8.4.3(jiti@2.7.0))
+      js-yaml:
+        specifier: 4.3.3
+        version: 4.3.3
       tailwindcss:
         specifier: 4.3.5
         version: 4.3.5
@@ -217,6 +223,11 @@ packages:
   '@babel/runtime@7.29.17':
     resolution: {integrity: sha512-CvlZdpED5dsu21yK0DfpXksJWt1zeW09lY49hp7P9cA5Qedx/QkwEs1PfluSJjijH9i94oT9LmtgGWlPY8ISzw==}
     engines: {node: '>=6.9.0'}
+
+  '@jfusco/brain-ui@0.2.0':
+    resolution: {integrity: sha512-MbPTvf4BnG2D8M6cr1vShLjYxPNnCCUBZaWRdHbB7RH1wntS3miCjn7nZEUhsma5Wqv7Hmil1vLMnfWTa8EPQw==}
+    peerDependencies:
+      tailwindcss: ^4.3.5
 
   '@jridgewell/gen-mapping@0.3.13':
     resolution: {integrity: sha512-2kkt/7niJ6MgEPxF0bYdQ6etZaA+fQvDcLKckhy1yIQOzaoKjBBjSj63/aLVjYE3qhRt5dvM+uUyfCg6UKCBbA==}
@@ -444,6 +455,9 @@ packages:
     resolution: {integrity: sha512-rkAofCwe/FvYFUlMB0v0gWmhqtfAtV1IUkdPbfhTUyYniu5LrC0A0UJkTH0Jv3S8SvwkmfuAlY+mQIJATdocMA==}
     engines: {node: '>=12'}
 
+  argparse@2.0.1:
+    resolution: {integrity: sha512-8+9WqebbFzpX9OR+Wa6O29asIogeRMzcGtAINdpMHHyAg10f05aSFVBbcEqGf/PXw1EjAZ+q2/bEBg3DvurK3Q==}
+
   d3-array@3.2.5:
     resolution: {integrity: sha512-Th8qGXoBalmWsstpkuhmBuTsBQIFqYOJtjlBvNVvBfJ8E3uYusBUwUR8HU20U0qKKQkgCvKyR1YjiozWadk5QA==}
     engines: {node: '>=12'}
@@ -558,6 +572,10 @@ packages:
 
   jiti@2.7.0:
     resolution: {integrity: sha512-AC/7JofJvZGrrneWNaEnJeOLUx+JlGt7tNa0wZiRPT4MY1wmfKjt2+6O2p2uz2+skll8OZZmJMNqeke7kKbNgQ==}
+    hasBin: true
+
+  js-yaml@4.3.3:
+    resolution: {integrity: sha512-Ba8qCsNXxvfnGJyExbqwstn5IFwq8XC2HkzWmJasttDy0B+wDPhZ6CfwcSpSUcgjChic8VBPQG0yumFhofT0rQ==}
     hasBin: true
 
   kapsule@1.16.3:
@@ -813,6 +831,10 @@ snapshots:
 
   '@babel/runtime@7.29.17': {}
 
+  '@jfusco/brain-ui@0.2.0(tailwindcss@4.3.5)':
+    dependencies:
+      tailwindcss: 4.3.5
+
   '@jridgewell/gen-mapping@0.3.13':
     dependencies:
       '@jridgewell/sourcemap-codec': 1.6.0
@@ -961,6 +983,8 @@ snapshots:
 
   accessor-fn@1.5.3: {}
 
+  argparse@2.0.1: {}
+
   d3-array@3.2.5:
     dependencies:
       internmap: 2.0.3
@@ -1056,6 +1080,10 @@ snapshots:
   internmap@2.0.3: {}
 
   jiti@2.7.0: {}
+
+  js-yaml@4.3.3:
+    dependencies:
+      argparse: 2.0.1
 
   kapsule@1.16.3:
     dependencies:

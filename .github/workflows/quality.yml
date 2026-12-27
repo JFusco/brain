@@ -52,6 +52,10 @@ jobs:
         run: |
           pnpm install --frozen-lockfile
           pnpm --dir web/brain install --frozen-lockfile
+      - name: Verify the shared CSS release and report changes
+        env:
+          STYLES_BASE: ${{ github.event.pull_request.base.sha }}
+        run: pnpm run styles:prepare
       - name: Install the pinned scanner profile
         run: node scripts/hosted/setup.mjs
       - name: Run complete non-fixing quality gate

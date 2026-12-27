@@ -21,6 +21,7 @@ git clone https://github.com/JFusco/brain.git ~/Projects/brain
 cd ~/Projects/brain
 pnpm install --frozen-lockfile                   # install dependencies
 pnpm --dir web/brain install --frozen-lockfile   # install the viewer's dependencies
+pnpm run styles:prepare                        # verify and cache shared CSS
 node scripts/setup.mjs                           # install the secret scanner
 git config core.hooksPath .githooks              # turn on the safety checks that run on commit and push
 ```
@@ -809,41 +810,32 @@ node scripts/brain.mjs read --snapshot SHA --path knowledge/DOMAIN/NOTE.md
 
 ## Check shared viewer styles
 
-Use `node scripts/update-brain-ui.mjs --dry-run` in a clean checkout with
-an authenticated GitHub CLI. Discovery reads release metadata, source blobs,
-issues and PRs. The viewer and its build still use local, reviewed styles.
-The updater selects the oldest eligible distinct CSS release. An open PR
-gets a read-only recheck. A major update needs a draft and migration review.
-Include one fixed journal entry in the reviewed pin change. Do not update other wiki pages in an automatic proposal.
+[Brain UI](https://github.com/JFusco/brain-ui) is an exact development
+dependency in [the viewer manifest](web/brain/package.json). Run
+`pnpm install --frozen-lockfile` and `pnpm --dir web/brain install --frozen-lockfile`.
+Then run `pnpm run styles:prepare` from the root with network access
+when the pin changes or the build cache is empty. Quality repeats this
+check against public npm and the reviewed upstream release record.
 
-**Keep writes disabled.** The existing checklist requires changes to tests
-and documentation. A routine pin cannot truthfully satisfy it.
-Before any trial, separately review the template, validator, evidence and
-tests. Require named existing coverage, the release documentation and an
-explanation of why further edits are unnecessary. Verify the single new journal file.
-Run the full offline checks and confirm the saved PR and exact head checks.
-A skipped bot check is insufficient. No changes to those policies ship here.
+Keep the pnpm store, metadata and `~/.cache/brain-ui/` available for offline
+work. To use a separately prepared archive, set `BRAIN_UI_TARBALL` to its
+absolute path. Run `pnpm run viewer:build` offline.
+The build verifies the archive against the lockfile and compares installed
+files before compilation. Ship the generated CSS and MIT notice together.
+The app never downloads CSS. The pnpm age exception covers only the verified
+initial release and can be removed with the next dependency change.
 
-Leave `BRAIN_UI_UPDATE_WRITES` and `BRAIN_UI_OWNER_CLEARANCE` unset.
-Only after policy approval, verify board holds, writer ownership, labels,
-the permitted merge route and Actions permissions. Owner clearance applies
-to a specific main SHA. For one approved trial use that SHA and one exact
-release tag as the write setting, then explicitly request publication on
-manual dispatch. Clear both settings afterward. The separate `scheduled`
-setting requires its own rollout approval. The updater never merges.
-Use manual approval for gated CI and independently check the final diff.
+Review the current head's Quality log for the cumulative package diff,
+including CSS and changelog. For a local comparison, run
+`STYLES_BASE=$(git rev-parse origin/main) pnpm run styles:prepare`
+after fetching the current base. Patch and minor proposals must age at
+least one day and majors fourteen days. Check compatibility and keyboard behavior even
+for 0.x patches. Reject missing evidence or a skipped check. Pin Courier
+proposes updates through the shared preset once enabled. The Office owns
+review and merge of those proposals. Keep a single dependency record on the linked Pin Courier PR with its checked head and version comparison. A human journal commit on the bot branch would invalidate its authorship. Use the ordinary wiki procedure for integration changes.
 
-Use an owner-applied `brain-ui-hold` label on the exact version issue to
-skip a rejected release. The issue title is `Update Brain UI to vX.Y.Z`.
-A closed unmerged PR suppresses that version.
-
-After an interruption, inspect the issue, branch and any PR before rerunning.
-A bot issue without an open PR can resume only while main matches its saved
-base. If main has advanced, stop for owner reconciliation and preserve the
-proposal history and any human work. For an otherwise unheld bot issue without
-matching PR history, closing it as completed holds that release. Other closure
-reasons block discovery.
-
-On installed withdrawal, stop and restore or replace the pin through a
-reviewed recovery with the withdrawn version held. Recheck the offline
-build before resuming. Keep existing project and Office holds in force.
+For a withdrawn version, hold pending work in The Office and pause proposals
+for this repository in the shared preset. Deprecate the version on npm and
+mark its upstream record withdrawn through the publisher's approval process.
+Restore a known good pin and lockfile or adopt a reviewed replacement in a
+recovery PR. Recheck the archive, offline build and controls before resuming.

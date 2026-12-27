@@ -98,16 +98,17 @@ Using Brain from another project starts at `knowledge/INDEX.md` (or the `brain` 
 ## Shared viewer controls
 
 Use [Brain UI](https://github.com/JFusco/brain-ui) for shared visual decisions.
-Before adding a control, check its Storybook examples and the pinned
-`vendor/brain-ui` files beside the viewer stylesheet. Reuse the
-`bui-*` recipes, classes and theme tokens. Keep actions, navigation,
-accessibility labels, private data and permissions in this app. Use synthetic
-fixtures to check keyboard, disabled, compact, forced colors and reduced motion.
+Check its Storybook examples and the exact `@jfusco/brain-ui` development
+pin before adding a control. Reuse the `bui-*` recipes, classes and tokens.
+Keep actions, navigation, accessibility labels, private data and permissions
+in this app. Check keyboard use, disabled and compact controls, forced colors
+and reduced motion with synthetic fixtures.
 
-Change shared styles upstream first. Adopt a reviewed commit in a separate
-consumer PR by copying the four CSS files from `src/` unchanged and updating
-the commit and SHA-256 entries in `manifest.json`. Verify the pin and build
-offline. Never fetch styles at runtime or edit a vendored file in isolation.
+Change shared styles upstream first. Review the package and lockfile in a
+separate PR. After frozen installs run `pnpm run styles:prepare` from the
+repository root when the pin or build cache changes. Review the full CSS
+and changelog comparison, then verify the offline build. Never fetch styles
+at runtime. See [the release checks](README.md#check-shared-viewer-styles).
 
 ## Development and verification
 

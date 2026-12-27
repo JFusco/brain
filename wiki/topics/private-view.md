@@ -18,6 +18,6 @@ The [communication map](../../web/brain/ui/memory/flow-routes.js) separates cont
 
 Permission to view a [private outcome](../journal/2026-12-14-private-view-outcomes.md) does not authorize an instruction or prove resolution. Reviews depend on [available evidence](../../web/brain/ui/memory/review-support.js). Forgetting a source closes dependent reviews, including pending requests. Rejected requests leave reviews available. Dismissing a confirmation never submits it.
 
-The [shared UI revision](../../web/brain/vendor/brain-ui/manifest.json) supplies switch
+The [shared UI revision](../../web/brain/package.json) supplies switch
 and selection visuals. Brain retains the native input, form handlers and review step.
 See the [viewer change](../journal/2026-12-26-shared-viewer-controls.md).

@@ -20,7 +20,7 @@ export async function serve({ port = 4174 } = {}) {
   noSymlinks(at('web/brain'), assets);
   if (!fs.existsSync(path.join(assets, 'index.html')))
     throw new Error(
-      'Build the viewer first: pnpm --dir web/brain install --frozen-lockfile && pnpm --dir web/brain run build',
+      'Build the viewer first: pnpm --dir web/brain install --frozen-lockfile && pnpm run styles:prepare && pnpm --dir web/brain run build',
     );
   const graph = snapshot();
   console.log(`Knowledge snapshot ${graph.revision.slice(0, 12)}; ${graph.nodes.length} nodes`);

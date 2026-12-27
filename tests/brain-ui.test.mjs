@@ -1,23 +1,19 @@
 import assert from 'node:assert/strict';
-import { createHash } from 'node:crypto';
 import { readFileSync } from 'node:fs';
 import { test } from 'node:test';
 
-test('the viewer consumes a complete offline Brain UI revision', () => {
-  const root = new URL('../web/brain/', import.meta.url);
-  const read = file => readFileSync(new URL('vendor/brain-ui/' + file, root));
-  const pin = JSON.parse(read('manifest.json'));
-  assert.equal(pin.repository, 'JFusco/brain-ui');
-  assert.match(pin.commit, /^[a-f0-9]{40}$/);
-  const files = ['button.css', 'index.css', 'patterns.css', 'tokens.css'];
-  assert.deepEqual(
-    pin.files.map(file => file.name),
-    files,
+// Nightly knowledge checkouts run the root suite without viewer dependencies.
+test('the viewer imports its exact development pin before application styles', () => {
+  const read = file => readFileSync('web/brain/' + file, 'utf8');
+  const pkg = JSON.parse(read('package.json'));
+  assert.match(pkg.devDependencies['@jfusco/brain-ui'], /^\d+\.\d+\.\d+$/);
+  const imports = [...read('style.css').matchAll(/@import ['"]([^'"]+)['"]/g)].map(
+    match => match[1],
   );
-  for (const { name: file, sha256 } of pin.files)
-    assert.equal(createHash('sha256').update(read(file)).digest('hex'), sha256, file);
-  assert.match(
-    readFileSync(new URL('style.css', root), 'utf8'),
-    /@import '\.\/vendor\/brain-ui\/index\.css';/,
-  );
+  assert.deepEqual(imports.slice(0, 3), [
+    'tailwindcss/theme.css',
+    '@jfusco/brain-ui',
+    './tokens/colors.css',
+  ]);
+  assert.equal(imports.filter(source => source === '@jfusco/brain-ui').length, 1);
 });

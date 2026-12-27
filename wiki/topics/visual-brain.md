@@ -26,6 +26,10 @@ The [compact CLI consultation](../journal/2026-12-21-compact-consultation.md) ca
 
 ## Review shared viewer CSS updates
 
-Keep the existing offline CSS loader and manifest shape. Discovery compares trusted releases to the installed bytes, respects holds and reports changes without enabling writes. Include one fixed journal entry in the reviewed pin change. Do not update other wiki pages in an automatic proposal.
+Use the [exact npm pin](../../web/brain/package.json) and frozen lockfile.
+Connected preparation checks the published package against the reviewed
+release record. The offline build checks the archive and installed files.
+Review cumulative CSS changes for every version. Keep a single dependency record on the linked Pin Courier PR with its checked head and version comparison. A human journal commit on the bot branch would invalidate its authorship. Use the ordinary wiki procedure for integration changes.
 
-See the [delivery record](../journal/2026-12-27-viewer-css-updates.md) and [operator instructions](../../README.md).
+See the [migration](../journal/2026-12-27-npm-styles.md) and
+[operator instructions](../../README.md#check-shared-viewer-styles).
