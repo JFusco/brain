@@ -1,7 +1,7 @@
 ---
 status: "implemented"
 executed: true
-evidence: ["tests/update-brain-ui.test.mjs"]
+evidence: ["https://github.com/JFusco/brain/blob/4a79c2459be3e9de3d651b6f5e2d2f3f55b4d3b2/tests/update-brain-ui.test.mjs"]
 source_tool: "codex"
 source: "https://github.com/JFusco/brain/issues/789"
 topics: ["visual-brain"]

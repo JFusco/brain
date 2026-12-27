@@ -13,7 +13,9 @@
     "three": "0.187.0"
   },
   "devDependencies": {
+    "@jfusco/brain-ui": "0.2.0",
     "@tailwindcss/vite": "4.3.5",
+    "js-yaml": "4.3.3",
     "tailwindcss": "4.3.5",
     "vite": "8.4.3"
   }
