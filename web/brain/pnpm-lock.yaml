@@ -199,8 +199,8 @@ importers:
         version: 0.187.0
     devDependencies:
       '@jfusco/brain-ui':
-        specifier: 0.2.0
-        version: 0.2.0(tailwindcss@4.3.5)
+        specifier: 0.2.1
+        version: 0.2.1(tailwindcss@4.3.5)
       '@tailwindcss/vite':
         specifier: 4.3.5
         version: 4.3.5(vite@8.4.3(jiti@2.7.0))
@@ -224,8 +224,8 @@ packages:
     resolution: {integrity: sha512-CvlZdpED5dsu21yK0DfpXksJWt1zeW09lY49hp7P9cA5Qedx/QkwEs1PfluSJjijH9i94oT9LmtgGWlPY8ISzw==}
     engines: {node: '>=6.9.0'}
 
-  '@jfusco/brain-ui@0.2.0':
-    resolution: {integrity: sha512-MbPTvf4BnG2D8M6cr1vShLjYxPNnCCUBZaWRdHbB7RH1wntS3miCjn7nZEUhsma5Wqv7Hmil1vLMnfWTa8EPQw==}
+  '@jfusco/brain-ui@0.2.1':
+    resolution: {integrity: sha512-3VS1/QQKALNCVGBmvKWmupFynD5352I5s6v8vhVRA8tJ91Zk4jUd4baqM20QsyY0qToXJPIQngvR5JA+7ZqE0g==}
     peerDependencies:
       tailwindcss: ^4.3.5
 
@@ -831,7 +831,7 @@ snapshots:
 
   '@babel/runtime@7.29.17': {}
 
-  '@jfusco/brain-ui@0.2.0(tailwindcss@4.3.5)':
+  '@jfusco/brain-ui@0.2.1(tailwindcss@4.3.5)':
     dependencies:
       tailwindcss: 4.3.5
 
