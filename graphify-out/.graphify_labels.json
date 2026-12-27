@@ -11,6 +11,5 @@
   "36": "reconcile-merges.cjs",
   "41": "retired-links.cjs",
   "43": "validate_pr_body.cjs",
-  "45": "revision-contract.js",
-  "46": "vite.config.js"
+  "45": "revision-contract.js"
 }
