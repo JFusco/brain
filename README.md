@@ -806,3 +806,44 @@ node scripts/brain.mjs snapshot
 node scripts/brain.mjs search --snapshot SHA --query QUERY --kind note --limit 5
 node scripts/brain.mjs read --snapshot SHA --path knowledge/DOMAIN/NOTE.md
 ```
+
+## Check shared viewer styles
+
+Use `node scripts/update-brain-ui.mjs --dry-run` in a clean checkout with
+an authenticated GitHub CLI. Discovery reads release metadata, source blobs,
+issues and PRs. The viewer and its build still use local, reviewed styles.
+The updater selects the oldest eligible distinct CSS release. An open PR
+gets a read-only recheck. A major update needs a draft and migration review.
+Include one fixed journal entry in the reviewed pin change. Do not update other wiki pages in an automatic proposal.
+
+**Keep writes disabled.** The existing checklist requires changes to tests
+and documentation. A routine pin cannot truthfully satisfy it.
+Before any trial, separately review the template, validator, evidence and
+tests. Require named existing coverage, the release documentation and an
+explanation of why further edits are unnecessary. Verify the single new journal file.
+Run the full offline checks and confirm the saved PR and exact head checks.
+A skipped bot check is insufficient. No changes to those policies ship here.
+
+Leave `BRAIN_UI_UPDATE_WRITES` and `BRAIN_UI_OWNER_CLEARANCE` unset.
+Only after policy approval, verify board holds, writer ownership, labels,
+the permitted merge route and Actions permissions. Owner clearance applies
+to a specific main SHA. For one approved trial use that SHA and one exact
+release tag as the write setting, then explicitly request publication on
+manual dispatch. Clear both settings afterward. The separate `scheduled`
+setting requires its own rollout approval. The updater never merges.
+Use manual approval for gated CI and independently check the final diff.
+
+Use an owner-applied `brain-ui-hold` label on the exact version issue to
+skip a rejected release. The issue title is `Update Brain UI to vX.Y.Z`.
+A closed unmerged PR suppresses that version.
+
+After an interruption, inspect the issue, branch and any PR before rerunning.
+A bot issue without an open PR can resume only while main matches its saved
+base. If main has advanced, stop for owner reconciliation and preserve the
+proposal history and any human work. For an otherwise unheld bot issue without
+matching PR history, closing it as completed holds that release. Other closure
+reasons block discovery.
+
+On installed withdrawal, stop and restore or replace the pin through a
+reviewed recovery with the withdrawn version held. Recheck the offline
+build before resuming. Keep existing project and Office holds in force.
