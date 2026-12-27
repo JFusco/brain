@@ -23,3 +23,9 @@ During the [eight-second capture animation](../journal/2026-10-21-capture-nebula
 The [activity pulses journal](../journal/2026-10-24-activity-pulses.md) records lookups and captures naming their domain by hub node, pulses landing at that domain, queued capture nebulas that each complete, a fading per-domain afterglow and a header heartbeat strip.
 
 The [compact CLI consultation](../journal/2026-12-21-compact-consultation.md) can include up to two current note bodies. Ordered activity batches reuse the existing recorder and leave returned results distinct from actual reads.
+
+## Review shared viewer CSS updates
+
+Keep the existing offline CSS loader and manifest shape. Discovery compares trusted releases to the installed bytes, respects holds and reports changes without enabling writes. Include one fixed journal entry in the reviewed pin change. Do not update other wiki pages in an automatic proposal.
+
+See the [delivery record](../journal/2026-12-27-viewer-css-updates.md) and [operator instructions](../../README.md).
