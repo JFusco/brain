@@ -33,3 +33,10 @@ Review cumulative CSS changes for every version. Keep a single dependency record
 
 See the [migration](../journal/2026-12-27-npm-styles.md) and
 [operator instructions](../../README.md#check-shared-viewer-styles).
+
+## Shared CSS release age
+
+The viewer workspace exempts every version of `@jfusco/brain-ui` from
+pnpm’s age check. Keep exact pins and verify the reviewed archive before
+merge. Pin Courier still holds major proposals for fourteen days plus its
+buffer. See the [decision record](../journal/2026-12-27-viewer-css-age.md).

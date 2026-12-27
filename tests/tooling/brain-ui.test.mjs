@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
 import { cpSync, mkdtempSync, readFileSync, rmSync, symlinkSync, writeFileSync } from 'node:fs';
+import { createRequire } from 'node:module';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { test } from 'node:test';
@@ -11,6 +12,15 @@ const { checkProposal, checkLockScope } = await import(source + 'style-proposal.
 const { checkRelease } = await import(source + 'prepare-styles.mjs');
 const root = 'web/brain';
 const pin = pinAt(root);
+
+test('only the shared CSS package skips the workspace release age', () => {
+  const { load } = createRequire(new URL('../../web/brain/package.json', import.meta.url))(
+    'js-yaml',
+  );
+  const policy = load(readFileSync(join(root, 'pnpm-workspace.yaml'), 'utf8'));
+  assert.deepEqual(policy.minimumReleaseAgeExclude, [name]);
+  assert.equal(policy.minimumReleaseAge, undefined);
+});
 
 test('the exact build pin matches the frozen importer and uses registry integrity only', () => {
   const manifest = readFileSync(join(root, 'package.json'), 'utf8');
@@ -72,6 +82,7 @@ test('independent approval covers the registry, archive and each source', () => 
     commit: '1'.repeat(40),
   };
   checkRelease(pin, data, metadata, record);
+  assert.throws(() => checkRelease(pin, data, metadata, undefined));
   for (const override of [
     { withdrawn: true },
     { sha256: {} },
