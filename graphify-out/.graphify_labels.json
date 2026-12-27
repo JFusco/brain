@@ -1,15 +1,1 @@
-{
-  "2": "styleguide.js",
-  "7": "refresh-issue-state.cjs",
-  "8": "archive-plan.cjs",
-  "9": "plans.cjs",
-  "19": "audit-plan-candidates.cjs",
-  "22": "routing.cjs",
-  "23": "office.js",
-  "27": "plans.cjs",
-  "34": "submitButton",
-  "36": "reconcile-merges.cjs",
-  "41": "retired-links.cjs",
-  "43": "validate_pr_body.cjs",
-  "45": "revision-contract.js"
-}
+{"0": "nightly.mjs", "1": "styleguide.js", "2": "styleguide.js", "3": "outcome-graph.js", "4": "readJSON", "5": "config", "6": "api-post.mjs", "7": "refresh-issue-state.cjs", "8": "archive-plan.cjs", "9": "plans.cjs", "10": "registry.mjs", "11": "button", "12": "archive-plan.cjs", "13": "metrics.js", "14": "$", "15": "stage.mjs", "16": "workspace.js", "17": "on-merge-sync.cjs", "18": "lib/controls.js", "19": "audit-plan-candidates.cjs", "20": "memory-hooks.mjs", "21": "permission-contract.js", "22": "routing.cjs", "23": "office.js", "24": "graphify-publish-refresh.cjs", "25": "routing.cjs", "26": "office.js", "27": "plans.cjs", "28": "inbox/commands.mjs", "29": "projectContext", "30": "main.js", "31": "relationships/report.mjs", "32": "tree/hosted/weekly.mjs", "33": "refresh-issue-state.cjs", "34": "submitButton", "35": "route.mjs", "36": "reconcile-merges.cjs", "37": "lock.mjs", "38": "private-paths.mjs", "39": "sections.mjs", "40": "common.cjs", "41": "retired-links.cjs", "42": "reconcile-merges.cjs", "43": "validate_pr_body.cjs", "44": "snapshot.mjs", "45": "revision-contract.js", "46": "memory/activity.js", "47": "retired-links.cjs", "48": "capture-nebula.js", "49": "validate_pr_body.cjs", "50": "lesson-evidence.js", "51": "connectReports", "52": "renderMarkdown", "53": "vite.config.js", "54": "revision-contract.js", "55": "is-pin-courier-pr.cjs", "56": "pnpm-workspace.yaml"}
