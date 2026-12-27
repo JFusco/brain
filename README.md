@@ -835,8 +835,15 @@ Use manual approval for gated CI and independently check the final diff.
 
 Use an owner-applied `brain-ui-hold` label on the exact version issue to
 skip a rejected release. The issue title is `Update Brain UI to vX.Y.Z`.
-A closed unmerged PR suppresses that version. Rerun after an interruption
-only after inspecting the issue, branch and PR. Never overwrite human work.
+A closed unmerged PR suppresses that version.
+
+After an interruption, inspect the issue, branch and any PR before rerunning.
+A bot issue without an open PR can resume only while main matches its saved
+base. If main has advanced, stop for owner reconciliation and preserve the
+proposal history and any human work. For an otherwise unheld bot issue without
+matching PR history, closing it as completed holds that release. Other closure
+reasons block discovery.
+
 On installed withdrawal, stop and restore or replace the pin through a
 reviewed recovery with the withdrawn version held. Recheck the offline
 build before resuming. Keep existing project and Office holds in force.

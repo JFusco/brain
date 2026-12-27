@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { execFileSync } from 'node:child_process';
 import { consumer } from './github.mjs';
-import { repo } from './release.mjs';
+import { pretty, repo, sha } from './release.mjs';
 const coverage =
   'Tests and documentation were updated, or the PR identifies applicable existing coverage and explains why no changes are needed.';
 const journal = 'Wiki records are updated for substantive work.';
@@ -41,9 +41,10 @@ export const title = p => 'Update Brain UI to ' + p.tag;
 export function description(p, base) {
   return [
     'Adopt reviewed CSS from ' + p.commit + ' through an independent review.',
+    'Release: ' + p.tag,
     'Proposal date: ' + p.date,
     'Base: ' + base,
-    'Proposal: ' + p.digest,
+    'Proposal: ' + sha(pretty({ base, candidate: p.digest })),
     'Skipped versions: ' + (p.skipped.join(', ') || 'none'),
   ].join('\n');
 }

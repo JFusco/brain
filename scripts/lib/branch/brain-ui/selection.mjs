@@ -14,6 +14,7 @@ export function records(issues, pulls, verifiedHold = () => false) {
   assert.ok(pending.length <= 1, 'Competing proposals');
   const held = new Set(),
     active = new Map(),
+    conflicts = new Set(),
     merged = new Set(),
     mergedRefs = new Set();
   for (const p of pulls) {
@@ -36,14 +37,18 @@ export function records(issues, pulls, verifiedHold = () => false) {
   }
   for (const issue of issues) {
     if (issue.pull_request) continue;
+    const byBot = issue.user?.login === bot;
     const tag = issue.title?.replace(/^Update Brain UI to /, '');
     if (!stable.test(tag) || tag === issue.title) {
-      assert.ok(
-        issue.user?.login !== bot || !proposalOpening.test(issue.body),
-        'Malformed update issue title',
-      );
+      assert.ok(!byBot || !proposalOpening.test(issue.body), 'Malformed update issue title');
       continue;
     }
+    if (byBot)
+      assert.deepEqual(
+        issue.body?.match(/^Release:.*$/gm),
+        ['Release: ' + tag],
+        'Update issue release tag mismatch',
+      );
     if (held.has(tag) && issue.state === 'closed') continue;
     const labels = issue.labels.map(l => l.name);
     if (labels.includes('brain-ui-hold')) {
@@ -53,22 +58,19 @@ export function records(issues, pulls, verifiedHold = () => false) {
       continue;
     }
     if (issue.state === 'closed' && issue.state_reason === 'completed') {
-      if (issue.user?.login === bot && !mergedRefs.has(branch({ tag }, issue.number))) {
-        held.add(tag);
-      }
+      if (mergedRefs.has(branch({ tag }, issue.number))) continue;
+      if (byBot) held.add(tag);
+      else conflicts.add(tag);
       continue;
     }
-    assert.ok(
-      !active.has(tag) && issue.user.login === bot && issue.state === 'open',
-      'Conflicting update issue',
-    );
+    assert.ok(!active.has(tag) && byBot && issue.state === 'open', 'Conflicting update issue');
     assert.ok(
       !issue.assignees.length && !labels.some(n => /block|hold/i.test(n)),
       'Update is held or assigned',
     );
     active.set(tag, issue);
   }
-  return { held, active, merged, open: pending[0] };
+  return { held, active, conflicts, merged, open: pending[0] };
 }
 export function select(old, client, state, today) {
   const rows = client
@@ -119,6 +121,7 @@ export function select(old, client, state, today) {
     assert.ok(!withdrawn.has(next.commit), 'Target commit is withdrawn');
     assert.equal(releaseTags.get(next.commit).size, 1, 'Ambiguous target release commit');
     assert.ok(!state.merged.has(tag), 'Update was previously merged');
+    assert.ok(!state.conflicts.has(tag), 'Conflicting completed update issue');
     assert.ok(
       activeTags.every(activeTag => activeTag === tag),
       'Open update issue no longer eligible',

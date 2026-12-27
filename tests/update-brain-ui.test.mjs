@@ -283,6 +283,35 @@ test('closed and competing proposals preserve release history', () => {
   }
 });
 
+test('a completed issue from another author blocks a duplicate proposal', () => {
+  const f = fixture();
+  const p = select(old, f, records([], []), date);
+  const completed = {
+    ...openIssue(p),
+    user: { login: 'contributor' },
+    state: 'closed',
+    state_reason: 'completed',
+  };
+  const state = records([completed], []);
+  assert.throws(() => select(old, f, state, date), /Conflicting completed update issue/);
+  const updated = verifyRelease(f.pins[1].row, f);
+  assert.equal(select(updated, f, state, date).tag, 'v0.10.0');
+});
+
+test('retitling a bot issue cannot move its release hold', () => {
+  const f = fixture();
+  const p = select(old, f, records([], []), date);
+  const issue = openIssue(p);
+  const completed = { ...issue, state: 'closed', state_reason: 'completed' };
+  const held = { ...issue, labels: [...issue.labels, { name: 'brain-ui-hold' }] };
+  for (const original of [completed, held]) {
+    const state = records([original], [], () => true);
+    assert.equal(select(old, f, state, date).tag, 'v0.10.0');
+    const renamed = { ...original, title: 'Update Brain UI to v0.10.0' };
+    assert.throws(() => records([renamed], [], () => true), /Update issue release tag mismatch/);
+  }
+});
+
 test('only an eligible open proposal issue can be resumed', () => {
   const f = fixture();
   const p = select(old, f, records([], []), date);
@@ -425,6 +454,20 @@ test('publication checks for issue changes before creating a ref and before open
     held.writes.map(w => w.path),
     ['git/trees', 'git/commits', 'git/refs'],
   );
+});
+
+test('the saved proposal digest binds the original base', () => {
+  const p = select(old, fixture(), records([], []), date);
+  const issue = openIssue(p);
+  assert.equal(checkIssue(p, base, issue, labels), issueNumber);
+
+  const movedBase = 'd'.repeat(40);
+  const edited = { ...issue, body: issue.body.replace('Base: ' + base, 'Base: ' + movedBase) };
+  assert.throws(() => checkIssue(p, movedBase, edited, labels), {
+    code: 'ERR_ASSERTION',
+    actual: edited.body,
+    expected: description(p, movedBase),
+  });
 });
 
 test('publication rejects stale issues and altered commit contents', () => {
