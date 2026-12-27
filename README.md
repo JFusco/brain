@@ -822,16 +822,25 @@ work. To use a separately prepared archive, set `BRAIN_UI_TARBALL` to its
 absolute path. Run `pnpm run viewer:build` offline.
 The build verifies the archive against the lockfile and compares installed
 files before compilation. Ship the generated CSS and MIT notice together.
-The app never downloads CSS. The pnpm age exception covers only the verified
-initial release and can be removed with the next dependency change.
+The app never downloads CSS.
+
+The viewer workspace exempts only `@jfusco/brain-ui` from pnpm’s release
+age check. This covers all versions, including manual installs, transitive
+copies, majors and prereleases. Other packages keep their age checks.
+CI installs the frozen lockfile before verifying the archive, so a newly
+compromised or withdrawn package could be fetched sooner.
+
+Once both consumers have this exception, the shared preset can propose
+stable patches and minors on the next scan, even without a publication
+timestamp. Until then the one-day proposal delay remains. Pin Courier
+requires dated majors to clear fourteen days plus its 30-minute buffer.
+Those proposal rules do not restrict manual installs.
 
 Review the current head's Quality log for the cumulative package diff,
 including CSS and changelog. For a local comparison, run
 `STYLES_BASE=$(git rev-parse origin/main) pnpm run styles:prepare`
-after fetching the current base. Patch and minor proposals must age at
-least one day and majors fourteen days. Check compatibility and keyboard behavior even
-for 0.x patches. Reject missing evidence or a skipped check. Pin Courier
-proposes updates through the shared preset once enabled. The Office owns
+after fetching the current base. Check compatibility and keyboard behavior
+even for 0.x patches. Reject missing evidence or a skipped check. The Office owns
 review and merge of those proposals. Keep a single dependency record on the linked Pin Courier PR with its checked head and version comparison. A human journal commit on the bot branch would invalidate its authorship. Use the ordinary wiki procedure for integration changes.
 
 For a withdrawn version, hold pending work in The Office and pause proposals
