@@ -68,9 +68,12 @@ function openPull(p, id = issueNumber) {
   };
 }
 
-function publicationFixture(p) {
+function publicationFixture(p, { existingRef = true } = {}) {
   const saved = openPull(p);
+  const issue = openIssue(p);
   const main = { object: { sha: base } };
+  const ref = { ref: 'refs/heads/' + saved.head.ref, object: { sha: head } };
+  const refPath = 'git/ref/heads/' + saved.head.ref;
   const tree = { sha: 'c'.repeat(40) };
   const files = [...p.edits.keys()].map((filename, i) => ({
     filename,
@@ -79,8 +82,9 @@ function publicationFixture(p) {
   }));
   const blobs = new Map(files.map(f => [f.sha, p.edits.get(f.filename)]));
   const responses = new Map([
+    ['issues/' + issueNumber, issue],
     ['git/ref/heads/main', main],
-    ['git/ref/heads/' + saved.head.ref, { object: { sha: head } }],
+    ['git/commits/' + base, { tree }],
     ['pulls/' + saved.number, saved],
     [
       'commits/' + head,
@@ -97,11 +101,12 @@ function publicationFixture(p) {
       { truncated: false, tree: files.map(f => ({ path: f.filename, mode: '100644' })) },
     ],
   ]);
+  if (existingRef) responses.set(refPath, ref);
   const writes = [];
   const client = {
     list(path) {
       assert.equal(path, 'git/matching-refs/heads/' + saved.head.ref);
-      return [{ ref: 'refs/heads/' + saved.head.ref, object: { sha: head } }];
+      return responses.has(refPath) ? [ref] : [];
     },
     get(path) {
       assert.ok(responses.has(path), 'Unexpected read ' + path);
@@ -110,11 +115,18 @@ function publicationFixture(p) {
     blob: sha => blobs.get(sha),
     create(path, data) {
       writes.push({ path, data });
+      if (path === 'git/trees') return tree;
+      if (path === 'git/commits') return { sha: head };
+      if (path === 'git/refs') {
+        assert.deepEqual(data, { ref: ref.ref, sha: head });
+        responses.set(refPath, ref);
+        return ref;
+      }
       assert.equal(path, 'pulls');
       return { number: saved.number };
     },
   };
-  return { client, writes, files, blobs, main, saved };
+  return { client, writes, files, blobs, main, saved, issue };
 }
 test('strict bytes, tag identity and installed pin', () => {
   const f = fixture(),
@@ -129,6 +141,10 @@ test('strict bytes, tag identity and installed pin', () => {
   assert.throws(() => select({ ...old, sha256: {} }, f, records([], []), date));
   assert.throws(() => select({ ...old, commit: 'f'.repeat(40) }, f, records([], []), date));
   assert.throws(() => verifyRelease({ ...row, immutable: false }, f));
+  const incomplete = { ...row };
+  delete incomplete.prerelease;
+  assert.throws(() => verifyRelease(incomplete, f), /Ineligible release/);
+  assert.throws(() => verifyRelease({ ...row, prerelease: null }, f), /Ineligible release/);
   assert.equal(formatPin(installed()), readFileSync(vendor + '/manifest.json', 'utf8'));
 });
 test('numeric ordering, host pin and journal scope', () => {
@@ -162,6 +178,27 @@ test('numeric ordering, host pin and journal scope', () => {
   f.pins[0].row.prerelease = false;
   f.pins[1].row.prerelease = true;
   assert.equal(select(old, f, records([], []), date).tag, 'v0.10.0');
+});
+test('candidate commit must have one release identity and no withdrawal', () => {
+  const f = fixture();
+  const state = records([], []);
+  const [, target, alias] = f.pins;
+  assert.equal(select(old, f, state, date).commit, target.commit);
+
+  alias.commit = target.commit;
+  alias.bytes = Buffer.from(
+    pretty({
+      repository: repo,
+      version: alias.row.tag_name.slice(1),
+      commit: alias.commit,
+      sha256: hashes(target.files),
+    }),
+  );
+  alias.row.assets[0].digest = 'sha256:' + sha(alias.bytes);
+  assert.throws(() => select(old, f, state, date), /Ambiguous target release commit/);
+
+  alias.row.prerelease = true;
+  assert.throws(() => select(old, f, state, date), /Target commit is withdrawn/);
 });
 test('current checklist blocks a routine update before writes', () => {
   const p = select(old, fixture(), records([], []), date);
@@ -218,6 +255,32 @@ test('closed and competing proposals preserve release history', () => {
   assert.equal(state.held.has(p.tag), false);
   assert.throws(() => select(old, f, state, date), /previously merged/);
   assert.equal(select(updated, f, state, date).tag, 'v0.10.0');
+
+  const manual = { ...openPull(p, 800), user: { login: 'contributor' } };
+  const mergedManually = { ...manual, state: 'closed', merged_at: merged.merged_at };
+  const manualHistory = records([], [mergedManually]);
+  assert.ok(manualHistory.merged.has(p.tag));
+  assert.equal(select(updated, f, manualHistory, date).tag, 'v0.10.0');
+  const heldManually = { ...manual, state: 'closed', merged_at: null };
+  assert.equal(select(old, f, records([], [heldManually]), date).tag, 'v0.10.0');
+
+  const fork = { ...pull, head: { ...pull.head, repo: { full_name: 'contributor/brain' } } };
+  const otherBase = { ...pull, base: { ...pull.base, ref: 'other' } };
+  const partial = { ...pull, head: { ...pull.head, ref: 'codex/800-brain-ui-v0.3' } };
+  for (const unrelated of [fork, otherBase, partial]) {
+    const history = records(
+      [],
+      [
+        { ...unrelated, state: 'closed', merged_at: null },
+        { ...unrelated, state: 'closed', merged_at: merged.merged_at },
+      ],
+    );
+    assert.equal(history.held.size, 0);
+    assert.equal(history.merged.size, 0);
+  }
+  for (const unexpected of [manual, fork, partial]) {
+    assert.throws(() => records([], [unexpected]), /Unexpected PR owner/);
+  }
 });
 
 test('only an eligible open proposal issue can be resumed', () => {
@@ -281,8 +344,6 @@ test('major drafts require host review and matching saved draft status', () => {
 test('publication creates a major draft and checks main before and after creation', () => {
   const f = fixture();
   const p = select(verifyRelease(f.pins[2].row, f), f, records([], []), date);
-  const success = publicationFixture(p);
-  assert.equal(publish(p, base, issueNumber, success.client), success.saved.number);
   const expectedWrite = {
     path: 'pulls',
     data: {
@@ -293,21 +354,77 @@ test('publication creates a major draft and checks main before and after creatio
       draft: true,
     },
   };
-  assert.deepEqual(success.writes, [expectedWrite]);
+  for (const existingRef of [true, false]) {
+    const success = publicationFixture(p, { existingRef });
+    assert.equal(publish(p, base, issueNumber, labels, success.client), success.saved.number);
+    assert.deepEqual(success.writes.at(-1), expectedWrite);
+    assert.deepEqual(
+      success.writes.map(w => w.path),
+      existingRef ? ['pulls'] : ['git/trees', 'git/commits', 'git/refs', 'pulls'],
+    );
 
-  const moved = publicationFixture(p);
-  moved.main.object.sha = 'd'.repeat(40);
-  assert.throws(() => publish(p, base, issueNumber, moved.client), {
-    code: 'ERR_ASSERTION',
-    actual: moved.main.object.sha,
-    expected: base,
-  });
-  assert.deepEqual(moved.writes, []);
+    const moved = publicationFixture(p, { existingRef });
+    moved.main.object.sha = 'd'.repeat(40);
+    assert.throws(
+      () => publish(p, base, issueNumber, labels, moved.client),
+      /Base moved during run/,
+    );
+    assert.deepEqual(
+      moved.writes.map(w => w.path),
+      existingRef ? [] : ['git/trees', 'git/commits'],
+    );
+  }
 
   const changed = publicationFixture(p);
   changed.saved.base.sha = 'd'.repeat(40);
-  assert.throws(() => publish(p, base, issueNumber, changed.client), /Saved PR base changed/);
+  assert.throws(
+    () => publish(p, base, issueNumber, labels, changed.client),
+    /Saved PR base changed/,
+  );
   assert.deepEqual(changed.writes, [expectedWrite]);
+});
+
+test('publication checks for issue changes before creating a ref and before opening a PR', () => {
+  const p = select(old, fixture(), records([], []), date);
+  const hold = { name: 'brain-ui-hold' };
+  for (const change of [
+    { labels: [...openIssue(p).labels, hold] },
+    { state: 'closed' },
+    { body: description({ ...p, digest: 'f'.repeat(64) }, base) },
+    { number: issueNumber + 1 },
+  ]) {
+    const { client, issue, writes } = publicationFixture(p);
+    Object.assign(issue, change);
+    assert.throws(() => publish(p, base, issueNumber, labels, client), { code: 'ERR_ASSERTION' });
+    assert.deepEqual(writes, []);
+  }
+
+  const closed = publicationFixture(p, { existingRef: false });
+  closed.issue.state = 'closed';
+  assert.throws(() => publish(p, base, issueNumber, labels, closed.client), {
+    code: 'ERR_ASSERTION',
+  });
+  assert.deepEqual(
+    closed.writes.map(w => w.path),
+    ['git/trees', 'git/commits'],
+  );
+
+  const held = publicationFixture(p, { existingRef: false });
+  const create = held.client.create;
+  held.client.create = (path, data) => {
+    const result = create(path, data);
+    if (path === 'git/refs') held.issue.labels.push(hold);
+    return result;
+  };
+  assert.throws(() => publish(p, base, issueNumber, labels, held.client), {
+    code: 'ERR_ASSERTION',
+    actual: ['brain-ui-hold', 'dependencies'],
+    expected: labels,
+  });
+  assert.deepEqual(
+    held.writes.map(w => w.path),
+    ['git/trees', 'git/commits', 'git/refs'],
+  );
 });
 
 test('publication rejects stale issues and altered commit contents', () => {

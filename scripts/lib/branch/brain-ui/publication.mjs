@@ -65,7 +65,13 @@ export function checkPull(p, id, head, pr) {
   assert.equal(pr.body, body(p, id));
   assert.equal(pr.draft, p.major, 'Unexpected PR draft status');
 }
-export function publish(p, base, id, client) {
+export function publish(p, base, id, labels, client) {
+  function checkPublicationState() {
+    assert.equal(client.get('git/ref/heads/main').object.sha, base, 'Base moved during run');
+    const issue = client.get('issues/' + id);
+    assert.equal(checkIssue(p, base, issue, labels), id, 'Unexpected issue number');
+  }
+
   const ref = branch(p, id);
   const refs = client
     .list('git/matching-refs/heads/' + ref)
@@ -87,11 +93,12 @@ export function publish(p, base, id, client) {
       parents: [base],
     }).sha;
     checkCommit(p, base, head, client);
+    checkPublicationState();
     client.create('git/refs', { ref: 'refs/heads/' + ref, sha: head });
   }
   checkCommit(p, base, head, client);
   assert.equal(client.get('git/ref/heads/' + ref).object.sha, head);
-  assert.equal(client.get('git/ref/heads/main').object.sha, base);
+  checkPublicationState();
   const pr = client.create('pulls', {
     head: ref,
     base: 'main',

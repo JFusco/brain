@@ -51,7 +51,7 @@ function run() {
     lint(p, p.issue.number);
     return 'Verified PR template';
   }
-  return 'Verified PR ' + publish(p, base, p.issue.number, github);
+  return 'Verified PR ' + publish(p, base, p.issue.number, labels, github);
 }
 try {
   const message = run();

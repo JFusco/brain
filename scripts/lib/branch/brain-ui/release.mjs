@@ -21,7 +21,7 @@ export function verifyRelease(release, client) {
     stable.test(tag) &&
       release.immutable === true &&
       release.draft === false &&
-      !release.prerelease,
+      release.prerelease === false,
     'Ineligible release',
   );
   assert.equal(assets.length, 1);

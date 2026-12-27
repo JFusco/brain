@@ -19,11 +19,10 @@ export function records(issues, pulls, verifiedHold = () => false) {
   for (const p of pulls) {
     const match = /^codex\/(\d+)-brain-ui-(v[\d.]+)$/.exec(p.head.ref);
     if (!match) continue;
+    const sameRepoMain = p.head.repo?.full_name === consumer && p.base.ref === 'main';
+    if (p.state === 'closed' && (!sameRepoMain || !stable.test(match[2]))) continue;
     assert.ok(
-      stable.test(match[2]) &&
-        p.user.login === bot &&
-        p.head.repo?.full_name === consumer &&
-        p.base.ref === 'main',
+      stable.test(match[2]) && sameRepoMain && (p.state === 'closed' || p.user.login === bot),
       'Unexpected PR owner',
     );
     if (p.state === 'closed') {
@@ -86,14 +85,19 @@ export function select(old, client, state, today) {
       'Baseline drift',
     );
   const candidates = [];
+  const releaseTags = new Map([[baseline, new Set(['v0.2.0'])]]);
+  const withdrawn = new Set();
   for (const row of rows) {
     const tag = row.tag_name;
-    if (row.prerelease) {
-      if (client.tag(tag) === old.commit)
-        throw Error('Installed pin withdrawn. Stop for owner recovery.');
+    if (row.prerelease === true) {
+      const commit = client.tag(tag);
+      if (commit === old.commit) throw Error('Installed pin withdrawn. Stop for owner recovery.');
+      withdrawn.add(commit);
       continue;
     }
     const next = verifyRelease(row, client);
+    if (!releaseTags.has(next.commit)) releaseTags.set(next.commit, new Set());
+    releaseTags.get(next.commit).add(tag);
     if (tag === 'v0.2.0') assert.equal(next.commit, baseline, 'Baseline conflict');
     if (next.commit === old.commit) {
       assert.ok(!previous || previous === tag, 'Ambiguous installed version');
@@ -112,6 +116,8 @@ export function select(old, client, state, today) {
       skipped.push(tag);
       continue;
     }
+    assert.ok(!withdrawn.has(next.commit), 'Target commit is withdrawn');
+    assert.equal(releaseTags.get(next.commit).size, 1, 'Ambiguous target release commit');
     assert.ok(!state.merged.has(tag), 'Update was previously merged');
     assert.ok(
       activeTags.every(activeTag => activeTag === tag),
