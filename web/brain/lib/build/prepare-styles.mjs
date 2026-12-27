@@ -1,3 +1,5 @@
+import { setTimeout as wait } from 'node:timers/promises';
+import { checkProposal, checkLockScope } from './style-proposal.mjs';
 import assert from 'node:assert/strict';
 import { execFileSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
@@ -12,12 +14,21 @@ const basePath = 'web/brain/';
 const url = version => registry + name + '/-/brain-ui-' + version + '.tgz';
 
 async function download(address) {
-  const response = await fetch(address, {
-    redirect: 'error',
-    signal: AbortSignal.timeout(30000),
-  });
-  if (!response.ok) throw Error(address + ' returned ' + response.status);
-  return Buffer.from(await response.arrayBuffer());
+  for (let attempt = 0; ; attempt++) {
+    let response;
+    try {
+      response = await fetch(address, { redirect: 'error', signal: AbortSignal.timeout(30000) });
+      if (response.ok) return Buffer.from(await response.arrayBuffer());
+      throw Error(address + ' returned ' + response.status);
+    } catch (error) {
+      if (
+        attempt >= 2 ||
+        (response && !response.ok && response.status !== 429 && response.status < 500)
+      )
+        throw error;
+      await wait(1000 * (attempt + 1));
+    }
+  }
 }
 
 export function checkRelease(pin, data, metadata, record) {
@@ -49,20 +60,6 @@ export function checkRelease(pin, data, metadata, record) {
   });
 }
 
-// The Office separately verifies signed commits, issue linkage and merge eligibility.
-export function checkProposal(pull, from, to, changed) {
-  assert.equal(pull.user.login, 'pin-courier[bot]');
-  assert.equal(pull.user.id, 351979519);
-  assert.equal(pull.draft, false);
-  assert.equal(pull.base.ref, 'main');
-  assert.equal(pull.head.repo.full_name, pull.base.repo.full_name);
-  assert.match(pull.head.ref, /^renovate\//);
-  assert.ok(pull.title.includes(name), 'Missing package title');
-  const note = 'Brain UI adoption from ' + from + ' to ' + to + '.';
-  assert.equal(pull.body.split(note).length, 2, 'Expected one matching Brain UI adoption record');
-  assert.deepEqual(changed, [basePath + 'package.json', basePath + 'pnpm-lock.yaml']);
-}
-
 async function review(base, pin, data) {
   assert.match(base, /^[0-9a-f]{40}$/);
   const read = path =>
@@ -87,6 +84,12 @@ async function review(base, pin, data) {
       const ancestor = execFileSync('git', ['merge-base', base, 'HEAD'], {
         encoding: 'utf8',
       }).trim();
+      checkLockScope(
+        execFileSync('git', ['show', ancestor + ':' + basePath + 'pnpm-lock.yaml'], {
+          encoding: 'utf8',
+        }),
+        readFileSync(basePath + 'pnpm-lock.yaml', 'utf8'),
+      );
       const expected = JSON.parse(
         execFileSync('git', ['show', ancestor + ':' + basePath + 'package.json']),
       );

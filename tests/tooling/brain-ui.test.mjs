@@ -7,7 +7,8 @@ import { test } from 'node:test';
 
 const source = '../../web/brain/lib/build/';
 const { checkedStyles, locked, name, pinAt, unpack } = await import(source + 'brain-ui.mjs');
-const { checkProposal, checkRelease } = await import(source + 'prepare-styles.mjs');
+const { checkProposal, checkLockScope } = await import(source + 'style-proposal.mjs');
+const { checkRelease } = await import(source + 'prepare-styles.mjs');
 const root = 'web/brain';
 const pin = pinAt(root);
 
@@ -106,4 +107,12 @@ test('standalone bot changes need one accurate adoption entry and the installed 
   ])
     assert.throws(() => checkProposal({ ...pull, ...override }, '0.2.0', '0.3.0', files));
   assert.throws(() => checkProposal(pull, '0.2.0', '0.3.0', [...files, 'extra']));
+});
+
+test('a standalone proposal cannot hide changes elsewhere in the lockfile', () => {
+  const lock = readFileSync(join(root, 'pnpm-lock.yaml'), 'utf8');
+  const changed = lock.replace(pin.integrity, 'sha512-fixture');
+  checkLockScope(lock, changed);
+  const extra = changed.replace('lockfileVersion:', 'extra: true\nlockfileVersion:');
+  assert.throws(() => checkLockScope(lock, extra), /Unrelated lockfile/);
 });
