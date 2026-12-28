@@ -32,6 +32,7 @@ Route build configuration, test runners, component workshops, linting, package m
 - [Discover and capture hidden UI states with guards](guarded-ui-state-capture.md)
 - [Distinguish submitted and distributed macOS artifacts](macos-release-artifact-evidence.md)
 - [Keep CMS rendering contracts and generator choices distinct](cms-rendering-contract-provenance.md)
+- [Keep Go CLI exit handling at the process boundary](go-cli-boundaries.md)
 - [Keep a Graphify code map scoped and reproducible](graphify-code-map.md)
 - [Keep editable review drafts outside refreshed evidence](editable-review-drafts.md)
 - [Keep workflow accounting separate from sampled traces](workflow-accounting-evidence.md)

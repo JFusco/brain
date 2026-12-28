@@ -26,6 +26,7 @@ Vendor skills are reference material. Cataloging does not install them, enable a
 <!-- brain:curated:start -->
 - [Checkpoint mutable SQLite state without rewriting history](sqlite-immutable-checkpoints.md)
 - [Choose SQLite connection durability explicitly](sqlite-connection-contracts.md)
+- [Keep related Go database changes in one transaction](go-operation-transactions.md)
 - [Snapshot SQLite safely before an isolated replay](sqlite-backup-for-replay.md)
 <!-- brain:curated:end -->
 
