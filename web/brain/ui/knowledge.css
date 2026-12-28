@@ -354,10 +354,11 @@ h3 {
   color: #66889f;
 }
 .legend {
-  position: fixed;
-  left: 32px;
-  bottom: 184px;
+  position: absolute;
+  inset-inline: 4px;
+  bottom: calc(100% + var(--spacing-control));
   display: flex;
+  flex-wrap: wrap;
   gap: var(--spacing-inset);
   font: 8px var(--font-mono);
   color: #6eaac8;
@@ -411,6 +412,12 @@ footer {
   margin: 12px 0;
 }
 @media (max-width: 1100px) {
+  header {
+    gap: var(--spacing-control);
+  }
+  #inventory {
+    display: none;
+  }
   .dock {
     gap: var(--spacing-inset);
     padding: var(--spacing-inset);
@@ -448,11 +455,6 @@ footer {
   }
   header {
     padding: 20px;
-    gap: var(--spacing-control);
-  }
-  #inventory {
-    font-size: 8px;
-    max-width: 150px;
   }
   .brand {
     font-size: var(--text-body);
@@ -520,8 +522,7 @@ footer {
     max-height: calc(100dvh - 350px);
   }
   .legend {
-    left: 20px;
-    bottom: 270px;
+    inset-inline: 8px;
     font-size: 7px;
     gap: 10px;
   }
@@ -843,9 +844,6 @@ footer {
     padding: 5px 7px;
     max-width: 90px;
   }
-  #inventory {
-    display: none;
-  }
   #intake-panel {
     right: 12px;
     top: 65px;
@@ -898,10 +896,6 @@ footer {
 .guidance-actions button {
   font-size: 9px;
   padding: 6px 9px;
-}
-.action-row.compact button {
-  font-size: var(--text-micro);
-  padding: 7px 9px;
 }
 #feedback-buttons button[aria-pressed='true'] {
   background: #22504e;
@@ -994,9 +988,6 @@ footer {
   }
   #scene {
     bottom: 280px;
-  }
-  .legend {
-    bottom: 295px;
   }
 }
 

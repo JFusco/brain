@@ -3,7 +3,7 @@ import { duration } from '../tokens/motion.js';
 
 // Read the live transform before interrupting a slide. The closed position
 // accounts for the gap between the panel and its viewport edge.
-export function slide(panel, open, side, done, from) {
+function slide(panel, open, side, done, from) {
   const offset = side === 'left' ? 'calc(-100% - 64px)' : 'calc(100% + 64px)';
   const away = 'translateX(' + offset + ')';
   effect(

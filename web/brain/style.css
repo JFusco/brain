@@ -8,12 +8,6 @@
 @import './tokens/shape.css';
 @import './ui/controls.css' layer(base);
 @import './ui/knowledge.css' layer(components);
-@import './ui/memory/memory.css' layer(components);
-@import './ui/memory/skipped.css' layer(components);
-@import './ui/memory/activity.css' layer(components);
-@import './ui/memory/baseline.css' layer(components);
-@import './ui/memory/explore.css' layer(components);
-@import './ui/memory/graph.css' layer(components);
 @import 'tailwindcss/utilities.css' layer(utilities) source(none);
 
 @source './index.html';

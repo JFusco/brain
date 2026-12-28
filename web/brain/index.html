@@ -9,25 +9,6 @@
     <div id="scene" aria-hidden="true"></div>
     <header>
       <a class="brand" href="/">BRAIN</a>
-      <div
-        id="views"
-        class="segments pointer-events-auto text-caption max-[760px]:order-5 max-[760px]:basis-full max-[760px]:[&>button]:flex-1"
-        role="tablist"
-        aria-label="Brain view"
-      >
-        <button role="tab" id="knowledge-tab" aria-controls="knowledge-panel" aria-selected="true">
-          Knowledge
-        </button>
-        <button
-          role="tab"
-          id="memory-tab"
-          aria-controls="memory-panel"
-          aria-selected="false"
-          tabindex="-1"
-        >
-          Project Memory
-        </button>
-      </div>
       <div id="inventory" aria-label="Indexed knowledge"></div>
       <button id="pending-summary" aria-controls="intake-panel" aria-expanded="false">
         Pending teachings
@@ -38,11 +19,7 @@
         <i id="signal"></i><span id="connection">Connecting</span>
       </div>
     </header>
-    <section id="memory-panel" role="tabpanel" aria-labelledby="memory-tab" hidden>
-      <div class="pm-eyebrow">Stored on this Mac</div>
-      <div id="pm-body"></div>
-    </section>
-    <main id="knowledge-panel" role="tabpanel" aria-labelledby="knowledge-tab">
+    <main id="knowledge-panel" aria-label="Knowledge">
       <aside class="overlay side-panel" id="intake-panel" hidden aria-label="Pending teachings">
         <button class="overlay-close" type="button" aria-label="Close pending teachings">×</button>
         <h2>Pending teachings</h2>
@@ -74,7 +51,7 @@
           <h3>When to use this</h3>
           <p id="detail-applicability"></p>
           <div id="detail-branches"></div>
-          <div class="action-row compact" id="compare-controls"></div>
+          <div class="action-row" id="compare-controls"></div>
           <div id="comparison" aria-live="polite"></div>
         </section>
         <section id="feedback" hidden aria-label="Your usefulness feedback">
@@ -83,7 +60,7 @@
             One local response for this note version. It does not change ranking or verify the
             advice.
           </p>
-          <div class="action-row compact" id="feedback-buttons"></div>
+          <div class="action-row" id="feedback-buttons"></div>
           <p id="feedback-status" role="status"></p>
         </section>
         <article id="note" aria-label="Knowledge content"></article>
@@ -150,12 +127,12 @@
           <p id="history">Counts represent recorded activity.</p>
         </section>
       </div>
-      <div class="legend">
-        <span>Knowledge</span><span>Flowing lines · relationships</span
-        ><span class="amber">Needs attention</span><span class="pending">Pending teachings</span
-        ><span class="fresh">New</span><span class="white">Activity</span>
-      </div>
       <div class="dock">
+        <div class="legend">
+          <span>Knowledge</span><span>Flowing lines · relationships</span
+          ><span class="amber">Needs attention</span><span class="pending">Pending teachings</span
+          ><span class="fresh">New</span><span class="white">Activity</span>
+        </div>
         <section class="dashboard" aria-label="Brain metrics">
           <div class="dashboard-top">
             <span class="eyebrow">RECORDED ACTIVITY</span

@@ -44,7 +44,7 @@ function readGrants(root) {
     const { producer, mode, publicKey } = grant;
     if (
       !uuid(id) ||
-      !['harper', 'project-memory'].includes(producer) ||
+      producer !== 'harper' ||
       !['shadow', 'live'].includes(mode) ||
       typeof publicKey !== 'string' ||
       !/^[a-zA-Z0-9_-]{59}$/.test(publicKey) ||

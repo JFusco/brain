@@ -6,7 +6,7 @@ title: "Living visual Brain"
 
 The visual Brain represents reusable knowledge and official reference metadata. It never loads wiki project history. Markdown and Git remain authoritative; generated nodes and links are rebuildable. A committed local main snapshot keeps working edits from appearing as published knowledge.
 
-The loopback interface uses 3d-force-graph, stable domain anchors and a three-dimensional star system of decorative stellar clusters and independently inclined orbits. Search lives in the bottom-right dock, and animated dials display actual recorded usage. Indexed knowledge counts remain separate from usage. The Knowledge scene respects reduced motion and hidden tabs. The [private activity graph](private-view.md) has its own pause control. Ranking selects evidence; shortest paths explain explicit relationships and do not require reading intermediaries. Browser notes render formatted Markdown using allowlisted DOM elements; embedded HTML stays inert. Selecting a node opens a zoomed connected-star view with actual graph edges and moving relationship pulses; the overview also displays edges between visible stars. Project manifest context is CLI-only.
+The loopback interface uses 3d-force-graph, stable domain anchors and a three-dimensional star system of decorative stellar clusters and independently inclined orbits. Search lives in the bottom-right dock, and animated dials display actual recorded usage. Indexed knowledge counts remain separate from usage. The Knowledge scene respects reduced motion and hidden tabs. See [published search](../journal/2026-12-13-published-search.md) and [motion and dismissal](../journal/2026-12-17-viewer-motion.md). Ranking selects evidence; shortest paths explain explicit relationships and do not require reading intermediaries. Browser notes render formatted Markdown using allowlisted DOM elements; embedded HTML stays inert. Selecting a node opens a zoomed connected-star view with actual graph edges and moving relationship pulses; the overview also displays edges between visible stars. Project manifest context is CLI-only.
 
 Private SQLite activity records known IDs, event types, timestamps and snapshots. Reported reads/citations are assertions, not monitoring. Counts span content revisions, reflect recorded activity and do not affect evidence authority. Sessions expire after 24 hours; daily aggregates survive pruning of 30-day detail. Counts use New York calendar dates.
 
@@ -31,7 +31,8 @@ Connected preparation checks the published package against the reviewed
 release record. The offline build checks the archive and installed files.
 Review cumulative CSS changes for every version. Keep a single dependency record on the linked Pin Courier PR with its checked head and version comparison. A human journal commit on the bot branch would invalidate its authorship. Use the ordinary wiki procedure for integration changes.
 
-See the [migration](../journal/2026-12-27-npm-styles.md) and
+See the [shared controls](../journal/2026-12-26-shared-viewer-controls.md),
+[package migration](../journal/2026-12-27-npm-styles.md) and
 [operator instructions](../../README.md#check-shared-viewer-styles).
 
 ## Shared CSS release age

@@ -12,16 +12,12 @@ export const harper = {
   check: 'compare-inventory',
   limits: 'proposed-only',
 };
-export const inventory = {
-  version: 1,
-  producer: 'project-memory',
-  domain: 'tooling',
-  evidence: 'inventory-comparison',
-  when: 'nested-tests',
-  practice: 'compare recursive test selection with tracked test files',
-  why: 'avoid missing nested test files',
-  check: 'compare-inventory',
-  limits: 'node-test-files-only',
+export const pagination = {
+  ...harper,
+  when: 'pagination',
+  practice: 'compare collected records with expected records',
+  why: 'avoid missing records',
+  check: 'page-boundaries',
 };
 export const encode = value => Buffer.from(JSON.stringify(value));
 export const refusal = { version: 1, ok: false };

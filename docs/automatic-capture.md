@@ -24,13 +24,18 @@ exactly these fields.
 | `destinationSha256` | SHA-256 of the UTF-8 real path of the destination checkout |
 | `grants` | Object keyed by distinct grant IDs. Each value has only `producer`, `mode`, `publicKey`. |
 
-The producer is `harper` or `project-memory`. The mode is `shadow` or
+The producer is `harper`. The mode is `shadow` or
 `live`. Encode the public key as unpadded base64url of its SPKI DER bytes.
 A key can belong to only one grant. Brain never needs the private key.
 Keep grants out of source control and separate from the local scanner
 settings copied to nightly worktrees. The producer must bind its key to
 the approved project and recheck source eligibility before transmission.
 Brain verifies the signature. It cannot verify the source event itself.
+
+Before upgrading, remove grants for retired producers. One unsupported
+entry disables the entire grant file, including Harper submissions,
+receipt queries and scheduled review. Keep each existing Harper grant ID
+and public key unchanged so its pending submissions stay eligible.
 
 Set `enabled` to false to pause all grants, or remove one entry to revoke
 that sender. Revocation blocks new submissions and receipt queries. It
@@ -145,7 +150,7 @@ node scripts/nightly.mjs captures --run-id <id> --candidate <selected-id>
 
 The first command returns private queue totals and selected metadata.
 Each scheduled date has at most twelve slots. Up to four go to eligible
-automatic items, rotating producers and domains. Manual work fills the
+automatic items, rotating domains. Manual work fills the
 remaining slots. A retry keeps that date's original selection. A revoked,
 changed, resolved, quarantined or stale-policy record cannot be read.
 Handle older policies with the existing privacy rescan. Keep all capture

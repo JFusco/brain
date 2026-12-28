@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import test from 'node:test';
 import { domainAnchor } from '../web/brain/lib/layout.js';
 import { state } from '../web/brain/model/state.js';
-import { FixtureElement } from './memory-pairing.test.mjs';
+import { FixtureElement } from './viewer-element.mjs';
 
 test('domain focus follows the cluster, survives live counts and toggles back to overview', async t => {
   const original = { ...state };

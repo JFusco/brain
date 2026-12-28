@@ -13,10 +13,7 @@ Use this wiki for decisions, executed plans and evidence. For current commands s
 ## Search and the local viewer
 
 - [Opt-in Brain skill](topics/brain-skill.md) explains how to consult Brain from another project and how explicit capture differs.
-- [Visual Brain](topics/visual-brain.md) describes the Knowledge tab, ranked results and recorded usage.
-- [Private viewer](topics/private-view.md) explains pairing, recorded activity and review controls in Project Memory.
-- [Checkout evidence](topics/project-memory-checkouts.md) covers worktree identity and the limits of historical records.
-- [Hook verification](topics/project-memory-hook-verification.md) describes the separate approval for local capture settings.
+- [Visual Brain](topics/visual-brain.md) describes the Knowledge view, ranked results and recorded usage.
 
 ## Official sources and vocabulary
 

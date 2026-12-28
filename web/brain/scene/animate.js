@@ -40,12 +40,10 @@ function pulseCorona(corona) {
   corona.material.opacity = (1 - progress) * (state.searchStage === 'found' ? 0.65 : 0.3);
 }
 
-// Do not render the galaxy behind Project Memory. Resume the same camera and
-// visual clock when Knowledge is visible again.
 export function motion() {
   const { network } = state;
   if (!network) return;
-  if (document.hidden || $('knowledge-panel').inert) {
+  if (document.hidden) {
     cancelFrame(animate);
     network.pauseAnimation();
   } else {
