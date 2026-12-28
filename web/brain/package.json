@@ -7,7 +7,7 @@
     "build": "vite build"
   },
   "dependencies": {
-    "3d-force-graph": "1.81.4",
+    "3d-force-graph": "1.81.5",
     "marked": "18.4.2",
     "motion": "15.0.3",
     "three": "0.188.0"
