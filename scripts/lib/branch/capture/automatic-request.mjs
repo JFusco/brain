@@ -15,7 +15,7 @@ export function automaticRequest(command, bytes) {
   const { version, producer, grantId, signature, requestId, mode } = value;
   if (
     version !== 1 ||
-    !['harper', 'project-memory'].includes(producer) ||
+    producer !== 'harper' ||
     !uuid(grantId) ||
     !uuid(requestId) ||
     requestId === grantId ||

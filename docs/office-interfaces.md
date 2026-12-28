@@ -6,17 +6,13 @@ The Office uses supported CLI contracts rather than the viewer HTTP server or pr
 
 `node scripts/brain.mjs capture validate --stdin`
 
-Use this local check with synthetic proposals. Send a single compact UTF-8 JSON object of at most 2,048 bytes with exactly the fields in the order shown. Use the literal encoding produced by `JSON.stringify` without indentation or a trailing newline. Duplicate keys, extra fields and alternative escapes fail. These two examples are independent inputs.
+Use this local check with synthetic proposals. Send a single compact UTF-8 JSON object of at most 2,048 bytes with exactly the fields in the order shown. Use the literal encoding produced by `JSON.stringify` without indentation or a trailing newline. Duplicate keys, extra fields and alternative escapes fail.
 
 ```json
 {"version":1,"producer":"harper","domain":"tooling","evidence":"delivery-check","when":"filtered-tests","practice":"compare selected tests with expected tests","why":"avoid missing regression cases","check":"compare-inventory","limits":"proposed-only"}
 ```
 
-```json
-{"version":1,"producer":"project-memory","domain":"tooling","evidence":"inventory-comparison","when":"nested-tests","practice":"compare recursive test selection with tracked test files","why":"avoid missing nested test files","check":"compare-inventory","limits":"node-test-files-only"}
-```
-
-Project Memory supports exactly the second combination. Harper uses the first combination's producer, evidence and limits with these choices. Each bracketed group represents one choice. The domain must also be configured.
+Harper uses the producer, evidence and limits shown above. Each bracketed group represents one choice. The domain must also be configured.
 
 | Domain | When | Check | Practice | Why |
 | --- | --- | --- | --- | --- |

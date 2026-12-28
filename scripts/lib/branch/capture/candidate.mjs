@@ -54,16 +54,6 @@ const profiles = [
     procedure:
       'Check focus after dismissal with the invoking control present and again after its removal.',
   },
-  {
-    when: 'nested-tests',
-    domain: 'tooling',
-    condition: 'A Node test script selects files from a tree with nested test directories.',
-    practices: ['compare recursive test selection with tracked test files'],
-    reasons: ['avoid missing nested test files'],
-    check: 'compare-inventory',
-    procedure: 'Compare shallow and recursive selections against the same tracked test files.',
-    inventory: true,
-  },
 ];
 
 function candidateFor(bytes) {
@@ -81,14 +71,7 @@ function candidateFor(bytes) {
     !profile.reasons.includes(why)
   )
     return null;
-  if (profile.inventory) {
-    if (
-      producer !== 'project-memory' ||
-      evidence !== 'inventory-comparison' ||
-      limits !== 'node-test-files-only'
-    )
-      return null;
-  } else if (producer !== 'harper' || evidence !== 'delivery-check' || limits !== 'proposed-only')
+  if (producer !== 'harper' || evidence !== 'delivery-check' || limits !== 'proposed-only')
     return null;
   const candidate = { version, producer, domain, evidence, when, practice, why, check, limits };
   // The whole encoding is fixed, including keys, ordering and whitespace. Comparing
@@ -96,9 +79,6 @@ function candidateFor(bytes) {
   if (!bytes.equals(Buffer.from(JSON.stringify(candidate)))) return null;
 
   const action = practice[0].toUpperCase() + practice.slice(1);
-  const limit = profile.inventory
-    ? 'The proposed comparison concerns Node test file selection only. It cannot establish which tests ran.'
-    : 'A delivery check alone cannot establish that the practice works.';
   const content = [
     '# ' + action,
     '## When to use this',
@@ -107,7 +87,7 @@ function candidateFor(bytes) {
     `Proposed practice: ${action} to ${why}.`,
     '## Evidence and limits',
     `Suggested check: ${profile.procedure}`,
-    `Unverified proposal. ${limit} Versions unknown.`,
+    'Unverified proposal. A delivery check alone cannot establish that the practice works. Versions unknown.',
   ].join('\n\n');
   return { candidate, content };
 }

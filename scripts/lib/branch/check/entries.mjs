@@ -2,7 +2,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { spawnSync } from 'node:child_process';
 import { safePath, walk } from '../../leaf/fs-safe.mjs';
-import { discovered } from './memory-hooks.mjs';
+import { discovered } from './repository-rules.mjs';
 import { at, ROOT } from '../../leaf/paths.mjs';
 
 const CONFIG_FILES = [

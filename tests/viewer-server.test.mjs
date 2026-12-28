@@ -64,6 +64,10 @@ test('write routes refuse foreign origins and non-JSON before routing', async ()
       codes: [],
     },
   );
+  assert.deepEqual(
+    await call('POST', '/api/memory', { origin: ORIGIN, 'content-type': 'application/json' }),
+    { handled: false, codes: [] },
+  );
   assert.deepEqual(await call('GET', '/api/route', { origin: ORIGIN }), {
     handled: false,
     codes: [],

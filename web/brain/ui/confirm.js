@@ -3,8 +3,8 @@ import { element } from '../lib/dom.js';
 import { modalMotion } from './surface-motion.js';
 import { cancelMotion } from '../model/motion.js';
 
-// Only the named action can approve. Escape, backdrop, close, and leaving
-// the private view all discard the request and its displayed evidence.
+// Only the named action can approve. Escape, the backdrop, the close button
+// and hiding or leaving the page all discard the request.
 export function confirmAction(label, message, accept) {
   if (!globalThis.HTMLDialogElement?.prototype.showModal)
     return window.confirm(message) ? accept() : undefined;

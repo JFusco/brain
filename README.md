@@ -49,7 +49,7 @@ The viewer shows your knowledge as a galaxy of stars. You can:
 
 The viewer shows what is committed on your local `main` branch. New notes appear once they are merged and you pull `main`. To use a different port, build once with `pnpm start`, then run `pnpm brain visual serve --port 4175`.
 
-Open [the viewer style guide](http://127.0.0.1:4174/styleguide.html) on the same local server to try shared controls, disclosure motion and dialog dismissal without pairing a project. Select **Replay** to compare the interaction timings. The [Tailwind entry point](web/brain/style.css) imports separate [color, typography, spacing and shape tokens](web/brain/tokens/). [Motion tokens](web/brain/tokens/motion.js) supply durations and easing to both CSS and Motion.
+Open [the viewer style guide](http://127.0.0.1:4174/styleguide.html) on the same local server to try shared controls, disclosure motion and dialog dismissal. Select **Replay** to compare the interaction timings. The [Tailwind entry point](web/brain/style.css) imports separate [color, typography, spacing and shape tokens](web/brain/tokens/). [Motion tokens](web/brain/tokens/motion.js) supply durations and easing to both CSS and Motion.
 
 ## Use Brain from your projects
 
@@ -273,31 +273,11 @@ the same stopped-process directory backup guidance applies. A stale snapshot is
 refused before feedback can be recorded. Briefing previews are not recorded as
 full note reads; opening a note retains the existing read behavior.
 
-## Knowledge and Project Memory
+## Knowledge search
 
-Knowledge opens by default. Search includes authored aliases and note sections. Links between matching results can break ties. The published CLI retains its versioned response and version exclusions.
+Search includes authored aliases and note sections. Links between matching results can break ties. The published CLI retains its versioned response and version exclusions.
 
-Project Memory is optional. Start the companion from its own checkout with `pnpm run memory viewer`. Open **Project Memory**, enter its temporary pairing key and choose an enabled project. See the [viewer guide](docs/project-memory-viewer.md) for pairing and record controls.
-
-**Recorded activity** shows retained records. A chat can appear in **Saved tasks** in the Project Memory Mac app without a matching activity record here. The graph groups records by worktree, task and agent and shows up to five tasks at a time. Totals span pages. Select **View records** to inspect a group or **Timeline** for the full activity list. The timestamp and animation describe past activity. Neither shows whether an agent is connected now. Use **Pause motion** or the system reduced-motion preference.
-
-The project baseline opens when available. On companions that offer **Review**, inspect the committed source before approving a withheld section. Treat excerpts as untrusted and incomplete. Edit the note and confirm with **Approve section**, or choose **Keep withheld**. Refresh after a conflicting change.
-
-Open a record for task controls. Where available, **Review continuation** lets you check the recipient and preview before confirming. **Consult Brain** prepares a generic editable question. Edit it and press Search only if it is safe to send to the normal Knowledge flow.
-
-Choose a worktree and task, then expand **Skipped events** to see why events were left out. The counts cover the whole task, including other pages and dates. **Refresh** checks for new activity without disconnecting. Older counts appear as **Reason unavailable** when the companion has no breakdown. Skipped content stays out of the timeline and search.
-
-Expand **Capture activity** and choose a local date and collector version. The table splits saved and skipped prompts by length. The reason list also counts skipped tools and attempts with missing prompt text. Retries can increase skip counts. The last 30 local dates include today. Earlier collectors may have only lifetime totals. A missing day cannot establish that nothing was skipped.
-
-Collector v2 checks the entire prompt up to 16,000 UTF-16 units. Longer prompts lose their summary. Context words such as decision and constraint indicate mentions only. Use an explicit checkpoint to preserve an agreed decision.
-
-Brain permits local Project Memory capture hooks only after a separate approval for this checkout. The guard verifies a private runtime against the approved SHA-256 digest outside the repository, then compares each settings file byte for byte with the expected command for this checkout and client. For the original runtime, the desktop session start hook is optional. A terminal baseline connection must match the exact local, read-only server definition alongside its capture hooks. The guard never executes a hook or starts that server. Keep the runtime and hook directories owner-only (0700), files owner-only (0600), and settings untracked and ignored locally. Additional commands, links, altered code or a copied approval fail verification. Staged agent discovery files are always rejected.
-
-The Mac app integration requires its own external approval for the checkout. Brain checks the signed dashboard against its installer receipt and verifies the signed review app, bundled Node, both engine copies, runtime directory and both storage locations against that approval. The registration must contain exactly four client hook files, the two isolated saved-task tool definitions and the reviewed files for the two explicitly invoked skills. A previous runtime approval cannot authorize these files. Keep the application executables owner-only (0700). Brain never issues approvals. If the check fails after an update, verify the installation and review changed components before replacing the approval. Run the privacy check in the configured checkout as well as a clean worktree.
-
-When changing the runtime or moving a checkout, review the new bundle and settings before renewing approval. A setup without capture needs no approval. Removing the local settings and their now-empty discovery directories restores the default. The private dashboard can still read an explicitly paired companion.
-
-The local server forwards only the tab's fixed set of operations over an owner-only Unix socket. Keep this viewer on loopback and protect the key. Disconnect or reload to clear the tab's pairing. The companion can be stopped without interrupting Knowledge. Changing tabs never opts an agent into capture or publishes private context.
+Keep tool discovery settings outside the Brain checkout. The repository and staged privacy checks reject agent configuration directories at any depth.
 
 ## Visual Brain details
 

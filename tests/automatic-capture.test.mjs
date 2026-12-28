@@ -8,7 +8,7 @@ import { pathToFileURL } from 'node:url';
 import { ROOT, temporary } from './helpers.mjs';
 import { sha } from '../scripts/lib/leaf/hash.mjs';
 import { plan } from '../scripts/lib/tree/cli/commands.mjs';
-import { harper, inventory, encode, refusal, sender } from './automatic-sender.mjs';
+import { harper, pagination, encode, refusal, sender } from './automatic-sender.mjs';
 
 async function fixture(t, { scan = 'exit 0', commandLine = false } = {}) {
   const root = temporary(t);
@@ -89,7 +89,7 @@ async function fixture(t, { scan = 'exit 0', commandLine = false } = {}) {
 test('CLI admits only the enrolled mode and keeps status read-only', async t => {
   const f = await fixture(t, { commandLine: true });
   const shadow = sender(f.root);
-  const live = sender(f.root, inventory, 'live');
+  const live = sender(f.root, pagination, 'live');
   const m = shadow.message();
   assert.equal(plan(['capture', 'submit'], { stdin: true }).mutating, true);
   assert.equal(plan(['capture', 'status'], { stdin: true }).mutating, false);
@@ -125,8 +125,8 @@ test('authorization binds destination, sender, grant, command, mode, request and
   const f = await fixture(t);
   const a = sender(f.root),
     b = sender(f.root),
-    pm = sender(f.root, inventory);
-  f.save(a, b, pm);
+    other = sender(f.root, pagination);
+  f.save(a, b, other);
   const m = a.message(),
     submit = JSON.parse(m.submit);
   for (const input of [
@@ -135,7 +135,7 @@ test('authorization binds destination, sender, grant, command, mode, request and
     Buffer.from('{'),
     a.message(randomUUID(), harper, 'elsewhere').submit,
     a.message(randomUUID(), { ...harper, practice: 'Task finished' }).submit,
-    a.message(randomUUID(), inventory).submit,
+    a.message(randomUUID(), { ...harper, producer: 'project-memory' }).submit,
     sender(f.root, harper, 'shadow', a.grantId).message().submit,
     ...[
       { signature: submit.signature + '=' },
@@ -154,7 +154,7 @@ test('authorization binds destination, sender, grant, command, mode, request and
   for (const conflict of [
     a.message(m.requestId, { ...harper, why: 'avoid missing nested tests' }),
     b.message(m.requestId),
-    pm.message(m.requestId),
+    other.message(m.requestId),
   ]) {
     assert.deepEqual(f.submit(conflict.submit), refusal);
     assert.deepEqual(f.status(conflict.status), refusal);
@@ -166,7 +166,7 @@ test('authorization binds destination, sender, grant, command, mode, request and
 
 test('live receipts survive interrupted summary writes, track disposition and protect manual priority', async t => {
   const f = await fixture(t);
-  const source = sender(f.root, inventory, 'live');
+  const source = sender(f.root, pagination, 'live');
   f.save(source);
   const m = source.message(),
     other = source.message();
@@ -212,7 +212,7 @@ test('live receipts survive interrupted summary writes, track disposition and pr
   state.candidates[c.id].status = 'quarantined';
   fs.writeFileSync(f.index, encode(state));
   assert.deepEqual(f.status(m.status), m.reply('quarantined'));
-  const replacement = sender(f.root, inventory, 'live', source.grantId);
+  const replacement = sender(f.root, pagination, 'live', source.grantId);
   f.save(replacement);
   assert.equal(f.liveAuthority(index)(c), false);
   assert.deepEqual(f.status(replacement.message(m.requestId).status), refusal);
@@ -240,12 +240,12 @@ test('full pending intake rejects new live rows but preserves manual requests an
   f.capture('Manual lesson', { requestId, domain: 'tooling' });
   assert.deepEqual(f.submit(source.message(requestId).submit), refusal);
   assert.equal(f.captureReceipt(requestId).found, true);
-  const manualFirst = sender(f.root, inventory, 'live');
+  const manualFirst = sender(f.root, pagination, 'live');
   f.save(source, manualFirst);
   const { validateCandidate } = await import(
     pathToFileURL(f.at('scripts/lib/branch/capture/candidate.mjs'))
   );
-  const content = validateCandidate(encode(inventory)).content;
+  const content = validateCandidate(encode(pagination)).content;
   const manual = f.capture(content, { domain: 'tooling', requestId: randomUUID() });
   const alias = manualFirst.message();
   assert.deepEqual(f.submit(alias.submit), alias.reply('pending'));
@@ -304,11 +304,33 @@ test('private enrollment refuses insecure, copied, shared or revoked grants', as
   assert.equal(fs.existsSync(f.index), false);
 });
 
+test('removing a retired grant restores existing Harper receipts and review eligibility', async t => {
+  const f = await fixture(t);
+  const active = sender(f.root, harper, 'live');
+  const obsolete = sender(f.root, { ...harper, producer: 'project-memory' }, 'live');
+  const first = active.message();
+  const next = active.message(randomUUID(), pagination);
+  f.save(active);
+  assert.deepEqual(f.submit(first.submit), first.reply('pending'));
+  const index = f.read();
+  const [candidate] = Object.values(index.candidates);
+  f.save(active, obsolete);
+  assert.deepEqual(f.submit(next.submit), refusal);
+  assert.deepEqual(f.status(first.status), refusal);
+  assert.equal(f.liveAuthority(index)(candidate), false);
+  assert.deepEqual(f.read(), index);
+  f.save(active);
+  assert.deepEqual(f.status(first.status), first.reply('pending'));
+  assert.equal(f.liveAuthority(index)(candidate), true);
+  assert.deepEqual(f.submit(next.submit), next.reply('pending'));
+  assert.deepEqual(f.submit(obsolete.message().submit), refusal);
+});
+
 test('revocation during validation prevents storage', async t => {
   const f = await fixture(t, {
     scan: 'rm -f "$(dirname "$0")/.state/automatic-capture/grants.json"',
   });
-  const source = sender(f.root, inventory, 'live');
+  const source = sender(f.root, pagination, 'live');
   f.save(source);
   assert.deepEqual(f.submit(source.message().submit), refusal);
   assert.equal(fs.existsSync(f.grants), false);
@@ -319,7 +341,7 @@ test('revocation during validation prevents storage', async t => {
 test('receipt limits preserve read-back and reject new shadow and duplicate intents before scanning', async t => {
   const f = await fixture(t, { scan: ': > "$(dirname "$0")/scanned"' });
   const a = sender(f.root),
-    b = sender(f.root, inventory, 'live');
+    b = sender(f.root, pagination, 'live');
   f.save(a, b);
   const shadow = a.message(),
     live = b.message();
@@ -353,7 +375,7 @@ test('receipt limits preserve read-back and reject new shadow and duplicate inte
 test('aging pauses new work without stopping aliases or manual captures, revocation releases age pressure', async t => {
   const f = await fixture(t);
   const source = sender(f.root, harper, 'live');
-  const second = sender(f.root, inventory, 'live');
+  const second = sender(f.root, pagination, 'live');
   f.save(source, second);
   const first = source.message();
   const next = second.message();
@@ -471,7 +493,7 @@ test('withdrawn and missing receipts cannot starve active intake or expose pendi
   const { captures } = await f.load('tree/nightly/captures');
   const { queueHealth } = await f.load('branch/capture/automatic-queue');
   const first = sender(f.root, harper, 'live');
-  const other = sender(f.root, inventory, 'live');
+  const other = sender(f.root, pagination, 'live');
   f.save(first);
   const original = first.message();
   assert.deepEqual(f.submit(original.submit), original.reply('pending'));
@@ -537,7 +559,7 @@ test('manual display, rescan and scheduled review use the current privacy policy
   const { captures } = await f.load('tree/nightly/captures');
   const manual = f.capture('Synthetic privacy marker', { domain: 'tooling' });
   const retained = f.capture('Manual reusable check', { domain: 'tooling' });
-  const source = sender(f.root, inventory, 'live');
+  const source = sender(f.root, pagination, 'live');
   f.save(source);
   const request = source.message();
   assert.deepEqual(f.submit(request.submit), request.reply('pending'));

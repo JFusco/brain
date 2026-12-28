@@ -34,12 +34,12 @@ function fixture() {
   }
   for (let i = 0; i < 21; i++) add('manual-' + i, i % 2 ? 'testing' : 'another');
   for (let i = 0; i < 8; i++) add('auto-' + i, i % 2 ? 'tooling' : 'accessibility', 'harper');
-  add('inventory', 'tooling', 'project-memory');
+  add('inventory', 'tooling', 'harper');
   add('revoked', 'tooling', 'harper');
   return index;
 }
 
-test('twelve total slots bound automatic reads to four and rotate producers, domains and unresolved items', () => {
+test('twelve total slots bound automatic reads to four and rotate domains and unresolved items', () => {
   const index = fixture();
   delete index.candidates['manual-0'].createdAt;
   const seen = new Set();
@@ -52,7 +52,7 @@ test('twelve total slots bound automatic reads to four and rotate producers, dom
     assert.ok(batch.slice(0, 8).every(c => !c.automatic));
     const auto = batch.filter(c => c.automatic);
     assert.equal(auto.length, 4);
-    assert.ok(auto.some(c => c.id === 'inventory'));
+    assert.ok(auto.some(c => c.domain === 'tooling'));
     assert.ok(auto.some(c => c.domain === 'accessibility'));
     for (const c of auto) seen.add(c.id);
   }
@@ -90,8 +90,8 @@ test('only active entries count toward the age and capacity thresholds', () => {
 
 test('only capture reads frozen into guarded approval for this completed knowledge PR authorize acceptance', () => {
   const index = fixture();
-  const candidate = index.candidates.inventory;
-  const read = selectBatch(index, allowed, day).find(c => c.id === candidate.id);
+  const read = selectBatch(index, allowed, day).find(c => c.automatic);
+  const candidate = index.candidates[read.id];
   const files = [{ path: 'knowledge/tooling/note.md', sha256: 'note' }];
   const merged = {
     number: 1,

@@ -1,5 +1,4 @@
 :root {
-  --panel-transition: var(--panel-exit);
   font-family: var(--font-sans);
   color: var(--color-ink);
   background: var(--color-canvas);
@@ -53,9 +52,6 @@ button {
   .segments > button:enabled {
     filter: none;
   }
-  header {
-    transition: background-color var(--panel-transition);
-  }
 }
 button:hover,
 button:focus-visible {
@@ -86,19 +82,16 @@ button:disabled {
   opacity: 0.55;
 }
 .action-row {
-  @apply flex min-w-0 max-w-full items-stretch justify-self-start gap-2.5;
+  @apply flex min-w-0 max-w-full flex-wrap items-stretch justify-self-start;
+  gap: var(--spacing-tight);
+  margin: var(--spacing-control) 0;
 }
 .action-row > button {
   flex: 0 1 auto;
   min-width: 0;
-  min-height: var(--spacing-target);
   text-wrap: balance;
-}
-@media (max-width: 480px) {
-  .action-row > button {
-    font-size: 0.8125rem;
-    padding-inline: 0.625rem;
-  }
+  font-size: var(--text-micro);
+  padding: 7px 9px;
 }
 .overlay-close {
   position: sticky;
@@ -118,14 +111,6 @@ button:disabled {
   border-radius: 7px;
 }
 
-.action-row.compact {
-  gap: var(--spacing-tight);
-  flex-wrap: wrap;
-  margin: var(--spacing-control) 0;
-}
-.action-row.compact > button {
-  min-height: auto;
-}
 .overlay {
   @apply rounded-panel border border-solid border-edge bg-panel shadow-overlay;
 }
@@ -141,10 +126,10 @@ button:disabled {
   @apply whitespace-nowrap border-none bg-transparent px-control py-1.75 text-muted;
 }
 .segments > button:hover,
-.segments > button:is([aria-selected='true'], [aria-pressed='true']) {
+.segments > button[aria-pressed='true'] {
   color: var(--color-selected-text);
 }
-.segments > button:is([aria-selected='false'], [aria-pressed='false']):enabled:hover {
+.segments > button[aria-pressed='false']:enabled:hover {
   background: color-mix(in srgb, var(--color-selected) 38%, transparent);
 }
 .segment-indicator {

@@ -79,7 +79,6 @@ test('admit only the practice and reason slots of the chosen profile, always as 
   const { validateCandidate } = await fixture(t);
   for (const candidate of [
     harper,
-    inventory,
     {
       ...harper,
       practice: 'compare executed tests with required regression tests',
@@ -174,7 +173,7 @@ test('read-only CLI returns only a decision, including on scanner and privacy re
     /Use capture validate --stdin/,
   );
   cli(encode(harper), true);
-  cli(encode(inventory), true);
+  cli(encode(inventory), false);
   cli('{"private marker":', false);
   cli(Buffer.alloc(2049), false);
   setup('exit 0', { domains: ['accessibility'] });

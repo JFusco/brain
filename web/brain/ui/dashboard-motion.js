@@ -11,7 +11,7 @@ export function bindDashboardMotion() {
   function refresh() {
     for (const loop of loops) loop.cancel();
     loops.length = 0;
-    if (!canMove() || $('knowledge-panel').inert) return;
+    if (!canMove()) return;
     function repeat(target, frames, duration, options = {}) {
       loops.push(
         animate(target, frames, { repeat: Infinity, ease: 'linear', duration, ...options }),
@@ -34,7 +34,6 @@ export function bindDashboardMotion() {
       });
   }
   const observer = new MutationObserver(refresh);
-  observer.observe($('knowledge-panel'), { attributeFilter: ['inert'] });
   observer.observe($('signal'), { attributeFilter: ['class'] });
   observer.observe($('totals'), { childList: true });
   reduced.addEventListener('change', refresh);

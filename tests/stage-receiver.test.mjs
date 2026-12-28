@@ -4,7 +4,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import test from 'node:test';
 import { ROOT, temporary, gitNotes } from './helpers.mjs';
-import { encode, harper, inventory, refusal, sender } from './automatic-sender.mjs';
+import { encode, harper, pagination, refusal, sender } from './automatic-sender.mjs';
 import { sha } from '../scripts/lib/leaf/hash.mjs';
 
 function fixture(t) {
@@ -152,12 +152,12 @@ test('staging refuses mutable revisions, parent aliases, checkout paths, setting
   assert.ok(!fs.existsSync(f.release));
 });
 
-test('receiver shares lock and replay ledger across producers and observes revocation immediately', t => {
+test('receiver shares lock and replay ledger across grants and observes revocation immediately', t => {
   const f = fixture(t);
   assert.equal(f.stage().status, 0);
   f.configure();
   const first = sender(f.destination),
-    second = sender(f.destination, inventory, 'live');
+    second = sender(f.destination, pagination, 'live');
   f.enroll(first, second);
   const a = first.message(),
     b = second.message();
