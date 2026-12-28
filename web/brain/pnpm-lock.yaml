@@ -186,8 +186,8 @@ importers:
   .:
     dependencies:
       3d-force-graph:
-        specifier: 1.81.4
-        version: 1.81.4
+        specifier: 1.81.5
+        version: 1.81.5
       marked:
         specifier: 18.4.2
         version: 18.4.2
@@ -216,8 +216,8 @@ importers:
 
 packages:
 
-  3d-force-graph@1.81.4:
-    resolution: {integrity: sha512-h6XVU0yU0dvTJjprC6aUXbqSL6EPyf0BcdtFNcM5PO+ce3/aMn91uenLzjtAP5zq+C/4Hjxxga7qXEDA1b6ejw==}
+  3d-force-graph@1.81.5:
+    resolution: {integrity: sha512-C3LDg7xiQHi9tEx/mYz4OHJdPRbUl/OTYDEusLZebGI/+b+Tox7SZx3zOt+ltoGTM77gq81ViW0jbWLZE9p7/A==}
     engines: {node: '>=12'}
 
   '@babel/runtime@7.29.20':
@@ -823,7 +823,7 @@ packages:
 
 snapshots:
 
-  3d-force-graph@1.81.4:
+  3d-force-graph@1.81.5:
     dependencies:
       accessor-fn: 1.5.3
       kapsule: 1.16.3
