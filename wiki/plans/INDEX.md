@@ -182,6 +182,7 @@ Executed-plan bodies are archived beside this file. Every historical candidate r
 | 2026-12-27 | [Review shared viewer CSS updates](./2026-12-27-review-shared-viewer-css-updates-7e3edef91c.md) | implemented | https://github.com/JFusco/brain/blob/4a79c2459be3e9de3d651b6f5e2d2f3f55b4d3b2/tests/update-brain-ui.test.mjs | visual-brain <!-- plan:7e3edef91c4982a68b21c7efffce3117a2abd66de2730751845d77e7010c7f7d --> |
 | 2026-12-27 | [Adopt the published viewer styles](./2026-12-27-adopt-the-published-viewer-styles-24f991276f.md) | implemented | tests/brain-ui.test.mjs | visual-brain <!-- plan:24f991276f6a199cfd744038452f0a96fd855bf9b27613667c13cd338039bb3f --> |
 | 2026-12-27 | [Accept fresh shared CSS in the viewer](./2026-12-27-accept-fresh-shared-css-in-the-viewer-8769bc133f.md) | implemented | tests/tooling/brain-ui.test.mjs | visual-brain <!-- plan:8769bc133fea4076b0152fbe9d790667d3a0b9b97efd4ea9662eeca63ef596bd --> |
+| 2026-12-28 | [Revalidate Brain guidance and expand CLI practices](./2026-12-28-revalidate-brain-guidance-and-expand-cli-practices-7486cfe443.md) | implemented | knowledge/tooling/go-cli-boundaries.md | automatic-knowledge-maintenance <!-- plan:7486cfe4430713ccdd1aaa6b9eb6a54efddbeb19225d94f02e59a8b50ab228aa --> |
 <!-- wiki-plan-rows -->
 <!-- plan:0488ba2887e318c5bb14eff68aa4fed90e4fdfb595a0f5fa68e56416801c4f2b -->
 <!-- plan:0f5626606f5cfb636e41396c2874380e11b24662a2d9d64e8b796815c1f26dd6 -->

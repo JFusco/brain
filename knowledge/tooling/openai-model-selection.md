@@ -3,11 +3,11 @@ title: "Choose OpenAI models and reasoning by task"
 format: "playbook"
 domain: "tooling"
 aliases: ["OpenAI model strengths and weaknesses", "GPT-6 Astra Sol Terra Luna", "reasoning effort", "OpenAI model best practices"]
-evidence_date: "2026-12-20"
-reviewed_at: "2026-12-20"
-review_after: "2026-12-27"
+evidence_date: "2026-12-28"
+reviewed_at: "2026-12-28"
+review_after: "2027-01-04"
 applicability: "OpenAI GPT-6.3 Astra, GPT-6.2 Sol, GPT-6.1 Terra and GPT-6 Luna API models documented on the evidence date; ChatGPT and Codex availability and settings can differ"
-provenance: "openai-agent-docs@61b2f9f83ea20f5bd8f5f4323bbe0462aba29725c3af4330db03344f6d94a34d; prior openai-agent-docs revision cc2f651204b1e7464e6f75f13c8239db0b30ea1a986244f04d7caa15f3e0a14a; official model catalog, selection, GPT-6.2 compatibility and prompt-engineering pages re-read 2026-12-05; model and selection guides, GPT-6.2 compatibility, GPT-6.3 Astra model and migration, prompt engineering rechecked 2026-12-20"
+provenance: "openai-agent-docs@3bae91106e69b41a36afe27aaca224833f7c5eaf99e4294e2943c98a5c0e726b; prior openai-agent-docs revision 61b2f9f83ea20f5bd8f5f4323bbe0462aba29725c3af4330db03344f6d94a34d; prior openai-agent-docs revision cc2f651204b1e7464e6f75f13c8239db0b30ea1a986244f04d7caa15f3e0a14a; official model catalog, selection, GPT-6.2 compatibility and prompt-engineering pages re-read 2026-12-05; model and selection guides, GPT-6.2 compatibility, GPT-6.3 Astra model and migration, prompt engineering rechecked 2026-12-20; official API model, selection, prompt and migration references rechecked 2026-12-28"
 status: "current"
 versions: []
 ---
@@ -29,7 +29,7 @@ The [model catalog](https://developers.openai.com/api/docs/models) and [selectio
 | GPT-6.1 Terra / `gpt-6.1-terra` | Visual workflows, computer use, concise writing and focused fixes | Verify saved results and screen actions; a useful specialization is not a universal ranking. |
 | GPT-6 Luna / `gpt-6-luna` | Frequent, bounded tasks and extraction | Validate the quality bar before routing ambiguous work to an efficient model. |
 
-1. **Documented:** The selection guide starts most API workflows with GPT-6.2 Sol at `medium`. For the hardest projects the [catalog](https://developers.openai.com/api/docs/models) points to GPT-6.3 Astra. For [GPT-6.3 Astra](https://developers.openai.com/api/docs/models/gpt-6.3-astra) choose a fixed effort (`low`, `medium`, `high`, `xhigh` or `max`) or omit effort when using persistent reasoning in Responses. The [migration guide](https://developers.openai.com/api/docs/guides/latest-model/gpt-6.3-astra) excludes Pro and Ultrafast modes on 6.3 Astra.
+1. **Documented:** The selection guide starts most API workflows with GPT-6.2 Sol at `medium`. For the hardest projects the [catalog](https://developers.openai.com/api/docs/models) points to GPT-6.3 Astra. For [GPT-6.3 Astra](https://developers.openai.com/api/docs/models/gpt-6.3-astra) choose a fixed effort (`low`, `medium`, `high`, `xhigh` or `max`) or omit effort when using persistent reasoning in Responses. Its model page lists Fast mode. The [migration guide](https://developers.openai.com/api/docs/guides/latest-model/gpt-6.3-astra) excludes Pro and Ultrafast modes on 6.3 Astra. Check mode availability separately from reasoning effort when comparing configurations.
    **GPT-6.2 Sol.** The [GPT-6.2 guide](https://developers.openai.com/api/docs/guides/latest-model/gpt-6.2-astra) recommends `medium` for new Sol integrations. For GPT-6.2 Sol tool calling requires Responses even though Chat Completions is available. The catalog lists `none` for Terra and Luna. When migrating an existing `none` or `minimal` configuration to GPT-6.2 Sol, follow the guide’s mapping to `low` and avoid carrying over `none`. **Proposed:** check endpoint and effort support on the exact model page.
 2. **Documented:** the [selection guide](https://developers.openai.com/api/docs/guides/model-selection) treats its task/effort recommendations as starting points. It recommends comparing the same inputs, keeping the lightest setting that meets the quality bar, and including checking/editing time when comparing settings. **Proposed:** define acceptance criteria before comparison; record exact model ID, product, prompt, effort, tools, verified output, latency and total cost including retries and review/repair. Check writing facts/voice, reopen saved computer-use results, and test code plus rendered interfaces. Keep model and inputs fixed when isolating an effort change.
 3. **Documented:** [prompt engineering](https://developers.openai.com/api/docs/guides/prompt-engineering) recommends snapshots where available and evaluation suites when prompts or models change. **Proposed:** keep the lightest candidate that meets the actual acceptance criteria; describe weaknesses using failed cases, not general personality labels.

@@ -3,12 +3,12 @@ title: "Separate CMS defaults from site rendering fallbacks"
 format: "note"
 domain: "cms/contentstack"
 aliases: ["stack-specific defaults", "empty field fallback", "shared content model defaults"]
-evidence_date: "2026-12-20"
+evidence_date: "2026-12-28"
 applicability: "Contentstack headless CMS defaults and proposed application fallbacks for shared schemas across sites"
-provenance: "contentstack-docs@a9723d3e48877ff69356a4c1d756f529a821627cdc0e7ee28e026b4d239347dc; prior Contentstack index 48c0691b708c6f774789d98cae134a11fad04b1ae5947b74bcf0de03714c58ea; Default Value reference reviewed 2026-11-23 and rechecked 2026-12-20; sanitized application configuration proposal"
+provenance: "contentstack-docs@2ff591997e6180fe18c23eb516e42a142288bf804a8338d19ab0f0777f7c82d9; prior contentstack-docs revision a9723d3e48877ff69356a4c1d756f529a821627cdc0e7ee28e026b4d239347dc; prior Contentstack index 48c0691b708c6f774789d98cae134a11fad04b1ae5947b74bcf0de03714c58ea; Default Value reference reviewed 2026-11-23 and rechecked 2026-12-20; sanitized application configuration proposal; official creation-time Default Value guidance rechecked 2026-12-28"
 status: "current"
 versions: []
-reviewed_at: "2026-12-20"
+reviewed_at: "2026-12-28"
 ---
 
 # Separate CMS defaults from site rendering fallbacks
