@@ -1431,7 +1431,7 @@
   "questions": [
     {
       "type": "bridge_node",
-      "question": "Why does `at()` connect `metrics.js` to `tree/hosted/weekly.mjs`, `styleguide.js`, `nightly.mjs`, `published.mjs`, `private-paths.mjs`, `refresh-issue-state.cjs`, `json.mjs`, `registry.mjs`, `snapshot`, `audit-plan-candidates.cjs`, `storage.mjs`, `routing.cjs`, `graphify-publish-refresh.cjs`, `tree/hosted/weekly.mjs`, `lock.mjs`?",
+      "question": "Why does `at()` connect `at` to `tree/hosted/weekly.mjs`, `hosted/setup.mjs`, `nightly.mjs`, `published.mjs`, `private-paths.mjs`, `refresh-issue-state.cjs`, `json.mjs`, `registry.mjs`, `snapshot`, `audit-plan-candidates.cjs`, `storage.mjs`, `routing.cjs`, `graphify-publish-refresh.cjs`, `tree/hosted/weekly.mjs`, `lock.mjs`?",
       "why": "High betweenness centrality (0.036) - this node is a cross-community bridge."
     },
     {
@@ -1441,17 +1441,17 @@
     },
     {
       "type": "bridge_node",
-      "question": "Why does `sha()` connect `metrics.js` to `nightly.mjs`, `styleguide.js`, `published.mjs`, `snapshot.mjs`, `json.mjs`, `registry.mjs`, `audit-plan-candidates.cjs`, `storage.mjs`, `routing.cjs`, `graphify-publish-refresh.cjs`, `tree/hosted/weekly.mjs`?",
+      "question": "Why does `sha()` connect `at` to `nightly.mjs`, `hosted/setup.mjs`, `published.mjs`, `snapshot.mjs`, `json.mjs`, `registry.mjs`, `audit-plan-candidates.cjs`, `storage.mjs`, `routing.cjs`, `graphify-publish-refresh.cjs`, `tree/hosted/weekly.mjs`?",
       "why": "High betweenness centrality (0.029) - this node is a cross-community bridge."
     },
     {
       "type": "low_cohesion",
-      "question": "Should `styleguide.js` be split into smaller, more focused modules?",
+      "question": "Should `hosted/setup.mjs` be split into smaller, more focused modules?",
       "why": "Cohesion score 0.07322068612391193 - nodes in this community are weakly interconnected."
     },
     {
       "type": "bridge_node",
-      "question": "Why does `referencesRetiredConnections()` connect `retired-links.cjs` to `routing.cjs`?",
+      "question": "Why does `referencesRetiredConnections()` connect `retired-links.cjs` to `common.cjs`?",
       "why": "High betweenness centrality (0.023) - this node is a cross-community bridge."
     },
     {
