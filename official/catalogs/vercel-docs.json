@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "source": "vercel-docs",
-  "revision": "a365b3d6ea9e7fcda2b101cc6a5f9db2fab508a66009b462ece3bc8491efe913",
+  "revision": "a7c31a2c5ce3593c653a5d5015e3124f4dc0a999f7d6641d0fead6c0318b01ea",
   "origin": "https://vercel.com/docs/sitemap.md",
   "skills": [],
   "docs": [],
@@ -6662,6 +6662,11 @@
       "fetchUrl": "https://vercel.com/docs/integrations/lovable.md"
     },
     {
+      "title": "Vercel Marketplace Glossary",
+      "url": "https://vercel.com/docs/integrations/marketplace-glossary",
+      "fetchUrl": "https://vercel.com/docs/integrations/marketplace-glossary.md"
+    },
+    {
       "title": "Build Agents with Sanity Context",
       "url": "https://vercel.com/docs/integrations/sanity-context",
       "fetchUrl": "https://vercel.com/docs/integrations/sanity-context.md"
@@ -11027,6 +11032,11 @@
       "fetchUrl": "https://vercel.com/docs/rest-api/sdk/integrations/list-products-for-integration-configuration.md"
     },
     {
+      "title": "Mint an integration resource token",
+      "url": "https://vercel.com/docs/rest-api/sdk/integrations/mint-an-integration-resource-token",
+      "fetchUrl": "https://vercel.com/docs/rest-api/sdk/integrations/mint-an-integration-resource-token.md"
+    },
+    {
       "title": "Resolve the installation of an access token",
       "url": "https://vercel.com/docs/rest-api/sdk/integrations/resolve-the-installation-of-an-access-token",
       "fetchUrl": "https://vercel.com/docs/rest-api/sdk/integrations/resolve-the-installation-of-an-access-token.md"
@@ -12347,6 +12357,11 @@
       "fetchUrl": "https://vercel.com/docs/rest-api/sdk/vcr/upload-a-blob-chunk.md"
     },
     {
+      "title": "Cancel an in-progress Vercel CI invocation attempt",
+      "url": "https://vercel.com/docs/rest-api/sdk/vercel-ci/cancel-an-in-progress-vercel-ci-invocation-attempt",
+      "fetchUrl": "https://vercel.com/docs/rest-api/sdk/vercel-ci/cancel-an-in-progress-vercel-ci-invocation-attempt.md"
+    },
+    {
       "title": "Create a GitHub pull request that adds Vercel CI tags for the completed analysis",
       "url": "https://vercel.com/docs/rest-api/sdk/vercel-ci/create-a-github-pull-request-that-adds-vercel-ci-tags-for-the-completed-analysis",
       "fetchUrl": "https://vercel.com/docs/rest-api/sdk/vercel-ci/create-a-github-pull-request-that-adds-vercel-ci-tags-for-the-completed-analysis.md"
@@ -12460,6 +12475,11 @@
       "title": "Start an asynchronous Vercel CI task analysis",
       "url": "https://vercel.com/docs/rest-api/sdk/vercel-ci/start-an-asynchronous-vercel-ci-task-analysis",
       "fetchUrl": "https://vercel.com/docs/rest-api/sdk/vercel-ci/start-an-asynchronous-vercel-ci-task-analysis.md"
+    },
+    {
+      "title": "Stop an in-progress Vercel CI invocation attempt",
+      "url": "https://vercel.com/docs/rest-api/sdk/vercel-ci/stop-an-in-progress-vercel-ci-invocation-attempt",
+      "fetchUrl": "https://vercel.com/docs/rest-api/sdk/vercel-ci/stop-an-in-progress-vercel-ci-invocation-attempt.md"
     },
     {
       "title": "Aggregates custom events",
