@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "source": "openai-agent-docs",
-  "revision": "3bae91106e69b41a36afe27aaca224833f7c5eaf99e4294e2943c98a5c0e726b",
+  "revision": "92f4c310b0325339cb4f374cbae9b51f4ad53d8c1f53467cb1a94220f9708b03",
   "origin": "https://developers.openai.com/api/docs/llms.txt",
   "skills": [],
   "docs": [],
@@ -860,11 +860,6 @@
       "title": "Reasoning models",
       "url": "https://developers.openai.com/api/docs/guides/reasoning",
       "fetchUrl": "https://developers.openai.com/api/docs/guides/reasoning.md"
-    },
-    {
-      "title": "Reasoning best practices",
-      "url": "https://developers.openai.com/api/docs/guides/reasoning-best-practices",
-      "fetchUrl": "https://developers.openai.com/api/docs/guides/reasoning-best-practices.md"
     },
     {
       "title": "Red teaming",
