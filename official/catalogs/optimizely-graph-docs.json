@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "source": "optimizely-graph-docs",
-  "revision": "dd143c290b60521818e01bc2af007bc91f39b8217bd37ed01a928418f1f2967d",
+  "revision": "5af8411ffbae8810459f6df53a3efaa46ce7a8eb916290fe7dd30debddb1c29d",
   "origin": "https://docs.optimizely.com/llms.txt",
   "skills": [],
   "docs": [],
@@ -975,6 +975,11 @@
       "title": "2025 Optimizely Graph release notes",
       "url": "https://docs.optimizely.com/graph/release-notes/2025-optimizely-graph-release-notes.md",
       "fetchUrl": "https://docs.optimizely.com/graph/release-notes/2025-optimizely-graph-release-notes.md"
+    },
+    {
+      "title": "Release notes",
+      "url": "https://docs.optimizely.com/graph/release-notes/release-notes.md",
+      "fetchUrl": "https://docs.optimizely.com/graph/release-notes/release-notes.md"
     }
   ],
   "referenceIssues": []

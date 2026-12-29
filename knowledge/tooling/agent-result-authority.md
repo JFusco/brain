@@ -6,7 +6,7 @@ aliases: ["cancelled run output", "private tool disclosure", "terminal save perm
 evidence_date: "2026-12-20"
 reviewed_at: "2026-12-20"
 applicability: "Proposed controls for integrations sharing tool endpoints or persisting agent suggestions; Grok Agents Window examples are rolling contracts, and MCP statelessness refers to revision 2026-07-28"
-provenance: "mcp-docs@e1d50996433b694beb8ce4294952e83c42a66953976c69f024e0e6b4816ac1f0; official MCP base protocol and Grok Agents Window hooks, router and TypeScript SDK references read 2026-12-20"
+provenance: "mcp-docs@e1d50996433b694beb8ce4294952e83c42a66953976c69f024e0e6b4816ac1f0; official MCP base protocol and Grok Agents Window hooks, router and TypeScript SDK references read 2026-12-20; GitHub check-run reference read 2026-12-28 for commit identity; final-record comparison proposed"
 status: "current"
 versions: []
 ---
@@ -34,6 +34,12 @@ Require an authenticated successful terminal outcome for that exact run, then re
 ### Test status independently from convincing text
 
 **Proposed practice:** feed identical content proposals through completed and cancelled terminal cases. Expect only the authorized completed case to advance the destination once. Also test failure, repeated completion, stale revision, changed recipient, an unexpected destination field and a revoked grant. Inspect actual persistence independently from the model's wording. Synthetic events test application decisions; verify live event authenticity separately.
+
+### Compare a review summary with its final record
+
+**Proposed:** When a review can authorize delivery, identify the accepted final stage for that review type. Verify the final run, revision and target before using a mutable summary. Validate both records and compare the stable finding IDs, the reported problems and their dispositions. Treat missing or unreadable evidence as unknown. Hold the decision for reconciliation when records disagree, including when a summary is empty or every finding is dismissed. GitHub's [check-run reference](https://docs.github.com/en/rest/checks/runs) illustrates separately identifiable checks tied to a commit; the choice of authoritative review record is application policy.
+
+**Proposed verification:** Keep a final record with an accepted finding and replace only the summary, first with an empty list and then with a dismissed list. Require both altered cases to fail. Include two positive controls with matching empty and matching all-dismissed records. This checks the shortcut when one record changes. Independent provenance and access controls govern whether multiple records can be changed together.
 
 ## Documented mechanisms and limits
 

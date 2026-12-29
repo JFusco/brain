@@ -29,7 +29,7 @@ aliases: ["optimizely-saas"]
   - [docs/guides/display-templates.md](https://github.com/episerver/content-js-sdk/blob/446cfe9a4c386f879cc61efe99a52a2a8553362d/docs/guides/display-templates.md).
 - **optimizely-cms-saas-docs** — link catalog of 283 pages; rolling-url; revision `fc05620e77c68bf931646256f6e470984f538ac8f3cd574be2ea4ba3f6bc2cd9`; fetched 2026-12-25.
   - [Catalog source](https://docs.optimizely.com/llms.txt); search it with `lookup --domain cms/optimizely-saas`.
-- **optimizely-graph-docs** — link catalog of 194 pages; rolling-url; revision `dd143c290b60521818e01bc2af007bc91f39b8217bd37ed01a928418f1f2967d`; fetched 2026-11-24.
+- **optimizely-graph-docs** — link catalog of 195 pages; rolling-url; revision `5af8411ffbae8810459f6df53a3efaa46ce7a8eb916290fe7dd30debddb1c29d`; fetched 2026-12-28.
   - [Catalog source](https://docs.optimizely.com/llms.txt); search it with `lookup --domain cms/optimizely-saas`.
 - [Official website](https://docs.optimizely.com/llms.txt) — pointer only: Machine-readable index retrieved; mirroring terms remain unverified.
 <!-- brain:official:end -->

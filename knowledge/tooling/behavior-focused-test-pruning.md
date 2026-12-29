@@ -36,6 +36,10 @@ Use when tests fail on harmless refactors or repeat coverage without a clear reg
 
 **Proposed audit:** temporarily capture the actual errors behind ambiguous assertions, using a local validator or reversible codemod, then replace the diagnostic code with deliberate matchers. For invalid-case tables, keep a case per meaningful guard clause even when messages coincide. Ensure fixtures pass earlier path, schema, seal and ownership checks so they reach the refusal being claimed. In an isolated authorized change, briefly remove the target clause and confirm the test fails, then restore the source exactly. This is focused mutation evidence, not permission to alter live guards. Retain critical slow tests; use [profiling and controlled clocks](node-test-performance.md) for avoidable cost.
 
+## Match the check to the reported defect
+
+**Proposed defect check:** Give the triggering input or action, the incorrect result and the expected result. Identify the assertion that would fail on the original behavior. When practical, run the same case against the original and corrected revisions and keep an unrelated passing case as a comparison. A passing empty-input check can reach the same function without exercising the failing valid-input branch. At review, explain how the cited check reaches the changed path. If the evidence stops at source inspection, state which assertion or permission is missing.
+
 ## Evidence and limits
 
 The audit and cheapest-equivalent-test rules have not been measured for defect escape. No tests were deleted or altered here, and the note authorizes no change to a consuming project's test policy. Coverage percentages or a passing suite alone do not prove redundancy; mutation testing and coverage-tool configuration remain separate scope.

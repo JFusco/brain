@@ -7,7 +7,7 @@ reviewed_at: "2026-12-20"
 status: "current"
 versions: []
 applicability: "Planning Contentstack CLI asset imports and dependent module imports; exact installed CLI release must be checked"
-provenance: "contentstack-docs@a9723d3e48877ff69356a4c1d756f529a821627cdc0e7ee28e026b4d239347dc; prior Contentstack index 4d7e54b65fe30d5c61704a2a22f9b19b91d49c345276593c93c1866ac9d12eb0; official pages read 2026-10-21; linked guides and pinned sources rechecked 2026-12-20; proposed practices, no bulk runtime validation"
+provenance: "contentstack-docs@a9723d3e48877ff69356a4c1d756f529a821627cdc0e7ee28e026b4d239347dc; prior Contentstack index 4d7e54b65fe30d5c61704a2a22f9b19b91d49c345276593c93c1866ac9d12eb0; official pages read 2026-10-21; linked guides and pinned sources rechecked 2026-12-20; proposed practices, no bulk runtime validation; CLI branch export and audit layout checked 2026-12-28; existing source-change signal retained"
 ---
 
 # Keep Contentstack import state with native concurrency
@@ -37,6 +37,12 @@ Use this when choosing a one-time CLI import or an incremental asset writer, par
 The configuration and troubleshooting guidance support native concurrency and state retention; they do not prove idempotence, duplicate avoidance, complete mappings or recovery on a particular CLI release. Check dependent references with a bounded sample before scaling.
 
 No bulk import, cloud job, throughput benchmark, organization-specific limit or unpublished rendering was validated. Frontend package versions are not CLI compatibility evidence. The browser and multipart references above were checked during the follow-up review. They do not establish a server-to-server URL-only importer. Preserve existing destination assets and ledgers while establishing how the selected tool recognizes previous work. Do not mix options from different CLI documentation tracks without checking the installed release. For editorial organization, use [asset ownership and reuse](asset-ownership-and-reuse.md).
+
+## Keep CLI branch exports separate
+
+**Documented, December 28, 2026:** [CLI troubleshooting](https://www.contentstack.com/docs/headless-cms-cli-troubleshooting/faqs) explains that CLI 1.x can place a branch export under a branch UID folder and bundle global fields in one file. CLI 2.x reads the input directory as supplied, writes branch exports directly into the chosen directory, and expects one file per global field. Pointing a 2.x import at a 1.x branch folder can bypass the directory-layout problem while leaving the global-field format incompatible. An audit fix on that incompatible input can remove fields it believes have broken references.
+
+**Proposed:** give each 2.x branch export its own empty directory. Prefer re-exporting with the intended CLI major and review the effective module tree and audit findings before writing. Preserve both the data directory and its matching backup for reconciliation. This check concerns input layout and does not establish that interrupting or repeating an upload is safe.
 
 ## Check classic asset-import reruns separately
 
