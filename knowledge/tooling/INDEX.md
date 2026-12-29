@@ -72,15 +72,15 @@ Route build configuration, test runners, component workshops, linting, package m
   - [Catalog source](https://pnpm.io/sitemap.xml); search it with `lookup --domain tooling`.
 - **turborepo-docs** — link catalog of 111 pages; rolling-url; revision `55a7c2078c10f17e10d2f8adedd776f11f2de07ed6068dfe6e2f0d197b8eb71f`; fetched 2026-12-20.
   - [Catalog source](https://turborepo.dev/llms.txt); search it with `lookup --domain tooling`.
-- **chrome-devtools-skills** — 8 skills and 11 docs at a pinned commit; default-branch; revision `82a3d7e4468ecdb07bdbb6e53fcf49a0188776f8`; fetched 2026-12-28.
-  - [a11y-debugging](https://github.com/ChromeDevTools/chrome-devtools-mcp/blob/82a3d7e4468ecdb07bdbb6e53fcf49a0188776f8/skills/a11y-debugging/SKILL.md) — reference only.
-  - [chrome-devtools](https://github.com/ChromeDevTools/chrome-devtools-mcp/blob/82a3d7e4468ecdb07bdbb6e53fcf49a0188776f8/skills/chrome-devtools/SKILL.md) — reference only.
-  - [chrome-devtools-cli](https://github.com/ChromeDevTools/chrome-devtools-mcp/blob/82a3d7e4468ecdb07bdbb6e53fcf49a0188776f8/skills/chrome-devtools-cli/SKILL.md) — reference only.
-  - [cookie-debugging](https://github.com/ChromeDevTools/chrome-devtools-mcp/blob/82a3d7e4468ecdb07bdbb6e53fcf49a0188776f8/skills/cookie-debugging/SKILL.md) — reference only.
-  - [debug-optimize-lcp](https://github.com/ChromeDevTools/chrome-devtools-mcp/blob/82a3d7e4468ecdb07bdbb6e53fcf49a0188776f8/skills/debug-optimize-lcp/SKILL.md) — reference only.
-  - [inspect-in-devtools](https://github.com/ChromeDevTools/chrome-devtools-mcp/blob/82a3d7e4468ecdb07bdbb6e53fcf49a0188776f8/skills/inspect-in-devtools/SKILL.md) — reference only.
-  - [memory-leak-debugging](https://github.com/ChromeDevTools/chrome-devtools-mcp/blob/82a3d7e4468ecdb07bdbb6e53fcf49a0188776f8/skills/memory-leak-debugging/SKILL.md) — reference only.
-  - [troubleshooting](https://github.com/ChromeDevTools/chrome-devtools-mcp/blob/82a3d7e4468ecdb07bdbb6e53fcf49a0188776f8/skills/troubleshooting/SKILL.md) — reference only.
+- **chrome-devtools-skills** — 8 skills and 11 docs at a pinned commit; default-branch; revision `c60bef609dba73193c03dae940c9dddcc22d33a9`; fetched 2026-12-29.
+  - [a11y-debugging](https://github.com/ChromeDevTools/chrome-devtools-mcp/blob/c60bef609dba73193c03dae940c9dddcc22d33a9/skills/a11y-debugging/SKILL.md) — reference only.
+  - [chrome-devtools](https://github.com/ChromeDevTools/chrome-devtools-mcp/blob/c60bef609dba73193c03dae940c9dddcc22d33a9/skills/chrome-devtools/SKILL.md) — reference only.
+  - [chrome-devtools-cli](https://github.com/ChromeDevTools/chrome-devtools-mcp/blob/c60bef609dba73193c03dae940c9dddcc22d33a9/skills/chrome-devtools-cli/SKILL.md) — reference only.
+  - [cookie-debugging](https://github.com/ChromeDevTools/chrome-devtools-mcp/blob/c60bef609dba73193c03dae940c9dddcc22d33a9/skills/cookie-debugging/SKILL.md) — reference only.
+  - [debug-optimize-lcp](https://github.com/ChromeDevTools/chrome-devtools-mcp/blob/c60bef609dba73193c03dae940c9dddcc22d33a9/skills/debug-optimize-lcp/SKILL.md) — reference only.
+  - [inspect-in-devtools](https://github.com/ChromeDevTools/chrome-devtools-mcp/blob/c60bef609dba73193c03dae940c9dddcc22d33a9/skills/inspect-in-devtools/SKILL.md) — reference only.
+  - [memory-leak-debugging](https://github.com/ChromeDevTools/chrome-devtools-mcp/blob/c60bef609dba73193c03dae940c9dddcc22d33a9/skills/memory-leak-debugging/SKILL.md) — reference only.
+  - [troubleshooting](https://github.com/ChromeDevTools/chrome-devtools-mcp/blob/c60bef609dba73193c03dae940c9dddcc22d33a9/skills/troubleshooting/SKILL.md) — reference only.
 - **agent-browser-skills** — 12 skills and 15 docs at a pinned commit; default-branch; revision `e461e8e92fc8b90d1952259f52b0351045ee6594`; fetched 2026-12-28.
   - [agent-browser](https://github.com/vercel-labs/agent-browser/blob/e461e8e92fc8b90d1952259f52b0351045ee6594/skills/agent-browser/SKILL.md) — reference only.
   - [agentcore](https://github.com/vercel-labs/agent-browser/blob/e461e8e92fc8b90d1952259f52b0351045ee6594/skill-data/agentcore/SKILL.md) — reference only.
@@ -102,7 +102,7 @@ Route build configuration, test runners, component workshops, linting, package m
   - [Catalog source](https://nodejs.org/docs/latest-v24.x/api/index.html); search it with `lookup --domain tooling`.
 - **anthropic-agent-docs** — link catalog of 209 pages; rolling-url; revision `7548cf41cbc43f113300b8d4011150fc325f56006d28c81fb7ee653e51a5ade1`; fetched 2026-12-25.
   - [Catalog source](https://platform.claude.com/llms.txt); search it with `lookup --domain tooling`.
-- **openai-agent-docs** — link catalog of 258 pages; rolling-url; revision `3bae91106e69b41a36afe27aaca224833f7c5eaf99e4294e2943c98a5c0e726b`; fetched 2026-12-25.
+- **openai-agent-docs** — link catalog of 257 pages; rolling-url; revision `92f4c310b0325339cb4f374cbae9b51f4ad53d8c1f53467cb1a94220f9708b03`; fetched 2026-12-29.
   - [Catalog source](https://developers.openai.com/api/docs/llms.txt); search it with `lookup --domain tooling`.
 - [Official website](https://resources.anthropic.com/hubfs/The-Complete-Guide-to-Building-Skill-for-Claude.pdf) — pointer only: Anthropic skill-building guide: planning, progressive disclosure, references, testing and troubleshooting. PDF is a reference pointer, not a text-fetch catalog entry; current product documentation governs loader and permission details. No PDF body is stored.
 <!-- brain:official:end -->
