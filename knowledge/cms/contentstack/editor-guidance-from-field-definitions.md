@@ -2,12 +2,12 @@
 title: "Generate editor guidance from reviewed field definitions"
 domain: "cms/contentstack"
 aliases: ["field help text", "Instruction Value", "functional specification guidance"]
-evidence_date: "2026-12-20"
-reviewed_at: "2026-12-20"
+evidence_date: "2026-12-29"
+reviewed_at: "2026-12-29"
 status: "current"
 versions: []
 applicability: "Contentstack authoring guidance and proposed CMS-neutral specification generation; target product/version and adapter behavior require verification"
-provenance: "contentstack-docs@a9723d3e48877ff69356a4c1d756f529a821627cdc0e7ee28e026b4d239347dc; prior Contentstack index 04d99e648a9c0c9cb6b94146945a2a6743a551a41d2a617bc8a758eb9e3d6291; official Academy and field-property pages read 2026-11-20 and rechecked 2026-12-20; sanitized generator proposal, no metadata deployment validated"
+provenance: "contentstack-docs@2ff591997e6180fe18c23eb516e42a142288bf804a8338d19ab0f0777f7c82d9; previous contentstack-docs revision a9723d3e48877ff69356a4c1d756f529a821627cdc0e7ee28e026b4d239347dc; prior Contentstack index 04d99e648a9c0c9cb6b94146945a2a6743a551a41d2a617bc8a758eb9e3d6291; official Academy and field-property pages read 2026-11-20 and rechecked 2026-12-20; sanitized generator proposal, no metadata deployment validated; official Academy guidance and separate instruction, help and textbox properties rechecked 2026-12-29"
 ---
 
 # Generate editor guidance from reviewed field definitions
@@ -28,6 +28,8 @@ Use this when a functional specification defines CMS fields and editors repeated
 6. **Proposed:** review guidance with field behavior changes. Reconcile editor answers into the approved definition before regeneration. Compare generated and configured text and preserve newer editor changes for reconciliation rather than overwriting them. Start with the existing generator/model-review workflow; a separate synchronization service needs a demonstrated requirement.
 
 ## Evidence and limits
+
+**Revalidated December 29, 2026.** The Academy example supports contextual field guidance. The individual product references still put instructions beneath the field and help in a tooltip, and list validation, defaults and placeholders as separate properties. No configured field, metadata deployment or editor accessibility was tested.
 
 The December 20, 2026 review of the Academy lesson and all three field references confirmed the separate presentation and validation properties. Academy language about guidance being current or visible is not a guarantee: CMS text can become stale, and tooltip-only help is neither continuously visible nor proof of accessible authoring. Do not generalize an illustrative SEO character count into a universal rule.
 
