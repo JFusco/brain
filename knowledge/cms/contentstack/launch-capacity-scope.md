@@ -3,10 +3,10 @@ title: "Confirm Launch allowance scope before consolidating sites"
 format: "playbook"
 domain: "cms/contentstack"
 aliases: ["Launch quotas", "multisite hosting capacity", "Launch entitlement"]
-evidence_date: "2026-12-20"
-reviewed_at: "2026-12-20"
+evidence_date: "2026-12-30"
+reviewed_at: "2026-12-30"
 applicability: "Contentstack Launch capacity planning; the organization's current agreement, plan and project configuration determine applicable allowances"
-provenance: "contentstack-docs@a9723d3e48877ff69356a4c1d756f529a821627cdc0e7ee28e026b4d239347dc; prior Contentstack index 1bbcba6a610fa0f5d9e5da1016725d7462d0a92c09ef754a2747f506db6abcb9; official Launch definitions page read 2026-11-09 and 2026-12-20; proposed planning recommendation, no contract or tenant validation"
+provenance: "contentstack-docs@2ff591997e6180fe18c23eb516e42a142288bf804a8338d19ab0f0777f7c82d9; previous Contentstack index a9723d3e48877ff69356a4c1d756f529a821627cdc0e7ee28e026b4d239347dc; prior Contentstack index 1bbcba6a610fa0f5d9e5da1016725d7462d0a92c09ef754a2747f506db6abcb9; official Launch definitions and Traffic Analytics API reviewed 2026-12-30; proposed planning recommendation, no contract or tenant validation"
 status: "current"
 versions: []
 ---
@@ -28,6 +28,12 @@ Use before placing multiple sites in a shared Launch project/repository or estim
 3. Resolve contradictions explicitly, such as an organization-wide allowance described alongside a per-project domain count. Obtain current terms before treating either as a capacity input.
 4. Estimate build and runtime GB-hours separately and add them for a shared allocation. Split cache hits from misses and measure bytes fetched from origin, especially after revalidation. Check request rates and timeouts separately. Verify that the intended repository, routing and project arrangement supports both sites; a capacity quotation does not establish deployment compatibility.
 5. Keep contractual scope and measured workload together in the decision record. Compare consolidation with separate projects using the same demand assumptions and operational requirements.
+
+## Match bandwidth measurements to the allowance
+
+**Documented December 30, 2026.** The [Traffic Analytics API](https://www.contentstack.com/docs/developers/apis/launch-api/traffic-analytics) summarizes requests, bandwidth and cache hits at the edge. The [Launch usage definitions](https://www.contentstack.com/docs/launch/launch-definitions-and-core-concepts) describe allowance usage in terms of transfers from origin to CDN.
+
+**Proposed.** Use edge traffic and cache-hit metrics to investigate demand. Compare the allowance against the usage figure for origin-to-CDN transfer over the matching period and scope. If only edge totals are available, keep the allowance estimate open until the applicable usage figure and definition can be confirmed.
 
 ## Evidence and limits
 
