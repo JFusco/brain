@@ -2,8 +2,7 @@ import { config } from '../platform/config.mjs';
 import { sha } from '../../leaf/hash.mjs';
 
 const escape = s => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
-export function terms() {
-  const c = config();
+export function terms(c = config()) {
   return [...new Set([...(c.clientTerms || []), ...(c.clientAliases || [])])]
     .filter(t => typeof t === 'string' && t.trim().length >= 3)
     .sort((a, b) => b.length - a.length);
@@ -22,7 +21,6 @@ export function scrub(text, list = terms()) {
     );
   return text;
 }
-export function policyHash() {
-  const c = config();
-  return sha(JSON.stringify({ version: 2, terms: terms(), scanner: c.toolchain.gitleaksVersion }));
+export function policyHash(c = config()) {
+  return sha(JSON.stringify({ version: 2, terms: terms(c), scanner: c.toolchain.gitleaksVersion }));
 }

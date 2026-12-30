@@ -8,7 +8,10 @@ import {
   showResults,
 } from '../web/brain/ui/overlays.js';
 import { confirmAction } from '../web/brain/ui/confirm.js';
-import { FixtureElement } from './memory-pairing.test.mjs';
+import { setImmediate as nextTurn } from 'node:timers/promises';
+import { reduced } from '../web/brain/model/state.js';
+import { showPanel } from '../web/brain/ui/surface-motion.js';
+import { FixtureElement } from './viewer-element.mjs';
 
 test('outside focus dismisses only the active panel without taking focus back', async t => {
   const events = {};
@@ -100,7 +103,7 @@ test('only the explicit confirmation can submit, even if a dismissed control fir
     dialog => dialog.firstElementChild.firstElementChild.click(),
     () => globalThis.window.dispatchEvent(new Event('pagehide')),
   ]) {
-    const pending = confirmAction('Forget record', 'Permanently forget?', approve);
+    const pending = confirmAction('Confirm action', 'Continue?', approve);
     const dialog = body.firstElementChild;
     const stale = dialog.firstElementChild.lastChild.lastChild;
     dismiss(dialog);
@@ -109,10 +112,48 @@ test('only the explicit confirmation can submit, even if a dismissed control fir
     assert.equal(body.children.length, 0);
     assert.equal(approve.mock.callCount(), 0);
   }
-  const pending = confirmAction('Forget record', 'Permanently forget?', approve);
+  const pending = confirmAction('Confirm action', 'Continue?', approve);
   const confirm = body.firstElementChild.firstElementChild.lastChild.lastChild;
   confirm.click();
   confirm.click();
   await pending;
   assert.equal(approve.mock.callCount(), 1);
+});
+
+test('reopening a sliding result panel preserves its new rows and cancels stale cleanup', async t => {
+  t.mock.property(reduced, 'matches', false);
+  globalThis.document = { hidden: false };
+  globalThis.getComputedStyle = () => ({ transform: 'translateX(-200px)' });
+  t.after(() => {
+    delete globalThis.document;
+    delete globalThis.getComputedStyle;
+  });
+  const animations = [];
+  const panel = Object.assign(new EventTarget(), {
+    hidden: true,
+    style: {},
+    dataset: {},
+    children: [],
+    querySelector: () => null,
+    animate() {
+      const animation = { playbackRate: 1, cancel() {} };
+      animations.push(animation);
+      return animation;
+    },
+  });
+  const cleanup = t.mock.fn();
+  showPanel(panel, true);
+  showPanel(panel, false, cleanup);
+  assert.ok(panel.inert && !panel.hidden);
+  animations.at(-1).onfinish();
+  showPanel(panel, true);
+  animations.at(-1).onfinish();
+  await nextTurn();
+  assert.ok(!panel.inert && !panel.hidden);
+  assert.equal(cleanup.mock.callCount(), 0);
+  showPanel(panel, false, cleanup);
+  animations.at(-1).onfinish();
+  await nextTurn();
+  assert.ok(panel.inert && panel.hidden);
+  assert.equal(cleanup.mock.callCount(), 1);
 });

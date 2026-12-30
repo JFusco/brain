@@ -56,3 +56,11 @@ No real hook-triggered rebuild, semantic/LLM extraction, Windows behavior or oth
 ## Corrections
 
 **2026-12-20:** The earlier wording grouped extraction and update under the same code-only option and implied checkout required a usable graph. In the linked Graphify 0.9.36 wheel, `cli.py` accepts `--code-only` for `extract` and rejects it for `update`. The checkout guard in `hooks.py` checks the output directory, so verify the graph separately.
+
+## Choose the publisher before enabling background writes
+
+**Documented, December 25, 2026:** the current [shared-team recipe](https://docs.graphify.com/cookbooks/shared-team-graph) tracks only `graph.json` and rebuilds/stages it before a commit. It explains that post-commit generation leaves an uncommitted graph and documents merge-driver registration independently of installing hooks. This differs from the broader candidate-output policy proposed above; it does not authorize tracking every generated file.
+
+The current [hook guide](https://docs.graphify.com/open-source/features/keep-the-graph-fresh) documents post-commit, post-checkout, post-merge and post-rewrite hooks. Uninstalling the hooks also removes merge-driver configuration and the Graphify attributes entry. These rolling instructions must not be read as the behavior of the separately inspected 0.9.36 release.
+
+**Proposed:** where an approved default-branch job already publishes the shared map and viewer, keep it as the sole publisher and run local previews in an isolated checkout. Register the merge driver separately if required; verify it after changing hook installation. Check the working tree after background jobs settle, not only immediately after Git returns. Match a published map to its mapped source revision before using it for unmerged local work. This extends the publication procedure above without claiming a particular checkout produced identical output or reproducing a hook experiment.

@@ -29,3 +29,11 @@ Organizing files by responsibility is an optional convention for teams that main
 ## Evidence and limits
 
 The [official theme reference](https://tailwindcss.com/docs/theme) supports utility-generating theme variables, imported CSS theme files and the `static` option. The pinned reference response was verified against its Git blob. Confirm the consuming project's installed version and contract before applying this note; it does not authorize changes there.
+
+## Check nested aliases and secondary consumers
+
+**Documented, December 25, 2026:** [referencing other variables](https://tailwindcss.com/docs/theme#referencing-other-variables) explains that `@theme inline` emits the referenced value into a utility instead of a reference to the theme alias. **Proposed:** when a subtree owns `--surface`, consider `@theme inline { --color-local: var(--surface); }` with `bg-local`. Inspect the generated declaration and compare computed backgrounds inside and outside the override, using an ordinary alias as a control. Override a theme variable directly when that is all the design requires.
+
+**Proposed:** for a second consumer reading compiled CSS, keep the required shared values in a small `@theme static` block and assert that each required variable is emitted. Compare the expected mode-dependent color-name set across themes, keeping invariant sizes separate. Remove one required override in a negative check so a fallback cannot hide the omission. Verify the consuming interface's rendered colors and sizes separately. Static variable availability does not prove an unused utility class was generated or that another consumer rendered correctly.
+
+The [static option](https://tailwindcss.com/docs/theme#generating-all-css-variables) supports variable emission. The checks above remain proposals; no compiler, browser or secondary-consumer experiment was performed for this addition.

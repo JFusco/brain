@@ -1,8 +1,10 @@
 import fs from 'node:fs';
 import path from 'node:path';
-import { walk } from '../../leaf/fs-safe.mjs';
 import { ROOT } from '../../leaf/paths.mjs';
-import { discovered, approvedMemoryHooks } from './memory-hooks.mjs';
+
+const discoveryDirectories = new Set(['.agents', '.codex', '.claude', '.cursor', '.grok']);
+export const discovered = name => discoveryDirectories.has(name.toLowerCase());
+
 // Owner-only modes that `check` (and therefore nightly `prepare`) expects for private storage.
 const PRIVATE_STORAGE = [
   ['brain.config.local.json', '0600'],
@@ -10,25 +12,20 @@ const PRIVATE_STORAGE = [
   ['inbox', '0700'],
 ];
 
-// Only approved private capture settings may appear in root discovery directories.
-export function repositoryProblems(root = ROOT, runtimeHome) {
+export function repositoryProblems(root = ROOT) {
   const issues = [];
-  const directories = fs.readdirSync(root).filter(discovered);
   const forbidden = 'Brain contains a tool-discovered directory';
-  if (!approvedMemoryHooks(root, directories, runtimeHome)) issues.push(forbidden);
-  walk(root, {
-    skip: (full, entry) => {
-      if (discovered(entry.name)) {
-        if (path.dirname(full) !== root) issues.push(forbidden);
-        return true;
-      }
-      return (
-        entry.isDirectory() &&
-        ['.git', '.state', 'inbox', 'node_modules', 'dist'].includes(entry.name)
-      );
-    },
-    file: () => false,
-  });
+  // Check names before skipping links, including dangling links. Never follow them.
+  const ignored = new Set(['.git', '.state', 'inbox', 'node_modules', 'dist']);
+  const pending = [root];
+  while (pending.length) {
+    const directory = pending.pop();
+    for (const entry of fs.readdirSync(directory, { withFileTypes: true })) {
+      if (discovered(entry.name)) issues.push(forbidden);
+      else if (entry.isDirectory() && !ignored.has(entry.name))
+        pending.push(path.join(directory, entry.name));
+    }
+  }
   for (const [name, mode] of PRIVATE_STORAGE) {
     const file = path.join(root, name);
     if (fs.existsSync(file) && fs.statSync(file).mode & 0o077)

@@ -60,6 +60,6 @@ Claude Code behavior comes from its skills and memory documentation: a `disable-
 
 Codex and Cursor locations and switches come from search results; their documentation sites were blocked in the implementing cloud session. Discovery in each tool must be confirmed on Joe's Mac. Reported Cursor caveats: `disable-model-invocation` was reported ignored for project `.agents/skills`, and Cursor reportedly does not load `~/.agents/skills`.
 
-Brain keeps tracked skill definitions under `skills/`, outside automatic discovery directories. The [local hook exception](project-memory-hook-verification.md) covers approved private settings only. Staging discovery files is still blocked.
+Brain keeps tracked skill definitions under `skills/`, outside automatic discovery directories. Brain blocks tool discovery directories and refuses staged discovery files.
 
 The [domain index update](../journal/2026-12-21-domain-navigation.md) distinguishes Figma component reuse in Frontend from image fills in Design systems before a reader chooses a search domain.

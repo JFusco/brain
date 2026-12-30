@@ -2,12 +2,12 @@
 title: "Choose CMS guidance by product and integration"
 domain: "_unsorted"
 aliases: ["CMS best practices","CMS skills","SDK guidance"]
-evidence_date: "2026-12-20"
-reviewed_at: "2026-12-20"
+evidence_date: "2026-12-29"
+reviewed_at: "2026-12-29"
 status: "current"
 versions: []
 applicability: "CMS source selection; current registry coverage does not establish API compatibility"
-provenance: "sitecore-content-sdk@db613b2a9550bb98715f86b238f6a0e847004265; contentstack-kickstart@805542b9726640e38d4fe5f9dc787ad46309662e; contentful-skills@f931baede6c1235c52c0163aee93d763dfba235d; optimizely-sdk@446cfe9a4c386f879cc61efe99a52a2a8553362d; sitecore-xp-docs@0932006aa361ecee51c6a188ff52abcd6201c6e44a58e6f0322df914e15c939e; official entry points and local matcher checked 2026-12-20; previous pins in order 53e4011b6413416a0502e68a36510f94b3f51a05, 0c9aca728b7113a6a64a2ccea2b3b448c45529fa, 356a96d740b8663e380eb2d4d65c83d173eec0d3, 90ba04cfb89be124c34e6598b3a5ff0989b36f2b, 08b5fa1d9b1bdcd8dbfc634f4b626e214b12eb21a70f96dcec5c7b86c0f07ff1"
+provenance: "sitecore-content-sdk@6de3a4bfba943a6035838ffc4d25934336154fb2; previous sitecore-content-sdk revision db613b2a9550bb98715f86b238f6a0e847004265; contentstack-kickstart@805542b9726640e38d4fe5f9dc787ad46309662e; contentful-skills@f931baede6c1235c52c0163aee93d763dfba235d; optimizely-sdk@446cfe9a4c386f879cc61efe99a52a2a8553362d; sitecore-xp-docs@0932006aa361ecee51c6a188ff52abcd6201c6e44a58e6f0322df914e15c939e; official entry points and local matcher checked 2026-12-20; previous pins in order 53e4011b6413416a0502e68a36510f94b3f51a05, 0c9aca728b7113a6a64a2ccea2b3b448c45529fa, 356a96d740b8663e380eb2d4d65c83d173eec0d3, 90ba04cfb89be124c34e6598b3a5ff0989b36f2b, 08b5fa1d9b1bdcd8dbfc634f4b626e214b12eb21a70f96dcec5c7b86c0f07ff1; current Sitecore template and matcher rechecked and Contentful Preview API exclusion confirmed 2026-12-29"
 ---
 
 # Choose CMS guidance by product and integration
@@ -33,6 +33,8 @@ For Contentful, the [pinned example](https://github.com/contentful/skills/blob/f
 Read only the relevant source sections. Keep authoring labels, model identities, SDK delivery shapes, and renderer behavior separate until evidence connects them. A source refresh is a new documentation observation, not permission to rewrite a project's content model or upgrade its packages.
 
 ## Evidence and limits
+
+**Sitecore evidence refreshed December 29, 2026.** The [current pinned overview](https://github.com/Sitecore/content-sdk/blob/6de3a4bfba943a6035838ffc4d25934336154fb2/packages/create-content-sdk-app/src/templates/nextjs-app-router-cache-components/.agents/docs/AGENTS-overview.md) still describes the selected App Router with Cache Components scaffold, including its tag-aware reads, generated component maps and revalidation endpoint. Brain's current matcher still checks the selected application's versions and layout. The Contentful Preview API still excludes Sync. The other product rows retain their earlier evidence dates.
 
 The table describes this Brain registry and matcher on the evidence date. It does not claim that every upstream skill has been technically evaluated or that all product versions are covered. The local matcher selects one application and rejects an ambiguous monorepo root; it never combines sibling dependencies. Its Content SDK 2.x/Next.js 16.x checks are a conservative local filter, not an upstream guarantee or permission to install. Confirm exact installed packages and the consuming repository's contract before application. Use `lookup --project <root> --workspace <app> --query <terms>` on demand; never infer precise compatibility from a rolling catalog or declared-only range.
 

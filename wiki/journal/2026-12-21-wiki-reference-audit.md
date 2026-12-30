@@ -15,7 +15,7 @@ Wiki integrity passed on the original 449 pages. A separate check of Markdown de
 - Forty archived plans lacked a direct journal relationship. Matched 38 entries by commit, shared topic and recorded scope. The [initial delivery](2026-10-15-automatic-knowledge-maintenance.md) and [galaxy changes](2026-10-21-galaxy-visual-refresh.md) each covered two plans. The original bodies, evidence, statuses and digests remain intact.
 - The [incremental collection](2026-10-18-incremental-collection.md) row followed the ledger insertion marker and rendered outside the table. Restored date order and placed the marker last.
 - The [maintenance topic](../topics/automatic-knowledge-maintenance.md) now leads with The Office dispatch, selection after refresh and verified publication. Grouped the dated reviews while retaining all 127 original journal destinations. Replaced retired runbooks with short histories and links to their original revisions.
-- The [index](../INDEX.md) separates publication, search, reference coverage and project maintenance. Toolchain versions point to the manifests. Viewer guidance distinguishes published knowledge, private activity and saved tasks.
+- The [index](../INDEX.md) separates publication, search, reference coverage and project maintenance. Toolchain versions point to the manifests.
 
 ## Evidence and limits
 

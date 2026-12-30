@@ -6,7 +6,7 @@ aliases: ["single writer agents", "durable agent handoff", "clean context review
 evidence_date: "2026-12-20"
 reviewed_at: "2026-12-20"
 applicability: "Proposed delivery-harness policy for shared repositories and integration checkouts; independent isolated writers require separate ownership and integration design"
-provenance: "Cognition multi-agent engineering, Anthropic workflow/research, A2A task lifecycle and AWS idempotent retry articles read 2026-11-15; direct references are not catalog registrations; scheduler, handoff, recovery and lesson-evaluation policies proposed; vendor accounts, A2A lifecycle, AWS retry guidance, Git worktrees and Anthropic evaluation guidance checked 2026-12-20"
+provenance: "Cognition multi-agent engineering, Anthropic workflow/research, A2A task lifecycle and AWS idempotent retry articles read 2026-11-15; direct references are not catalog registrations; scheduler, handoff, recovery and lesson-evaluation policies proposed; vendor accounts, A2A lifecycle, AWS retry guidance, Git worktrees and Anthropic evaluation guidance checked 2026-12-20; Git worktree and rev-parse documentation rechecked 2026-12-28 for proposed checkout-scoped grants"
 status: "current"
 versions: []
 ---
@@ -44,6 +44,12 @@ The procedures below extend the same ownership boundary to role handoffs, recove
 **Proposed:** share a recovery vocabulary and persisted budget across roles. Refresh stale read-only observations after slow prerequisite checks, then recheck authority at use. Repair report formatting against retained evidence without rerunning the underlying work. Route missing setup to its capable owner; route product defects to the developer for independent review and retest of the revised candidate.
 
 Keep scoped durable human decisions separate from short-lived observations. Refreshing a read must not reset retries, erase failures or invent approval. Changed identity, denied permission, active holds and unresolved effects remain stops. For an uncertain external action, independently reconcile against the exact saved intent; adopt confirmed evidence and retain uncertainty when proof is incomplete. Generic retry policy is not permission to resend a mutation. An explicitly authorized retry must still satisfy the endpoint's idempotency, request-identity, intent and validity-window contract.
+
+### Verify the physical checkout before reusing an access grant
+
+**Documented:** [Git worktrees](https://git-scm.com/docs/git-worktree#_details) have a per-worktree administrative directory and a shared repository directory. [Git path queries](https://git-scm.com/docs/git-rev-parse) expose the top level, the absolute Git directory and the common directory. A linked worktree's registration also points to its working tree.
+
+**Proposed:** For checkout-specific access, keep the approved registry outside the checkout. Resolve the physical root and Git directories using controlled Git settings, then compare the linked registration's path with the candidate root. Match repository and checkout grants separately. Use the current commit to bind the request to a revision. Require a fresh approval when a checkout is moved or replaced. In an isolated fixture, verify that a copied directory cannot inherit the registered checkout's grant and that a second registered worktree, a revision change and conflicting ambient Git directory variables have the expected outcomes. This checks the application's decision inside its existing trust boundary. A registry and Git metadata alone provide no isolation from a user who can modify them.
 
 ### Distinguish lesson exposure from verified improvement
 

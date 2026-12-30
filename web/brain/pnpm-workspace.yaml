@@ -1,0 +1,2 @@
+minimumReleaseAgeExclude:
+  - '@jfusco/brain-ui'

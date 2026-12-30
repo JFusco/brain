@@ -32,7 +32,7 @@ const respond = text => {
 };
 const views = segments('Example view');
 $('example-group').append(views);
-for (const name of ['Knowledge', 'Project Memory']) {
+for (const name of ['Graph', 'List']) {
   const option = button(name, () => {
     pressSegment(views, option);
     respond(name + ' selected.');
@@ -145,7 +145,7 @@ for (const name of ['title', 'heading', 'body', 'control', 'caption', 'micro']) 
   label.style.fontSize = token('text-' + name);
   sample(row, 'code', 'text-caption text-muted', size('text-' + name));
 }
-for (const name of ['tight', 'row', 'control', 'inset', 'section', 'target']) {
+for (const name of ['tight', 'row', 'control', 'inset', 'section']) {
   const row = sample($('space'), 'div', 'flex items-center gap-row text-control');
   sample(row, 'span', 'w-20', name);
   sample(row, 'span', 'h-3 rounded-sm bg-accent').style.width = token('spacing-' + name);

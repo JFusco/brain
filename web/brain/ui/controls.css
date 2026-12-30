@@ -1,5 +1,4 @@
 :root {
-  --panel-transition: var(--panel-exit);
   font-family: var(--font-sans);
   color: var(--color-ink);
   background: var(--color-canvas);
@@ -53,9 +52,6 @@ button {
   .segments > button:enabled {
     filter: none;
   }
-  header {
-    transition: background-color var(--panel-transition);
-  }
 }
 button:hover,
 button:focus-visible {
@@ -86,19 +82,16 @@ button:disabled {
   opacity: 0.55;
 }
 .action-row {
-  @apply flex min-w-0 max-w-full items-stretch justify-self-start gap-2.5;
+  @apply flex min-w-0 max-w-full flex-wrap items-stretch justify-self-start;
+  gap: var(--spacing-tight);
+  margin: var(--spacing-control) 0;
 }
 .action-row > button {
   flex: 0 1 auto;
   min-width: 0;
-  min-height: var(--spacing-target);
   text-wrap: balance;
-}
-@media (max-width: 480px) {
-  .action-row > button {
-    font-size: 0.8125rem;
-    padding-inline: 0.625rem;
-  }
+  font-size: var(--text-micro);
+  padding: 7px 9px;
 }
 .overlay-close {
   position: sticky;
@@ -118,14 +111,6 @@ button:disabled {
   border-radius: 7px;
 }
 
-.action-row.compact {
-  gap: var(--spacing-tight);
-  flex-wrap: wrap;
-  margin: var(--spacing-control) 0;
-}
-.action-row.compact > button {
-  min-height: auto;
-}
 .overlay {
   @apply rounded-panel border border-solid border-edge bg-panel shadow-overlay;
 }
@@ -141,25 +126,14 @@ button:disabled {
   @apply whitespace-nowrap border-none bg-transparent px-control py-1.75 text-muted;
 }
 .segments > button:hover,
-.segments > button:is([aria-selected='true'], [aria-pressed='true']) {
+.segments > button[aria-pressed='true'] {
   color: var(--color-selected-text);
 }
-.segments > button:is([aria-selected='false'], [aria-pressed='false']):enabled:hover {
+.segments > button[aria-pressed='false']:enabled:hover {
   background: color-mix(in srgb, var(--color-selected) 38%, transparent);
 }
 .segment-indicator {
-  position: absolute;
-  inset: 0;
-  border-radius: inherit;
-  background: var(--segment-fill, var(--color-selected));
-  transform-origin: top left;
-  pointer-events: none;
-  z-index: -1;
-}
-@media (forced-colors: active) {
-  .segment-indicator {
-    border-bottom: 3px solid Highlight;
-  }
+  @apply bui-indicator-style;
 }
 .confirmation {
   border: 0;
@@ -191,12 +165,16 @@ button:disabled {
 
 /* Keep the indicator inset even when the selected option is truncated. */
 select {
-  appearance: none;
-  padding-inline-end: 38px;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5 6 6.5 11 1.5' fill='none' stroke='%239fc7da' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
-  background-position: right 14px center;
+  @apply pe-bui-control-end appearance-none;
+  background-origin: border-box;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='m7 10 5 5 5-5' fill='none' stroke='%239fc7da' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  background-position: right var(--spacing-bui-chevron-inset) center;
   background-repeat: no-repeat;
-  background-size: 12px 8px;
+  background-size: var(--spacing-bui-control-icon) var(--spacing-bui-control-icon);
+}
+[dir='rtl'] select,
+select[dir='rtl'] {
+  background-position: left var(--spacing-bui-chevron-inset) center;
 }
 @media (forced-colors: active) {
   select {

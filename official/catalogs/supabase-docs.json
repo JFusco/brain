@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "source": "supabase-docs",
-  "revision": "4834e71417416d08b0d19480d51b556dd58374b4ff80492b60acf4ac966990b1",
+  "revision": "763c163e33ab105a26dd99c3f54a3e29987a7eb9d9ad1b16103e62ce0ac1f8e1",
   "origin": "https://supabase.com/docs/sitemap.xml",
   "skills": [],
   "docs": [],
@@ -52,6 +52,11 @@
       "fetchUrl": "https://supabase.com/docs/guides/api/rest/client-libs.md"
     },
     {
+      "title": "rest / generating csharp types",
+      "url": "https://supabase.com/docs/guides/api/rest/generating-csharp-types",
+      "fetchUrl": "https://supabase.com/docs/guides/api/rest/generating-csharp-types.md"
+    },
+    {
       "title": "rest / generating python types",
       "url": "https://supabase.com/docs/guides/api/rest/generating-python-types",
       "fetchUrl": "https://supabase.com/docs/guides/api/rest/generating-python-types.md"
@@ -95,6 +100,11 @@
       "title": "auth / architecture",
       "url": "https://supabase.com/docs/guides/auth/architecture",
       "fetchUrl": "https://supabase.com/docs/guides/auth/architecture.md"
+    },
+    {
+      "title": "auth / aspnet core",
+      "url": "https://supabase.com/docs/guides/auth/aspnet-core",
+      "fetchUrl": "https://supabase.com/docs/guides/auth/aspnet-core.md"
     },
     {
       "title": "auth / audit logs",

@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "source": "optimizely-cms-saas-docs",
-  "revision": "7c7338f6e661f13cddf64aa2af9a754c099c76c859c9634a7a4cf4c4ea85ff1c",
+  "revision": "fc05620e77c68bf931646256f6e470984f538ac8f3cd574be2ea4ba3f6bc2cd9",
   "origin": "https://docs.optimizely.com/llms.txt",
   "skills": [],
   "docs": [],
@@ -1115,6 +1115,11 @@
       "title": "Get started with CMS (SaaS)",
       "url": "https://docs.optimizely.com/cms-saas/docs/get-started-with-cms-saas.md",
       "fetchUrl": "https://docs.optimizely.com/cms-saas/docs/get-started-with-cms-saas.md"
+    },
+    {
+      "title": "Get started with Mark in CMS (SaaS)",
+      "url": "https://docs.optimizely.com/cms-saas/docs/get-started-with-mark-in-cms-saas.md",
+      "fetchUrl": "https://docs.optimizely.com/cms-saas/docs/get-started-with-mark-in-cms-saas.md"
     },
     {
       "title": "Get started with Visual Builder",

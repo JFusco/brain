@@ -3,10 +3,10 @@ title: "Measure prompt-cache reuse across headless stages"
 format: "playbook"
 domain: "tooling"
 aliases: ["Claude headless cache", "prompt cache lineage", "cache token telemetry"]
-evidence_date: "2026-12-20"
-reviewed_at: "2026-12-20"
+evidence_date: "2026-12-25"
+reviewed_at: "2026-12-25"
 applicability: "Claude Code headless stages and Claude API caching; rolling CLI/billing/TTL controls must be checked for the deployed version and provider"
-provenance: "anthropic-agent-docs@4ac58082056f32ca2d559b2452e67f9f185f48fb477fdac3bb1e517e9890358b; prior anthropic-agent-docs revision d5a6f4f8ba427b778bfb000c15d3f2fc17c46c2aef3ec33f455c36cffac532cd; official Claude Code and Claude API prompt-caching pages read 2026-11-06; telemetry/reordering practice proposed; Claude Code cache controls and Claude API prefix and usage guidance rechecked 2026-12-20"
+provenance: "anthropic-agent-docs@7548cf41cbc43f113300b8d4011150fc325f56006d28c81fb7ee653e51a5ade1; prior anthropic-agent-docs revision d5a6f4f8ba427b778bfb000c15d3f2fc17c46c2aef3ec33f455c36cffac532cd; official Claude Code and Claude API prompt-caching pages read 2026-11-06; telemetry/reordering practice proposed; Claude Code cache controls and Claude API prefix and usage guidance rechecked 2026-12-20; Code bucket controls, startup scope, API prefix ordering, usage and TTL timing checked 2026-12-25"
 status: "current"
 versions: []
 ---
@@ -36,3 +36,7 @@ Use when a harness starts a new headless process for each stage and expects prom
 ## Evidence and limits
 
 No CLI process, cache experiment or billing comparison was run. This note does not establish cache behavior for Codex or other providers, nor enlarge the model context window.
+
+## Measure expiry from request start
+
+**Documented, December 25, 2026:** the [API cache guide](https://platform.claude.com/docs/en/build-with-claude/prompt-caching#when-does-the-cache-lifetime-start) measures lifetime from the start of the request that writes or reads the entry. Response generation consumes part of that interval. **Proposed:** record request start, response completion and the next request start separately. A short pause after a long response can still miss the cache. Compare the effective TTL and actual read counters before attributing the miss to a process restart. No timing or billing experiment was run.

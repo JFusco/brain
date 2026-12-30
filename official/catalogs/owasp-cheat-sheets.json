@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "source": "owasp-cheat-sheets",
-  "revision": "c586a5a0c8244e337ae2c2cea0dccc449448d0e05b283a3d290eac71b6464d45",
+  "revision": "c90fbc0e1637a841d007ed510e9168cceffea75c2884806c2881ecdc9f48a23f",
   "origin": "https://cheatsheetseries.owasp.org/sitemap.xml",
   "skills": [],
   "docs": [],
@@ -440,6 +440,11 @@
       "title": "cheatsheets / OAuth2_Cheat_Sheet.html",
       "url": "https://cheatsheetseries.owasp.org/cheatsheets/OAuth2_Cheat_Sheet.html",
       "fetchUrl": "https://cheatsheetseries.owasp.org/cheatsheets/OAuth2_Cheat_Sheet.html"
+    },
+    {
+      "title": "cheatsheets / Observability_and_Telemetry_Pipeline_Security_Cheat_Sheet.html",
+      "url": "https://cheatsheetseries.owasp.org/cheatsheets/Observability_and_Telemetry_Pipeline_Security_Cheat_Sheet.html",
+      "fetchUrl": "https://cheatsheetseries.owasp.org/cheatsheets/Observability_and_Telemetry_Pipeline_Security_Cheat_Sheet.html"
     },
     {
       "title": "cheatsheets / OS_Command_Injection_Defense_Cheat_Sheet.html",

@@ -5,8 +5,8 @@ domain: "databases"
 aliases: ["SQLite synchronous FULL", "node sqlite defaults", "BEGIN IMMEDIATE", "SQLite optimize"]
 evidence_date: "2026-12-20"
 reviewed_at: "2026-12-20"
-applicability: "SQLite WAL services and binding changes; Node API details checked against 24.14.0, not every Node build"
-provenance: "sqlite-docs@5e088b54752be53171f0b74a47b65d630245b14643436b96b97a1d7f840703cb; nodejs-24-docs@ff36dfdb2741f2c837d57f053c8439266912fb7e2bf91afc9b4a36d23352ec42; SQLite official pages, Node 24.14.0 API source and better-sqlite3 performance guide read 2026-11-06; practices proposed; diagnostic transaction boundary checked against SQLite transactions and Node 24.14.0 isTransaction documentation on 2026-12-16; SQLite transaction, durability and planner guides, Node 24.14.0 release docs and better-sqlite3 performance guide rechecked 2026-12-20"
+applicability: "SQLite WAL contention, attached-file rollback recovery and binding changes. Node API details apply to the cited 24.14.0 source."
+provenance: "sqlite-docs@5e088b54752be53171f0b74a47b65d630245b14643436b96b97a1d7f840703cb; nodejs-24-docs@ff36dfdb2741f2c837d57f053c8439266912fb7e2bf91afc9b4a36d23352ec42; SQLite official pages, Node 24.14.0 API source and better-sqlite3 performance guide read 2026-11-06; practices proposed; diagnostic transaction boundary checked against SQLite transactions and Node 24.14.0 isTransaction documentation on 2026-12-16; SQLite transaction, durability and planner guides, Node 24.14.0 release docs and better-sqlite3 performance guide rechecked 2026-12-20; SQLite WAL and ATTACH read 2026-12-28 for proposed two-process checks"
 status: "current"
 versions: []
 ---
@@ -36,6 +36,14 @@ Distinguish a refused reservation before work begins from a later error after ef
 ## Where guidance differs
 
 **Documented:** [SQLite recommends `PRAGMA optimize=0x10002` on opening long-lived connections](https://sqlite.org/pragma.html#pragma_optimize), then `PRAGMA optimize` periodically. For short-lived connections the guide recommends `PRAGMA optimize` just before close. For both connection lifetimes, SQLite recommends `PRAGMA optimize` after schema changes, especially `CREATE INDEX`.
+
+## Exercise contention and attached-file recovery
+
+**Documented:** [WAL](https://sqlite.org/wal.html) allows concurrent readers and one writer at a time. All participating processes must run on the same host with storage that supports SQLite's shared-memory coordination. WAL gives transaction atomicity within each attached file. For a transaction that needs crash atomicity across [attached databases](https://sqlite.org/lang_attach.html), use a file-backed main database and file-backed rollback journals with synchronization enabled for every updated database. The [super-journal requirements](https://sqlite.org/tempfiles.html#super_journal_files) exclude databases using `journal_mode` of `OFF`, `MEMORY` or `WAL`, or `synchronous=OFF`. **Proposed:** read back these settings per database and validate the storage's synchronization behavior before relying on cross-file recovery.
+
+**Documented:** SQLite lists the [WAL-reset fix](https://sqlite.org/wal.html#the_wal_reset_bug) in 3.51.3 and later, with backports in 3.50.7 and 3.44.6. The upstream [Node 24.14.0 source](https://raw.githubusercontent.com/nodejs/node/v24.14.0/deps/sqlite/sqlite3.h) bundles SQLite 3.51.2. The Node reference above establishes binding API behavior. **Proposed:** verify the linked SQLite version and build provenance to establish that the runtime includes the fix before using the concurrent WAL procedure.
+
+**Proposed:** Test separate processes when the deployment uses separate tool servers. Hold an uncommitted write, check the view from the second process, and observe writes with both short and long overlap. Bound waits and classify a busy result according to whether the operation is safe to try again. Compare stable request identity and content before retrying. Test a failed operation or writer exit by reopening and verifying the last committed state. For generation-based updates, race two conditional writes against the same generation and assert one winner. A disposable process-exit fixture covers a different failure from host power loss during a multi-file commit.
 
 ## Evidence and limits
 

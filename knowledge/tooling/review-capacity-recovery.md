@@ -3,10 +3,10 @@ title: "Separate review transport and context capacity failures"
 format: "playbook"
 domain: "tooling"
 aliases: ["input_too_large", "prompt_too_long", "file-reference transport", "resumed review context"]
-evidence_date: "2026-12-20"
-reviewed_at: "2026-12-20"
+evidence_date: "2026-12-25"
+reviewed_at: "2026-12-25"
 applicability: "Proposed recovery for CLI review harnesses; check model context and transport limits on their respective surfaces"
-provenance: "anthropic-agent-docs@4ac58082056f32ca2d559b2452e67f9f185f48fb477fdac3bb1e517e9890358b; official context-window and model-overview pages re-read 2026-12-20"
+provenance: "anthropic-agent-docs@7548cf41cbc43f113300b8d4011150fc325f56006d28c81fb7ee653e51a5ade1; official context-window and model-overview pages re-read 2026-12-20; model overview and context windows checked 2026-12-25; capacity, cached-prefix accounting, thinking retention and overflow distinctions remain supported"
 status: "current"
 versions: []
 ---

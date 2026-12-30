@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "source": "pnpm-docs",
-  "revision": "ae2601f687a15085333e94128231b69de10a4afa8af785e7a3c5d26933de13fd",
+  "revision": "75e6a60e5101e76e8ec14b4dd4a16c025f514484e2d291b42715baceca1ca83f",
   "origin": "https://pnpm.io/sitemap.xml",
   "skills": [],
   "docs": [],
@@ -725,6 +725,11 @@
       "title": "pnpr / endpoints",
       "url": "https://pnpm.io/pnpr/endpoints",
       "fetchUrl": "https://pnpm.io/pnpr/endpoints"
+    },
+    {
+      "title": "pnpr / file mirrors",
+      "url": "https://pnpm.io/pnpr/file-mirrors",
+      "fetchUrl": "https://pnpm.io/pnpr/file-mirrors"
     },
     {
       "title": "pnpr / identity",

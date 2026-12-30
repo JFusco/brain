@@ -1,20 +1,22 @@
 {
   "name": "local-visual-brain",
-  "packageManager": "pnpm@12.29.0",
+  "packageManager": "pnpm@12.30.1",
   "private": true,
   "type": "module",
   "scripts": {
     "build": "vite build"
   },
   "dependencies": {
-    "3d-force-graph": "1.80.3",
-    "marked": "18.4.1",
+    "3d-force-graph": "1.81.5",
+    "marked": "18.4.2",
     "motion": "15.0.3",
-    "three": "0.187.0"
+    "three": "0.188.0"
   },
   "devDependencies": {
+    "@jfusco/brain-ui": "0.4.0",
     "@tailwindcss/vite": "4.3.5",
+    "js-yaml": "4.3.3",
     "tailwindcss": "4.3.5",
-    "vite": "8.4.3"
+    "vite": "8.4.5"
   }
 }

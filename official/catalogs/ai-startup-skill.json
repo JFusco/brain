@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
   "source": "ai-startup-skill",
-  "revision": "d36ea47175f5c200ef0fccd4687c1acd00d1d894",
-  "origin": "https://github.com/vercel-labs/ai-startup/tree/d36ea47175f5c200ef0fccd4687c1acd00d1d894/",
+  "revision": "abf146b8689e3e5bf228aaab315bc5266499309b",
+  "origin": "https://github.com/vercel-labs/ai-startup/tree/abf146b8689e3e5bf228aaab315bc5266499309b/",
   "skills": [
     {
       "id": "ai-startup-skill/ai-startup",
@@ -13,39 +13,39 @@
       "installable": false,
       "policy": "reference-only",
       "preferred": false,
-      "url": "https://github.com/vercel-labs/ai-startup/blob/d36ea47175f5c200ef0fccd4687c1acd00d1d894/skills/ai-startup/SKILL.md",
-      "fetchUrl": "https://raw.githubusercontent.com/vercel-labs/ai-startup/d36ea47175f5c200ef0fccd4687c1acd00d1d894/skills/ai-startup/SKILL.md",
-      "gitBlobSha": "0757d709cc74d98d153ef24b99b4cf32235f5fd8"
+      "url": "https://github.com/vercel-labs/ai-startup/blob/abf146b8689e3e5bf228aaab315bc5266499309b/skills/ai-startup/SKILL.md",
+      "fetchUrl": "https://raw.githubusercontent.com/vercel-labs/ai-startup/abf146b8689e3e5bf228aaab315bc5266499309b/skills/ai-startup/SKILL.md",
+      "gitBlobSha": "5d0998b49ef582b11fe76ceaf47570cd5d3ffcc8"
     }
   ],
   "docs": [
     {
       "path": "README.md",
       "title": "ai-startup",
-      "url": "https://github.com/vercel-labs/ai-startup/blob/d36ea47175f5c200ef0fccd4687c1acd00d1d894/README.md",
-      "fetchUrl": "https://raw.githubusercontent.com/vercel-labs/ai-startup/d36ea47175f5c200ef0fccd4687c1acd00d1d894/README.md",
+      "url": "https://github.com/vercel-labs/ai-startup/blob/abf146b8689e3e5bf228aaab315bc5266499309b/README.md",
+      "fetchUrl": "https://raw.githubusercontent.com/vercel-labs/ai-startup/abf146b8689e3e5bf228aaab315bc5266499309b/README.md",
       "gitBlobSha": "b68e20e2a09583a6e55be66ddf9195957d79823e"
     },
     {
       "path": "skills/ai-startup/references/catalog.md",
       "title": "ai-startup catalog",
-      "url": "https://github.com/vercel-labs/ai-startup/blob/d36ea47175f5c200ef0fccd4687c1acd00d1d894/skills/ai-startup/references/catalog.md",
-      "fetchUrl": "https://raw.githubusercontent.com/vercel-labs/ai-startup/d36ea47175f5c200ef0fccd4687c1acd00d1d894/skills/ai-startup/references/catalog.md",
-      "gitBlobSha": "f149bc11c295ffe7c1d5939f0cc831e963cb5555"
+      "url": "https://github.com/vercel-labs/ai-startup/blob/abf146b8689e3e5bf228aaab315bc5266499309b/skills/ai-startup/references/catalog.md",
+      "fetchUrl": "https://raw.githubusercontent.com/vercel-labs/ai-startup/abf146b8689e3e5bf228aaab315bc5266499309b/skills/ai-startup/references/catalog.md",
+      "gitBlobSha": "392c4f2d349a396a5299ee5f770e6b9dea617df3"
     },
     {
       "path": "skills/ai-startup/references/setup-steps.md",
       "title": "Agent-led setup",
-      "url": "https://github.com/vercel-labs/ai-startup/blob/d36ea47175f5c200ef0fccd4687c1acd00d1d894/skills/ai-startup/references/setup-steps.md",
-      "fetchUrl": "https://raw.githubusercontent.com/vercel-labs/ai-startup/d36ea47175f5c200ef0fccd4687c1acd00d1d894/skills/ai-startup/references/setup-steps.md",
-      "gitBlobSha": "1ef5d9fd0804f79d76e93cfc86b8f90daa2c58c9"
+      "url": "https://github.com/vercel-labs/ai-startup/blob/abf146b8689e3e5bf228aaab315bc5266499309b/skills/ai-startup/references/setup-steps.md",
+      "fetchUrl": "https://raw.githubusercontent.com/vercel-labs/ai-startup/abf146b8689e3e5bf228aaab315bc5266499309b/skills/ai-startup/references/setup-steps.md",
+      "gitBlobSha": "7936b497f01616714a27c53f9f1e676f0750a41c"
     },
     {
       "path": "skills/ai-startup/references/troubleshooting.md",
       "title": "Troubleshooting",
-      "url": "https://github.com/vercel-labs/ai-startup/blob/d36ea47175f5c200ef0fccd4687c1acd00d1d894/skills/ai-startup/references/troubleshooting.md",
-      "fetchUrl": "https://raw.githubusercontent.com/vercel-labs/ai-startup/d36ea47175f5c200ef0fccd4687c1acd00d1d894/skills/ai-startup/references/troubleshooting.md",
-      "gitBlobSha": "c820fd10fc9119aa6041d6f34867ce385bfa1cae"
+      "url": "https://github.com/vercel-labs/ai-startup/blob/abf146b8689e3e5bf228aaab315bc5266499309b/skills/ai-startup/references/troubleshooting.md",
+      "fetchUrl": "https://raw.githubusercontent.com/vercel-labs/ai-startup/abf146b8689e3e5bf228aaab315bc5266499309b/skills/ai-startup/references/troubleshooting.md",
+      "gitBlobSha": "ceaefb045ecb581ec0e9f72ff296a5c8ab59d7d4"
     }
   ],
   "pages": [],
