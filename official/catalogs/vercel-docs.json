@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "source": "vercel-docs",
-  "revision": "a7c31a2c5ce3593c653a5d5015e3124f4dc0a999f7d6641d0fead6c0318b01ea",
+  "revision": "b31fc4afafedec306d534808a357b4207437cfa0ebabb220409e3b585411dc23",
   "origin": "https://vercel.com/docs/sitemap.md",
   "skills": [],
   "docs": [],
@@ -3097,6 +3097,11 @@
       "fetchUrl": "https://vercel.com/docs/board/guides/bring-your-own-postgres.md"
     },
     {
+      "title": "Connect Muse, Instinct, Dot, Duet, and Grok Bot with Vercel Board",
+      "url": "https://vercel.com/docs/board/guides/personal-agents",
+      "fetchUrl": "https://vercel.com/docs/board/guides/personal-agents.md"
+    },
+    {
       "title": "Vercel Board JavaScript SDK Reference",
       "url": "https://vercel.com/docs/board/sdk",
       "fetchUrl": "https://vercel.com/docs/board/sdk.md"
@@ -3820,6 +3825,11 @@
       "title": "vercel remove",
       "url": "https://vercel.com/docs/cli/remove",
       "fetchUrl": "https://vercel.com/docs/cli/remove.md"
+    },
+    {
+      "title": "vercel reviews",
+      "url": "https://vercel.com/docs/cli/reviews",
+      "fetchUrl": "https://vercel.com/docs/cli/reviews.md"
     },
     {
       "title": "vercel rollback",
@@ -7940,6 +7950,11 @@
       "title": "Get an Alias",
       "url": "https://vercel.com/docs/rest-api/aliases/get-an-alias",
       "fetchUrl": "https://vercel.com/docs/rest-api/aliases/get-an-alias.md"
+    },
+    {
+      "title": "Get the shareable links for a URL",
+      "url": "https://vercel.com/docs/rest-api/aliases/get-the-shareable-links-for-a-url",
+      "fetchUrl": "https://vercel.com/docs/rest-api/aliases/get-the-shareable-links-for-a-url.md"
     },
     {
       "title": "List aliases",

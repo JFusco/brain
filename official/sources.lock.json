@@ -2,10 +2,10 @@
   "schemaVersion": 2,
   "sources": {
     "sitecore-content-sdk": {
-      "revision": "6de3a4bfba943a6035838ffc4d25934336154fb2",
-      "fetchedAt": "2026-12-29T22:07:02.544Z",
+      "revision": "c7b9e3659482ffdfc47abd08a71d59bc71443160",
+      "fetchedAt": "2026-12-30T22:03:34.368Z",
       "track": "default-branch",
-      "catalogSha256": "94fd81af65e1c36b3e32a810c77dc46f859aac3ede9c32187d1627299e0a0651"
+      "catalogSha256": "617d109329799020d875a82c4e79527aa2ed95b2bb7ef56fc3ce4fbce54d603c"
     },
     "contentstack-kickstart": {
       "revision": "805542b9726640e38d4fe5f9dc787ad46309662e",
@@ -50,10 +50,10 @@
       "catalogSha256": "a03215f816e8ed573114594350555ac0c8c41d8e8aabe4282e355d5cf44a7c74"
     },
     "vercel-docs": {
-      "revision": "a7c31a2c5ce3593c653a5d5015e3124f4dc0a999f7d6641d0fead6c0318b01ea",
-      "fetchedAt": "2026-12-28T22:07:53.307Z",
+      "revision": "b31fc4afafedec306d534808a357b4207437cfa0ebabb220409e3b585411dc23",
+      "fetchedAt": "2026-12-30T22:03:51.811Z",
       "track": "rolling-url",
-      "catalogSha256": "2d9911ea34101544fca343f5b6506da9584b460964fb4057583e4d4818bc2fdf"
+      "catalogSha256": "2ad669950512a314a91bf02539fd1b6382f17f7a34c0bd52ef114717e87a911c"
     },
     "contentstack-docs": {
       "revision": "2ff591997e6180fe18c23eb516e42a142288bf804a8338d19ab0f0777f7c82d9",
@@ -296,10 +296,10 @@
       "catalogSha256": "335aa5dedc1c553d3b68bcead3f1f71964959334a8b6a2b0ab58b0a8db0bad1e"
     },
     "chrome-devtools-skills": {
-      "revision": "c60bef609dba73193c03dae940c9dddcc22d33a9",
-      "fetchedAt": "2026-12-29T22:09:07.638Z",
+      "revision": "c8b74b6ef217e6471ead2cb8eeb490b365ad89ae",
+      "fetchedAt": "2026-12-30T22:05:18.184Z",
       "track": "default-branch",
-      "catalogSha256": "905f92d9b2d8e2f5e6a839edce34cc39dd60e7d75e90db55a66674d3371472b6"
+      "catalogSha256": "4049c530c6cca72bae76919dd84f6bffc399849cfa98933ff2a3dfccc3d50c1b"
     },
     "ai-startup-skill": {
       "revision": "abf146b8689e3e5bf228aaab315bc5266499309b",
@@ -308,10 +308,10 @@
       "catalogSha256": "e55ccaffe6586fce92027d085e7a611dbdd75472bbfe25b908075b6dbca6cec0"
     },
     "agent-browser-skills": {
-      "revision": "e461e8e92fc8b90d1952259f52b0351045ee6594",
-      "fetchedAt": "2026-12-28T22:09:47.766Z",
+      "revision": "e8d8cd2531f4b945c2d442b23cdadad7f80d3b80",
+      "fetchedAt": "2026-12-30T22:05:23.317Z",
       "track": "default-branch",
-      "catalogSha256": "db561c579ffe3dcf3bc9ff55b62603b3faac0b3f4cc175f417fa28ae9ce96efb"
+      "catalogSha256": "e3bc43d5105ca8b3bf9ba6d307e826d1be9b9b07d357dd3f6ca49be7ae4310de"
     },
     "agent-skills-docs": {
       "revision": "c559c83aa7aab907d45f60db66e0656c40ad908ea412d9bb9647b2bda197e798",
