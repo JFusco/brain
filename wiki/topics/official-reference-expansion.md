@@ -170,3 +170,7 @@ The [registration](../journal/2026-10-27-openai-agent-guidance.md) led to separa
 ## Restore Optimizely product catalogs
 
 [Issue 708](https://github.com/JFusco/brain/issues/708) requires the published Optimizely directory to list every configured product section. The loader visits only the registered API, documentation and release-note indexes. Any missing or empty section blocks replacement of that product catalog. See the [section index repair](../journal/2026-12-21-optimizely-section-indexes.md).
+
+## Experimental ai-startup CLI
+
+The [ai-startup registration](../journal/2026-12-21-ai-startup.md) limits Tooling coverage to the root README and the reference-only skill directory. Match the generated project and CLI revision before consulting it.

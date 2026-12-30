@@ -1318,6 +1318,29 @@
       "applicability": "Official Chrome DevTools MCP and CLI skills and supporting references. Match the installed chrome-devtools-mcp and Chrome versions; skills describe version-specific tools. Reference-only: cataloging does not install skills, connect a browser or establish accessibility conformance."
     },
     {
+      "id": "ai-startup-skill",
+      "vendor": "vercel-labs",
+      "domains": [
+        "tooling"
+      ],
+      "kind": "repository",
+      "repository": "vercel-labs/ai-startup",
+      "track": "default-branch",
+      "paths": [
+        {
+          "prefix": "skills/ai-startup/"
+        },
+        {
+          "exact": "README.md"
+        }
+      ],
+      "license": "Apache-2.0",
+      "skillRoot": "skills/",
+      "installPolicy": "reference-only",
+      "preferred": false,
+      "applicability": "For the ai-startup CLI and Next.js applications generated with its Eve template. Match the CLI and template revision before use. Reference only. No installation, scaffolding, account access or deployment is authorized."
+    },
+    {
       "id": "agent-browser-skills",
       "vendor": "vercel-labs",
       "domains": [

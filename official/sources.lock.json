@@ -301,6 +301,12 @@
       "track": "default-branch",
       "catalogSha256": "905f92d9b2d8e2f5e6a839edce34cc39dd60e7d75e90db55a66674d3371472b6"
     },
+    "ai-startup-skill": {
+      "revision": "abf146b8689e3e5bf228aaab315bc5266499309b",
+      "fetchedAt": "2026-12-30T14:34:17.944Z",
+      "track": "default-branch",
+      "catalogSha256": "e55ccaffe6586fce92027d085e7a611dbdd75472bbfe25b908075b6dbca6cec0"
+    },
     "agent-browser-skills": {
       "revision": "e461e8e92fc8b90d1952259f52b0351045ee6594",
       "fetchedAt": "2026-12-28T22:09:47.766Z",

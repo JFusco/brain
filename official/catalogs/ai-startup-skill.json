@@ -1,0 +1,110 @@
+{
+  "schemaVersion": 1,
+  "source": "ai-startup-skill",
+  "revision": "abf146b8689e3e5bf228aaab315bc5266499309b",
+  "origin": "https://github.com/vercel-labs/ai-startup/tree/abf146b8689e3e5bf228aaab315bc5266499309b/",
+  "skills": [
+    {
+      "id": "ai-startup-skill/ai-startup",
+      "name": "ai-startup",
+      "declaredName": "ai-startup",
+      "description": ">-",
+      "directory": "skills/ai-startup",
+      "installable": false,
+      "policy": "reference-only",
+      "preferred": false,
+      "url": "https://github.com/vercel-labs/ai-startup/blob/abf146b8689e3e5bf228aaab315bc5266499309b/skills/ai-startup/SKILL.md",
+      "fetchUrl": "https://raw.githubusercontent.com/vercel-labs/ai-startup/abf146b8689e3e5bf228aaab315bc5266499309b/skills/ai-startup/SKILL.md",
+      "gitBlobSha": "5d0998b49ef582b11fe76ceaf47570cd5d3ffcc8"
+    }
+  ],
+  "docs": [
+    {
+      "path": "README.md",
+      "title": "ai-startup",
+      "url": "https://github.com/vercel-labs/ai-startup/blob/abf146b8689e3e5bf228aaab315bc5266499309b/README.md",
+      "fetchUrl": "https://raw.githubusercontent.com/vercel-labs/ai-startup/abf146b8689e3e5bf228aaab315bc5266499309b/README.md",
+      "gitBlobSha": "b68e20e2a09583a6e55be66ddf9195957d79823e"
+    },
+    {
+      "path": "skills/ai-startup/references/catalog.md",
+      "title": "ai-startup catalog",
+      "url": "https://github.com/vercel-labs/ai-startup/blob/abf146b8689e3e5bf228aaab315bc5266499309b/skills/ai-startup/references/catalog.md",
+      "fetchUrl": "https://raw.githubusercontent.com/vercel-labs/ai-startup/abf146b8689e3e5bf228aaab315bc5266499309b/skills/ai-startup/references/catalog.md",
+      "gitBlobSha": "392c4f2d349a396a5299ee5f770e6b9dea617df3"
+    },
+    {
+      "path": "skills/ai-startup/references/setup-steps.md",
+      "title": "Agent-led setup",
+      "url": "https://github.com/vercel-labs/ai-startup/blob/abf146b8689e3e5bf228aaab315bc5266499309b/skills/ai-startup/references/setup-steps.md",
+      "fetchUrl": "https://raw.githubusercontent.com/vercel-labs/ai-startup/abf146b8689e3e5bf228aaab315bc5266499309b/skills/ai-startup/references/setup-steps.md",
+      "gitBlobSha": "7936b497f01616714a27c53f9f1e676f0750a41c"
+    },
+    {
+      "path": "skills/ai-startup/references/troubleshooting.md",
+      "title": "Troubleshooting",
+      "url": "https://github.com/vercel-labs/ai-startup/blob/abf146b8689e3e5bf228aaab315bc5266499309b/skills/ai-startup/references/troubleshooting.md",
+      "fetchUrl": "https://raw.githubusercontent.com/vercel-labs/ai-startup/abf146b8689e3e5bf228aaab315bc5266499309b/skills/ai-startup/references/troubleshooting.md",
+      "gitBlobSha": "ceaefb045ecb581ec0e9f72ff296a5c8ab59d7d4"
+    }
+  ],
+  "pages": [],
+  "referenceIssues": [
+    {
+      "from": "README.md",
+      "target": "docs/ai-startup.gif"
+    },
+    {
+      "from": "README.md",
+      "target": "apps/web/public/docs/quick-start.md"
+    },
+    {
+      "from": "README.md",
+      "target": "apps/web/public/docs/commands.md"
+    },
+    {
+      "from": "README.md",
+      "target": "apps/web/public/docs/workspaces.md"
+    },
+    {
+      "from": "README.md",
+      "target": "apps/web/public/docs/features.md"
+    },
+    {
+      "from": "README.md",
+      "target": "apps/web/public/docs/setup.md"
+    },
+    {
+      "from": "README.md",
+      "target": "apps/web/public/docs/doctor.md"
+    },
+    {
+      "from": "README.md",
+      "target": "apps/web/public/docs/add.md"
+    },
+    {
+      "from": "README.md",
+      "target": "apps/web/public/docs/connections.md"
+    },
+    {
+      "from": "README.md",
+      "target": "apps/web/public/docs/eve.md"
+    },
+    {
+      "from": "README.md",
+      "target": "apps/web/public/docs/agents.md"
+    },
+    {
+      "from": "README.md",
+      "target": "CONTRIBUTING.md"
+    },
+    {
+      "from": "README.md",
+      "target": "examples/reference-app"
+    },
+    {
+      "from": "README.md",
+      "target": "apps/web"
+    }
+  ]
+}
