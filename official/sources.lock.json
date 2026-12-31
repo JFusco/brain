@@ -20,10 +20,10 @@
       "catalogSha256": "3b973039216033c15e7dcc72f19bda6d23ecc3f12adcc1dcf11345f9b1369942"
     },
     "vercel-plugin": {
-      "revision": "91808e7066a7d1e6c495bb64e30dbee8566e9ec6",
-      "fetchedAt": "2026-12-29T22:07:11.714Z",
+      "revision": "74e3ab1de83165a5d2e2b87c9dcd84bf1837ada9",
+      "fetchedAt": "2026-12-31T22:05:23.332Z",
       "track": "default-branch",
-      "catalogSha256": "86a4c6d4356844b1b35b01a0b937b9c404db1ab51f4fb3384ef819420141bcc3"
+      "catalogSha256": "809b01078560fa6c8abdd7ebd6f996b140ee21d3756540a2cc00285eb93a256f"
     },
     "contentful-skills": {
       "revision": "f931baede6c1235c52c0163aee93d763dfba235d",
@@ -278,10 +278,10 @@
       "catalogSha256": "389c2462debca63050accc65f401a0d2cb2e9b7ef2644a91b5dae4c2f05d1854"
     },
     "pnpm-docs": {
-      "revision": "75e6a60e5101e76e8ec14b4dd4a16c025f514484e2d291b42715baceca1ca83f",
-      "fetchedAt": "2026-12-25T22:08:45.691Z",
+      "revision": "44be4fd90b96d5331a6d1e61cfa85e72a2cf6fcea922f9495202c117786956ae",
+      "fetchedAt": "2026-12-31T22:06:49.367Z",
       "track": "rolling-url",
-      "catalogSha256": "0afc285d7e992080e40d04cb228726cf8cfb9adc955b323d69c8c383f354896c"
+      "catalogSha256": "0f30b8daf442a5bb103824d33387420d5cbf0cddd2b74743f7f3ae81df08a98b"
     },
     "turborepo-docs": {
       "revision": "55a7c2078c10f17e10d2f8adedd776f11f2de07ed6068dfe6e2f0d197b8eb71f",
@@ -338,10 +338,10 @@
       "catalogSha256": "3308540cbd8b34697ab8e5f90ad7c2aa013235d93200344d1a1af258eab91e38"
     },
     "openai-agent-docs": {
-      "revision": "92f4c310b0325339cb4f374cbae9b51f4ad53d8c1f53467cb1a94220f9708b03",
-      "fetchedAt": "2026-12-29T22:09:23.688Z",
+      "revision": "244ada2f2c7feb1ffc7fc3b5c73ace2e1309d592cde1adeb05be71df79bce393",
+      "fetchedAt": "2026-12-31T22:07:07.873Z",
       "track": "rolling-url",
-      "catalogSha256": "79d056a317e3213089ce682d70aee60b94095dffe88f5455e239f08b93b7a089"
+      "catalogSha256": "c7a7533361cc0ad2fdf9988c02868e181f233a29c6161bb786e007a773fd07cd"
     },
     "postgresql-18-docs": {
       "revision": "47a8f7958b6b19e6607b2b546a5f043d0afc84dbf0d1e4ccbad18362331c957d",

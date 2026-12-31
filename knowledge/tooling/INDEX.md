@@ -68,7 +68,7 @@ Route build configuration, test runners, component workshops, linting, package m
   - [Catalog source](https://testing-library.com/sitemap.xml); search it with `lookup --domain tooling`.
 - **eslint-docs** — link catalog of 370 pages; rolling-url; revision `ed4ed0f3ae1741336db5ac60879be2a97407a7a907e2e2d14d4b2f7e2fffbcec`; fetched 2026-10-24.
   - [Catalog source](https://eslint.org/docs/latest/sitemap.xml); search it with `lookup --domain tooling`.
-- **pnpm-docs** — link catalog of 185 pages; rolling-url; revision `75e6a60e5101e76e8ec14b4dd4a16c025f514484e2d291b42715baceca1ca83f`; fetched 2026-12-25.
+- **pnpm-docs** — link catalog of 186 pages; rolling-url; revision `44be4fd90b96d5331a6d1e61cfa85e72a2cf6fcea922f9495202c117786956ae`; fetched 2026-12-31.
   - [Catalog source](https://pnpm.io/sitemap.xml); search it with `lookup --domain tooling`.
 - **turborepo-docs** — link catalog of 111 pages; rolling-url; revision `55a7c2078c10f17e10d2f8adedd776f11f2de07ed6068dfe6e2f0d197b8eb71f`; fetched 2026-12-20.
   - [Catalog source](https://turborepo.dev/llms.txt); search it with `lookup --domain tooling`.
@@ -104,7 +104,7 @@ Route build configuration, test runners, component workshops, linting, package m
   - [Catalog source](https://nodejs.org/docs/latest-v24.x/api/index.html); search it with `lookup --domain tooling`.
 - **anthropic-agent-docs** — link catalog of 209 pages; rolling-url; revision `7548cf41cbc43f113300b8d4011150fc325f56006d28c81fb7ee653e51a5ade1`; fetched 2026-12-25.
   - [Catalog source](https://platform.claude.com/llms.txt); search it with `lookup --domain tooling`.
-- **openai-agent-docs** — link catalog of 257 pages; rolling-url; revision `92f4c310b0325339cb4f374cbae9b51f4ad53d8c1f53467cb1a94220f9708b03`; fetched 2026-12-29.
+- **openai-agent-docs** — link catalog of 258 pages; rolling-url; revision `244ada2f2c7feb1ffc7fc3b5c73ace2e1309d592cde1adeb05be71df79bce393`; fetched 2026-12-31.
   - [Catalog source](https://developers.openai.com/api/docs/llms.txt); search it with `lookup --domain tooling`.
 - [Official website](https://resources.anthropic.com/hubfs/The-Complete-Guide-to-Building-Skill-for-Claude.pdf) — pointer only: Anthropic skill-building guide: planning, progressive disclosure, references, testing and troubleshooting. PDF is a reference pointer, not a text-fetch catalog entry; current product documentation governs loader and permission details. No PDF body is stored.
 <!-- brain:official:end -->

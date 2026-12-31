@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "source": "pnpm-docs",
-  "revision": "75e6a60e5101e76e8ec14b4dd4a16c025f514484e2d291b42715baceca1ca83f",
+  "revision": "44be4fd90b96d5331a6d1e61cfa85e72a2cf6fcea922f9495202c117786956ae",
   "origin": "https://pnpm.io/sitemap.xml",
   "skills": [],
   "docs": [],
@@ -520,6 +520,11 @@
       "title": "continuous integration",
       "url": "https://pnpm.io/continuous-integration",
       "fetchUrl": "https://pnpm.io/continuous-integration"
+    },
+    {
+      "title": "developers",
+      "url": "https://pnpm.io/developers",
+      "fetchUrl": "https://pnpm.io/developers"
     },
     {
       "title": "docker",

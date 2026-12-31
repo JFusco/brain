@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "source": "openai-agent-docs",
-  "revision": "92f4c310b0325339cb4f374cbae9b51f4ad53d8c1f53467cb1a94220f9708b03",
+  "revision": "244ada2f2c7feb1ffc7fc3b5c73ace2e1309d592cde1adeb05be71df79bce393",
   "origin": "https://developers.openai.com/api/docs/llms.txt",
   "skills": [],
   "docs": [],
@@ -865,6 +865,11 @@
       "title": "Red teaming",
       "url": "https://developers.openai.com/api/docs/guides/red-teaming",
       "fetchUrl": "https://developers.openai.com/api/docs/guides/red-teaming.md"
+    },
+    {
+      "title": "OpenAI Researcher API",
+      "url": "https://developers.openai.com/api/docs/guides/researcher-api",
+      "fetchUrl": "https://developers.openai.com/api/docs/guides/researcher-api.md"
     },
     {
       "title": "Reserved Tier",
