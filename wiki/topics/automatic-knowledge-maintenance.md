@@ -89,3 +89,4 @@ The [previous topic revision](https://github.com/JFusco/brain/blob/6f63e10ec1831
 - **December 28 guidance** · [CLI contracts and source revalidation](../journal/2026-12-28-cli-and-source-review.md) records Go command and transaction boundaries alongside the updated evidence and unresolved vendor claims.
 - **December 29 guidance** · [Reference contracts](../journal/2026-12-29-reference-contract-review.md) records the model-specific Claude schema rules and points to the conflicting Contentstack folder-limit references.
 - **December 30 guidance** · [CMS reference clarifications](../journal/2026-12-30-cms-reference-clarifications.md) records the scope of asset mapping reads, SDK property replacement and Launch bandwidth evidence.
+- **December 31 guidance** · [CMS and agent reference checks](../journal/2026-12-31-cms-and-agent-guidance.md) records CLI backup checks, verified API guidance and SDK terminal-result acceptance.

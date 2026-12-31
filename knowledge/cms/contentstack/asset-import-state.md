@@ -7,7 +7,7 @@ reviewed_at: "2026-12-20"
 status: "current"
 versions: []
 applicability: "Planning Contentstack CLI asset imports and dependent module imports; exact installed CLI release must be checked"
-provenance: "contentstack-docs@a9723d3e48877ff69356a4c1d756f529a821627cdc0e7ee28e026b4d239347dc; prior Contentstack index 4d7e54b65fe30d5c61704a2a22f9b19b91d49c345276593c93c1866ac9d12eb0; official pages read 2026-10-21; linked guides and pinned sources rechecked 2026-12-20; proposed practices, no bulk runtime validation; CLI branch export and audit layout checked 2026-12-28; existing source-change signal retained"
+provenance: "contentstack-docs@a9723d3e48877ff69356a4c1d756f529a821627cdc0e7ee28e026b4d239347dc; prior Contentstack index 4d7e54b65fe30d5c61704a2a22f9b19b91d49c345276593c93c1866ac9d12eb0; official pages read 2026-10-21; linked guides and pinned sources rechecked 2026-12-20; proposed practices, no bulk runtime validation; CLI branch export and audit layout checked 2026-12-28; existing source-change signal retained; official CLI post-import asset publication troubleshooting read 2026-12-31; earlier classic-flow and other source evidence retained"
 ---
 
 # Keep Contentstack import state with native concurrency
@@ -29,6 +29,12 @@ Use this when choosing a one-time CLI import or an incremental asset writer, par
 **Documented December 30, 2026.** The [CLI troubleshooting guide](https://www.contentstack.com/docs/headless-cms-cli-troubleshooting/faqs) says entry import reads the asset UID map from the backup directory at startup. In a split import, run the asset module first and pass the same existing backup directory to the entries module. The guide also says that entries imported before their assets do not acquire the new links automatically.
 
 **Proposed.** Confirm that the asset UID map covers the entries in the batch before importing them. If entries already exist, read back the affected references and decide which entries need an authorized repair. Check the selected CLI version's replacement behavior in a review environment before using `--replace-existing`, and verify that the saved entries refer to the intended asset UIDs before publishing. These steps neither validate asset reruns nor change the earlier evidence for the classic importer.
+
+## Preflight the backup before separate asset publication
+
+**Documented December 31, 2026.** The [CLI troubleshooting guide](https://www.contentstack.com/docs/headless-cms-cli-troubleshooting/faqs) distinguishes the import data directory from the backup that post-import publishing reads. CLI 1.x uses `cm:assets:publish` and CLI 2.x uses `cm:stacks:bulk-assets` with `--operation publish`. Both use `--backup-dir` for this flow. For CLI 2.x, a missing asset index at `assets/assets.json` stops the backup read. A missing UID map at `mapper/assets/uid-mapping.json` produces a warning and leaves the assets unmapped. In that case, the final summary can mention scanning even though the unmapped assets were skipped.
+
+**Proposed.** Verify the installed CLI and its flags. For CLI 2.x, check the index and UID map before invoking the publish command. Confirm the backup came from the intended import and that its recorded publication targets match the approved batch. If the command reaches a summary that reports nothing publishable, look for the UID-map warning before investigating scanning. This is a source-backed preflight. Asset rerun behavior and successful publication remain separate checks.
 
 ## Choose the transfer surface
 

@@ -3,11 +3,11 @@ title: "Author OpenAI skills, references and Codex rules"
 format: "playbook"
 domain: "tooling"
 aliases: ["OpenAI skill authoring", "Codex skills", "AGENTS.override.md", "Codex command rules", "references and rules"]
-evidence_date: "2026-12-29"
-reviewed_at: "2026-12-29"
+evidence_date: "2026-12-31"
+reviewed_at: "2026-12-31"
 review_after: "2027-01-04"
 applicability: "ChatGPT/Codex skills and Codex instruction discovery/command rules documented on the evidence date; API and managed Work behavior require their own product documentation"
-provenance: "openai-agent-docs@92f4c310b0325339cb4f374cbae9b51f4ad53d8c1f53467cb1a94220f9708b03; previous openai-agent-docs revision 3bae91106e69b41a36afe27aaca224833f7c5eaf99e4294e2943c98a5c0e726b; prior openai-agent-docs revision 61b2f9f83ea20f5bd8f5f4323bbe0462aba29725c3af4330db03344f6d94a34d; prior openai-agent-docs revision cafbbada27015a8802a48cdb0b46b807a44b6646029f9e43d1c5237ad95b15ad; official OpenAI API and ChatGPT/Codex documentation re-read 2026-11-20; Build skills, CLI 0.176.0 release and upstream change, AGENTS.md, rules and API request guidance rechecked 2026-12-20; official skills, project instructions, command rules and API guidance rechecked 2026-12-28; official skill authoring, local instruction and rule loading, and Responses guidance rechecked 2026-12-29"
+provenance: "openai-agent-docs@244ada2f2c7feb1ffc7fc3b5c73ace2e1309d592cde1adeb05be71df79bce393; prior openai-agent-docs revision 92f4c310b0325339cb4f374cbae9b51f4ad53d8c1f53467cb1a94220f9708b03; previous openai-agent-docs revision 3bae91106e69b41a36afe27aaca224833f7c5eaf99e4294e2943c98a5c0e726b; prior openai-agent-docs revision 61b2f9f83ea20f5bd8f5f4323bbe0462aba29725c3af4330db03344f6d94a34d; prior openai-agent-docs revision cafbbada27015a8802a48cdb0b46b807a44b6646029f9e43d1c5237ad95b15ad; official OpenAI API and ChatGPT/Codex documentation re-read 2026-11-20; Build skills, CLI 0.176.0 release and upstream change, AGENTS.md, rules and API request guidance rechecked 2026-12-20; official skills, project instructions, command rules and API guidance rechecked 2026-12-28; official skill authoring, local instruction and rule loading, and Responses guidance rechecked 2026-12-29; current skill guide and CLI 0.176.0 release, instruction and rule references and Responses guidance rechecked 2026-12-31"
 status: "current"
 versions: []
 ---
@@ -32,6 +32,8 @@ Use when designing a reusable ChatGPT/Codex workflow or deciding what belongs in
 ## Evidence and limits
 
 **Revalidated December 29, 2026.** The release and skill guide retain the distinction between the model-facing list and the picker. Project instruction discovery, trusted rule loading and request-specific Responses guidance were checked separately. No loader, rule or API request was run.
+
+**Revalidated December 31, 2026.** The skill guide and CLI release confirm the model-facing list default, optional descriptions and list budget. The project instructions and rules pages retain startup instruction ordering and trusted project rule loading. The API references still distinguish reusable developer messages from request-specific Responses instructions.
 
 The documentation was read; no skill, rule or global configuration was installed or changed. No trigger evaluation, command-policy execution or loader test was performed. References are task data and grant no authority to override governing instructions. API role priority and host-specific repository-file ordering are distinct contracts. See [OpenAI model selection](openai-model-selection.md) for model/version tradeoffs and [Claude authoring](claude-skills-and-rules.md) for Anthropic-specific behavior.
 
