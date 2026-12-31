@@ -8,7 +8,7 @@ reviewed_at: "2026-12-20"
 status: "current"
 versions: []
 applicability: "SitecoreAI v1 Components, Content Types and Content Items REST APIs as published on 2026-12-06, plus the Authoring and Management GraphQL API; confirm the current OpenAPI contract and target environment before connected use"
-provenance: "sitecoreai-docs@89dd7e6d16a5292cc7669cad46a302bac56894cc898355657cc311706555f2ee; all three v1 OpenAPI bundles (unchanged hashes), credential guidance and Authoring API examples checked 2026-12-20; previous index bb9cdff351bb6be5d201eadb1cd524f623a5e6074657450b2e90473e8d8f1280; official v1 OpenAPI bundles and linked authoring/credential pages rechecked 2026-12-06 (components-api sha256 2866d125fbd4, content-types-api sha256 faf2793dd8f7, content-items-api sha256 0e42ebe6e4ad); OpenAPI host is not registered; proposed checks, no connected CMS check"
+provenance: "sitecoreai-docs@89dd7e6d16a5292cc7669cad46a302bac56894cc898355657cc311706555f2ee; all three v1 OpenAPI bundles (unchanged hashes), credential guidance and Authoring API examples checked 2026-12-20; previous index bb9cdff351bb6be5d201eadb1cd524f623a5e6074657450b2e90473e8d8f1280; official v1 OpenAPI bundles and linked authoring/credential pages rechecked 2026-12-06 (components-api sha256 2866d125fbd4, content-types-api sha256 faf2793dd8f7, content-items-api sha256 0e42ebe6e4ad); OpenAPI host is not registered; proposed checks, no connected CMS check; Content Items v1 update descriptions and standard-values readback relationship checked 2026-12-31; prior API review dates retained"
 ---
 
 # Inspect SitecoreAI content models before REST updates
@@ -46,6 +46,8 @@ Content type and component `PATCH` operations are described only as updates, wit
 **Documented:** the [Content Items v1 OpenAPI contract](https://api-docs.sitecore.com/_bundle/sai/content-items-api/index.json?download=) defines `language` and `version` query parameters for `PUT` and `PATCH`. Omitted language selects `en`; omitted version updates the latest version in the selected language. The `PUT` description says a `language` property in the body is accepted but ignored.
 
 **Proposed:** bind each update and its readback to the intended item, environment, language and version. Put selectors in the query parameters, not a legacy body field. Resolve an omitted-version choice deliberately before dispatch; do not treat success against the default language or latest version as proof that the intended variant changed.
+
+**Proposed.** If a planned field is cleared or reset, check the effective value during readback. The REST contract describes how an update treats omitted fields. The template's standard values and Reset Blank setting can affect what the editor sees afterward. Use the [standard-values readback procedure](import-readback-against-native-state.md#read-effective-standard-values-not-only-field-definitions) before deciding whether the change met the plan.
 
 ### Confirm credentials and environment first
 
