@@ -8,7 +8,7 @@
   },
   "dependencies": {
     "cms-field-vocabulary": "1.20.0",
-    "ui-design-brain": "1.18.14"
+    "ui-design-brain": "1.18.15"
   },
   "scripts": {
     "styles:prepare": "node web/brain/lib/build/prepare-styles.mjs",

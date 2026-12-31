@@ -192,8 +192,8 @@ importers:
         specifier: 1.20.0
         version: 1.20.0
       ui-design-brain:
-        specifier: 1.18.14
-        version: 1.18.14
+        specifier: 1.18.15
+        version: 1.18.15
     devDependencies:
       '@commitlint/cli':
         specifier: 21.3.0
@@ -786,8 +786,8 @@ packages:
     resolution: {integrity: sha512-XleUoc9uwGXqjWwXaUTZAmzMcFZ5858QA2vvx1Ur5xIcixXIP+8LnFDgRplU30us6teqdlskFfu+ae4K79Ooew==}
     engines: {node: '>= 0.8.0'}
 
-  ui-design-brain@1.18.14:
-    resolution: {integrity: sha512-nqy7BVizku+gF5joHZhYDStM+mvc/FcqMnbua36bsQ6iVA6An46sSWdhco2x+IqdYt+1XmFbbYO+ZEIGxVUB/g==}
+  ui-design-brain@1.18.15:
+    resolution: {integrity: sha512-bKdotH3oQjJ8q3JcPUsVCMF/wgsc3r7OT+GwC1OG3rFBVJXPnWrAX4vV0lLMzwTmFvIyWYfiPHhPDrBkmMkpQw==}
     engines: {node: '>=24.14.0'}
     hasBin: true
 
@@ -1387,7 +1387,7 @@ snapshots:
     dependencies:
       prelude-ls: 1.2.1
 
-  ui-design-brain@1.18.14: {}
+  ui-design-brain@1.18.15: {}
 
   uri-js@4.4.1:
     dependencies:
