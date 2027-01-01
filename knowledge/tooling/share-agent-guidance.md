@@ -3,10 +3,10 @@ title: "Adapt shared agent guidance to the receiving repository"
 format: "playbook"
 domain: "tooling"
 aliases: ["repo-local skills", "skills-lock", "AGENTS.md standards", "canonical skill folder"]
-evidence_date: "2026-12-20"
-reviewed_at: "2026-12-20"
+evidence_date: "2027-01-01"
+reviewed_at: "2027-01-01"
 applicability: "Proposed portability review for explicitly authorized repository-local agent instructions and skills; agent loaders and lock formats require individual verification"
-provenance: "Initial evidence 2026-10-26; agent-skills-docs@c559c83aa7aab907d45f60db66e0656c40ad908ea412d9bb9647b2bda197e798; official Agent Skills specification read; proposed process; anthropic-agent-docs@4ac58082056f32ca2d559b2452e67f9f185f48fb477fdac3bb1e517e9890358b; openai-agent-docs@61b2f9f83ea20f5bd8f5f4323bbe0462aba29725c3af4330db03344f6d94a34d; Agent Skills specification, Claude Code memory and Codex Build skills pages checked 2026-12-20"
+provenance: "Initial evidence 2026-10-26; agent-skills-docs@c559c83aa7aab907d45f60db66e0656c40ad908ea412d9bb9647b2bda197e798; official Agent Skills specification read; proposed process; anthropic-agent-docs@7548cf41cbc43f113300b8d4011150fc325f56006d28c81fb7ee653e51a5ade1; openai-agent-docs@244ada2f2c7feb1ffc7fc3b5c73ace2e1309d592cde1adeb05be71df79bce393; Agent Skills specification, Claude Code memory and Codex Build skills pages checked 2026-12-20; 2027-01-01 Agent Skills specification, Claude Code memory, Codex project instructions and skill discovery, Grok Terminal rules and two published studies reviewed"
 status: "current"
 versions: []
 ---
@@ -28,6 +28,16 @@ Use this when the owner explicitly asks to adopt standards or skills from anothe
 ## Where guidance differs
 
 **Documented:** [Claude Code project loading](https://code.claude.com/docs/en/memory) supports direct `AGENTS.md` discovery from v2.1.277 (v2.1.281 for some sessions), provided no [Claude instruction file takes precedence](claude-skills-and-rules.md#where-guidance-differs). [Codex CLI skill discovery](https://learn.chatgpt.com/docs/build-skills) omits descriptions from the initial list by default from 0.176.0, even though the shared format requires them.
+
+## Make governing rules discoverable from both launch directories
+
+**Documented, January 1, 2027.** The [AGENTS.md convention](https://agents.md/) supports nested guidance. [Codex](https://learn.chatgpt.com/docs/agent-configuration/agents-md) loads the project path down to the startup directory with a combined size budget. [Claude Code](https://code.claude.com/docs/en/memory#agents-md) selects instructions based on version, settings and which Claude instruction files coexist. With the default mode, a local `CLAUDE.local.md` can suppress direct `AGENTS.md` loading for that user. The [Grok Terminal rules guide](https://docs.grok.com/build/features/project-rules) describes its own root-to-working-directory search and the files it considers.
+
+**Proposed:** keep shared safety rules, package placement policy and required verification at the root. Link the owning subtree agreement for each supported change, including cross-package changes and tests. Put package-specific build, dependency-direction or acceptance rules in that package's guide. Link longer procedures from their owners and update instructions alongside command and path changes. Enforce critical import restrictions and test discovery with executable checks where feasible.
+
+**Proposed:** where the repository keeps `CLAUDE.md` and Claude shares its rules, use an explicit `@AGENTS.md` import in the sibling file for each participating directory. Keep additional Claude-specific instructions in that file. A companion file may be unnecessary where direct loading is available and enabled. Check path approval requirements for imports outside the working directory. A structural check can detect empty guides, missing sibling imports and missing root links, including on documentation-only changes. Use the installed clients to verify which instructions each sees from root and package starting directories, using the same proposed change for comparison. Keep structure checks and actual loading evidence separate.
+
+**Research context:** a [repository context evaluation](https://arxiv.org/abs/2602.11988) reports extra inference cost with inconsistent task-success benefit in its evaluated settings. A [stale-instruction study](https://arxiv.org/abs/2611.09802) found some successful tasks still took obsolete steps. These results support checking clarity, currency and actual behavior for the receiving project. Neither study establishes a universal number of guides.
 
 ## Evidence and limits
 

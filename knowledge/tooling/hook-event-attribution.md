@@ -6,7 +6,7 @@ aliases: ["tool event identity", "conversation attribution", "per-input origin",
 evidence_date: "2026-12-20"
 reviewed_at: "2026-12-20"
 applicability: "Local event collectors using versioned coding-assistant hooks; Grok Agents Window and Codex examples are separate rolling contracts, not universal field aliases"
-provenance: "Official Grok Agents Window and Codex hooks references re-read 2026-12-20; Codex rust-v0.179.0-alpha.5.1 dispatcher and first-turn test inspected; proposed identity, origin and attribution checks"
+provenance: "Official Grok Agents Window and Codex hooks references re-read 2026-12-20; Codex rust-v0.179.0-alpha.5.1 dispatcher and first-turn test inspected; proposed identity, origin and attribution checks; 2027-01-01 pinned Codex reducer and session source, and desktop command reference checked for startup and submission boundaries"
 status: "current"
 versions: []
 ---
@@ -42,6 +42,12 @@ Count launches, rejections, accepted inputs and committed records separately usi
 **Proposed practice:** submit a distinctive harmless first message through the normal user-input path and compare the hook's text in that same turn. Compare in memory and retain only the match result. Test tool-output and delegated-message paths separately. Keep the original task-match rule until delivery of the intended input has been established; a correct answer or request count does not prove the hook saw it.
 
 The pinned source does not establish a desktop client's input mapping, the origin of an arbitrary input, or a typing-versus-pasting distinction. Verify those independently for the installed host.
+
+## Identify the first submitted turn
+
+**Versioned source evidence, January 1, 2027.** At Codex commit `cfbdbdcc4a6308425c91e70d30fca332f1bdd530`, the [event reducer](https://github.com/openai/codex/blob/cfbdbdcc4a6308425c91e70d30fca332f1bdd530/codex-rs/rollout-trace/src/reducer/mod.rs#L363-L373) handles an explicit turn-start event. The [thread reducer](https://github.com/openai/codex/blob/cfbdbdcc4a6308425c91e70d30fca332f1bdd530/codex-rs/rollout-trace/src/reducer/thread.rs#L161-L187) opens an execution window with an empty input list. The [session source](https://github.com/openai/codex/blob/cfbdbdcc4a6308425c91e70d30fca332f1bdd530/codex-rs/core/src/session/mod.rs#L686-L693) distinguishes startup and restore prewarming from response turns. The [desktop command reference](https://learn.chatgpt.com/docs/app/commands) documents opening a workspace and prefilling the composer as separate inputs. A prefilled prompt still needs submission.
+
+**Proposed:** in a disposable workspace, compare startup with an empty composer and startup with prefilled text before submitting either. Count threads, turns, model requests and tool calls independently. If a turn appears before submission, keep its trigger unverified until the host can identify it. Record the submission boundary separately, then match the root thread and turn to the intended request and any associated tool call and result. Retain only counts and attribution checks. Zero model requests and tool calls leave the turn's origin unresolved. The source review establishes these code paths at the pinned commit. Installed-build behavior and attribution remain unverified.
 
 ## Evidence and limits
 

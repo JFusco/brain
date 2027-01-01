@@ -2,12 +2,12 @@
 title: "Organize Contentstack assets by ownership and reuse"
 domain: "cms/contentstack"
 aliases: ["asset folders", "asset metadata", "editorial asset library"]
-evidence_date: "2026-12-20"
-reviewed_at: "2026-12-20"
+evidence_date: "2027-01-01"
+reviewed_at: "2027-01-01"
 status: "current"
 versions: []
 applicability: "Editorial asset-library planning; distinguish stack assets from the separately enabled Assets service"
-provenance: "contentstack-docs@a9723d3e48877ff69356a4c1d756f529a821627cdc0e7ee28e026b4d239347dc; prior Contentstack index 43423f692d63a1bb074c69acb489b5b609280e9db57e1e09503c38e02df1cd50; linked official pages re-read 2026-12-14 and 2026-12-20; proposed practices, no bulk runtime validation"
+provenance: "contentstack-docs@2ff591997e6180fe18c23eb516e42a142288bf804a8338d19ab0f0777f7c82d9; prior Contentstack index 43423f692d63a1bb074c69acb489b5b609280e9db57e1e09503c38e02df1cd50; linked official pages re-read 2026-12-14 and 2026-12-20; proposed practices, no bulk runtime validation; 2027-01-01 review of stack and separate Assets service references, deletion, placement, metadata and URL identity"
 ---
 
 # Organize Contentstack assets by ownership and reuse
@@ -20,7 +20,7 @@ Use this before a large import or when editors cannot reliably find, maintain or
 
 1. **Proposed:** use shallow, stable folders for ownership and stewardship, with descriptive filenames/titles and a controlled vocabulary for discovery. Agree with editors on useful owner, department, topic, campaign, language, copyright, credit, expiration and review fields; implement only fields the enabled service supports. A hierarchy such as shared brand, departments and campaigns is illustrative, not a vendor mandate.
 2. **Documented:** [stack assets](https://www.contentstack.com/docs/headless-cms/about-assets) can be reused across entries and have branch-specific behavior. **Proposed:** keep one authoritative home for the same reusable file, retaining source identity and destination UID during import rather than duplicating it for every placement.
-3. **Documented:** the [JSON RTE asset guide](https://www.contentstack.com/docs/headless-cms/assets) recommends descriptive metadata, organized folders and compressed images, and warns that library deletion invalidates linked JSON instances. **Proposed:** define replacement/review ownership and inspect references before deletion.
+3. **Documented:** the [stack asset deletion guide](https://www.contentstack.com/docs/headless-cms/delete-an-asset) says deletion removes the asset from the stack and affects entries and environments where it is used. **Proposed:** define replacement/review ownership and inspect references before deletion.
 4. **Proposed:** keep context-dependent alt text, captions and decorative status with the placement when meaning changes. Keep source and rights information at asset level. Preserve a master and evaluate supported delivery transformations; use separate editorial crops where composition changes. These are modeling proposals requiring target CMS/frontend validation.
 5. **Proposed:** adopt native folders, tags, fields, references and importer mappings incrementally; require a demonstrated gap before custom organization tooling. Establish replacement/versioning and retirement responsibilities with editors.
 6. **Proposed:** ask editors whether they can find the asset, determine permitted use and reuse it confidently. This review does not establish accessibility compliance or legal rights.
@@ -39,7 +39,7 @@ The initial review was October 21. The December 20, 2026 review rechecked the li
 
 ## Plan capacity before expansion
 
-**Documented:** [stack asset limits](https://www.contentstack.com/docs/headless-cms/asset-limitations) currently list 10,000 assets per stack, 100 MB per API upload and 700 MB through the UI; restricted filename characters are replaced with underscores. The same page distinguishes newer Assets service allowances of 500,000 per workspace and 1.5 GB per asset. These are documented defaults, not account entitlement proof. **Proposed:** count distinct intended binaries after identity review before expansion; request a limit review or narrow scope rather than assuming every image URL is a unique file. Keep stack assets and the newer service separate. For a concrete, adaptable folder proposal and product-specific limits, see [organization by editorial use](../../_unsorted/asset-organization-by-use.md). These pages were checked October 22; no account limits or folder behavior were exercised.
+**Documented:** [stack asset limits](https://www.contentstack.com/docs/headless-cms/asset-limitations) currently list 10,000 assets per stack, 100 MB per API upload and 700 MB through the UI; restricted filename characters are replaced with underscores. The [separate Assets service limits](https://www.contentstack.com/docs/assets/assets-limitations) list 500,000 assets per workspace and 1.5 GB per asset for that service. These are documented defaults, not account entitlement proof. **Proposed:** count distinct intended binaries after identity review before expansion; request a limit review or narrow scope rather than assuming every image URL is a unique file. Keep stack assets and the newer service separate. For a concrete, adaptable folder proposal and product-specific limits, see [organization by editorial use](../../_unsorted/asset-organization-by-use.md). These pages were checked October 22; no account limits or folder behavior were exercised.
 
 ## Verify native placement separately from labels
 
@@ -53,7 +53,7 @@ The initial review was October 21. The December 20, 2026 review rechecked the li
 
 **Proposed:** when preserving source names is required, flag restricted punctuation and whitespace for a naming decision before upload. Keep the original name in the private mapping and compare the independently retrieved stored filename with the approved name. A mismatch after upload is an existing destination effect to reconcile, not evidence that nothing was created. A fixture that merely echoes the submitted name cannot validate server-side normalization. Treat title metadata separately; a title match does not prove filename preservation, and these pages do not establish unrestricted titles.
 
-The [stack asset URL structure](https://www.contentstack.com/docs/headless-cms/understanding-asset-url) includes stack, asset and file identifiers as well as the filename. **Proposed:** do not add a filename hash solely to supply URL identity already carried by those IDs; keep any separately required collision or naming policy explicit. No upload or whitespace-normalization test was run. Earlier sections retain their own evidence dates; this addition does not revalidate the whole note.
+The [stack asset URL structure](https://www.contentstack.com/docs/headless-cms/understanding-asset-url) includes stack, asset and file identifiers as well as the filename. On replacement, the asset UID stays stable and the file UID changes. For a URL intended to stay stable across replacements, check the documented permanent-URL option and its applicability. **Proposed:** do not add a filename hash solely to supply URL identity already carried by those IDs; keep any separately required collision or naming policy explicit. No upload or whitespace-normalization test was run. Earlier sections retain their own evidence dates; this addition does not revalidate the whole note.
 
 
 **Revalidated December 14, 2026:** The linked stack overview, JSON RTE guide, Assets getting-started guide, stack/service limits, CMA asset reference and asset URL guide were re-read. They support reuse, deletion-reference risk, service separation, parent/branch readback and the existing naming limits. The support note above narrows what can be inferred from the illustrated metadata model. No upload, account entitlement, naming-normalization or editor acceptance was exercised. For folder capacity, use the [documented conflict and confirmation procedure](../../_unsorted/asset-organization-by-use.md#where-guidance-differs); this review does not settle that separate limit.
@@ -61,3 +61,5 @@ The [stack asset URL structure](https://www.contentstack.com/docs/headless-cms/u
 ## Corrections
 
 **2026-12-14:** Made the current field-support restriction explicit beside the Assets service guidance. The earlier instruction to verify field support remains, but the getting-started guide's examples must not be interpreted as a list of available types. This is a documentation clarification, not a verified account configuration.
+
+**2027-01-01** — The stack limits page and Assets limits page are cited independently for their respective services. The stack deletion guidance now uses the vendor’s current dedicated article, and the asset URL reference clarifies the stable asset UID and changing file UID on replacement. Account entitlements, URL behavior in a target application and editorial access were not exercised.

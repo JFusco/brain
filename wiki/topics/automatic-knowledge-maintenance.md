@@ -90,3 +90,7 @@ The [previous topic revision](https://github.com/JFusco/brain/blob/6f63e10ec1831
 - **December 29 guidance** · [Reference contracts](../journal/2026-12-29-reference-contract-review.md) records the model-specific Claude schema rules and points to the conflicting Contentstack folder-limit references.
 - **December 30 guidance** · [CMS reference clarifications](../journal/2026-12-30-cms-reference-clarifications.md) records the scope of asset mapping reads, SDK property replacement and Launch bandwidth evidence.
 - **December 31 guidance** · [CMS and agent reference checks](../journal/2026-12-31-cms-and-agent-guidance.md) records CLI backup checks, verified API guidance and SDK terminal-result acceptance.
+
+### January 2027
+
+- **January 1 guidance** · [CMS imports and verification](../journal/2027-01-01-cms-and-verification-guidance.md) records separate source boundaries for asset imports, Storybook evidence, instruction loading and Python package moves.
