@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "source": "pnpm-docs",
-  "revision": "44be4fd90b96d5331a6d1e61cfa85e72a2cf6fcea922f9495202c117786956ae",
+  "revision": "a065062ee0a05581cee5c071bb8336a8e020c3ac7f95648c8238161947feb38f",
   "origin": "https://pnpm.io/sitemap.xml",
   "skills": [],
   "docs": [],
@@ -10,6 +10,11 @@
       "title": "",
       "url": "https://pnpm.io/",
       "fetchUrl": "https://pnpm.io/"
+    },
+    {
+      "title": "about",
+      "url": "https://pnpm.io/about",
+      "fetchUrl": "https://pnpm.io/about"
     },
     {
       "title": "agent skills",
@@ -517,6 +522,11 @@
       "fetchUrl": "https://pnpm.io/configuring"
     },
     {
+      "title": "contact",
+      "url": "https://pnpm.io/contact",
+      "fetchUrl": "https://pnpm.io/contact"
+    },
+    {
       "title": "continuous integration",
       "url": "https://pnpm.io/continuous-integration",
       "fetchUrl": "https://pnpm.io/continuous-integration"
@@ -525,6 +535,11 @@
       "title": "developers",
       "url": "https://pnpm.io/developers",
       "fetchUrl": "https://pnpm.io/developers"
+    },
+    {
+      "title": "developers / mcp",
+      "url": "https://pnpm.io/developers/mcp",
+      "fetchUrl": "https://pnpm.io/developers/mcp"
     },
     {
       "title": "docker",
@@ -805,6 +820,11 @@
       "title": "podman",
       "url": "https://pnpm.io/podman",
       "fetchUrl": "https://pnpm.io/podman"
+    },
+    {
+      "title": "privacy",
+      "url": "https://pnpm.io/privacy",
+      "fetchUrl": "https://pnpm.io/privacy"
     },
     {
       "title": "production",
