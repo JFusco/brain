@@ -21,6 +21,7 @@ Route build configuration, test runners, component workshops, linting, package m
 - [Adapt shared agent guidance to the receiving repository](share-agent-guidance.md)
 - [Author Claude skills, references and project rules](claude-skills-and-rules.md)
 - [Author OpenAI skills, references and Codex rules](openai-skills-and-rules.md)
+- [Check Python import resolution before introducing packages](python-package-import-resolution.md)
 - [Check dependency bot PRs against repository gates](bot-pr-contracts.md)
 - [Check screenshot resolution before a vision judgment](vision-input-contract.md)
 - [Choose Claude models and effort by task](claude-model-selection.md)

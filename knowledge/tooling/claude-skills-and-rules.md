@@ -3,10 +3,10 @@ title: "Author Claude skills, references and project rules"
 format: "playbook"
 domain: "tooling"
 aliases: ["Claude skill best practices", "SKILL.md references", "CLAUDE.md", ".claude/rules", "Anthropic skill guide"]
-evidence_date: "2026-12-20"
-reviewed_at: "2026-12-20"
+evidence_date: "2027-01-01"
+reviewed_at: "2027-01-01"
 applicability: "Claude Code and Claude API skill documentation as of the evidence date; client-specific loaders, permissions and frontmatter must be verified"
-provenance: "anthropic-agent-docs@4ac58082056f32ca2d559b2452e67f9f185f48fb477fdac3bb1e517e9890358b; prior anthropic-agent-docs revision b52356bd9980b54b13b051938a151c08c5d647738c86af5509dc6bfa9453edab; official skill authoring, Claude Code memory/skills and linked PDF re-read 2026-12-09; PDF linked without mirroring; Anthropic authoring guide, PDF, Claude Code project instructions, skills and hook reference rechecked 2026-12-20"
+provenance: "anthropic-agent-docs@7548cf41cbc43f113300b8d4011150fc325f56006d28c81fb7ee653e51a5ade1; prior anthropic-agent-docs revision b52356bd9980b54b13b051938a151c08c5d647738c86af5509dc6bfa9453edab; official skill authoring, Claude Code memory/skills and linked PDF re-read 2026-12-09; PDF linked without mirroring; Anthropic authoring guide, PDF, Claude Code project instructions, skills and hook reference rechecked 2026-12-20; 2027-01-01 official authoring, PDF, memory, skills and hook guidance rechecked; print-mode permission behavior reviewed in documentation"
 status: "current"
 versions: []
 ---
@@ -23,6 +23,8 @@ Use when deciding what belongs in a reusable Claude workflow, a supporting refer
 2. **Documented:** Anthropic's [Complete Guide to Building Skills for Claude](https://resources.anthropic.com/hubfs/The-Complete-Guide-to-Building-Skill-for-Claude.pdf), PDF pages 5, 8–9 and 15–18 (counting the cover as page 1), covers the `SKILL.md`, `scripts/`, `references/` and `assets/` layout, concrete use cases and iterative testing. Its illustrative success percentages are example targets, not universal acceptance thresholds. **Proposed:** define relevant-trigger, near-miss and failure examples, then compare outputs with and without the skill using task-specific criteria. Keep scripts only where deterministic work improves reliability; inspect dependencies and permissions before execution.
 3. **Documented:** [Claude Code project instructions](https://code.claude.com/docs/en/memory) support `CLAUDE.md`, imports and path-scoped `.claude/rules/`. Imports load with their parent; splitting files alone does not reduce context. Prose guides behavior; permissions and hooks enforce configured restrictions. **Proposed:** keep stable constraints and verification commands in project instructions, procedures in skills, and detail in references.
 4. **Documented:** [Claude Code skills](https://code.claude.com/docs/en/skills) distinguishes invocation from permissions. `disable-model-invocation: true` blocks autonomous invocation; `user-invocable: false` blocks direct user invocation while retaining model access. `allowed-tools` pre-approves listed tools without removing others; managed settings can override it. Claude Code ignores this field for skills from an MCP server. In the main conversation, that grant clears on the next user message after the invoking turn ends. Rendered skill text persists across turns without being re-read, but compaction retains at most 5,000 tokens per skill within a shared 25,000-token budget, newest first; older skills may disappear. These are retention limits, not recommended skill lengths. **Proposed:** put essential standing instructions early, check content retention separately from permission grants, and test discovery, linked paths and trigger/refusal cases on the target client. Portability does not establish identical behavior across Code, Claude.ai and the API.
+
+**Documented, January 1, 2027.** The [Claude Code skill permission guide](https://code.claude.com/docs/en/skills#pre-approve-tools-for-a-skill) says a repository skill can pre-approve tools when invoked in print mode, including in a directory the user has never trusted. **Proposed:** inspect the repository's skill source and effective managed permission settings before starting a print-mode job in a new checkout. Check instruction loading, tool pre-approval and model invocation separately. This guidance concerns Claude Code and does not establish how another client handles the same frontmatter.
 
 ## Where guidance differs
 
