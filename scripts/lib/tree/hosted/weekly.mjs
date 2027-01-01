@@ -4,6 +4,7 @@ import { readJSON } from '../../leaf/json.mjs';
 import { at } from '../../leaf/paths.mjs';
 import { driftLine } from '../../branch/hosted/issue-body.mjs';
 import { restorePrevious } from '../../branch/hosted/previous-state.mjs';
+import { isHealthy } from '../../branch/links/classify.mjs';
 import { registry } from '../../branch/official/registry.mjs';
 import { check } from '../check/check.mjs';
 import { staleGuidance } from '../curation/stale.mjs';
@@ -27,7 +28,7 @@ export function weekly(run) {
       pointers = await checkLinks({ source: 'website-pointers', limit: 24, skipHosts });
     const state = readJSON(at('.state/link-health.json'), { links: {} });
     const warnings = Object.values(state.links)
-      .filter(r => r.active !== false && !['healthy', 'redirected'].includes(r.state))
+      .filter(r => r.active !== false && !isHealthy(r.state))
       .map(r => ({ source: r.source, url: r.url, state: r.state, status: r.status ?? null }))
       .sort((a, b) => a.source.localeCompare(b.source) || a.url.localeCompare(b.url));
     let issues;

@@ -1,7 +1,6 @@
 import { sha } from '../../leaf/hash.mjs';
 import { DAY } from '../../leaf/time.mjs';
-
-const HEALTHY = ['healthy', 'redirected'];
+import { isHealthy } from './classify.mjs';
 
 // Due links grouped by source: due failures first, then priority, then the oldest check.
 // Healthy samples and 404/410 observations stay daily; other failures follow their own backoff.
@@ -11,7 +10,7 @@ export function dueBuckets(all, state, { source, retryFailures = false, now = Da
   for (const item of all.values()) {
     if (source && item.source !== source) continue;
     const previous = state.links[sha(item.url)],
-      failed = !!previous && !HEALTHY.includes(previous.state);
+      failed = !!previous && !isHealthy(previous.state);
     if (retryFailures && !failed) continue;
     if (previous) {
       if (Date.parse(previous.retryAt) > now) continue;

@@ -4,7 +4,7 @@ import { sha } from '../../leaf/hash.mjs';
 import { readJSON } from '../../leaf/json.mjs';
 import { at } from '../../leaf/paths.mjs';
 import { now } from '../../leaf/time.mjs';
-import { classify, retryDelay } from '../../branch/links/classify.mjs';
+import { isHealthy, linkObservation } from '../../branch/links/classify.mjs';
 import { linkPool } from '../../branch/links/pool.mjs';
 import { dueBuckets, roundRobin } from '../../branch/links/schedule.mjs';
 import { registry } from '../../branch/official/registry.mjs';
@@ -59,31 +59,13 @@ export async function checkLinks({
         } catch {
           observed = { state: 'transient-error', status: null, finalUrl: item.url, redirects: [] };
         }
-        const { streak, classification } = classify(observed, previous);
-        const retryMs = retryDelay(observed);
-        const record = {
-          url: item.url,
-          source: item.source,
-          active: true,
-          checkedAt: now(),
-          status: observed.status,
-          ...(observed.method ? { method: observed.method } : {}),
-          ...(observed.headStatus ? { headStatus: observed.headStatus } : {}),
-          state: classification,
-          finalUrl: observed.finalUrl,
-          redirects: observed.redirects,
-          notFoundStreak: streak,
-          ...(classification === 'healthy' || classification === 'redirected'
-            ? { lastHealthyAt: now() }
-            : { lastHealthyAt: previous.lastHealthyAt || null }),
-          retryAt: new Date(Date.now() + retryMs).toISOString(),
-        };
+        const record = linkObservation(item, observed, previous);
         state.links[key] = record;
         results.push(record);
       }
     }),
   );
-  const problems = results.filter(record => !['healthy', 'redirected'].includes(record.state));
+  const problems = results.filter(record => !isHealthy(record.state));
   state.lastRun = now();
   state.cursor = cursor;
   state.poolSize = all.size;

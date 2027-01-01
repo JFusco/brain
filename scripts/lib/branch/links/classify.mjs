@@ -38,3 +38,31 @@ export function retryDelay(observed, now = Date.now()) {
       : 0;
   return Math.min(DAY, Math.max(HOUR, retryMs || 0));
 }
+
+export function isHealthy(state) {
+  return state === 'healthy' || state === 'redirected';
+}
+
+// The clock returns epoch milliseconds. Sample each timestamp separately as in the original records.
+// Persist only the public probe fields. Preserve the last success across failed retries.
+export function linkObservation(item, observed, previous, clock = Date.now) {
+  const { streak, classification } = classify(observed, previous);
+  const retryMs = retryDelay(observed, clock());
+  return {
+    url: item.url,
+    source: item.source,
+    active: true,
+    checkedAt: new Date(clock()).toISOString(),
+    status: observed.status,
+    ...(observed.method ? { method: observed.method } : {}),
+    ...(observed.headStatus ? { headStatus: observed.headStatus } : {}),
+    state: classification,
+    finalUrl: observed.finalUrl,
+    redirects: observed.redirects,
+    notFoundStreak: streak,
+    lastHealthyAt: isHealthy(classification)
+      ? new Date(clock()).toISOString()
+      : previous.lastHealthyAt || null,
+    retryAt: new Date(clock() + retryMs).toISOString(),
+  };
+}
