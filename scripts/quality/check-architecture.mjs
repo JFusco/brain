@@ -1,12 +1,11 @@
 #!/usr/bin/env node
 // Architecture gate: layer direction (leaf < branch < tree < root), no import
-// cycles and no oversized modules. `--warn` reports without failing.
+// cycles and valid module placement. `--warn` reports without failing.
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
-export const MAX_LINES = 200;
 export const LAYERS = ['leaf', 'branch', 'tree', 'root'];
 
 const SCOPES = ['scripts', 'web/brain'];
@@ -63,8 +62,6 @@ export function analyze(files) {
   const problems = [];
   const graph = new Map();
   for (const [file, source] of files) {
-    const lines = source.split('\n').length - (source.endsWith('\n') ? 1 : 0);
-    if (lines > MAX_LINES) problems.push(`${file}: ${lines} lines exceeds ${MAX_LINES}`);
     const layer = layerOf(file);
     if (!layer) problems.push(`${file}: not in a layer directory`);
     const targets = importsOf(file, source);

@@ -2,7 +2,7 @@
 
 ## Project scope
 
-Work only within the requested scope. Commit or push only when the request includes Git delivery, using the flow below. Do not modify agent memories or change other project repositories unless invoked for that project. The only global registrations are the opt-in `brain` and `brain-capture` skills (`skills/`), which Joe links per the README.
+Work only within the requested scope. Follow the [Git delivery flow](#git-delivery-flow) for implementation. Keep read-only requests read-only and local-only work local. Do not modify agent memories or change other project repositories unless invoked for that project. The only global registrations are the opt-in `brain` and `brain-capture` skills (`skills/`), which Joe links per the README.
 
 ## Code and folder structure
 
@@ -11,9 +11,30 @@ Separate the command entry points in `scripts/` from their implementation in
 `tests/`. Keep authored notes in `knowledge/` and official material in
 `official/` under their existing publication rules.
 
-Keep files focused on one responsibility. Follow the surrounding folder
-layout and naming conventions. Split independent behavior into its own file
-and test it at the boundary it changes.
+Before editing or reviewing, read the applicable agreements, including for
+tests, callers and generated output. Recheck the scope when the task changes.
+
+- [Scripts](scripts/AGENTS.md) covers CLI commands, maintenance and tooling.
+- [Viewer](web/brain/AGENTS.md) covers the reader, build and UI contracts.
+- For shared data or a change spanning both, read both and test both consumers.
+
+Use the revision supplied by The Office for this file and every applicable
+agreement (`git show <revision>:<path>`). Stop and report a missing pinned
+agreement. When reviewing changes to guidance without a pin, use the review
+base's rules and review proposed additions as part of the diff.
+
+Follow a similar path from entry point through the owner to its tests. Group
+code by responsibility and functionality. Keep cohesive operations together
+regardless of length. Extract a decision when it changes independently or has
+multiple callers. Keep one owner and preserve existing inputs and outputs.
+
+## Code Review Rules
+
+Flag repeated policy, logic in entry points, reversed dependencies, weakened
+privacy or publication controls and changes to persisted formats without
+compatibility evidence. Identify the affected caller and smallest fix. Check
+success and failure at the owning boundary. Review checker changes against
+the existing rules. Local guidance cannot grant extra authority.
 
 ### Project workflows
 
@@ -153,8 +174,18 @@ Avoid vague or ticket-only subjects.
 
 ## Git delivery flow
 
-For Office assignments, follow the supplied instructions. The Office owns
-publication and closeout. For interactive delivery, use these steps.
+For hands-off Office board assignments, the supplied stage authorizes the
+assigned work without a second Git request. Writers commit only to the
+assigned branch. The Office owns push, PR, merge and closeout after review
+and checks, subject to holds. Read-only stages stay read-only.
+
+Office-dispatched nightly maintenance publishes knowledge and catalog updates
+through the native procedure above. Keep independent content review, guarded
+merge, verify, complete and recovery gates. Dependency merges remain with
+Office delivery.
+
+For interactive implementation, follow the issue-to-PR steps below unless
+the request limits delivery. Apply step 7 before merging.
 
 1. Start from current `main`. In a safe checkout, switch to `main` and run
    `git pull --ff-only`. If the checkout is busy or has local work, fetch
@@ -186,6 +217,8 @@ publication and closeout. For interactive delivery, use these steps.
    this delivery’s local and remote branches whose tips match the merged
    head, clean temporary worktrees and scratch files. Preserve dirty,
    advanced, unmerged or unrelated work and retained evidence.
+
+## Dependency merge ownership
 
 The Office alone merges dependencies and automatically picks up eligible
 Pin Courier and Dependabot PRs. Use Office holds for recovery. Never
