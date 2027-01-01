@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { classify, retryDelay } from '../scripts/lib/branch/links/classify.mjs';
+import { classify, linkObservation, retryDelay } from '../scripts/lib/branch/links/classify.mjs';
 import { dueBuckets, roundRobin } from '../scripts/lib/branch/links/schedule.mjs';
 import { sha } from '../scripts/lib/leaf/hash.mjs';
 import { DAY, HOUR } from '../scripts/lib/leaf/time.mjs';
@@ -104,4 +104,61 @@ test('retry delays honor Retry-After within one hour and one day', () => {
   assert.equal(retryDelay({ retryAfter: new Date(NOW + 3 * HOUR).toUTCString() }, NOW), 3 * HOUR);
   assert.equal(retryDelay({ retryAfter: new Date(NOW - HOUR).toUTCString() }, NOW), HOUR);
   assert.equal(retryDelay({ retryAfter: 'soon' }, NOW), HOUR);
+});
+
+test('redirects count as successes for observation history and retry selection', () => {
+  const url = 'https://a.test/start',
+    finalUrl = 'https://a.test/end';
+  const item = { url, source: 's', hosts: ['a.test'], priority: 2 };
+  const observation = {
+    status: 200,
+    method: 'GET',
+    headStatus: 405,
+    redirects: [finalUrl],
+    finalUrl,
+    body: 'discard',
+  };
+  let clock = NOW;
+  const redirected = linkObservation(item, observation, { status: 404 }, () => clock++);
+  const expected = {
+    url,
+    source: 's',
+    active: true,
+    checkedAt: ago(-1),
+    status: 200,
+    method: 'GET',
+    headStatus: 405,
+    state: 'redirected',
+    finalUrl,
+    redirects: [finalUrl],
+    notFoundStreak: 0,
+    lastHealthyAt: ago(-2),
+    retryAt: ago(-HOUR - 3),
+  };
+  assert.deepEqual(redirected, expected);
+  assert.deepEqual(Object.keys(redirected), Object.keys(expected));
+  const all = pool([url, 's']);
+  const later = { now: NOW + 2 * DAY, retryFailures: true };
+  assert.equal(dueBuckets(all, state({ [url]: redirected }), later).size, 0);
+  const missing = { status: 404, redirects: [], finalUrl: url };
+  const first = linkObservation(item, missing, redirected, () => NOW + DAY);
+  assert.equal(first.state, 'suspected-dead');
+  assert.equal('method' in first || 'headStatus' in first, false);
+  assert.equal(dueBuckets(all, state({ [url]: first }), later).get('s')[0].url, url);
+  const second = linkObservation(item, missing, first, () => later.now);
+  assert.equal(second.state, 'dead');
+  assert.equal(second.notFoundStreak, 2);
+  assert.equal(second.lastHealthyAt, redirected.lastHealthyAt);
+});
+
+test('a failed first observation records backoff without inventing a success', () => {
+  const url = 'https://a.test/';
+  const failed = linkObservation(
+    { url, source: 's' },
+    { status: 429, retryAfter: '7200', redirects: [], finalUrl: url },
+    {},
+    () => NOW,
+  );
+  assert.equal(failed.retryAt, ago(-2 * HOUR));
+  assert.equal(failed.lastHealthyAt, null);
 });

@@ -24,7 +24,7 @@ Code follows a Leaf → Branch → Tree → Root layout. Leaf modules are pure o
 - `scripts/lib/{leaf,branch,tree}` with thin roots (`brain.mjs`, `nightly.mjs`, `nightly-push.mjs`, `setup.mjs`, `hosted/*.mjs`). `brain.mjs` dispatches from the declarative command table in `tree/cli/`, which also generates the help.
 - `web/brain/lib` (leaf), `model` (branch), `scene`, `ui` and `live` (tree), and `main.js` (root). Scene and panel modules open nodes through the injected `model/navigation` rather than importing the details view.
 
-The architecture check enforces layer direction, no import cycles and at most 200 lines per file, and blocks `verify:ci` since [the viewer split](../journal/2026-10-24-split-viewer.md). The executed plan is archived as [Brain cleanup: layered architecture, focused tests, quality gate](../plans/2026-10-23-brain-cleanup-layered-architecture-focused-tests-quality-gate-430c2a75f3.md).
+The architecture check enforces layer placement, import direction, root isolation and freedom from import cycles, and blocks `verify:ci` since [the viewer split](../journal/2026-10-24-split-viewer.md). The executed plan is archived as [Brain cleanup: layered architecture, focused tests, quality gate](../plans/2026-10-23-brain-cleanup-layered-architecture-focused-tests-quality-gate-430c2a75f3.md).
 
 The [Graphify workflow](../../.github/workflows/graphify-refresh.yml) pins the mapper for maintained code. GitHub checks for changed inputs after merges and publishes updated artifacts through a map-only pull request after Quality, Commit message lint and Wiki integrity pass on the generated head. [Graphify delivery](../journal/2026-11-29-project-code-graph.md)
 
@@ -38,3 +38,11 @@ GitHub publishes the six shared Graphify files through a checked pull request.
 Keep local previews isolated so ordinary Git operations leave the map clean.
 See the [Graphify skill](../../skills/graphify/SKILL.md) and the
 [publishing decision](../journal/2026-12-24-graphify-publishing.md).
+
+## Group Brain code by responsibility
+
+A file can own a complete operation. Keep independent decisions with their domain owners. The [root guide](../../AGENTS.md) routes work to scripts and viewer guidance. Hands-off board writers commit on their assigned branch and The Office owns publication. Native nightly work keeps its own gate. Interactive implementation follows the issue and PR flow with its existing merge conditions.
+
+The [link classifier](../../scripts/lib/branch/links/classify.mjs) owns success and observation fields. Redirects count as success for retries, batch results and weekly warnings. The command retains probing, archival and persistence.
+
+[Decision and evidence](../journal/2027-01-01-responsibility-boundaries.md)

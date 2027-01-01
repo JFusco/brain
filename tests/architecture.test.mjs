@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { analyze, layerOf, MAX_LINES } from '../scripts/quality/check-architecture.mjs';
+import { analyze, layerOf } from '../scripts/quality/check-architecture.mjs';
 
 const files = entries => new Map(Object.entries(entries));
 
@@ -38,12 +38,20 @@ test('allows downward imports and rejects upward imports, root-to-root imports a
   assert.ok(problems.some(p => p.startsWith('import cycle:')));
 });
 
-test('flags oversized and unlayered modules', () => {
-  const problems = analyze(
-    files({ 'scripts/lib/leaf/big.mjs': 'x\n'.repeat(MAX_LINES + 1), 'scripts/lib/x.mjs': '' }),
-  );
-  assert.deepEqual(problems, [
-    `scripts/lib/leaf/big.mjs: ${MAX_LINES + 1} lines exceeds ${MAX_LINES}`,
+test('module length does not change dependency rules', () => {
+  for (const padding of ['', '// cohesive implementation\n'.repeat(1000)]) {
+    const leaf = 'scripts/lib/leaf/value.mjs';
+    const tree = 'scripts/lib/tree/load.mjs';
+    assert.deepEqual(analyze(files({ [leaf]: padding + 'export const value = 1;' })), []);
+    assert.deepEqual(
+      analyze(files({ [leaf]: padding + "import '../tree/load.mjs';", [tree]: '' })),
+      [`${leaf}: leaf imports higher layer tree (${tree})`],
+    );
+  }
+});
+
+test('flags unlayered modules', () => {
+  assert.deepEqual(analyze(files({ 'scripts/lib/x.mjs': '' })), [
     'scripts/lib/x.mjs: not in a layer directory',
   ]);
 });
